@@ -130,31 +130,33 @@ class _EmbassiesPageState extends State<EmbassiesPage>
       body: TabBarView(
         controller: _tabController,
         children: [
-          _buildEmbassyList(
-            embassies: _foreignEmbassies,
-            isLoading: _isLoadingForeign,
-            emptyMessage: AppLocalizations.of(context)!.embassiesNoForeignFound,
-            emptySubtitle: AppLocalizations.of(
-              context,
-            )!.embassiesNoForeignSubtitle,
+          RefreshIndicator(
+            onRefresh: _loadEmbassies,
+            color: const Color(0xFF3860F8),
+            child: _buildEmbassyList(
+              embassies: _foreignEmbassies,
+              isLoading: _isLoadingForeign,
+              emptyMessage: AppLocalizations.of(context)!.embassiesNoForeignFound,
+              emptySubtitle: AppLocalizations.of(
+                context,
+              )!.embassiesNoForeignSubtitle,
+            ),
           ),
-          _buildEmbassyList(
-            embassies: _djiboutianEmbassies,
-            isLoading: _isLoadingDjibouti,
-            emptyMessage: AppLocalizations.of(
-              context,
-            )!.embassiesNoDjiboutianFound,
-            emptySubtitle: AppLocalizations.of(
-              context,
-            )!.embassiesNoDjiboutianSubtitle,
+          RefreshIndicator(
+            onRefresh: _loadEmbassies,
+            color: const Color(0xFF3860F8),
+            child: _buildEmbassyList(
+              embassies: _djiboutianEmbassies,
+              isLoading: _isLoadingDjibouti,
+              emptyMessage: AppLocalizations.of(
+                context,
+              )!.embassiesNoDjiboutianFound,
+              emptySubtitle: AppLocalizations.of(
+                context,
+              )!.embassiesNoDjiboutianSubtitle,
+            ),
           ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _loadEmbassies,
-        backgroundColor: const Color(0xFF3860F8),
-        foregroundColor: Colors.white,
-        child: const Icon(Icons.refresh),
       ),
     );
   }
@@ -172,55 +174,78 @@ class _EmbassiesPageState extends State<EmbassiesPage>
     }
 
     if (_errorMessage != null && embassies.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: Responsive.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.error_outline, size: 64, color: Colors.grey[400]),
-              SizedBox(height: 16.h),
-              Text(
-                _errorMessage!,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey[600], fontSize: 16.sp),
+      return SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height - 200,
+          child: Center(
+            child: Padding(
+              padding: Responsive.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.error_outline, size: 64, color: Colors.grey[400]),
+                  SizedBox(height: 16.h),
+                  Text(
+                    _errorMessage!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey[600], fontSize: 16.sp),
+                  ),
+                  SizedBox(height: 16.h),
+                  Text(
+                    'Tirez vers le bas pour réessayer',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: const Color(0xFF3860F8),
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(height: 24.h),
-              ElevatedButton(
-                onPressed: _loadEmbassies,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF3860F8),
-                  foregroundColor: Colors.white,
-                ),
-                child: Text(AppLocalizations.of(context)!.commonRetry),
-              ),
-            ],
+            ),
           ),
         ),
       );
     }
 
     if (embassies.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: Responsive.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.account_balance, size: 64, color: Colors.grey[400]),
-              SizedBox(height: 16.h),
-              Text(
-                emptyMessage,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+      return SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height - 200,
+          child: Center(
+            child: Padding(
+              padding: Responsive.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.account_balance, size: 64, color: Colors.grey[400]),
+                  SizedBox(height: 16.h),
+                  Text(
+                    emptyMessage,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 8.h),
+                  Text(
+                    emptySubtitle,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey[600], fontSize: 14.sp),
+                  ),
+                  SizedBox(height: 16.h),
+                  Text(
+                    'Tirez vers le bas pour rafraîchir',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: const Color(0xFF3860F8),
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(height: 8.h),
-              Text(
-                emptySubtitle,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey[600], fontSize: 14.sp),
-              ),
-            ],
+            ),
           ),
         ),
       );
