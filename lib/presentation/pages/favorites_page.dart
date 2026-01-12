@@ -152,7 +152,9 @@ class _FavoritesPageState extends State<FavoritesPage> {
                 cursorColor: Colors.white,
                 decoration: InputDecoration(
                   hintText: MaterialLocalizations.of(context).searchFieldLabel,
-                  hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
+                  hintStyle: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.7),
+                  ),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
@@ -493,30 +495,6 @@ class _FavoritesPageState extends State<FavoritesPage> {
                   height: 1.5,
                 ),
               ),
-              SizedBox(height: ResponsiveConstants.extraLargeSpace),
-              ElevatedButton(
-                onPressed: () {
-                  if (Navigator.canPop(context)) {
-                    Navigator.pop(context);
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF3860F8),
-                  foregroundColor: Colors.white,
-                  padding: Responsive.symmetric(horizontal: 32, vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  AppLocalizations.of(context)!.discoverTitle,
-                  style: TextStyle(
-                    fontSize: ResponsiveConstants.body1,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
             ],
           ),
         ),
@@ -562,30 +540,6 @@ class _FavoritesPageState extends State<FavoritesPage> {
                   fontSize: ResponsiveConstants.body1,
                   color: Colors.grey[600],
                   height: 1.5,
-                ),
-              ),
-              SizedBox(height: ResponsiveConstants.extraLargeSpace),
-              ElevatedButton(
-                onPressed: () {
-                  if (Navigator.canPop(context)) {
-                    Navigator.pop(context);
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF3860F8),
-                  foregroundColor: Colors.white,
-                  padding: Responsive.symmetric(horizontal: 32, vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  AppLocalizations.of(context)!.discoverTitle,
-                  style: TextStyle(
-                    fontSize: ResponsiveConstants.body1,
-                    fontWeight: FontWeight.w600,
-                  ),
                 ),
               ),
             ],
