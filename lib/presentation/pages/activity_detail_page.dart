@@ -8,6 +8,7 @@ import '../widgets/activity_registration_form_widget.dart';
 import '../widgets/contact_operator_button.dart';
 import 'activity_gallery_page.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../../core/utils/retry_helper.dart';
 
 class ActivityDetailPage extends StatefulWidget {
   final int activityId;
@@ -72,7 +73,7 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
       });
     } catch (e) {
       setState(() {
-        _errorMessage = AppLocalizations.of(context)!.activityDetailErrorLoading(e.toString());
+        _errorMessage = AppLocalizations.of(context)!.activityDetailErrorLoading(RetryHelper.getErrorMessage(e));
         _isLoading = false;
       });
     }

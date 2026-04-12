@@ -48,7 +48,7 @@ class _EventsPageState extends State<EventsPage> {
 
   void _onLanguageChanged() {
     // Recharger les données quand la langue change
-    print('[EVENTS PAGE] Langue changée - Rechargement forcé des données');
+    // print('[EVENTS PAGE] Langue changée - Rechargement forcé des données');
 
     // Réinitialiser et recharger
     _resetPagination();

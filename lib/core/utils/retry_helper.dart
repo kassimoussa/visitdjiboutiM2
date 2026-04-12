@@ -26,7 +26,7 @@ class RetryHelper {
       attempt++;
 
       try {
-        print('[RETRY] Tentative $attempt/$maxAttempts');
+        // print('[RETRY] Tentative $attempt/$maxAttempts');
         return await operation();
       } catch (error) {
         final isLastAttempt = attempt >= maxAttempts;
@@ -35,7 +35,7 @@ class RetryHelper {
         final shouldRetryError = shouldRetry?.call(error) ?? _defaultShouldRetry(error);
 
         if (isLastAttempt || !shouldRetryError) {
-          print('[RETRY] Échec après $attempt tentative(s): $error');
+          // print('[RETRY] Échec après $attempt tentative(s): $error');
           rethrow;
         }
 
@@ -43,7 +43,7 @@ class RetryHelper {
         final currentDelay = (delay * (backoffMultiplier * (attempt - 1))).toInt();
         final effectiveDelay = currentDelay > maxDelay ? maxDelay : currentDelay;
 
-        print('[RETRY] Erreur: $error. Nouvelle tentative dans ${effectiveDelay}ms...');
+        // print('[RETRY] Erreur: $error. Nouvelle tentative dans ${effectiveDelay}ms...');
 
         // Attendre avant de réessayer
         await Future.delayed(Duration(milliseconds: effectiveDelay));
@@ -95,7 +95,7 @@ class RetryHelper {
     return execute<T>(
       operation: () async {
         if (operationName != null) {
-          print('[API RETRY] Exécution: $operationName');
+          // print('[API RETRY] Exécution: $operationName');
         }
         return await apiRequest();
       },
@@ -106,7 +106,7 @@ class RetryHelper {
       shouldRetry: (error) {
         final shouldRetry = _defaultShouldRetry(error);
         if (operationName != null && shouldRetry) {
-          print('[API RETRY] $operationName - Erreur détectée, retry...');
+          // print('[API RETRY] $operationName - Erreur détectée, retry...');
         }
         return shouldRetry;
       },
@@ -158,9 +158,13 @@ class RetryHelper {
           final statusCode = error.response?.statusCode;
           if (statusCode != null) {
             if (statusCode >= 500) {
-              return 'Erreur serveur ($statusCode). Veuillez réessayer plus tard.';
+              return 'Erreur serveur. Veuillez réessayer plus tard.';
+            } else if (statusCode == 401 || statusCode == 403) {
+              return 'Session expirée. Veuillez vous reconnecter.';
+            } else if (statusCode == 404) {
+              return 'Contenu introuvable.';
             } else if (statusCode >= 400) {
-              return 'Requête invalide ($statusCode). Veuillez vérifier vos données.';
+              return 'Requête invalide. Veuillez vérifier vos données.';
             }
           }
           return 'Erreur de réponse du serveur.';
@@ -178,7 +182,8 @@ class RetryHelper {
       }
     }
 
-    return error.toString();
+    // Fallback générique - ne jamais exposer les détails techniques
+    return 'Une erreur est survenue. Veuillez réessayer.';
   }
 
   /// Vérifie si une erreur est une erreur réseau
@@ -190,9 +195,10 @@ class RetryHelper {
           error.type == DioExceptionType.connectionError;
     }
 
-    return error.toString().contains('Network') ||
-        error.toString().contains('Socket') ||
-        error.toString().contains('Connection');
+    final errorStr = error.toString();
+    return errorStr.contains('Network') ||
+        errorStr.contains('Socket') ||
+        errorStr.contains('Connection');
   }
 
   /// Vérifie si une erreur est une erreur serveur (5xx)

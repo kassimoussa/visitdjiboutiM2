@@ -112,24 +112,24 @@ class ReservationService {
   /// Crée une réservation générique
   Future<ApiResponse<Reservation>> _createReservation(ReservationRequest request) async {
     try {
-      print('[RESERVATION] Sending request: ${request.toJson()}');
+      // print('[RESERVATION] Sending request: ${request.toJson()}');
       
       final response = await _apiClient.dio.post(
         '/reservations',
         data: request.toJson(),
       );
       
-      print('[RESERVATION] Response status: ${response.statusCode}');
+      // print('[RESERVATION] Response status: ${response.statusCode}');
       final rawData = response.data as Map<String, dynamic>;
-      print('[RESERVATION] Raw response: $rawData');
+      // print('[RESERVATION] Raw response: $rawData');
       
       if (rawData['success'] == true && rawData.containsKey('data')) {
-        print('[RESERVATION] Parsing reservation data...');
+        // print('[RESERVATION] Parsing reservation data...');
         final reservationData = rawData['data']['reservation'] as Map<String, dynamic>;
-        print('[RESERVATION] Reservation data: $reservationData');
+        // print('[RESERVATION] Reservation data: $reservationData');
         
         final reservation = Reservation.fromJson(reservationData);
-        print('[RESERVATION] Reservation parsed successfully: ${reservation.confirmationNumber}');
+        // print('[RESERVATION] Reservation parsed successfully: ${reservation.confirmationNumber}');
         
         return ApiResponse<Reservation>(
           success: true,
@@ -138,19 +138,19 @@ class ReservationService {
         );
       }
       
-      print('[RESERVATION] Response format unexpected');
+      // print('[RESERVATION] Response format unexpected');
       return ApiResponse<Reservation>(
         success: false,
         message: rawData['message'] ?? 'Erreur lors de la création de la réservation',
       );
     } on DioException catch (e) {
-      print('[RESERVATION] DioException: ${e.message}');
+      // print('[RESERVATION] DioException: ${e.message}');
       return ApiResponse<Reservation>(
         success: false,
         message: _handleDioError(e),
       );
     } catch (e) {
-      print('[RESERVATION] Exception: $e');
+      // print('[RESERVATION] Exception: $e');
       return ApiResponse<Reservation>(
         success: false,
         message: 'Erreur inattendue: $e',
@@ -161,12 +161,12 @@ class ReservationService {
   /// Annule une réservation en utilisant le confirmation_number
   Future<ApiResponse<void>> cancelReservation(String confirmationNumber) async {
     try {
-      print('[RESERVATION] Cancelling reservation $confirmationNumber');
+      // print('[RESERVATION] Cancelling reservation $confirmationNumber');
       final response = await _apiClient.dio.patch('/reservations/$confirmationNumber/cancel');
       
-      print('[RESERVATION] Cancel response status: ${response.statusCode}');
+      // print('[RESERVATION] Cancel response status: ${response.statusCode}');
       final rawData = response.data as Map<String, dynamic>;
-      print('[RESERVATION] Cancel response: $rawData');
+      // print('[RESERVATION] Cancel response: $rawData');
       
       if (rawData['success'] == true) {
         return ApiResponse<void>(
@@ -180,13 +180,13 @@ class ReservationService {
         message: rawData['message'] ?? 'Erreur lors de l\'annulation',
       );
     } on DioException catch (e) {
-      print('[RESERVATION] Cancel DioException: ${e.message}');
+      // print('[RESERVATION] Cancel DioException: ${e.message}');
       return ApiResponse<void>(
         success: false,
         message: _handleDioError(e),
       );
     } catch (e) {
-      print('[RESERVATION] Cancel Exception: $e');
+      // print('[RESERVATION] Cancel Exception: $e');
       return ApiResponse<void>(
         success: false,
         message: 'Erreur inattendue: $e',
@@ -309,12 +309,12 @@ class ReservationService {
   /// Supprime définitivement une réservation annulée
   Future<ApiResponse<void>> deleteReservation(String confirmationNumber) async {
     try {
-      print('[RESERVATION] Deleting reservation $confirmationNumber');
+      // print('[RESERVATION] Deleting reservation $confirmationNumber');
       final response = await _apiClient.dio.delete('/reservations/$confirmationNumber');
       
-      print('[RESERVATION] Delete response status: ${response.statusCode}');
+      // print('[RESERVATION] Delete response status: ${response.statusCode}');
       final rawData = response.data as Map<String, dynamic>;
-      print('[RESERVATION] Delete response: $rawData');
+      // print('[RESERVATION] Delete response: $rawData');
       
       if (rawData['success'] == true) {
         return ApiResponse<void>(
@@ -328,13 +328,13 @@ class ReservationService {
         message: rawData['message'] ?? 'Erreur lors de la suppression',
       );
     } on DioException catch (e) {
-      print('[RESERVATION] Delete DioException: ${e.message}');
+      // print('[RESERVATION] Delete DioException: ${e.message}');
       return ApiResponse<void>(
         success: false,
         message: _handleDioError(e),
       );
     } catch (e) {
-      print('[RESERVATION] Delete Exception: $e');
+      // print('[RESERVATION] Delete Exception: $e');
       return ApiResponse<void>(
         success: false,
         message: 'Erreur inattendue: $e',

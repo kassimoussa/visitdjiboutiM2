@@ -30,7 +30,7 @@ class CacheService {
       final decoded = jsonDecode(metadataString) as Map<String, dynamic>;
       return decoded.map((key, value) => MapEntry(key, value as int));
     } catch (e) {
-      print('[CACHE LRU] Erreur lecture metadata: $e');
+      // print('[CACHE LRU] Erreur lecture metadata: $e');
       return {};
     }
   }
@@ -65,7 +65,7 @@ class CacheService {
       return;
     }
 
-    print('[CACHE LRU] Éviction nécessaire: ${cacheKeys.length}/$_maxCacheItems items');
+    // print('[CACHE LRU] Éviction nécessaire: ${cacheKeys.length}/$_maxCacheItems items');
 
     final metadata = await _getLRUMetadata();
 
@@ -95,7 +95,7 @@ class CacheService {
           if (!isOfflineData) {
             await prefs.remove(keyToRemove);
             metadata.remove(keyToRemove);
-            print('[CACHE LRU] Éviction: $keyToRemove (type: ${CacheKeys.getDataType(keyToRemove)})');
+            // print('[CACHE LRU] Éviction: $keyToRemove (type: ${CacheKeys.getDataType(keyToRemove)})');
           }
         } catch (e) {
           // Supprimer les items corrompus
@@ -108,7 +108,7 @@ class CacheService {
     // Sauvegarder les métadonnées mises à jour
     await _saveLRUMetadata(metadata);
 
-    print('[CACHE LRU] Éviction terminée: ${cacheKeys.length - itemsToEvict} items restants');
+    // print('[CACHE LRU] Éviction terminée: ${cacheKeys.length - itemsToEvict} items restants');
   }
 
   // ========== Stockage et récupération ==========
@@ -133,7 +133,7 @@ class CacheService {
     // Éviction LRU si nécessaire
     await _evictLRU();
 
-    print('[CACHE] Données mises en cache: $key (${isOfflineData ? "hors ligne" : "normale"}, type: ${CacheKeys.getDataType(key)})');
+    // print('[CACHE] Données mises en cache: $key (${isOfflineData ? "hors ligne" : "normale"}, type: ${CacheKeys.getDataType(key)})');
   }
 
   /// Récupération avec vérification d'expiration et support hors ligne
@@ -156,7 +156,7 @@ class CacheService {
       if (isExpired) {
         // Si hors ligne et que les données expirées sont autorisées, les retourner quand même
         if (allowExpiredIfOffline && _connectivityService.isOffline) {
-          print('[CACHE] Données expirées utilisées en mode hors ligne: $key');
+          // print('[CACHE] Données expirées utilisées en mode hors ligne: $key');
           // Mettre à jour lastAccess même pour données expirées hors ligne
           await _updateLastAccess(key);
           return cacheItem['data'] as T;
@@ -254,17 +254,40 @@ class CacheService {
     for (final key in keys) {
       await prefs.remove(key);
     }
-    print('[CACHE] Cache POI vidé complètement');
+    // print('[CACHE] Cache POI vidé complètement');
+  }
+
+  /// Vider le cache des tours
+  Future<void> clearTourCache() async {
+    final prefs = await SharedPreferences.getInstance();
+    final keys = prefs.getKeys().where((key) => key.startsWith('tours_')).toList();
+    for (final key in keys) {
+      await prefs.remove(key);
+    }
+    // print('[CACHE] Cache Tours vidé complètement');
+  }
+
+  /// Vider tout le cache (POIs, tours, events, activities)
+  Future<void> clearAllCache() async {
+    await clearPoiCache();
+    await clearTourCache();
+    final prefs = await SharedPreferences.getInstance();
+    final keys = prefs.getKeys().where((key) =>
+      key.startsWith('events') || key.startsWith('activities_')).toList();
+    for (final key in keys) {
+      await prefs.remove(key);
+    }
+    // print('[CACHE] Tout le cache vidé complètement');
   }
 
   // Préchargement des données critiques
   Future<void> preloadCriticalData() async {
-    print('[CACHE] Vérification des données critiques pour le mode hors ligne');
+    // print('[CACHE] Vérification des données critiques pour le mode hors ligne');
   }
 
   void _preloadRegionData(String region) async {
     // Cette méthode sera utilisée par les services pour précharger
-    print('[CACHE] Préchargement des données pour $region');
+    // print('[CACHE] Préchargement des données pour $region');
   }
 
   // Nouvelles méthodes pour le mode hors ligne
@@ -425,15 +448,15 @@ class CacheService {
   /// Synchronise les données avec le serveur quand la connexion revient
   Future<void> syncOfflineData() async {
     if (_connectivityService.isOffline) {
-      print('[CACHE] Impossible de synchroniser - Mode hors ligne');
+      // print('[CACHE] Impossible de synchroniser - Mode hors ligne');
       return;
     }
     
-    print('[CACHE] Début de la synchronisation des données hors ligne');
+    // print('[CACHE] Début de la synchronisation des données hors ligne');
     
     // Cette méthode sera étendue quand le service de synchronisation sera créé
     final offlineKeys = await getOfflineCacheKeys();
-    print('[CACHE] ${offlineKeys.length} éléments à synchroniser');
+    // print('[CACHE] ${offlineKeys.length} éléments à synchroniser');
   }
 
   /// Vide tout le cache (sauf les données de mode hors ligne)
@@ -460,16 +483,16 @@ class CacheService {
         }
       }
       
-      print('[CACHE] Cache vidé (clearOfflineData: $clearOfflineData)');
+      // print('[CACHE] Cache vidé (clearOfflineData: $clearOfflineData)');
     } catch (e) {
-      print('[CACHE] Erreur lors du vidage du cache: $e');
+      // print('[CACHE] Erreur lors du vidage du cache: $e');
     }
   }
 
   /// Vide le cache pour une langue spécifique (utilisé lors du changement de langue)
   Future<void> clearLanguageCache() async {
     await clearCache(clearOfflineData: false);
-    print('[CACHE] Cache de langue vidé - les données seront rechargées');
+    // print('[CACHE] Cache de langue vidé - les données seront rechargées');
   }
 
   /// Vide ABSOLUMENT TOUS les caches pour un redémarrage complet
@@ -499,10 +522,10 @@ class CacheService {
         await prefs.remove(key);
       }
       
-      print('[CACHE] TOUS les caches vidés complètement (${keysToRemove.length} clés supprimées)');
-      print('[CACHE] Clés supprimées: $keysToRemove');
+      // print('[CACHE] TOUS les caches vidés complètement (${keysToRemove.length} clés supprimées)');
+      // print('[CACHE] Clés supprimées: $keysToRemove');
     } catch (e) {
-      print('[CACHE] Erreur lors du vidage complet: $e');
+      // print('[CACHE] Erreur lors du vidage complet: $e');
     }
   }
 }

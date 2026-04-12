@@ -31,7 +31,7 @@ class LocationService {
       // Vérifier si le service est activé
       bool serviceEnabled = await isLocationServiceEnabled();
       if (!serviceEnabled) {
-        print('[LOCATION] Service de localisation désactivé');
+        // print('[LOCATION] Service de localisation désactivé');
         return null;
       }
 
@@ -41,23 +41,23 @@ class LocationService {
       if (permission == LocationPermission.denied) {
         permission = await requestPermission();
         if (permission == LocationPermission.denied) {
-          print('[LOCATION] Permission de localisation refusée');
+          // print('[LOCATION] Permission de localisation refusée');
           return null;
         }
       }
 
       if (permission == LocationPermission.deniedForever) {
-        print('[LOCATION] Permission de localisation refusée définitivement');
+        // print('[LOCATION] Permission de localisation refusée définitivement');
         return null;
       }
 
       // Obtenir la position avec haute précision
       _currentPosition = await Geolocator.getCurrentPosition();
 
-      print('[LOCATION] Position obtenue: ${_currentPosition!.latitude}, ${_currentPosition!.longitude}');
+      // print('[LOCATION] Position obtenue: ${_currentPosition!.latitude}, ${_currentPosition!.longitude}');
       return _currentPosition;
     } catch (e) {
-      print('[LOCATION] Erreur lors de l\'obtention de la position: $e');
+      // print('[LOCATION] Erreur lors de l\'obtention de la position: $e');
       return null;
     }
   }

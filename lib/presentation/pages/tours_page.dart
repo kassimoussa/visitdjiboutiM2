@@ -8,6 +8,7 @@ import '../widgets/shimmer_loading.dart';
 import '../widgets/tour_card.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/retry_helper.dart';
 
 class ToursPage extends StatefulWidget {
   final int? operatorId;
@@ -81,9 +82,9 @@ class _ToursPageState extends State<ToursPage> {
       await _loadTours(reset: true);
     } catch (e) {
       setState(() {
-        _errorMessage = 'Erreur lors du chargement: $e';
+        _errorMessage = RetryHelper.getErrorMessage(e);
       });
-      print('[TOURS PAGE] Erreur: $e');
+      // print('[TOURS PAGE] Erreur: $e');
     } finally {
       setState(() {
         _isLoading = false;
@@ -112,7 +113,7 @@ class _ToursPageState extends State<ToursPage> {
         perPage: 20,
       );
 
-      print('[TOURS PAGE] Tours reçus: ${response.data.tours.length}');
+      // print('[TOURS PAGE] Tours reçus: ${response.data.tours.length}');
 
       setState(() {
         if (reset) {
@@ -127,9 +128,9 @@ class _ToursPageState extends State<ToursPage> {
       });
     } catch (e) {
       setState(() {
-        _errorMessage = 'Erreur lors du chargement: $e';
+        _errorMessage = RetryHelper.getErrorMessage(e);
       });
-      print('[TOURS PAGE] Erreur chargement: $e');
+      // print('[TOURS PAGE] Erreur chargement: $e');
     }
   }
 

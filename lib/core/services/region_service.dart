@@ -14,36 +14,36 @@ class RegionService {
 
   /// Récupérer toutes les régions avec compteurs
   Future<RegionListResponse> getRegions() async {
-    print('[REGION SERVICE] Récupération de toutes les régions');
+    // print('[REGION SERVICE] Récupération de toutes les régions');
 
     try {
       final response = await _apiClient.get(ApiConstants.regions);
 
-      print('[REGION SERVICE] Statut: ${response.statusCode}');
+      // print('[REGION SERVICE] Statut: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final regionListResponse = RegionListResponse.fromJson(response.data);
-        print('[REGION SERVICE] ${regionListResponse.data.length} régions chargées');
+        // print('[REGION SERVICE] ${regionListResponse.data.length} régions chargées');
         return regionListResponse;
       } else {
         throw Exception('Erreur lors du chargement des régions: ${response.statusCode}');
       }
     } catch (e) {
-      print('[REGION SERVICE] Erreur: $e');
+      // print('[REGION SERVICE] Erreur: $e');
       rethrow;
     }
   }
 
   /// Récupérer le contenu d'une région spécifique (POIs, Events, Activities)
   Future<RegionContentData> getRegionContent(String regionName) async {
-    print('[REGION SERVICE] Récupération contenu pour région: $regionName');
+    // print('[REGION SERVICE] Récupération contenu pour région: $regionName');
 
     try {
       final response = await _apiClient.get(
         ApiConstants.regionByName(regionName),
       );
 
-      print('[REGION SERVICE] Statut: ${response.statusCode}');
+      // print('[REGION SERVICE] Statut: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final responseData = response.data;
@@ -57,7 +57,7 @@ class RegionService {
               try {
                 pois.add(Poi.fromJson(poiJson as Map<String, dynamic>));
               } catch (e) {
-                print('[REGION SERVICE] Erreur parsing POI: $e');
+                // print('[REGION SERVICE] Erreur parsing POI: $e');
               }
             }
           }
@@ -72,7 +72,7 @@ class RegionService {
               try {
                 events.add(Event.fromJson(eventJson as Map<String, dynamic>));
               } catch (e) {
-                print('[REGION SERVICE] Erreur parsing Event: $e');
+                // print('[REGION SERVICE] Erreur parsing Event: $e');
               }
             }
           }
@@ -87,13 +87,13 @@ class RegionService {
               try {
                 activities.add(Activity.fromJson(activityJson as Map<String, dynamic>));
               } catch (e) {
-                print('[REGION SERVICE] Erreur parsing Activity: $e');
+                // print('[REGION SERVICE] Erreur parsing Activity: $e');
               }
             }
           }
         }
 
-        print('[REGION SERVICE] Contenu chargé: ${pois.length} POIs, ${events.length} Events, ${activities.length} Activities');
+        // print('[REGION SERVICE] Contenu chargé: ${pois.length} POIs, ${events.length} Events, ${activities.length} Activities');
 
         return RegionContentData(
           region: responseData['data']['region'] as String,
@@ -105,29 +105,29 @@ class RegionService {
         throw Exception('Erreur lors du chargement du contenu: ${response.statusCode}');
       }
     } catch (e) {
-      print('[REGION SERVICE] Erreur: $e');
+      // print('[REGION SERVICE] Erreur: $e');
       rethrow;
     }
   }
 
   /// Récupérer les statistiques des régions triées par contenu
   Future<RegionStatistics> getRegionStatistics() async {
-    print('[REGION SERVICE] Récupération des statistiques des régions');
+    // print('[REGION SERVICE] Récupération des statistiques des régions');
 
     try {
       final response = await _apiClient.get(ApiConstants.regionStatistics);
 
-      print('[REGION SERVICE] Statut: ${response.statusCode}');
+      // print('[REGION SERVICE] Statut: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final regionStatistics = RegionStatistics.fromJson(response.data);
-        print('[REGION SERVICE] Statistiques chargées avec succès');
+        // print('[REGION SERVICE] Statistiques chargées avec succès');
         return regionStatistics;
       } else {
         throw Exception('Erreur lors du chargement des statistiques: ${response.statusCode}');
       }
     } catch (e) {
-      print('[REGION SERVICE] Erreur: $e');
+      // print('[REGION SERVICE] Erreur: $e');
       rethrow;
     }
   }

@@ -63,55 +63,74 @@ class _TourOperatorDetailPageState extends State<TourOperatorDetailPage> {
   }
 
   Future<void> _loadOperatorTours() async {
-    print('[OPERATOR DETAIL] Chargement détails opérateur: ${widget.operator.id}');
+    // print('[OPERATOR DETAIL] Chargement détails opérateur: ${widget.operator.id}');
 
     try {
       // Charger les détails complets de l'opérateur (incluant les tours)
       final response = await _operatorService.getTourOperatorById(widget.operator.id);
 
+      List<Tour> tours = [];
+      List<Poi> pois = [];
+
       if (response.success && response.data != null) {
-        final tours = response.data!.tours ?? [];
-        final pois = response.data!.pois ?? [];
+        tours = response.data!.tours ?? [];
+        pois = response.data!.pois ?? [];
 
-        print('[OPERATOR DETAIL] Tours disponibles: ${tours.length}');
-        for (var tour in tours) {
-          print('[OPERATOR DETAIL] Tour: ${tour.title} (ID: ${tour.id})');
+        if (mounted) {
+          setState(() {
+            _operatorWithTours = response.data!;
+          });
         }
 
-        print('[OPERATOR DETAIL] POIs disponibles: ${pois.length}');
-        for (var poi in pois) {
-          print('[OPERATOR DETAIL] POI: ${poi.name} (ID: ${poi.id})');
-        }
+        // print('[OPERATOR DETAIL] Tours depuis opérateur: ${tours.length}');
+        // print('[OPERATOR DETAIL] POIs depuis opérateur: ${pois.length}');
+      }
 
-        // Charger le statut favori pour chaque tour
-        for (var tour in tours) {
-          final isFavorite = await _favoritesService.isTourFavorite(tour.id);
-          _tourFavoriteStatus[tour.id] = isFavorite;
+      // Fallback : si pas de tours depuis l'opérateur, charger via TourService
+      if (tours.isEmpty) {
+        // print('[OPERATOR DETAIL] Aucun tour depuis l\'opérateur, fallback via TourService');
+        try {
+          final tourResponse = await _tourService.getTours(
+            operatorId: widget.operator.id,
+            perPage: 20,
+          );
+          if (tourResponse.success) {
+            tours = tourResponse.data.tours;
+            // print('[OPERATOR DETAIL] Tours via TourService: ${tours.length}');
+          }
+        } catch (e) {
+          // print('[OPERATOR DETAIL] Erreur fallback TourService: $e');
         }
+      }
 
-        // Charger le statut favori pour chaque POI
-        for (var poi in pois) {
-          final isFavorite = await _favoritesService.isPoiFavorite(poi.id);
-          _poiFavoriteStatus[poi.id] = isFavorite;
-        }
+      if (!mounted) return;
 
+      // Charger le statut favori pour chaque tour
+      for (var tour in tours) {
+        final isFavorite = await _favoritesService.isTourFavorite(tour.id);
+        _tourFavoriteStatus[tour.id] = isFavorite;
+      }
+
+      // Charger le statut favori pour chaque POI
+      for (var poi in pois) {
+        final isFavorite = await _favoritesService.isPoiFavorite(poi.id);
+        _poiFavoriteStatus[poi.id] = isFavorite;
+      }
+
+      if (mounted) {
         setState(() {
-          _operatorWithTours = response.data!;
           _operatorTours = tours;
           _operatorPois = pois;
           _isLoadingTours = false;
         });
-      } else {
-        print('[OPERATOR DETAIL] Erreur: ${response.message}');
+      }
+    } catch (e) {
+      // print('[OPERATOR DETAIL] Erreur chargement détails: $e');
+      if (mounted) {
         setState(() {
           _isLoadingTours = false;
         });
       }
-    } catch (e) {
-      print('[OPERATOR DETAIL] Erreur chargement détails: $e');
-      setState(() {
-        _isLoadingTours = false;
-      });
     }
   }
 

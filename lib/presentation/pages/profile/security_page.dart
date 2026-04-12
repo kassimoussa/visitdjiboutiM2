@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/services/anonymous_auth_service.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/retry_helper.dart';
 import '../../../generated/l10n/app_localizations.dart';
 
 class SecurityPage extends StatefulWidget {
@@ -277,7 +278,7 @@ class _SecurityPageState extends State<SecurityPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context)!.securityError(e.toString())),
+            content: Text(AppLocalizations.of(context)!.securityError(RetryHelper.getErrorMessage(e))),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(

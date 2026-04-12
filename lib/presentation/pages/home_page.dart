@@ -68,7 +68,7 @@ class _HomePageState extends State<HomePage> {
     // Écouter les changements de langue
     _localizationService.addListener(_onLanguageChanged);
     
-    _cacheService.clearPoiCache().then((_) {
+    _cacheService.clearAllCache().then((_) {
       _loadFeaturedPois();
       _loadUpcomingEvents();
       _loadFeaturedTours();
@@ -78,14 +78,14 @@ class _HomePageState extends State<HomePage> {
 
   void _onLanguageChanged() {
     // Recharger les données quand la langue change
-    print('[HOME PAGE] Langue changée - Rechargement forcé des données');
+    // print('[HOME PAGE] Langue changée - Rechargement forcé des données');
     
-    // Vider le cache local immédiatement
-    _cacheService.clearPoiCache();
+    // Vider tout le cache local immédiatement
+    _cacheService.clearAllCache();
     
     // Ajouter un petit délai pour laisser le temps au service de mettre à jour les headers
     Future.delayed(const Duration(milliseconds: 300), () {
-      print('[HOME PAGE] Rechargement avec nouveaux headers');
+      // print('[HOME PAGE] Rechargement avec nouveaux headers');
       _loadFeaturedPoisForced();
       _loadUpcomingEventsForced();
       _loadFeaturedToursForced();
@@ -103,7 +103,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _loadFeaturedPois() async {
-    print('🏠 [HOME] Chargement POIs - Langue: ${_localizationService.currentLanguageCode}');
+    // print('🏠 [HOME] Chargement POIs - Langue: ${_localizationService.currentLanguageCode}');
 
     setState(() => _isLoadingPois = true);
 
@@ -117,7 +117,7 @@ class _HomePageState extends State<HomePage> {
         operationName: "Chargement POIs featured HomePage",
       );
 
-      print('🏠 [HOME] Réponse API reçue - Success: ${response.isSuccess}');
+      // print('🏠 [HOME] Réponse API reçue - Success: ${response.isSuccess}');
       if (response.isSuccess && response.hasData) {
         final allPois = response.data!.pois;
         allPois.shuffle();
@@ -128,8 +128,8 @@ class _HomePageState extends State<HomePage> {
             _isLoadingPois = false;
           });
 
-          print('🏠 [HOME] POIs chargés: ${_featuredPois.length} items');
-          print('🏠 [HOME] Premier POI: ${_featuredPois.isNotEmpty ? _featuredPois.first.name : "aucun"}');
+          // print('🏠 [HOME] POIs chargés: ${_featuredPois.length} items');
+          // print('🏠 [HOME] Premier POI: ${_featuredPois.isNotEmpty ? _featuredPois.first.name : "aucun"}');
 
           if (_featuredPois.length > 1) {
             _setupCarousel();
@@ -301,7 +301,7 @@ class _HomePageState extends State<HomePage> {
             _featuredPois = allPois.take(8).toList();
             _isLoadingPois = false;
           });
-          print('[HOME PAGE] POIs rechargés: ${_featuredPois.length} items (langue: ${_localizationService.currentLanguageCode})');
+          // print('[HOME PAGE] POIs rechargés: ${_featuredPois.length} items (langue: ${_localizationService.currentLanguageCode})');
 
           if (_featuredPois.length > 1) {
             _setupCarousel();
@@ -311,7 +311,7 @@ class _HomePageState extends State<HomePage> {
         throw Exception(response.message ?? 'Erreur rechargement POIs');
       }
     } catch (e) {
-      print('[HOME PAGE] Erreur rechargement POIs: $e');
+      // print('[HOME PAGE] Erreur rechargement POIs: $e');
       if (mounted) {
         setState(() => _isLoadingPois = false);
 
@@ -348,13 +348,13 @@ class _HomePageState extends State<HomePage> {
             _upcomingEvents = response.data!.events;
             _isLoadingEvents = false;
           });
-          print('[HOME PAGE] Événements rechargés: ${_upcomingEvents.length} items (langue: ${_localizationService.currentLanguageCode})');
+          // print('[HOME PAGE] Événements rechargés: ${_upcomingEvents.length} items (langue: ${_localizationService.currentLanguageCode})');
         }
       } else {
         throw Exception(response.message ?? 'Erreur rechargement événements');
       }
     } catch (e) {
-      print('[HOME PAGE] Erreur rechargement événements: $e');
+      // print('[HOME PAGE] Erreur rechargement événements: $e');
       if (mounted) {
         setState(() => _isLoadingEvents = false);
 
@@ -373,8 +373,11 @@ class _HomePageState extends State<HomePage> {
     setState(() => _isLoadingTours = true);
 
     try {
+      // Vider le cache des tours avant de recharger
+      await _cacheService.clearTourCache();
+
       final response = await RetryHelper.apiCall(
-        apiRequest: () => _tourService.getFeaturedTours(limit: 5),
+        apiRequest: () => _tourService.getFeaturedTours(limit: 5, useCache: false),
         maxAttempts: 3,
         operationName: "Rechargement tours forcé (changement langue)",
       );
@@ -384,10 +387,10 @@ class _HomePageState extends State<HomePage> {
           _featuredTours = response.data.tours;
           _isLoadingTours = false;
         });
-        print('[HOME PAGE] Tours rechargés: ${_featuredTours.length} items (langue: ${_localizationService.currentLanguageCode})');
+        // print('[HOME PAGE] Tours rechargés: ${_featuredTours.length} items (langue: ${_localizationService.currentLanguageCode})');
       }
     } catch (e) {
-      print('[HOME PAGE] Erreur rechargement tours: $e');
+      // print('[HOME PAGE] Erreur rechargement tours: $e');
       if (mounted) {
         setState(() => _isLoadingTours = false);
 
@@ -402,8 +405,8 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _refreshAll() async {
-    // Vider le cache
-    await _cacheService.clearPoiCache();
+    // Vider tout le cache
+    await _cacheService.clearAllCache();
 
     // Recharger toutes les données en parallèle
     await Future.wait([
@@ -819,10 +822,6 @@ class _HomePageState extends State<HomePage> {
       elevation: 4,
       child: InkWell(
         onTap: () {
-          try {
-          } catch (e) {
-          }
-          
           Navigator.push(
             context,
             MaterialPageRoute(

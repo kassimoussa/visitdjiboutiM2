@@ -32,7 +32,7 @@ class TourService {
     int perPage = 15,
     int page = 1,
   }) async {
-    print('[TOUR SERVICE] Requête API vers: ${ApiConstants.tours}');
+    // print('[TOUR SERVICE] Requête API vers: ${ApiConstants.tours}');
 
     final queryParameters = <String, dynamic>{
       'sort_by': sortBy,
@@ -78,7 +78,7 @@ class TourService {
       queryParameters['radius'] = radius;
     }
 
-    print('[TOUR SERVICE] Paramètres: $queryParameters');
+    // print('[TOUR SERVICE] Paramètres: $queryParameters');
 
     try {
       final response = await _apiClient.get(
@@ -86,59 +86,59 @@ class TourService {
         queryParameters: queryParameters,
       );
 
-      print('[TOUR SERVICE] Statut réponse: ${response.statusCode}');
-      print('[TOUR SERVICE] Données reçues: ${response.data}');
+      // print('[TOUR SERVICE] Statut réponse: ${response.statusCode}');
+      // print('[TOUR SERVICE] Données reçues: ${response.data}');
 
       if (response.statusCode == 200) {
         final tourListResponse = TourListResponse.fromJson(response.data);
-        print('[TOUR SERVICE] Tours parsés avec succès: ${tourListResponse.data.tours.length} tours');
+        // print('[TOUR SERVICE] Tours parsés avec succès: ${tourListResponse.data.tours.length} tours');
         return tourListResponse;
       } else {
         throw Exception('Erreur lors du chargement des tours: ${response.statusCode}');
       }
     } catch (e) {
-      print('[TOUR SERVICE] Erreur: $e');
+      // print('[TOUR SERVICE] Erreur: $e');
       rethrow;
     }
   }
 
   Future<Tour> getTourDetails(dynamic id) async {
-    print('[TOUR SERVICE] Récupération détails tour: $id');
+    // print('[TOUR SERVICE] Récupération détails tour: $id');
 
     try {
       final response = await _apiClient.get('${ApiConstants.tours}/$id');
 
-      print('[TOUR SERVICE] Statut réponse détails: ${response.statusCode}');
+      // print('[TOUR SERVICE] Statut réponse détails: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final data = response.data['data'] as Map<String, dynamic>;
         final tourData = data['tour'] as Map<String, dynamic>;
 
         // Debug: afficher les données reçues
-        print('[TOUR SERVICE] Tour data keys: ${tourData.keys.toList()}');
-        print('[TOUR SERVICE] featured_image: ${tourData['featured_image']}');
-        print('[ TOUR SERVICE] tour_operator: ${tourData['tour_operator']}');
-        print('[ TOUR SERVICE] meeting_point: ${tourData['meeting_point']}');
-        print('[ TOUR SERVICE] duration: ${tourData['duration']}');
-        print('[ TOUR SERVICE] media: ${tourData['media']}');
-        print('[ TOUR SERVICE] upcoming_schedules: ${tourData['upcoming_schedules']}');
-        print('[ TOUR SERVICE] age_restrictions: ${tourData['age_restrictions']}');
+        // print('[TOUR SERVICE] Tour data keys: ${tourData.keys.toList()}');
+        // print('[TOUR SERVICE] featured_image: ${tourData['featured_image']}');
+        // print('[ TOUR SERVICE] tour_operator: ${tourData['tour_operator']}');
+        // print('[ TOUR SERVICE] meeting_point: ${tourData['meeting_point']}');
+        // print('[ TOUR SERVICE] duration: ${tourData['duration']}');
+        // print('[ TOUR SERVICE] media: ${tourData['media']}');
+        // print('[ TOUR SERVICE] upcoming_schedules: ${tourData['upcoming_schedules']}');
+        // print('[ TOUR SERVICE] age_restrictions: ${tourData['age_restrictions']}');
 
         try {
           final tour = Tour.fromJson(tourData);
-          print('[TOUR SERVICE] Détails tour parsés: ${tour.title}');
+          // print('[TOUR SERVICE] Détails tour parsés: ${tour.title}');
           return tour;
-        } catch (e, stackTrace) {
-          print('[TOUR SERVICE] Erreur parsing détaillée: $e');
-          print('[TOUR SERVICE] Stack trace: $stackTrace');
+        } catch (e) {
+          // print('[TOUR SERVICE] Erreur parsing détaillée: $e');
+          // print('[TOUR SERVICE] Stack trace: $stackTrace');
           rethrow;
         }
       } else {
         throw Exception('Tour non trouvé: ${response.statusCode}');
       }
     } catch (e) {
-      print('[TOUR SERVICE] Erreur lors du chargement des détails: $e');
-      print('[ TOUR SERVICE] Type erreur: ${e.runtimeType}');
+      // print('[TOUR SERVICE] Erreur lors du chargement des détails: $e');
+      // print('[ TOUR SERVICE] Type erreur: ${e.runtimeType}');
       rethrow;
     }
   }
@@ -149,7 +149,7 @@ class TourService {
     int page = 1,
     bool useCache = true,
   }) async {
-    print('[TOUR SERVICE] Récupération tours featured (limit: $limit, useCache: $useCache)');
+    // print('[TOUR SERVICE] Récupération tours featured (limit: $limit, useCache: $useCache)');
 
     try {
       // Vérifier le cache d'abord si hors ligne ou cache activé
@@ -161,7 +161,7 @@ class TourService {
           final cacheMessage = _connectivityService.isOffline
               ? 'Mode hors ligne - Tours depuis le cache'
               : 'Tours chargés depuis le cache';
-          print('[TOUR SERVICE] $cacheMessage');
+          // print('[TOUR SERVICE] $cacheMessage');
 
           final tours = cachedTours.map((json) => Tour.fromJson(json)).toList();
           return TourListResponse(
@@ -179,8 +179,8 @@ class TourService {
         );
       }
 
-      // Appel API
-      final response = await getTours(
+      // Appel API - essayer les featured d'abord
+      var response = await getTours(
         featured: true,
         perPage: limit,
         page: page,
@@ -188,17 +188,28 @@ class TourService {
         sortOrder: 'desc',
       );
 
+      // Fallback : si aucun tour featured, charger tous les tours
+      if (response.success && response.data.tours.isEmpty) {
+        // print('[TOUR SERVICE] Aucun tour featured, fallback vers tous les tours');
+        response = await getTours(
+          perPage: limit,
+          page: page,
+          sortBy: 'created_at',
+          sortOrder: 'desc',
+        );
+      }
+
       // Mettre en cache les résultats pour la première page
       if (useCache && page == 1 && response.success && response.data.tours.isNotEmpty) {
         await _cacheService.cacheTours(
           response.data.tours.map((tour) => tour.toJson()).toList(),
         );
-        print('[TOUR SERVICE] ${response.data.tours.length} tours mis en cache');
+        // print('[TOUR SERVICE] ${response.data.tours.length} tours mis en cache');
       }
 
       return response;
     } catch (e) {
-      print('[TOUR SERVICE] Erreur lors du chargement des tours featured: $e');
+      // print('[TOUR SERVICE] Erreur lors du chargement des tours featured: $e');
       rethrow;
     }
   }
@@ -212,7 +223,7 @@ class TourService {
     String? guestPhone,
     String? notes,
   }) async {
-    print('[TOUR SERVICE] Création réservation tour: $tourId');
+    // print('[TOUR SERVICE] Création réservation tour: $tourId');
 
     final requestData = <String, dynamic>{
       'number_of_people': numberOfPeople,
@@ -233,7 +244,7 @@ class TourService {
       requestData['guest_phone'] = guestPhone;
     }
 
-    print('[TOUR SERVICE] Données réservation: $requestData');
+    // print('[TOUR SERVICE] Données réservation: $requestData');
 
     try {
       final response = await _apiClient.post(
@@ -241,18 +252,18 @@ class TourService {
         data: requestData,
       );
 
-      print('[TOUR SERVICE] Statut réservation: ${response.statusCode}');
-      print('[ TOUR SERVICE] Réponse réservation: ${response.data}');
+      // print('[TOUR SERVICE] Statut réservation: ${response.statusCode}');
+      // print('[ TOUR SERVICE] Réponse réservation: ${response.data}');
 
       if (response.statusCode == 201 || response.statusCode == 200) {
         final reservationResponse = TourReservationResponse.fromJson(response.data);
-        print('[ TOUR SERVICE] Réservation créée: ID ${reservationResponse.reservation.id}');
+        // print('[ TOUR SERVICE] Réservation créée: ID ${reservationResponse.reservation.id}');
         return reservationResponse;
       } else {
         throw Exception('Erreur lors de la réservation: ${response.statusCode}');
       }
     } catch (e) {
-      print('[ TOUR SERVICE] Erreur réservation: $e');
+      // print('[ TOUR SERVICE] Erreur réservation: $e');
       rethrow;
     }
   }
@@ -263,7 +274,7 @@ class TourService {
     int page = 1,
     int perPage = 20,
   }) async {
-    print('[ TOUR SERVICE] Récupération mes réservations tours');
+    // print('[ TOUR SERVICE] Récupération mes réservations tours');
 
     final queryParameters = <String, dynamic>{
       'page': page,
@@ -280,71 +291,71 @@ class TourService {
         queryParameters: queryParameters,
       );
 
-      print('[ TOUR SERVICE] Statut mes réservations: ${response.statusCode}');
+      // print('[ TOUR SERVICE] Statut mes réservations: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         try {
-          print('[ TOUR SERVICE] Parsing response data...');
+          // print('[ TOUR SERVICE] Parsing response data...');
 
           // Debug: afficher les données de la première réservation
           if (response.data['data'] != null &&
               response.data['data']['data'] is List &&
               (response.data['data']['data'] as List).isNotEmpty) {
             final firstReservation = (response.data['data']['data'] as List).first;
-            print('[ TOUR SERVICE] Première réservation tour keys: ${firstReservation['tour']?.keys.toList()}');
-            print('[ TOUR SERVICE] Tour title: ${firstReservation['tour']?['title']}');
-            print('[ TOUR SERVICE] Tour slug: ${firstReservation['tour']?['slug']}');
+            // print('[ TOUR SERVICE] Première réservation tour keys: ${firstReservation['tour']?.keys.toList()}');
+            // print('[ TOUR SERVICE] Tour title: ${firstReservation['tour']?['title']}');
+            // print('[ TOUR SERVICE] Tour slug: ${firstReservation['tour']?['slug']}');
           }
 
           final reservationListResponse = TourReservationListResponse.fromJson(response.data);
-          print('[ TOUR SERVICE] Réservations chargées: ${reservationListResponse.data.data.length}');
+          // print('[ TOUR SERVICE] Réservations chargées: ${reservationListResponse.data.data.length}');
 
           // Debug: afficher le titre du tour de la première réservation
           if (reservationListResponse.data.data.isNotEmpty) {
             final firstRes = reservationListResponse.data.data.first;
-            print('[ TOUR SERVICE] Première réservation tour title après parsing: ${firstRes.tour?.title}');
-            print('[ TOUR SERVICE] Première réservation displayTitle: ${firstRes.tour?.displayTitle}');
+            // print('[ TOUR SERVICE] Première réservation tour title après parsing: ${firstRes.tour?.title}');
+            // print('[ TOUR SERVICE] Première réservation displayTitle: ${firstRes.tour?.displayTitle}');
           }
 
           return reservationListResponse;
-        } catch (parseError, stackTrace) {
-          print('[ TOUR SERVICE] Erreur parsing: $parseError');
-          print('[ TOUR SERVICE] Stack trace: $stackTrace');
-          print('[ TOUR SERVICE] Response data: ${response.data}');
+        } catch (parseError) {
+          // print('[ TOUR SERVICE] Erreur parsing: $parseError');
+          // print('[ TOUR SERVICE] Stack trace: $stackTrace');
+          // print('[ TOUR SERVICE] Response data: ${response.data}');
           rethrow;
         }
       }
       else {
         throw Exception('Erreur lors du chargement des réservations: ${response.statusCode}');
       }
-    } catch (e, stackTrace) {
-      print('[ TOUR SERVICE] Erreur mes réservations: $e');
-      print('[ TOUR SERVICE] Stack trace generale: $stackTrace');
+    } catch (e) {
+      // print('[ TOUR SERVICE] Erreur mes réservations: $e');
+      // print('[ TOUR SERVICE] Stack trace generale: $stackTrace');
       rethrow;
     }
   }
 
   /// Récupérer les détails d'une réservation
   Future<TourReservation> getReservationDetails(int reservationId) async {
-    print('[ TOUR SERVICE] Récupération détails réservation: $reservationId');
+    // print('[ TOUR SERVICE] Récupération détails réservation: $reservationId');
 
     try {
       final response = await _apiClient.get(
         ApiConstants.tourReservationById(reservationId),
       );
 
-      print('[ TOUR SERVICE] Statut détails réservation: ${response.statusCode}');
+      // print('[ TOUR SERVICE] Statut détails réservation: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final data = response.data['data'] as Map<String, dynamic>;
         final reservation = TourReservation.fromJson(data);
-        print('[ TOUR SERVICE] Détails réservation chargés: ID ${reservation.id}');
+        // print('[ TOUR SERVICE] Détails réservation chargés: ID ${reservation.id}');
         return reservation;
       } else {
         throw Exception('Réservation non trouvée: ${response.statusCode}');
       }
     } catch (e) {
-      print('[ TOUR SERVICE] Erreur détails réservation: $e');
+      // print('[ TOUR SERVICE] Erreur détails réservation: $e');
       rethrow;
     }
   }
@@ -355,7 +366,7 @@ class TourService {
     int? numberOfPeople,
     String? notes,
   }) async {
-    print('[ TOUR SERVICE] Modification réservation: $reservationId');
+    // print('[ TOUR SERVICE] Modification réservation: $reservationId');
 
     final requestData = <String, dynamic>{};
 
@@ -366,7 +377,7 @@ class TourService {
       requestData['notes'] = notes;
     }
 
-    print('[ TOUR SERVICE] Données modification: $requestData');
+    // print('[ TOUR SERVICE] Données modification: $requestData');
 
     try {
       final response = await _apiClient.patch(
@@ -374,41 +385,41 @@ class TourService {
         data: requestData,
       );
 
-      print('[ TOUR SERVICE] Statut modification: ${response.statusCode}');
+      // print('[ TOUR SERVICE] Statut modification: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final reservationResponse = TourReservationResponse.fromJson(response.data);
-        print('[ TOUR SERVICE] Réservation modifiée avec succès');
+        // print('[ TOUR SERVICE] Réservation modifiée avec succès');
         return reservationResponse;
       } else {
         throw Exception('Erreur lors de la modification: ${response.statusCode}');
       }
     } catch (e) {
-      print('[ TOUR SERVICE] Erreur modification: $e');
+      // print('[ TOUR SERVICE] Erreur modification: $e');
       rethrow;
     }
   }
 
   /// Annuler une réservation
   Future<TourReservationResponse> cancelReservation(int reservationId) async {
-    print('[ TOUR SERVICE] Annulation réservation: $reservationId');
+    // print('[ TOUR SERVICE] Annulation réservation: $reservationId');
 
     try {
       final response = await _apiClient.patch(
         ApiConstants.tourReservationCancel(reservationId),
       );
 
-      print('[ TOUR SERVICE] Statut annulation: ${response.statusCode}');
+      // print('[ TOUR SERVICE] Statut annulation: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final reservationResponse = TourReservationResponse.fromJson(response.data);
-        print('[ TOUR SERVICE] Réservation annulée avec succès');
+        // print('[ TOUR SERVICE] Réservation annulée avec succès');
         return reservationResponse;
       } else {
         throw Exception('Erreur lors de lannulation: ${response.statusCode}');
       }
     } catch (e) {
-      print('[ TOUR SERVICE] Erreur annulation: $e');
+      // print('[ TOUR SERVICE] Erreur annulation: $e');
       rethrow;
     }
   }
@@ -417,24 +428,24 @@ class TourService {
   Future<bool> deleteReservationPermanently({
     required int reservationId,
   }) async {
-    print('[ TOUR SERVICE] Suppression définitive réservation: $reservationId');
+    // print('[ TOUR SERVICE] Suppression définitive réservation: $reservationId');
 
     try {
       final response = await _apiClient.delete(
         ApiConstants.tourReservationById(reservationId),
       );
 
-      print('[ TOUR SERVICE] Statut suppression définitive: ${response.statusCode}');
+      // print('[ TOUR SERVICE] Statut suppression définitive: ${response.statusCode}');
 
       if (response.statusCode == 200) {
-        print('[ TOUR SERVICE] Réservation supprimée définitivement avec succès');
+        // print('[ TOUR SERVICE] Réservation supprimée définitivement avec succès');
         return true;
       }
       else {
         throw Exception('Erreur lors de la suppression définitive');
       }
     } catch (e) {
-      print('[ TOUR SERVICE] Erreur suppression définitive: $e');
+      // print('[ TOUR SERVICE] Erreur suppression définitive: $e');
       rethrow;
     }
   }

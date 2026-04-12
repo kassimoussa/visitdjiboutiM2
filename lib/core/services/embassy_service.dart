@@ -31,7 +31,7 @@ class EmbassyService {
         final cachedData = await _cacheService.getCachedData<List<dynamic>>(cacheKey, allowExpiredIfOffline: true);
         if (cachedData != null) {
           final embassies = cachedData.map((json) => Embassy.fromJson(json as Map<String, dynamic>)).toList();
-          print('[EMBASSY_SERVICE] Ambassades depuis le cache (mode hors ligne)');
+          // print('[EMBASSY_SERVICE] Ambassades depuis le cache (mode hors ligne)');
           return ApiResponse<List<Embassy>>(
             success: true,
             message: 'Mode hors ligne - Données depuis le cache',

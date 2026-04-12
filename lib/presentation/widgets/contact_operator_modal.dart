@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/services/comment_service.dart';
+import '../../core/utils/retry_helper.dart';
 import '../../generated/l10n/app_localizations.dart';
 
 /// Modal pour laisser un commentaire à un opérateur/administration
@@ -320,7 +321,7 @@ class _ContactOperatorModalState extends State<ContactOperatorModal> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppLocalizations.of(context)!.commentModalError(e.toString()),
+              AppLocalizations.of(context)!.commentModalError(RetryHelper.getErrorMessage(e)),
             ),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.floating,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:vd_gem/core/utils/responsive.dart';
 import '../../core/models/review.dart';
 import '../../core/services/review_service.dart';
+import '../../core/utils/retry_helper.dart';
 import '../../generated/l10n/app_localizations.dart';
 
 /// Widget de formulaire pour créer ou modifier un avis
@@ -133,7 +134,7 @@ class _ReviewFormWidgetState extends State<ReviewFormWidget> {
                 SizedBox(width: 12.w),
                 Expanded(
                   child: Text(
-                    AppLocalizations.of(context)!.reviewFormError(e.toString()),
+                    AppLocalizations.of(context)!.reviewFormError(RetryHelper.getErrorMessage(e)),
                     style: TextStyle(fontSize: 15.sp),
                   ),
                 ),

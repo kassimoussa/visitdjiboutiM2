@@ -44,7 +44,7 @@ class EventService {
         final cachedEvents = await _cacheService.getCachedEvents(languageCode: currentLang);
         if (cachedEvents != null) {
           final cacheMessage = _connectivityService.isOffline ? 'Mode hors ligne - Données depuis le cache' : 'Données chargées depuis le cache';
-          print('[EVENT_SERVICE] $cacheMessage');
+          // print('[EVENT_SERVICE] $cacheMessage');
           final events = cachedEvents.map((json) => Event.fromJson(json)).toList();
           return ApiResponse<EventListData>(
             success: true,
@@ -168,7 +168,7 @@ class EventService {
         final cachedData = await _cacheService.getCachedData<Map<String, dynamic>>(cacheKey, allowExpiredIfOffline: true);
         if (cachedData != null) {
           final event = Event.fromJson(cachedData);
-          print('[EVENT_SERVICE] Détail événement $id chargé depuis le cache (mode hors ligne)');
+          // print('[EVENT_SERVICE] Détail événement $id chargé depuis le cache (mode hors ligne)');
           return ApiResponse<Event>(
             success: true,
             message: 'Mode hors ligne - Données depuis le cache',

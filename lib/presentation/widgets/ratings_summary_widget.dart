@@ -45,7 +45,7 @@ class _RatingsSummaryWidgetState extends State<RatingsSummaryWidget> {
         _isLoading = false;
       });
     } catch (e) {
-      print('[RATINGS SUMMARY] Erreur chargement statistiques: $e');
+      // print('[RATINGS SUMMARY] Erreur chargement statistiques: $e');
       if (!mounted) return;
       setState(() {
         _isLoading = false;

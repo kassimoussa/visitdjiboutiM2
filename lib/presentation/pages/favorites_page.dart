@@ -96,7 +96,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
         });
       }
     } catch (e) {
-      print('Erreur lors du chargement des favoris: $e');
+      // print('Erreur lors du chargement des favoris: $e');
       if (mounted) {
         setState(() => _isLoading = false);
       }

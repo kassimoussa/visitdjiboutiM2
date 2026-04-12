@@ -23,7 +23,7 @@ class ImagePreloaderService {
     if (_isPreloading) return;
     
     _isPreloading = true;
-    print('[IMAGE PRELOADER] Début du préchargement des images...');
+    // print('[IMAGE PRELOADER] Début du préchargement des images...');
     
     try {
       // Précharger les images des POIs
@@ -32,9 +32,9 @@ class ImagePreloaderService {
       // Précharger les images des événements
       await _preloadEventImages(context);
       
-      print('[IMAGE PRELOADER] Préchargement terminé. Images préchargées: ${_preloadedImages.length}');
+      // print('[IMAGE PRELOADER] Préchargement terminé. Images préchargées: ${_preloadedImages.length}');
     } catch (e) {
-      print('[IMAGE PRELOADER] Erreur lors du préchargement: $e');
+      // print('[IMAGE PRELOADER] Erreur lors du préchargement: $e');
     } finally {
       _isPreloading = false;
     }
@@ -48,13 +48,13 @@ class ImagePreloaderService {
       
       if (response.isSuccess && response.hasData) {
         final pois = response.data!.pois;
-        print('[IMAGE PRELOADER] Préchargement de ${pois.length} images de POIs...');
+        // print('[IMAGE PRELOADER] Préchargement de ${pois.length} images de POIs...');
         
         // Précharger en lots pour éviter de surcharger
         await _preloadImagesInBatches(context, pois.map((poi) => poi.imageUrl).where((url) => url.isNotEmpty).toList());
       }
     } catch (e) {
-      print('[IMAGE PRELOADER] Erreur lors du préchargement des POIs: $e');
+      // print('[IMAGE PRELOADER] Erreur lors du préchargement des POIs: $e');
     }
   }
 
@@ -66,13 +66,13 @@ class ImagePreloaderService {
       
       if (response.isSuccess && response.hasData) {
         final events = response.data!.events;
-        print('[IMAGE PRELOADER] Préchargement de ${events.length} images d\'événements...');
+        // print('[IMAGE PRELOADER] Préchargement de ${events.length} images d\'événements...');
         
         // Précharger en lots
         await _preloadImagesInBatches(context, events.map((event) => event.imageUrl).where((url) => url.isNotEmpty).toList());
       }
     } catch (e) {
-      print('[IMAGE PRELOADER] Erreur lors du préchargement des événements: $e');
+      // print('[IMAGE PRELOADER] Erreur lors du préchargement des événements: $e');
     }
   }
 
@@ -108,11 +108,11 @@ class ImagePreloaderService {
       await precacheImage(imageProvider, context);
       
       _preloadedImages.add(imageUrl);
-      print('[IMAGE PRELOADER] ✓ Image préchargée: ${imageUrl.split('/').last}');
+      // print('[IMAGE PRELOADER] ✓ Image préchargée: ${imageUrl.split('/').last}');
       
     } catch (e) {
       _failedImages.add(imageUrl);
-      print('[IMAGE PRELOADER] ✗ Échec du préchargement: ${imageUrl.split('/').last} - $e');
+      // print('[IMAGE PRELOADER] ✗ Échec du préchargement: ${imageUrl.split('/').last} - $e');
     }
   }
 
@@ -143,9 +143,9 @@ class ImagePreloaderService {
       await DefaultCacheManager().emptyCache();
       _preloadedImages.clear();
       _failedImages.clear();
-      print('[IMAGE PRELOADER] Cache d\'images vidé');
+      // print('[IMAGE PRELOADER] Cache d\'images vidé');
     } catch (e) {
-      print('[IMAGE PRELOADER] Erreur lors du vidage du cache: $e');
+      // print('[IMAGE PRELOADER] Erreur lors du vidage du cache: $e');
     }
   }
 

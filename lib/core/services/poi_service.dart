@@ -66,7 +66,7 @@ class PoiService {
               );
               
               final cacheMessage = _connectivityService.isOffline ? 'Mode hors ligne - Données depuis le cache' : 'Données chargées depuis le cache';
-              print('[CACHE HIT] $cacheMessage pour $cacheKey (${pois.length} items)');
+              // print('[CACHE HIT] $cacheMessage pour $cacheKey (${pois.length} items)');
               return ApiResponse<PoiListData>(
                 success: true,
                 message: cacheMessage,
@@ -74,7 +74,7 @@ class PoiService {
               );
             }
           } catch (e) {
-            print('[CACHE ERROR] Erreur lors du parsing du cache: $e');
+            // print('[CACHE ERROR] Erreur lors du parsing du cache: $e');
             // Supprimer le cache corrompu
             await _cacheService.getCachedData(cacheKey); // This will auto-remove invalid cache
           }
@@ -109,16 +109,16 @@ class PoiService {
         queryParams['featured'] = '1';
       }
 
-      print('[POI SERVICE] Requête API vers: ${ApiConstants.baseUrl}${ApiConstants.pois}');
-      print('[POI SERVICE] Paramètres: $queryParams');
+      // print('[POI SERVICE] Requête API vers: ${ApiConstants.baseUrl}${ApiConstants.pois}');
+      // print('[POI SERVICE] Paramètres: $queryParams');
       
       final response = await _apiClient.dio.get(
         ApiConstants.pois,
         queryParameters: queryParams,
       );
       
-      print('[POI SERVICE] Statut réponse: ${response.statusCode}');
-      print('[POI SERVICE] Données reçues: ${response.data}');
+      // print('[POI SERVICE] Statut réponse: ${response.statusCode}');
+      // print('[POI SERVICE] Données reçues: ${response.data}');
 
       // Parse la réponse API
       final rawData = response.data as Map<String, dynamic>;
@@ -130,9 +130,9 @@ class PoiService {
         
         if (dataSection.containsKey('pois')) {
           try {
-            print('[POI SERVICE] Section data trouvée: $dataSection');
+            // print('[POI SERVICE] Section data trouvée: $dataSection');
             final poiListData = PoiListData.fromJson(dataSection);
-            print('[POI SERVICE] POIs parsés avec succès: ${poiListData.pois.length} POIs');
+            // print('[POI SERVICE] POIs parsés avec succès: ${poiListData.pois.length} POIs');
             
             // Mettre en cache les données si c'est une requête cacheable
             if (useCache && search == null && categoryId == null && page == 1) {
@@ -141,7 +141,7 @@ class PoiService {
               final poisJson = poiListData.pois.map((poi) => poi.toJson()).toList();
               await _cacheService.cacheData(cacheKey, poisJson, 
                 cacheDuration: const Duration(hours: 2));
-              print('[CACHE STORE] Données POIs mises en cache pour $cacheKey');
+              // print('[CACHE STORE] Données POIs mises en cache pour $cacheKey');
             }
             
             return ApiResponse<PoiListData>(
@@ -184,7 +184,7 @@ class PoiService {
         final cachedData = await _cacheService.getCachedData<Map<String, dynamic>>(cacheKey, allowExpiredIfOffline: true);
         if (cachedData != null) {
           final poi = Poi.fromJson(cachedData);
-          print('[POI_SERVICE] Détail POI $id chargé depuis le cache (mode hors ligne)');
+          // print('[POI_SERVICE] Détail POI $id chargé depuis le cache (mode hors ligne)');
           return ApiResponse<Poi>(
             success: true,
             message: 'Mode hors ligne - Données depuis le cache',
@@ -241,7 +241,7 @@ class PoiService {
         final cachedData = await _cacheService.getCachedData<List<dynamic>>(cacheKey, allowExpiredIfOffline: true);
         if (cachedData != null) {
           final pois = cachedData.map((poi) => Poi.fromJson(poi)).toList();
-          print('[POI_SERVICE] POIs à proximité chargés depuis le cache (mode hors ligne)');
+          // print('[POI_SERVICE] POIs à proximité chargés depuis le cache (mode hors ligne)');
           return ApiResponse<List<Poi>>(
             success: true,
             message: 'Mode hors ligne - Données depuis le cache',
@@ -302,7 +302,7 @@ class PoiService {
         final cachedData = await _cacheService.getCachedData<Map<String, dynamic>>(cacheKey, allowExpiredIfOffline: true);
         if (cachedData != null) {
           final poiListData = PoiListData.fromJson(cachedData);
-          print('[POI_SERVICE] POIs catégorie $categoryId chargés depuis le cache (mode hors ligne)');
+          // print('[POI_SERVICE] POIs catégorie $categoryId chargés depuis le cache (mode hors ligne)');
           return ApiResponse<PoiListData>(
             success: true,
             message: 'Mode hors ligne - Données depuis le cache',

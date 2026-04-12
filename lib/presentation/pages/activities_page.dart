@@ -6,6 +6,7 @@ import '../../core/services/activity_service.dart';
 import '../widgets/simple_activity_card.dart';
 import '../../core/models/simple_activity.dart';
 import '../../../core/utils/responsive.dart';
+import '../../core/utils/retry_helper.dart';
 
 class ActivitiesPage extends StatefulWidget {
   final bool showFeaturedOnly;
@@ -80,11 +81,11 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
         });
       }
     } catch (e) {
-      print('[ACTIVITIES PAGE] Erreur: $e');
+      // print('[ACTIVITIES PAGE] Erreur: $e');
       if (mounted) {
         setState(() {
           _hasError = true;
-          _errorMessage = e.toString();
+          _errorMessage = RetryHelper.getErrorMessage(e);
           _isLoading = false;
         });
       }

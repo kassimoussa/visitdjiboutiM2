@@ -12,6 +12,23 @@ Media _parseLogoMedia(Map<String, dynamic> json) {
   return Media.fromJson(logoData);
 }
 
+// Parse tours avec gestion d'erreur individuelle
+List<Tour>? _parseToursFromJson(dynamic toursJson) {
+  if (toursJson == null || toursJson is! List) return null;
+  final List<Tour> tours = [];
+  for (var e in toursJson) {
+    try {
+      if (e is Map<String, dynamic>) {
+        tours.add(Tour.fromJson(e));
+      }
+    } catch (err) {
+      // print('[TOUR OPERATOR] Erreur parsing tour id=${e['id']}: $err');
+      continue;
+    }
+  }
+  return tours.isEmpty ? null : tours;
+}
+
 // Helper pour convertir String ou List en List<String>?
 List<String>? _parseStringList(dynamic value) {
   if (value == null) return null;
@@ -86,10 +103,10 @@ class TourOperator {
     List<Poi>? parsedPois;
     if (json['served_pois'] != null) {
       try {
-        print('[TOUR OPERATOR] Parsing served_pois...');
+        // print('[TOUR OPERATOR] Parsing served_pois...');
         parsedPois = (json['served_pois'] as List<dynamic>?)?.map((e) {
           final poiData = e as Map<String, dynamic>;
-          print('[TOUR OPERATOR] POI data: ${poiData.keys.toList()}');
+          // print('[TOUR OPERATOR] POI data: ${poiData.keys.toList()}');
 
           // Construire l'objet featured_image au bon format
           Map<String, dynamic>? featuredImageJson;
@@ -116,10 +133,10 @@ class TourOperator {
             'tour_operators': [],
           });
         }).toList();
-        print('[TOUR OPERATOR] Successfully parsed ${parsedPois?.length ?? 0} POIs');
-      } catch (e, stackTrace) {
-        print('[TOUR OPERATOR] Error parsing served_pois: $e');
-        print('[TOUR OPERATOR] Stack trace: $stackTrace');
+        // print('[TOUR OPERATOR] Successfully parsed ${parsedPois?.length ?? 0} POIs');
+      } catch (e) {
+        // print('[TOUR OPERATOR] Error parsing served_pois: $e');
+        // print('[TOUR OPERATOR] Stack trace: $stackTrace');
         parsedPois = null;
       }
     } else if (json['pois'] != null) {
@@ -142,7 +159,7 @@ class TourOperator {
       featured: json['featured'] as bool?,
       logo: parsedLogo,
       galleryPreview: _parseStringList(json['gallery_preview']),
-      tours: (json['tours'] as List<dynamic>?)?.map((e) => Tour.fromJson(e as Map<String, dynamic>)).toList(),
+      tours: _parseToursFromJson(json['tours']),
       pois: parsedPois,
     );
   }

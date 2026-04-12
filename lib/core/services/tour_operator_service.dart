@@ -22,7 +22,7 @@ class TourOperatorService {
             operators.add(operator);
           } catch (e) {
             // Ignorer les opérateurs avec des données invalides
-            print('Erreur parsing tour operator: $e');
+            // print('Erreur parsing tour operator: $e');
             continue;
           }
         }
@@ -52,17 +52,17 @@ class TourOperatorService {
       final response = await _apiClient.dio.get('/tour-operators/$id');
 
       if (response.statusCode == 200) {
-        print('[TOUR OPERATOR SERVICE] Raw response data: ${response.data}');
+        // print('[TOUR OPERATOR SERVICE] Raw response data: ${response.data}');
         final data = response.data['data'];
-        print('[TOUR OPERATOR SERVICE] Operator data: $data');
-        print('[TOUR OPERATOR SERVICE] Tours in data: ${data['tours']}');
+        // print('[TOUR OPERATOR SERVICE] Operator data: $data');
+        // print('[TOUR OPERATOR SERVICE] Tours in data: ${data['tours']}');
 
         final operator = TourOperator.fromJson(data);
-        print('[TOUR OPERATOR SERVICE] Parsed operator tours: ${operator.tours?.length ?? 0}');
+        // print('[TOUR OPERATOR SERVICE] Parsed operator tours: ${operator.tours?.length ?? 0}');
 
         if (operator.tours != null) {
           for (var tour in operator.tours!) {
-            print('[TOUR OPERATOR SERVICE] Tour: ${tour.title} (${tour.id})');
+            // print('[TOUR OPERATOR SERVICE] Tour: ${tour.title} (${tour.id})');
           }
         }
 

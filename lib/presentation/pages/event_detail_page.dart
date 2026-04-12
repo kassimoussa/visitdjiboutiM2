@@ -149,7 +149,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
         }
       }
     } catch (e) {
-      print('Erreur lors de la vérification de la réservation: $e');
+      // print('Erreur lors de la vérification de la réservation: $e');
       // En cas d'erreur, on considère qu'il n'y a pas de réservation
       if (mounted) {
         setState(() {

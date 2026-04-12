@@ -71,6 +71,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Disable native debug symbol stripping (NDK path with spaces issue)
+            ndk {
+                debugSymbolLevel = "NONE"
+            }
         }
     }
 

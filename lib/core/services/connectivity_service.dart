@@ -25,7 +25,7 @@ class ConnectivityService {
     // Écouter les changements de connectivité
     _connectivitySubscription = _connectivity.onConnectivityChanged.listen(_updateConnectionStatus);
     
-    print('[CONNECTIVITY] Service initialisé - État initial: ${_isOnline ? "En ligne" : "Hors ligne"}');
+    // print('[CONNECTIVITY] Service initialisé - État initial: ${_isOnline ? "En ligne" : "Hors ligne"}');
   }
 
   /// Met à jour l'état de connectivité
@@ -42,7 +42,7 @@ class ConnectivityService {
     // Notifier les changements
     if (wasOnline != _isOnline) {
       _connectivityController.add(_isOnline);
-      print('[CONNECTIVITY] Changement d\'état: ${_isOnline ? "En ligne" : "Hors ligne"}');
+      // print('[CONNECTIVITY] Changement d\'état: ${_isOnline ? "En ligne" : "Hors ligne"}');
     }
   }
 
@@ -54,7 +54,7 @@ class ConnectivityService {
       await _updateConnectionStatus(results);
       return _isOnline;
     } catch (e) {
-      print('[CONNECTIVITY] Erreur lors de la vérification: $e');
+      // print('[CONNECTIVITY] Erreur lors de la vérification: $e');
       return false;
     }
   }

@@ -509,7 +509,7 @@ class _TourReservationFormWidgetState extends State<TourReservationFormWidget> {
     });
 
     try {
-      print('[TOUR FORM] Submitting reservation...');
+      // print('[TOUR FORM] Submitting reservation...');
       final response = await _tourService.createReservation(
         tourId: widget.tour.id,
         numberOfPeople: _numberOfPeople,
@@ -519,11 +519,11 @@ class _TourReservationFormWidgetState extends State<TourReservationFormWidget> {
         notes: _notesController.text.isNotEmpty ? _notesController.text : null,
       );
 
-      print('[TOUR FORM] Response received: ${response.success}');
+      // print('[TOUR FORM] Response received: ${response.success}');
 
       if (mounted) {
         if (response.success) {
-          print('[TOUR FORM] Success! Showing snackbar and navigating to home');
+          // print('[TOUR FORM] Success! Showing snackbar and navigating to home');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(response.message ?? AppLocalizations.of(context)!.tourRegistrationSuccessMessage),
@@ -537,19 +537,19 @@ class _TourReservationFormWidgetState extends State<TourReservationFormWidget> {
 
           // Appeler le callback onSuccess si fourni
           if (widget.onSuccess != null) {
-            print('[TOUR FORM] Calling onSuccess callback');
+            // print('[TOUR FORM] Calling onSuccess callback');
             widget.onSuccess!();
           }
 
           // Naviguer vers l'écran d'accueil après un court délai
           Future.delayed(const Duration(milliseconds: 300), () {
             if (mounted) {
-              print('[TOUR FORM] Navigating to home screen');
+              // print('[TOUR FORM] Navigating to home screen');
               Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
             }
           });
         } else {
-          print('[TOUR FORM] Error: ${response.message}');
+          // print('[TOUR FORM] Error: ${response.message}');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(response.message ?? AppLocalizations.of(context)!.tourRegistrationErrorMessage),
@@ -559,11 +559,11 @@ class _TourReservationFormWidgetState extends State<TourReservationFormWidget> {
         }
       }
     } catch (e) {
-      print('[TOUR FORM] Exception: $e');
+      // print('[TOUR FORM] Exception: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('${AppLocalizations.of(context)!.commonUnexpectedError}: ${e.toString()}'),
+            content: Text(AppLocalizations.of(context)!.commonUnexpectedError),
             backgroundColor: Colors.red,
           ),
         );

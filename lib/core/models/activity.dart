@@ -294,7 +294,7 @@ class Activity {
   String get displayDifficulty => difficultyLabel ?? difficulty.label;
   bool get hasLocation => location?.hasCoordinates ?? false;
   bool get hasImages => (gallery?.isNotEmpty ?? false) || featuredImage != null;
-  String get firstImageUrl => featuredImage?.url ?? gallery?.first.url ?? '';
+  String get firstImageUrl => featuredImage?.url ?? (gallery?.isNotEmpty == true ? gallery!.first.url : null) ?? '';
   // Si available_spots est null, il n'y a pas de limite de places
   bool get hasAvailableSpots => participants?.availableSpots == null || (participants?.availableSpots ?? 0) > 0;
   int get availableSpots => participants?.availableSpots ?? 0;

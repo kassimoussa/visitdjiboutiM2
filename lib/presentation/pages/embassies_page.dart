@@ -4,6 +4,7 @@ import '../../../core/utils/responsive.dart';
 import '../../core/services/essentials_service.dart';
 import '../../core/models/embassy.dart';
 import '../../core/models/api_response.dart';
+import '../../core/utils/retry_helper.dart';
 import 'package:country_flags/country_flags.dart';
 import '../../generated/l10n/app_localizations.dart';
 
@@ -71,7 +72,7 @@ class _EmbassiesPageState extends State<EmbassiesPage>
       if (mounted) {
         setState(() {
           _isLoadingForeign = false;
-          _errorMessage = 'Erreur inattendue: $e';
+          _errorMessage = RetryHelper.getErrorMessage(e);
         });
       }
     }

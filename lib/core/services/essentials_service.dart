@@ -25,7 +25,7 @@ class EssentialsService {
         final cachedData = await _cacheService.getCachedData<Map<String, dynamic>>(cacheKey, allowExpiredIfOffline: true);
         if (cachedData != null) {
           final organization = Organization.fromJson(cachedData);
-          print('[ESSENTIALS] Informations organisation depuis le cache (mode hors ligne)');
+          // print('[ESSENTIALS] Informations organisation depuis le cache (mode hors ligne)');
           return ApiResponse<Organization>(
             success: true,
             message: 'Mode hors ligne - Données depuis le cache',
@@ -83,7 +83,7 @@ class EssentialsService {
           final links = cachedData
               .map((item) => ExternalLink.fromJson(item as Map<String, dynamic>))
               .toList();
-          print('[ESSENTIALS] Liens externes depuis le cache (mode hors ligne)');
+          // print('[ESSENTIALS] Liens externes depuis le cache (mode hors ligne)');
           return ApiResponse<List<ExternalLink>>(
             success: true,
             message: 'Mode hors ligne - Données depuis le cache',
@@ -143,7 +143,7 @@ class EssentialsService {
           final embassies = cachedData
               .map((item) => Embassy.fromJson(item as Map<String, dynamic>))
               .toList();
-          print('[ESSENTIALS] Ambassades depuis le cache (mode hors ligne)');
+          // print('[ESSENTIALS] Ambassades depuis le cache (mode hors ligne)');
           return ApiResponse<List<Embassy>>(
             success: true,
             message: 'Mode hors ligne - Données depuis le cache',

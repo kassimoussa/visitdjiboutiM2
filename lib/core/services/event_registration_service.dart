@@ -69,7 +69,7 @@ class EventRegistrationService {
       _registrationsController.add(null);
       
     } catch (e) {
-      print('Erreur lors de la sauvegarde des inscriptions: $e');
+      // print('Erreur lors de la sauvegarde des inscriptions: $e');
     }
   }
 
@@ -92,7 +92,7 @@ class EventRegistrationService {
       }
       return false; // Déjà inscrit
     } catch (e) {
-      print('Erreur lors de l\'inscription à l\'événement: $e');
+      // print('Erreur lors de l\'inscription à l\'événement: $e');
       return false;
     }
   }
@@ -116,7 +116,7 @@ class EventRegistrationService {
       }
       return false; // N'était pas inscrit
     } catch (e) {
-      print('Erreur lors de la désinscription de l\'événement: $e');
+      // print('Erreur lors de la désinscription de l\'événement: $e');
       return false;
     }
   }
@@ -235,20 +235,20 @@ class EventRegistrationService {
     try {
       final token = _authService.authToken;
       if (token == null) {
-        print('Pas de token d\'authentification pour l\'inscription');
+        // print('Pas de token d\'authentification pour l\'inscription');
         return false;
       }
       
       final response = await _apiClient.dio.post('/events/$eventId/register');
       
       if (response.statusCode == 200 || response.statusCode == 201) {
-        print('Inscription réussie à l\'événement $eventId sur l\'API');
+        // print('Inscription réussie à l\'événement $eventId sur l\'API');
         return true;
       }
       
       return false;
     } catch (e) {
-      print('Erreur lors de l\'inscription API: $e');
+      // print('Erreur lors de l\'inscription API: $e');
       return false;
     }
   }
@@ -258,20 +258,20 @@ class EventRegistrationService {
     try {
       final token = _authService.authToken;
       if (token == null) {
-        print('Pas de token d\'authentification pour la désinscription');
+        // print('Pas de token d\'authentification pour la désinscription');
         return false;
       }
       
       final response = await _apiClient.dio.delete('/events/$eventId/unregister');
       
       if (response.statusCode == 200 || response.statusCode == 204) {
-        print('Désinscription réussie de l\'événement $eventId sur l\'API');
+        // print('Désinscription réussie de l\'événement $eventId sur l\'API');
         return true;
       }
       
       return false;
     } catch (e) {
-      print('Erreur lors de la désinscription API: $e');
+      // print('Erreur lors de la désinscription API: $e');
       return false;
     }
   }
@@ -281,7 +281,7 @@ class EventRegistrationService {
     try {
       final token = _authService.authToken;
       if (token == null) {
-        print('Pas de token d\'authentification pour synchroniser');
+        // print('Pas de token d\'authentification pour synchroniser');
         return;
       }
       
@@ -289,10 +289,10 @@ class EventRegistrationService {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_lastSyncKey, DateTime.now().toIso8601String());
       
-      print('Synchronisation des inscriptions avec l\'API terminée');
+      // print('Synchronisation des inscriptions avec l\'API terminée');
       
     } catch (e) {
-      print('Erreur lors de la synchronisation API: $e');
+      // print('Erreur lors de la synchronisation API: $e');
     }
   }
   
@@ -301,7 +301,7 @@ class EventRegistrationService {
     try {
       final token = _authService.authToken;
       if (token == null) {
-        print('Pas de token pour synchroniser depuis l\'API');
+        // print('Pas de token pour synchroniser depuis l\'API');
         return;
       }
       
@@ -329,11 +329,11 @@ class EventRegistrationService {
         _cachedEventIds = registeredEvents;
         _lastCacheUpdate = DateTime.now();
         
-        print('Synchronisation des inscriptions depuis l\'API terminée: ${registeredEvents.length} événements');
+        // print('Synchronisation des inscriptions depuis l\'API terminée: ${registeredEvents.length} événements');
       }
       
     } catch (e) {
-      print('Erreur lors de la synchronisation depuis l\'API: $e');
+      // print('Erreur lors de la synchronisation depuis l\'API: $e');
     }
   }
 

@@ -13,6 +13,7 @@ import '../widgets/reviews_section.dart';
 import '../widgets/ratings_summary_widget.dart';
 import '../widgets/contact_operator_button.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../../core/utils/retry_helper.dart';
 import 'tour_operator_detail_page.dart';
 import 'poi_gallery_page.dart';
 import '../../core/utils/responsive.dart';
@@ -1351,7 +1352,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppLocalizations.of(context)!.poiCallError(e.toString()),
+              AppLocalizations.of(context)!.poiCallError(RetryHelper.getErrorMessage(e)),
             ),
             backgroundColor: Colors.red,
           ),
@@ -1380,7 +1381,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppLocalizations.of(context)!.poiEmailError(e.toString()),
+              AppLocalizations.of(context)!.poiEmailError(RetryHelper.getErrorMessage(e)),
             ),
             backgroundColor: Colors.red,
           ),

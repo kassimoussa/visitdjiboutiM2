@@ -83,7 +83,7 @@ class AnonymousAuthService {
 
       return false;
     } catch (e) {
-      print('Erreur lors de l\'initialisation utilisateur anonyme: $e');
+      // print('Erreur lors de l\'initialisation utilisateur anonyme: $e');
       return false;
     }
   }
@@ -221,7 +221,7 @@ class AnonymousAuthService {
 
       return false;
     } catch (e) {
-      print('Erreur lors de la mise à jour des préférences: $e');
+      // print('Erreur lors de la mise à jour des préférences: $e');
       return false;
     }
   }
@@ -304,12 +304,12 @@ class AnonymousAuthService {
         );
       }
 
-      print('[DEBUG] Tentative de conversion avec les données:');
-      print(
-        '[DEBUG] Utilisateur anonyme ID: ${_currentAnonymousUser!.anonymousId}',
-      );
-      print('[DEBUG] Token: ${_currentAnonymousUser!.token}');
-      print('[DEBUG] Données de conversion: ${request.toJson()}');
+      // print('[DEBUG] Tentative de conversion avec les données:');
+      // print(
+      //   '[DEBUG] Utilisateur anonyme ID: ${_currentAnonymousUser!.anonymousId}',
+      // );
+      // print('[DEBUG] Token: ${_currentAnonymousUser!.token}');
+      // print('[DEBUG] Données de conversion: ${request.toJson()}');
 
       // Ajouter le pays Djibouti (requis par l'API)
       final requestData = request.toJson();
@@ -327,7 +327,7 @@ class AnonymousAuthService {
       final bool success = status == 'success' || rawData['success'] == true;
       final message = rawData['message'] as String?;
 
-      print('[DEBUG] Statut de conversion: $status, Success: $success');
+      // print('[DEBUG] Statut de conversion: $status, Success: $success');
 
       if (success) {
         // Extraire et stocker les données utilisateur depuis la réponse
@@ -336,9 +336,9 @@ class AnonymousAuthService {
           final userMap = data['user'] as Map<String, dynamic>?;
           final token = data['token'] as String?;
 
-          print(
-            '[DEBUG] UserMap trouvé: ${userMap != null}, Token trouvé: ${token != null}',
-          );
+          // print(
+          //   '[DEBUG] UserMap trouvé: ${userMap != null}, Token trouvé: ${token != null}',
+          // );
 
           if (userMap != null && token != null) {
             final user = User.fromJson(userMap);
@@ -346,9 +346,9 @@ class AnonymousAuthService {
             _authToken = token;
             await _storeUserData(user, token);
 
-            print(
-              '[DEBUG] Utilisateur converti et stocké: ${user.name}, Token: ${token.substring(0, 10)}...',
-            );
+            // print(
+            //   '[DEBUG] Utilisateur converti et stocké: ${user.name}, Token: ${token.substring(0, 10)}...',
+            // );
           }
         }
 
@@ -401,7 +401,7 @@ class AnonymousAuthService {
 
       return false;
     } catch (e) {
-      print('Erreur lors de la suppression de l\'utilisateur anonyme: $e');
+      // print('Erreur lors de la suppression de l\'utilisateur anonyme: $e');
       return false;
     }
   }
@@ -433,7 +433,7 @@ class AnonymousAuthService {
 
       return null;
     } catch (e) {
-      print('Erreur lors de la vérification des triggers: $e');
+      // print('Erreur lors de la vérification des triggers: $e');
       return null;
     }
   }
@@ -445,7 +445,7 @@ class AnonymousAuthService {
       final currentCount = prefs.getInt(_favoritesCountKey) ?? 0;
       await prefs.setInt(_favoritesCountKey, currentCount + 1);
     } catch (e) {
-      print('Erreur lors de l\'incrémentation des favoris: $e');
+      // print('Erreur lors de l\'incrémentation des favoris: $e');
     }
   }
 
@@ -458,7 +458,7 @@ class AnonymousAuthService {
         await prefs.setInt(_favoritesCountKey, currentCount - 1);
       }
     } catch (e) {
-      print('Erreur lors de la décrémentation des favoris: $e');
+      // print('Erreur lors de la décrémentation des favoris: $e');
     }
   }
 
@@ -468,7 +468,7 @@ class AnonymousAuthService {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_guestModeConfirmedKey, true);
     } catch (e) {
-      print('Erreur lors de la sauvegarde du mode invité: $e');
+      // print('Erreur lors de la sauvegarde du mode invité: $e');
     }
   }
 
@@ -478,7 +478,7 @@ class AnonymousAuthService {
       final prefs = await SharedPreferences.getInstance();
       return prefs.getBool(_guestModeConfirmedKey) ?? false;
     } catch (e) {
-      print('Erreur lors de la vérification du mode invité: $e');
+      // print('Erreur lors de la vérification du mode invité: $e');
       return false;
     }
   }
@@ -577,7 +577,7 @@ class AnonymousAuthService {
 
       return true;
     } catch (e) {
-      print('Erreur lors de la déconnexion: $e');
+      // print('Erreur lors de la déconnexion: $e');
       // Même en cas d'erreur, nettoyer les données locales
       await _clearUserData();
       await initializeAnonymousUser();
@@ -637,7 +637,7 @@ class AnonymousAuthService {
           // Si les données parsées sont vides mais que nous avons des données en cache, utiliser le cache
           if ((user.name.isEmpty || user.email.isEmpty) &&
               _currentUser != null) {
-            print('Données API incomplètes, utilisation du cache');
+            // print('Données API incomplètes, utilisation du cache');
             return ApiResponse<User>(
               success: true,
               message: 'Profil chargé depuis le cache (API incomplète)',
@@ -654,7 +654,7 @@ class AnonymousAuthService {
             data: user,
           );
         } catch (e) {
-          print('Erreur lors du parsing de l\'utilisateur: $e');
+          // print('Erreur lors du parsing de l\'utilisateur: $e');
 
           // Si le parsing échoue mais que nous avons des données en cache, les utiliser
           if (_currentUser != null) {
@@ -709,7 +709,7 @@ class AnonymousAuthService {
         _authToken = token;
       }
     } catch (e) {
-      print('Erreur lors du chargement des données utilisateur: $e');
+      // print('Erreur lors du chargement des données utilisateur: $e');
     }
   }
 
@@ -742,7 +742,7 @@ class AnonymousAuthService {
 
       return null;
     } catch (e) {
-      print('Erreur lors du chargement de l\'utilisateur anonyme: $e');
+      // print('Erreur lors du chargement de l\'utilisateur anonyme: $e');
       return null;
     }
   }
@@ -756,7 +756,7 @@ class AnonymousAuthService {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_isAnonymousKey, true);
     } catch (e) {
-      print('Erreur lors de la sauvegarde de l\'utilisateur anonyme: $e');
+      // print('Erreur lors de la sauvegarde de l\'utilisateur anonyme: $e');
     }
   }
 
@@ -775,7 +775,7 @@ class AnonymousAuthService {
         _currentPreferences = UserPreferences.defaultPreferences();
       }
     } catch (e) {
-      print('Erreur lors du chargement des préférences: $e');
+      // print('Erreur lors du chargement des préférences: $e');
       _currentPreferences = UserPreferences.defaultPreferences();
     }
   }
@@ -786,7 +786,7 @@ class AnonymousAuthService {
       final preferencesJson = preferences.toJson().toString();
       await prefs.setString(_preferencesKey, preferencesJson);
     } catch (e) {
-      print('Erreur lors de la sauvegarde des préférences: $e');
+      // print('Erreur lors de la sauvegarde des préférences: $e');
     }
   }
 
@@ -800,7 +800,7 @@ class AnonymousAuthService {
         );
       }
     } catch (e) {
-      print('Erreur lors de la définition de la date de premier lancement: $e');
+      // print('Erreur lors de la définition de la date de premier lancement: $e');
     }
   }
 
@@ -818,7 +818,7 @@ class AnonymousAuthService {
       _currentAnonymousUser = null;
       _currentPreferences = null;
     } catch (e) {
-      print('Erreur lors de la suppression des données anonymes: $e');
+      // print('Erreur lors de la suppression des données anonymes: $e');
     }
   }
 
@@ -830,7 +830,7 @@ class AnonymousAuthService {
       await prefs.setString('user_data', jsonEncode(user.toJson()));
       await prefs.setBool('is_logged_in', true);
     } catch (e) {
-      print('Erreur lors de la sauvegarde des données utilisateur: $e');
+      // print('Erreur lors de la sauvegarde des données utilisateur: $e');
     }
   }
 
@@ -845,7 +845,7 @@ class AnonymousAuthService {
       _currentUser = null;
       _authToken = null;
     } catch (e) {
-      print('Erreur lors de la suppression des données utilisateur: $e');
+      // print('Erreur lors de la suppression des données utilisateur: $e');
     }
   }
 
@@ -901,7 +901,7 @@ class AnonymousAuthService {
         data: null,
       );
     } catch (e) {
-      print('Erreur lors de la mise à jour du profil: $e');
+      // print('Erreur lors de la mise à jour du profil: $e');
       if (e is DioException) {
         return ApiResponse<User>(
           success: false,
@@ -960,7 +960,7 @@ class AnonymousAuthService {
         data: success,
       );
     } catch (e) {
-      print('Erreur lors du changement de mot de passe: $e');
+      // print('Erreur lors du changement de mot de passe: $e');
       if (e is DioException) {
         return ApiResponse<bool>(
           success: false,
@@ -982,10 +982,10 @@ class AnonymousAuthService {
     try {
       return User.fromJson(userData);
     } catch (e) {
-      print(
-        'Erreur lors du parsing standard, utilisation du parsing manuel: $e',
-      );
-      print('Données utilisateur reçues: ${userData.keys.toList()}');
+      // print(
+      //   'Erreur lors du parsing standard, utilisation du parsing manuel: $e',
+      // );
+      // print('Données utilisateur reçues: ${userData.keys.toList()}');
 
       // Parsing manuel sécurisé adapté à la vraie structure de l'API
       // L'API retourne un utilisateur anonyme converti, pas un utilisateur standard

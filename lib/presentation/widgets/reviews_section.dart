@@ -3,6 +3,7 @@ import 'package:vd_gem/core/utils/responsive.dart';
 import '../../core/models/review.dart';
 import '../../core/services/review_service.dart';
 import '../../core/services/anonymous_auth_service.dart';
+import '../../core/utils/retry_helper.dart';
 import '../../generated/l10n/app_localizations.dart';
 import 'review_form_widget.dart';
 
@@ -72,13 +73,13 @@ class _ReviewsSectionState extends State<ReviewsSection> {
         _hasError = false;
       });
     } catch (e) {
-      print('[REVIEWS SECTION] Erreur chargement avis: $e');
+      // print('[REVIEWS SECTION] Erreur chargement avis: $e');
       if (!mounted) return;
 
       setState(() {
         _isLoading = false;
         _hasError = true;
-        _errorMessage = e.toString();
+        _errorMessage = RetryHelper.getErrorMessage(e);
       });
     }
   }
@@ -254,7 +255,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context)!.reviewsVoteError(e.toString())),
+            content: Text(AppLocalizations.of(context)!.reviewsVoteError(RetryHelper.getErrorMessage(e))),
             backgroundColor: Colors.red,
           ),
         );

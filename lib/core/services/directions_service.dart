@@ -33,7 +33,7 @@ class DirectionsService {
       );
 
       if (result.points.isNotEmpty) {
-        print('[DIRECTIONS] Itinéraire obtenu avec ${result.points.length} points');
+        // print('[DIRECTIONS] Itinéraire obtenu avec ${result.points.length} points');
 
         // Convertir les points en LatLng
         final latLngPoints = result.points
@@ -67,11 +67,11 @@ class DirectionsService {
           duration: durationText,
         );
       } else {
-        print('[DIRECTIONS] Aucun itinéraire trouvé');
+        // print('[DIRECTIONS] Aucun itinéraire trouvé');
         return null;
       }
     } catch (e) {
-      print('[DIRECTIONS] Erreur lors de l\'obtention de l\'itinéraire: $e');
+      // print('[DIRECTIONS] Erreur lors de l\'obtention de l\'itinéraire: $e');
       return null;
     }
   }
@@ -141,14 +141,14 @@ class DirectionsService {
 
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
-        print('[DIRECTIONS] Google Maps ouvert pour navigation');
+        // print('[DIRECTIONS] Google Maps ouvert pour navigation');
         return true;
       } else {
-        print('[DIRECTIONS] Impossible d\'ouvrir Google Maps');
+        // print('[DIRECTIONS] Impossible d\'ouvrir Google Maps');
         return false;
       }
     } catch (e) {
-      print('[DIRECTIONS] Erreur lors de l\'ouverture de Google Maps: $e');
+      // print('[DIRECTIONS] Erreur lors de l\'ouverture de Google Maps: $e');
       return false;
     }
   }
@@ -165,14 +165,14 @@ class DirectionsService {
 
       if (await canLaunchUrl(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
-        print('[DIRECTIONS] Navigation démarrée');
+        // print('[DIRECTIONS] Navigation démarrée');
         return true;
       } else {
         // Fallback vers Google Maps web
         return await openGoogleMapsDirections(destination: destination);
       }
     } catch (e) {
-      print('[DIRECTIONS] Erreur lors du démarrage de la navigation: $e');
+      // print('[DIRECTIONS] Erreur lors du démarrage de la navigation: $e');
       // Fallback vers Google Maps web
       return await openGoogleMapsDirections(destination: destination);
     }

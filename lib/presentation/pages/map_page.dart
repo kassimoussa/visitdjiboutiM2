@@ -3,6 +3,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../core/models/poi.dart';
 import '../../core/models/content.dart';
 import '../../core/services/poi_service.dart';
+import '../../core/services/event_service.dart';
+import '../../core/services/tour_service.dart';
 import '../../core/services/content_service.dart';
 import '../../core/services/connectivity_service.dart';
 import '../../core/services/location_service.dart';
@@ -11,6 +13,9 @@ import '../../core/utils/map_marker_helper.dart';
 import '../../core/utils/retry_helper.dart';
 import '../widgets/error_state_widget.dart';
 import 'poi_detail_page.dart';
+import 'event_detail_page.dart';
+import 'activity_detail_page.dart';
+import 'tour_detail_page.dart';
 import '../../generated/l10n/app_localizations.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../core/utils/responsive.dart';
@@ -25,6 +30,8 @@ class MapPage extends StatefulWidget {
 class _MapPageState extends State<MapPage> {
   GoogleMapController? _mapController;
   final PoiService _poiService = PoiService();
+  final EventService _eventService = EventService();
+  final TourService _tourService = TourService();
   final ContentService _contentService = ContentService();
   final ConnectivityService _connectivityService = ConnectivityService();
   final LocationService _locationService = LocationService();
@@ -576,8 +583,8 @@ class _MapPageState extends State<MapPage> {
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: () {
-                      Navigator.pop(context);
-                      _navigateToPoiDetail(poi);
+                      Navigator.of(context).pop();
+                      Future.delayed(Duration.zero, () => _navigateToPoiDetail(poi));
                     },
                     icon: const Icon(Icons.info),
                     label: Text(AppLocalizations.of(context)!.mapViewDetails),
@@ -714,8 +721,8 @@ class _MapPageState extends State<MapPage> {
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: () {
-                      Navigator.pop(context);
-                      _navigateToContentDetail(content);
+                      Navigator.of(context).pop();
+                      Future.delayed(Duration.zero, () => _navigateToContentDetail(content));
                     },
                     icon: const Icon(Icons.info),
                     label: Text(
@@ -775,24 +782,33 @@ class _MapPageState extends State<MapPage> {
   }
 
   /// Navigate vers les détails d'un contenu
-  void _navigateToContentDetail(Content content) {
-    // Pour le moment, on navigue seulement vers POI detail
-    // TODO: Créer des pages de détails pour Event et Activity
-    if (content.type == ContentType.poi) {
-      // Conversion simplifiée de Content vers Poi (pour les POIs seulement)
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Ouverture des détails de: ${content.displayName}'),
-        ),
-      );
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Page de détails ${content.getLocalizedTypeLabel(context)} - Bientôt disponible',
-          ),
-        ),
-      );
+  Future<void> _navigateToContentDetail(Content content) async {
+    switch (content.type) {
+      case ContentType.poi:
+        final response = await _poiService.getPoiById(content.id);
+        if (response.isSuccess && response.data != null && mounted) {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => PoiDetailPage(poi: response.data!)));
+        }
+        break;
+      case ContentType.event:
+        final response = await _eventService.getEventById(content.id);
+        if (response.isSuccess && response.data != null && mounted) {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => EventDetailPage(event: response.data!)));
+        }
+        break;
+      case ContentType.activity:
+        if (mounted) {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => ActivityDetailPage(activityId: content.id)));
+        }
+        break;
+      case ContentType.tour:
+        try {
+          final tour = await _tourService.getTourDetails(content.id);
+          if (mounted) {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => TourDetailPage(tour: tour)));
+          }
+        } catch (_) {}
+        break;
     }
   }
 

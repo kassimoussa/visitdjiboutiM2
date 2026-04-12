@@ -71,10 +71,26 @@ String? _extractDescriptionFromTranslations(Map<String, dynamic> json, String? c
 }
 
 TourDuration _durationFromJsonField(dynamic duration) {
+  if (duration is Map<String, dynamic>) {
+    final hours = (duration['hours'] as num?)?.toInt();
+    final days = (duration['days'] as num?)?.toInt();
+    final formatted = duration['formatted'] as String?;
+    return TourDuration(
+      hours: hours,
+      days: days ?? 1,
+      formatted: formatted ?? (hours != null ? '${hours}h' : '1 jour'),
+    );
+  }
   return TourDuration(hours: null, days: 1, formatted: '1 jour');
 }
 
 TourDuration _durationFromJson(Map<String, dynamic> json) {
+  // D'abord essayer le champ 'duration' s'il est un objet (format API actuel)
+  if (json['duration'] is Map<String, dynamic>) {
+    return _durationFromJsonField(json['duration']);
+  }
+
+  // Fallback vers duration_hours / formatted_duration
   final hours = (json['duration_hours'] as num?)?.toInt();
   final formatted = json['formatted_duration'] as String?;
 
@@ -382,8 +398,8 @@ class Tour {
         updatedAt: tour.updatedAt,
       );
     } catch (e) {
-      print('[Tour.fromJson] Error parsing tour id=${json['id']}: $e');
-      print('[Tour.fromJson] JSON keys: ${json.keys.toList()}');
+      // print('[Tour.fromJson] Error parsing tour id=${json['id']}: $e');
+      // print('[Tour.fromJson] JSON keys: ${json.keys.toList()}');
       rethrow;
     }
   }

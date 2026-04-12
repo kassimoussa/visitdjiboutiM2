@@ -37,7 +37,7 @@ class ConversionTriggerService {
         await _showTrigger(context, trigger);
       }
     } catch (e) {
-      print('Erreur lors de la vérification des triggers: $e');
+      // print('Erreur lors de la vérification des triggers: $e');
     }
   }
 
@@ -56,7 +56,7 @@ class ConversionTriggerService {
       
       return false;
     } catch (e) {
-      print('Erreur lors du trigger de réservation: $e');
+      // print('Erreur lors du trigger de réservation: $e');
       return false;
     }
   }
@@ -75,7 +75,7 @@ class ConversionTriggerService {
       
       return false;
     } catch (e) {
-      print('Erreur lors du trigger d\'export: $e');
+      // print('Erreur lors du trigger d\'export: $e');
       return false;
     }
   }
@@ -175,7 +175,7 @@ class ConversionTriggerService {
       final shownKey = '$_conversionShownKey${trigger.name}';
       await prefs.setString(shownKey, DateTime.now().toIso8601String());
     } catch (e) {
-      print('Erreur lors du marquage du trigger: $e');
+      // print('Erreur lors du marquage du trigger: $e');
     }
   }
 
@@ -190,7 +190,7 @@ class ConversionTriggerService {
         await prefs.setStringList(_dismissedTriggersKey, dismissedTriggers);
       }
     } catch (e) {
-      print('Erreur lors du marquage de rejet: $e');
+      // print('Erreur lors du marquage de rejet: $e');
     }
   }
 
@@ -208,7 +208,7 @@ class ConversionTriggerService {
       await prefs.setString('converted_trigger', trigger.name);
       await prefs.setString('conversion_date', DateTime.now().toIso8601String());
     } catch (e) {
-      print('Erreur lors du marquage de conversion: $e');
+      // print('Erreur lors du marquage de conversion: $e');
     }
   }
 
@@ -241,7 +241,7 @@ class ConversionTriggerService {
         await prefs.remove(key);
       }
     } catch (e) {
-      print('Erreur lors du reset des triggers: $e');
+      // print('Erreur lors du reset des triggers: $e');
     }
   }
 

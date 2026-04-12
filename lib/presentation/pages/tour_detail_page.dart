@@ -8,6 +8,7 @@ import '../../core/services/tour_service.dart';
 import '../../core/services/anonymous_auth_service.dart';
 import '../../core/services/favorites_service.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../../core/utils/retry_helper.dart';
 import '../widgets/shimmer_loading.dart';
 import '../widgets/tour_reservation_form_widget.dart';
 import '../widgets/contact_operator_button.dart';
@@ -79,7 +80,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
       });
     } catch (e) {
       setState(() {
-        _errorMessage = AppLocalizations.of(context)!.tourErrorLoading(e.toString());
+        _errorMessage = AppLocalizations.of(context)!.tourErrorLoading(RetryHelper.getErrorMessage(e));
         _isLoading = false;
       });
     }
@@ -134,7 +135,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
         }
       }
     } catch (e) {
-      print('Erreur lors de la vérification de la réservation: $e');
+      // print('Erreur lors de la vérification de la réservation: $e');
       // En cas d'erreur, on considère qu'il n'y a pas de réservation
       if (mounted) {
         setState(() {

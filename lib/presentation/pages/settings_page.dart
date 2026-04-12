@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../core/services/image_preloader_service.dart';
+import '../../core/utils/retry_helper.dart';
 import 'offline_settings_page.dart';
 import '../../generated/l10n/app_localizations.dart';
 
@@ -601,7 +602,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Erreur lors du vidage: $e'),
+                      content: Text(RetryHelper.getErrorMessage(e)),
                       backgroundColor: Colors.red,
                     ),
                   );

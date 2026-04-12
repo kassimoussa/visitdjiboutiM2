@@ -31,7 +31,7 @@ class SyncService {
       }
     });
 
-    print('[SYNC] Service de synchronisation initialisé');
+    // print('[SYNC] Service de synchronisation initialisé');
   }
 
   /// Déclenche automatiquement la synchronisation quand la connexion revient
@@ -54,7 +54,7 @@ class SyncService {
 
     _isSyncing = true;
     _syncController.add(SyncStatus.syncing);
-    print('[SYNC] Début de la synchronisation');
+    // print('[SYNC] Début de la synchronisation');
 
     final syncResult = SyncResult();
     
@@ -72,13 +72,13 @@ class SyncService {
       await _cleanupOldCache();
 
       _syncController.add(SyncStatus.completed);
-      print('[SYNC] Synchronisation terminée avec succès');
+      // print('[SYNC] Synchronisation terminée avec succès');
       
       return syncResult;
       
     } catch (e) {
       _syncController.add(SyncStatus.error);
-      print('[SYNC] Erreur lors de la synchronisation: $e');
+      // print('[SYNC] Erreur lors de la synchronisation: $e');
       
       return SyncResult(
         success: false, 
@@ -93,7 +93,7 @@ class SyncService {
   /// Synchronise les POIs
   Future<void> _syncPois(SyncResult result) async {
     try {
-      print('[SYNC] Synchronisation des POIs...');
+      // print('[SYNC] Synchronisation des POIs...');
       
       // Récupérer les POIs depuis l'API
       final response = await _poiService.getPois(perPage: 100, useCache: false);
@@ -105,10 +105,10 @@ class SyncService {
         await _cacheService.cacheForOffline('offline_pois_all', pois.map((poi) => poi.toJson()).toList());
         
         result.syncedItems['pois'] = pois.length;
-        print('[SYNC] ${pois.length} POIs synchronisés');
+        // print('[SYNC] ${pois.length} POIs synchronisés');
       }
     } catch (e) {
-      print('[SYNC] Erreur synchronisation POIs: $e');
+      // print('[SYNC] Erreur synchronisation POIs: $e');
       result.errors.add('POIs: $e');
     }
   }
@@ -116,7 +116,7 @@ class SyncService {
   /// Synchronise les événements
   Future<void> _syncEvents(SyncResult result) async {
     try {
-      print('[SYNC] Synchronisation des événements...');
+      // print('[SYNC] Synchronisation des événements...');
       
       // Récupérer les événements depuis l'API
       final response = await _eventService.getEvents(perPage: 50);
@@ -128,10 +128,10 @@ class SyncService {
         await _cacheService.cacheForOffline('offline_events_all', events.map((event) => event.toJson()).toList());
         
         result.syncedItems['events'] = events.length;
-        print('[SYNC] ${events.length} événements synchronisés');
+        // print('[SYNC] ${events.length} événements synchronisés');
       }
     } catch (e) {
-      print('[SYNC] Erreur synchronisation événements: $e');
+      // print('[SYNC] Erreur synchronisation événements: $e');
       result.errors.add('Événements: $e');
     }
   }
@@ -139,11 +139,11 @@ class SyncService {
   /// Synchronise les favoris
   Future<void> _syncFavorites(SyncResult result) async {
     try {
-      print('[SYNC] Synchronisation des favoris...');
+      // print('[SYNC] Synchronisation des favoris...');
       // Cette partie sera implémentée quand le système d'authentification sera complet
       result.syncedItems['favorites'] = 0;
     } catch (e) {
-      print('[SYNC] Erreur synchronisation favoris: $e');
+      // print('[SYNC] Erreur synchronisation favoris: $e');
       result.errors.add('Favoris: $e');
     }
   }
@@ -152,9 +152,9 @@ class SyncService {
   Future<void> _cleanupOldCache() async {
     try {
       await _cacheService.clearExpiredCache();
-      print('[SYNC] Nettoyage du cache terminé');
+      // print('[SYNC] Nettoyage du cache terminé');
     } catch (e) {
-      print('[SYNC] Erreur nettoyage cache: $e');
+      // print('[SYNC] Erreur nettoyage cache: $e');
     }
   }
 
@@ -170,7 +170,7 @@ class SyncService {
     final syncResult = SyncResult();
     
     try {
-      print('[SYNC] Téléchargement pour mode hors ligne...');
+      // print('[SYNC] Téléchargement pour mode hors ligne...');
       
       // Télécharger les POIs par région
       final regionsToDownload = regions ?? ['Djibouti', 'Ali-Sabieh', 'Dikhil', 'Tadjourah', 'Obock', 'Arta'];
@@ -184,7 +184,7 @@ class SyncService {
             syncResult.syncedItems['pois_$region'] = pois.length;
           }
         } catch (e) {
-          print('[SYNC] Erreur téléchargement région $region: $e');
+          // print('[SYNC] Erreur téléchargement région $region: $e');
         }
       }
       
@@ -192,7 +192,7 @@ class SyncService {
       await _syncEvents(syncResult);
       
       _syncController.add(SyncStatus.completed);
-      print('[SYNC] Téléchargement hors ligne terminé');
+      // print('[SYNC] Téléchargement hors ligne terminé');
       
       return syncResult;
       

@@ -71,7 +71,7 @@ dependencies:
   firebase_messaging: ^15.1.5
   flutter_local_notifications: ^18.0.1
   flutter_riverpod: ^2.6.1
-  pinput: ^6.0.0
+  pinput: ^6.0.2
   share_plus: ^12.0.1
   country_flags: ^4.1.1
 

@@ -40,7 +40,7 @@ class ContentService {
             final cacheMessage = _connectivityService.isOffline
                 ? 'Mode hors ligne - Données depuis le cache'
                 : 'Données chargées depuis le cache';
-            print('[CACHE HIT] $cacheMessage pour $cacheKey (${contentListResponse.total} items)');
+            // print('[CACHE HIT] $cacheMessage pour $cacheKey (${contentListResponse.total} items)');
 
             return ApiResponse<ContentListResponse>(
               success: true,
@@ -48,7 +48,7 @@ class ContentService {
               data: contentListResponse,
             );
           } catch (e) {
-            print('[CACHE ERROR] Erreur lors du parsing du cache: $e');
+            // print('[CACHE ERROR] Erreur lors du parsing du cache: $e');
             // Le cache corrompu sera ignoré et rechargé depuis l'API
           }
         }
@@ -62,13 +62,13 @@ class ContentService {
         );
       }
 
-      print('[CONTENT SERVICE] Requête API vers: ${ApiConstants.baseUrl}${ApiConstants.contentAll}');
+      // print('[CONTENT SERVICE] Requête API vers: ${ApiConstants.baseUrl}${ApiConstants.contentAll}');
 
       final response = await _apiClient.dio.get(
         ApiConstants.contentAll,
       );
 
-      print('[CONTENT SERVICE] Statut réponse: ${response.statusCode}');
+      // print('[CONTENT SERVICE] Statut réponse: ${response.statusCode}');
 
       // Parse la réponse API
       final rawData = response.data as Map<String, dynamic>;
@@ -79,9 +79,9 @@ class ContentService {
         final dataSection = rawData['data'] as Map<String, dynamic>;
 
         try {
-          print('[CONTENT SERVICE] Section data trouvée: ${dataSection.keys}');
+          // print('[CONTENT SERVICE] Section data trouvée: ${dataSection.keys}');
           final contentListResponse = ContentListResponse.fromJson(dataSection);
-          print('[CONTENT SERVICE] Contenus parsés avec succès: ${contentListResponse.total} items');
+          // print('[CONTENT SERVICE] Contenus parsés avec succès: ${contentListResponse.total} items');
 
           // Mettre en cache les données
           if (useCache) {
@@ -90,7 +90,7 @@ class ContentService {
               dataSection,
               cacheDuration: const Duration(hours: 2),
             );
-            print('[CACHE STORE] Données content mises en cache pour $cacheKey');
+            // print('[CACHE STORE] Données content mises en cache pour $cacheKey');
           }
 
           return ApiResponse<ContentListResponse>(
@@ -98,9 +98,9 @@ class ContentService {
             message: message,
             data: contentListResponse,
           );
-        } catch (e, stackTrace) {
-          print('[CONTENT SERVICE] Erreur lors du parsing des contenus: $e');
-          print('[CONTENT SERVICE] StackTrace: $stackTrace');
+        } catch (e) {
+          // print('[CONTENT SERVICE] Erreur lors du parsing des contenus: $e');
+          // print('[CONTENT SERVICE] StackTrace: $stackTrace');
           return ApiResponse<ContentListResponse>(
             success: false,
             message: 'Erreur lors du parsing des données: ${e.toString()}',
@@ -113,7 +113,7 @@ class ContentService {
         );
       }
     } catch (e) {
-      print('[CONTENT SERVICE] Erreur lors de la requête: $e');
+      // print('[CONTENT SERVICE] Erreur lors de la requête: $e');
       return ApiResponse<ContentListResponse>(
         success: false,
         message: 'Erreur réseau: ${e.toString()}',
@@ -133,7 +133,7 @@ class ContentService {
         return content.hasValidCoordinates;
       }).toList();
 
-      print('[CONTENT SERVICE] Contenus cartographiables: ${mappableContent.length} / ${response.data!.total}');
+      // print('[CONTENT SERVICE] Contenus cartographiables: ${mappableContent.length} / ${response.data!.total}');
 
       return ApiResponse<List<Content>>(
         success: true,
@@ -160,7 +160,7 @@ class ContentService {
         return content.type == type;
       }).toList();
 
-      print('[CONTENT SERVICE] Contenus de type $type: ${filteredContent.length}');
+      // print('[CONTENT SERVICE] Contenus de type $type: ${filteredContent.length}');
 
       return ApiResponse<List<Content>>(
         success: true,
@@ -187,7 +187,7 @@ class ContentService {
         return content.region?.toLowerCase() == region.toLowerCase();
       }).toList();
 
-      print('[CONTENT SERVICE] Contenus pour la région $region: ${filteredContent.length}');
+      // print('[CONTENT SERVICE] Contenus pour la région $region: ${filteredContent.length}');
 
       return ApiResponse<List<Content>>(
         success: true,

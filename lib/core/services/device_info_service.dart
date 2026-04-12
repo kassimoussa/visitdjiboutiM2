@@ -108,7 +108,7 @@ class DeviceInfoService {
         };
       }
     } catch (e) {
-      print('Erreur lors de l\'obtention des informations de l\'appareil: $e');
+      // print('Erreur lors de l\'obtention des informations de l\'appareil: $e');
       return _getDefaultDeviceInfo();
     }
   }
@@ -384,14 +384,14 @@ class DeviceInfoService {
       };
       
       // Log pour debug (en production, envoyer au backend analytics)
-      print('Device Info Collected: ${completeInfo.keys}');
+      // print('Device Info Collected: ${completeInfo.keys}');
       
       // Optionnel : sauvegarder localement pour sync ultérieure
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('last_device_info', completeInfo.toString());
       
     } catch (e) {
-      print('Erreur lors du logging des informations device: $e');
+      // print('Erreur lors du logging des informations device: $e');
     }
   }
 }

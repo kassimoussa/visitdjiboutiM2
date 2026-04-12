@@ -242,13 +242,20 @@ class FavoritesService {
       final List<Activity> favorites = [];
 
       // Récupérer les détails de chaque Activity favori
+      final List<int> validIds = [];
       for (final id in favoriteIds) {
         try {
           final activity = await _activityService.getActivityDetails(id);
           favorites.add(activity);
+          validIds.add(id);
         } catch (e) {
           print('Erreur lors du chargement de l\'activité $id: $e');
+          // Ne pas ajouter l'ID invalide (404) à validIds — il sera nettoyé
         }
+      }
+      // Nettoyer les IDs invalides du cache local
+      if (validIds.length != favoriteIds.length) {
+        await _saveFavoriteIds(FavoriteType.activity, validIds);
       }
 
       // Trier par date d'ajout en favori (les plus récents en premier)
@@ -817,17 +824,18 @@ class FavoritesService {
                 final type = item['type'] as String?;
                 final id = item['id'] as int;
 
-                switch (type) {
-                  case 'Poi':
+                final typeLower = type?.toLowerCase();
+                switch (typeLower) {
+                  case 'poi':
                     poiFavorites.add(id);
                     break;
-                  case 'Event':
+                  case 'event':
                     eventFavorites.add(id);
                     break;
-                  case 'Tour':
+                  case 'tour':
                     tourFavorites.add(id);
                     break;
-                  case 'Activity':
+                  case 'activity':
                     activityFavorites.add(id);
                     break;
                   default:
@@ -867,6 +875,7 @@ class FavoritesService {
 
       // Sauvegarder localement (sans rappeler l'API)
       final prefs = await SharedPreferences.getInstance();
+
       await prefs.setStringList(
         _favoritePoisKey,
         poiFavorites.map((id) => id.toString()).toList(),

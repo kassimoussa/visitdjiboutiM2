@@ -38,8 +38,8 @@ class _ProfilePageState extends State<ProfilePage> {
   // Supprimer didChangeDependencies qui cause des appels multiples
 
   Future<void> _loadUserData() async {
-    print('[DEBUG PROFILE] isLoggedIn: ${_authService.isLoggedIn}');
-    print('[DEBUG PROFILE] currentUser: ${_authService.currentUser?.name}');
+    // print('[DEBUG PROFILE] isLoggedIn: ${_authService.isLoggedIn}');
+    // print('[DEBUG PROFILE] currentUser: ${_authService.currentUser?.name}');
     
     setState(() => _isLoading = true);
     
@@ -58,14 +58,14 @@ class _ProfilePageState extends State<ProfilePage> {
       final profileResponse = futures[0] as dynamic;
       if (profileResponse.isSuccess && profileResponse.data != null) {
         setState(() => _user = profileResponse.data);
-        print('[DEBUG PROFILE] Données utilisateur chargées: ${profileResponse.data?.name}');
+        // print('[DEBUG PROFILE] Données utilisateur chargées: ${profileResponse.data?.name}');
       } else {
-        print('[DEBUG PROFILE] Échec du chargement du profil: ${profileResponse.message}');
+        // print('[DEBUG PROFILE] Échec du chargement du profil: ${profileResponse.message}');
       }
     } else {
       // Charger quand même les stats pour les utilisateurs anonymes
       await _loadStats();
-      print('[DEBUG PROFILE] Utilisateur non connecté');
+      // print('[DEBUG PROFILE] Utilisateur non connecté');
     }
     
     setState(() => _isLoading = false);
@@ -83,7 +83,7 @@ class _ProfilePageState extends State<ProfilePage> {
         _registrationsStats = futures[1];
       });
     } catch (e) {
-      print('[DEBUG PROFILE] Erreur lors du chargement des stats: $e');
+      // print('[DEBUG PROFILE] Erreur lors du chargement des stats: $e');
     }
   }
 

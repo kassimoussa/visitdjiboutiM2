@@ -23,12 +23,12 @@ class FCMService {
   /// Initialiser le service FCM
   Future<void> initialize() async {
     if (_isInitialized) {
-      print('[FCM] Service déjà initialisé');
+      // print('[FCM] Service déjà initialisé');
       return;
     }
 
     try {
-      print('[FCM] Initialisation du service FCM...');
+      // print('[FCM] Initialisation du service FCM...');
 
       // 1. Demander la permission pour les notifications
       await _requestPermission();
@@ -43,9 +43,9 @@ class FCMService {
       _setupMessageHandlers();
 
       _isInitialized = true;
-      print('[FCM] Service FCM initialisé avec succès');
+      // print('[FCM] Service FCM initialisé avec succès');
     } catch (e) {
-      print('[FCM] Erreur lors de l\'initialisation: $e');
+      // print('[FCM] Erreur lors de l\'initialisation: $e');
     }
   }
 
@@ -62,17 +62,17 @@ class FCMService {
         sound: true,
       );
 
-      print('[FCM] Permission status: ${settings.authorizationStatus}');
+      // print('[FCM] Permission status: ${settings.authorizationStatus}');
 
       if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-        print('[FCM] Permission accordée');
+        // print('[FCM] Permission accordée');
       } else if (settings.authorizationStatus == AuthorizationStatus.provisional) {
-        print('[FCM] Permission provisoire accordée');
+        // print('[FCM] Permission provisoire accordée');
       } else {
-        print('[FCM] Permission refusée');
+        // print('[FCM] Permission refusée');
       }
     } catch (e) {
-      print('[FCM] Erreur lors de la demande de permission: $e');
+      // print('[FCM] Erreur lors de la demande de permission: $e');
     }
   }
 
@@ -120,14 +120,14 @@ class FCMService {
             AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
 
-    print('[FCM] Canal de notification Android créé');
+    // print('[FCM] Canal de notification Android créé');
   }
 
   /// Obtenir le token FCM
   Future<void> _getToken() async {
     try {
       _fcmToken = await _firebaseMessaging.getToken();
-      print('[FCM] Token obtenu: $_fcmToken');
+      // print('[FCM] Token obtenu: $_fcmToken');
 
       // Sauvegarder le token localement et l'envoyer au backend
       if (_fcmToken != null) {
@@ -136,12 +136,12 @@ class FCMService {
 
       // Écouter les changements de token
       _firebaseMessaging.onTokenRefresh.listen((newToken) {
-        print('[FCM] Nouveau token: $newToken');
+        // print('[FCM] Nouveau token: $newToken');
         _fcmToken = newToken;
         _saveToken(newToken);
       });
     } catch (e) {
-      print('[FCM] Erreur lors de l\'obtention du token: $e');
+      // print('[FCM] Erreur lors de l\'obtention du token: $e');
     }
   }
 
@@ -156,14 +156,14 @@ class FCMService {
       final success = await ApiClient().sendFCMToken(token, pushProvider);
 
       if (success) {
-        print('[FCM] Token envoyé au backend avec succès');
+        // print('[FCM] Token envoyé au backend avec succès');
       } else {
-        print('[FCM] Échec de l\'envoi du token au backend');
+        // print('[FCM] Échec de l\'envoi du token au backend');
       }
 
-      print('[FCM] Token sauvegardé localement');
+      // print('[FCM] Token sauvegardé localement');
     } catch (e) {
-      print('[FCM] Erreur lors de la sauvegarde du token: $e');
+      // print('[FCM] Erreur lors de la sauvegarde du token: $e');
     }
   }
 
@@ -181,10 +181,10 @@ class FCMService {
 
   /// Gérer les messages reçus en foreground
   Future<void> _handleForegroundMessage(RemoteMessage message) async {
-    print('[FCM] Message reçu en foreground: ${message.messageId}');
-    print('[FCM] Titre: ${message.notification?.title}');
-    print('[FCM] Body: ${message.notification?.body}');
-    print('[FCM] Data: ${message.data}');
+    // print('[FCM] Message reçu en foreground: ${message.messageId}');
+    // print('[FCM] Titre: ${message.notification?.title}');
+    // print('[FCM] Body: ${message.notification?.body}');
+    // print('[FCM] Data: ${message.data}');
 
     // Afficher la notification locale
     await _showLocalNotification(message);
@@ -224,8 +224,8 @@ class FCMService {
 
   /// Gérer l'ouverture de l'app depuis une notification
   Future<void> _handleMessageOpenedApp(RemoteMessage message) async {
-    print('[FCM] App ouverte depuis notification: ${message.messageId}');
-    print('[FCM] Data: ${message.data}');
+    // print('[FCM] App ouverte depuis notification: ${message.messageId}');
+    // print('[FCM] Data: ${message.data}');
 
     // TODO: Navigator vers la page appropriée selon message.data
     _handleNotificationNavigation(message.data);
@@ -237,7 +237,7 @@ class FCMService {
         await _firebaseMessaging.getInitialMessage();
 
     if (initialMessage != null) {
-      print('[FCM] App lancée depuis notification: ${initialMessage.messageId}');
+      // print('[FCM] App lancée depuis notification: ${initialMessage.messageId}');
       _handleNotificationNavigation(initialMessage.data);
     }
   }
@@ -250,13 +250,13 @@ class FCMService {
     // - type: 'poi' -> Navigator vers PoiDetailPage
     // - type: 'tour' -> Navigator vers TourDetailPage
 
-    print('[FCM] Navigation data: $data');
+    // print('[FCM] Navigation data: $data');
 
     if (data.containsKey('type')) {
       final type = data['type'];
       final id = data['id'];
 
-      print('[FCM] Type: $type, ID: $id');
+      // print('[FCM] Type: $type, ID: $id');
 
       // La navigation sera gérée par la page qui écoute
     }
@@ -264,7 +264,7 @@ class FCMService {
 
   /// Handler pour le tap sur notification locale
   void _onNotificationTap(NotificationResponse response) {
-    print('[FCM] Notification tapped: ${response.payload}');
+    // print('[FCM] Notification tapped: ${response.payload}');
     // TODO: Gérer la navigation
   }
 
@@ -272,9 +272,9 @@ class FCMService {
   Future<void> subscribeToTopic(String topic) async {
     try {
       await _firebaseMessaging.subscribeToTopic(topic);
-      print('[FCM] Abonné au topic: $topic');
+      // print('[FCM] Abonné au topic: $topic');
     } catch (e) {
-      print('[FCM] Erreur lors de l\'abonnement au topic: $e');
+      // print('[FCM] Erreur lors de l\'abonnement au topic: $e');
     }
   }
 
@@ -282,9 +282,9 @@ class FCMService {
   Future<void> unsubscribeFromTopic(String topic) async {
     try {
       await _firebaseMessaging.unsubscribeFromTopic(topic);
-      print('[FCM] Désabonné du topic: $topic');
+      // print('[FCM] Désabonné du topic: $topic');
     } catch (e) {
-      print('[FCM] Erreur lors du désabonnement du topic: $e');
+      // print('[FCM] Erreur lors du désabonnement du topic: $e');
     }
   }
 
@@ -327,15 +327,15 @@ class FCMService {
       await unsubscribeFromTopic('tours');
     }
 
-    print('[FCM] Préférences de notification sauvegardées');
+    // print('[FCM] Préférences de notification sauvegardées');
   }
 }
 
 /// Handler pour les messages en background
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  print('[FCM] Message reçu en background: ${message.messageId}');
-  print('[FCM] Titre: ${message.notification?.title}');
-  print('[FCM] Body: ${message.notification?.body}');
-  print('[FCM] Data: ${message.data}');
+  // print('[FCM] Message reçu en background: ${message.messageId}');
+  // print('[FCM] Titre: ${message.notification?.title}');
+  // print('[FCM] Body: ${message.notification?.body}');
+  // print('[FCM] Data: ${message.data}');
 }

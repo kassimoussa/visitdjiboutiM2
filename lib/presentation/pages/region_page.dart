@@ -5,6 +5,7 @@ import '../../core/models/poi.dart';
 import '../../core/models/poi_list_response.dart';
 import '../../core/models/api_response.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/retry_helper.dart';
 import '../widgets/poi_card.dart';
 import '../widgets/smart_loading_widget.dart';
 import '../../core/services/preload_service.dart';
@@ -73,7 +74,7 @@ class _RegionPageState extends State<RegionPage> {
       }
     } catch (e) {
       setState(() {
-        _errorMessage = 'Erreur: $e';
+        _errorMessage = RetryHelper.getErrorMessage(e);
         _isLoading = false;
       });
     }

@@ -3,6 +3,7 @@ import '../../core/utils/responsive.dart';
 import '../../core/models/activity.dart';
 import '../../core/services/activity_service.dart';
 import '../../core/services/anonymous_auth_service.dart';
+import '../../core/utils/retry_helper.dart';
 import '../../generated/l10n/app_localizations.dart';
 
 class ActivityRegistrationFormWidget extends StatefulWidget {
@@ -97,7 +98,7 @@ class _ActivityRegistrationFormWidgetState
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context)!.activityRegistrationError(e.toString())),
+            content: Text(AppLocalizations.of(context)!.activityRegistrationError(RetryHelper.getErrorMessage(e))),
             backgroundColor: Colors.red,
           ),
         );

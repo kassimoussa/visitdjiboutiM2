@@ -18,7 +18,7 @@ class CommentService {
     String? guestName,
     String? guestEmail,
   }) async {
-    print('[COMMENT SERVICE] Envoi message pour $commentableType:$commentableId');
+    // print('[COMMENT SERVICE] Envoi message pour $commentableType:$commentableId');
 
     final requestData = <String, dynamic>{
       'commentable_type': commentableType,
@@ -34,7 +34,7 @@ class CommentService {
       requestData['guest_email'] = guestEmail;
     }
 
-    print('[COMMENT SERVICE] Données: $requestData');
+    // print('[COMMENT SERVICE] Données: $requestData');
 
     try {
       final response = await _apiClient.post(
@@ -42,17 +42,17 @@ class CommentService {
         data: requestData,
       );
 
-      print('[COMMENT SERVICE] Statut: ${response.statusCode}');
+      // print('[COMMENT SERVICE] Statut: ${response.statusCode}');
 
       if (response.statusCode == 201 || response.statusCode == 200) {
         final commentResponse = CommentResponse.fromJson(response.data);
-        print('[COMMENT SERVICE] Message envoyé avec succès: ID ${commentResponse.data.id}');
+        // print('[COMMENT SERVICE] Message envoyé avec succès: ID ${commentResponse.data.id}');
         return commentResponse;
       } else {
         throw Exception('Erreur lors de l\'envoi du message: ${response.statusCode}');
       }
     } catch (e) {
-      print('[COMMENT SERVICE] Erreur: $e');
+      // print('[COMMENT SERVICE] Erreur: $e');
       rethrow;
     }
   }
@@ -64,7 +64,7 @@ class CommentService {
     int page = 1,
     int perPage = 20,
   }) async {
-    print('[COMMENT SERVICE] Récupération commentaires $commentableType:$commentableId');
+    // print('[COMMENT SERVICE] Récupération commentaires $commentableType:$commentableId');
 
     final queryParameters = <String, dynamic>{
       'commentable_type': commentableType,
@@ -79,17 +79,17 @@ class CommentService {
         queryParameters: queryParameters,
       );
 
-      print('[COMMENT SERVICE] Statut: ${response.statusCode}');
+      // print('[COMMENT SERVICE] Statut: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final commentListResponse = CommentListResponse.fromJson(response.data);
-        print('[COMMENT SERVICE] ${commentListResponse.data.length} commentaires chargés');
+        // print('[COMMENT SERVICE] ${commentListResponse.data.length} commentaires chargés');
         return commentListResponse;
       } else {
         throw Exception('Erreur lors du chargement des commentaires: ${response.statusCode}');
       }
     } catch (e) {
-      print('[COMMENT SERVICE] Erreur: $e');
+      // print('[COMMENT SERVICE] Erreur: $e');
       rethrow;
     }
   }
@@ -99,7 +99,7 @@ class CommentService {
     required int commentId,
     required String comment,
   }) async {
-    print('[COMMENT SERVICE] Modification commentaire: $commentId');
+    // print('[COMMENT SERVICE] Modification commentaire: $commentId');
 
     final requestData = <String, dynamic>{
       'comment': comment,
@@ -111,40 +111,40 @@ class CommentService {
         data: requestData,
       );
 
-      print('[COMMENT SERVICE] Statut modification: ${response.statusCode}');
+      // print('[COMMENT SERVICE] Statut modification: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final commentResponse = CommentResponse.fromJson(response.data);
-        print('[COMMENT SERVICE] Commentaire modifié avec succès');
+        // print('[COMMENT SERVICE] Commentaire modifié avec succès');
         return commentResponse;
       } else {
         throw Exception('Erreur lors de la modification: ${response.statusCode}');
       }
     } catch (e) {
-      print('[COMMENT SERVICE] Erreur modification: $e');
+      // print('[COMMENT SERVICE] Erreur modification: $e');
       rethrow;
     }
   }
 
   /// Supprimer un commentaire (pour usage futur si nécessaire)
   Future<bool> deleteComment({required int commentId}) async {
-    print('[COMMENT SERVICE] Suppression commentaire: $commentId');
+    // print('[COMMENT SERVICE] Suppression commentaire: $commentId');
 
     try {
       final response = await _apiClient.delete(
         '${ApiConstants.comments}/$commentId',
       );
 
-      print('[COMMENT SERVICE] Statut suppression: ${response.statusCode}');
+      // print('[COMMENT SERVICE] Statut suppression: ${response.statusCode}');
 
       if (response.statusCode == 200) {
-        print('[COMMENT SERVICE] Commentaire supprimé avec succès');
+        // print('[COMMENT SERVICE] Commentaire supprimé avec succès');
         return true;
       } else {
         throw Exception('Erreur lors de la suppression: ${response.statusCode}');
       }
     } catch (e) {
-      print('[COMMENT SERVICE] Erreur suppression: $e');
+      // print('[COMMENT SERVICE] Erreur suppression: $e');
       rethrow;
     }
   }
@@ -154,7 +154,7 @@ class CommentService {
     int page = 1,
     int perPage = 20,
   }) async {
-    print('[COMMENT SERVICE] Récupération de mes commentaires');
+    // print('[COMMENT SERVICE] Récupération de mes commentaires');
 
     final queryParameters = <String, dynamic>{
       'page': page,
@@ -167,17 +167,17 @@ class CommentService {
         queryParameters: queryParameters,
       );
 
-      print('[COMMENT SERVICE] Statut: ${response.statusCode}');
+      // print('[COMMENT SERVICE] Statut: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final commentListResponse = CommentListResponse.fromJson(response.data);
-        print('[COMMENT SERVICE] ${commentListResponse.data.length} de mes commentaires chargés');
+        // print('[COMMENT SERVICE] ${commentListResponse.data.length} de mes commentaires chargés');
         return commentListResponse;
       } else {
         throw Exception('Erreur lors du chargement: ${response.statusCode}');
       }
     } catch (e) {
-      print('[COMMENT SERVICE] Erreur: $e');
+      // print('[COMMENT SERVICE] Erreur: $e');
       rethrow;
     }
   }

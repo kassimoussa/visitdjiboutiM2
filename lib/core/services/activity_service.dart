@@ -28,7 +28,7 @@ class ActivityService {
     int perPage = 15,
     int page = 1,
   }) async {
-    print('[ACTIVITY SERVICE] Requête API vers: ${ApiConstants.activities}');
+    // print('[ACTIVITY SERVICE] Requête API vers: ${ApiConstants.activities}');
 
     final queryParameters = <String, dynamic>{
       'sort_by': sortBy,
@@ -56,7 +56,7 @@ class ActivityService {
       queryParameters['has_spots'] = hasSpots ? 1 : 0;
     }
 
-    print('[ACTIVITY SERVICE] Paramètres: $queryParameters');
+    // print('[ACTIVITY SERVICE] Paramètres: $queryParameters');
 
     try {
       final response = await _apiClient.get(
@@ -64,43 +64,43 @@ class ActivityService {
         queryParameters: queryParameters,
       );
 
-      print('[ACTIVITY SERVICE] Statut réponse: ${response.statusCode}');
+      // print('[ACTIVITY SERVICE] Statut réponse: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final activityListResponse = ActivityListResponse.fromJson(response.data);
-        print('[ACTIVITY SERVICE] Activités parsées: ${activityListResponse.data.length}');
+        // print('[ACTIVITY SERVICE] Activités parsées: ${activityListResponse.data.length}');
         return activityListResponse;
       } else {
         throw Exception('Erreur lors du chargement des activités: ${response.statusCode}');
       }
     } catch (e) {
-      print('[ACTIVITY SERVICE] Erreur: $e');
+      // print('[ACTIVITY SERVICE] Erreur: $e');
       rethrow;
     }
   }
 
   /// Récupérer les détails d'une activité
   Future<Activity> getActivityDetails(dynamic id) async {
-    print('[ACTIVITY SERVICE] Récupération détails activité: $id');
+    // print('[ACTIVITY SERVICE] Récupération détails activité: $id');
 
     try {
       final response = await _apiClient.get(ApiConstants.activityById(id));
 
-      print('[ACTIVITY SERVICE] Statut réponse détails: ${response.statusCode}');
+      // print('[ACTIVITY SERVICE] Statut réponse détails: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final data = response.data['data'] as Map<String, dynamic>;
 
-        print('[ACTIVITY SERVICE] Activity data keys: ${data.keys.toList()}');
+        // print('[ACTIVITY SERVICE] Activity data keys: ${data.keys.toList()}');
 
         final activity = Activity.fromJson(data);
-        print('[ACTIVITY SERVICE] Détails activité parsés: ${activity.title}');
+        // print('[ACTIVITY SERVICE] Détails activité parsés: ${activity.title}');
         return activity;
       } else {
         throw Exception('Activité non trouvée: ${response.statusCode}');
       }
     } catch (e) {
-      print('[ACTIVITY SERVICE] Erreur lors du chargement des détails: $e');
+      // print('[ACTIVITY SERVICE] Erreur lors du chargement des détails: $e');
       rethrow;
     }
   }
@@ -112,7 +112,7 @@ class ActivityService {
     int radius = 50,
     int perPage = 15,
   }) async {
-    print('[ACTIVITY SERVICE] Récupération activités à proximité');
+    // print('[ACTIVITY SERVICE] Récupération activités à proximité');
 
     final queryParameters = <String, dynamic>{
       'latitude': latitude,
@@ -130,13 +130,13 @@ class ActivityService {
       if (response.statusCode == 200) {
         final data = response.data['data'] as List;
         final activities = data.map((item) => Activity.fromJson(item)).toList();
-        print('[ACTIVITY SERVICE] Activités à proximité: ${activities.length}');
+        // print('[ACTIVITY SERVICE] Activités à proximité: ${activities.length}');
         return activities;
       } else {
         throw Exception('Erreur lors du chargement des activités à proximité');
       }
     } catch (e) {
-      print('[ACTIVITY SERVICE] Erreur: $e');
+      // print('[ACTIVITY SERVICE] Erreur: $e');
       rethrow;
     }
   }
@@ -146,7 +146,7 @@ class ActivityService {
     int limit = 5,
     bool useCache = true,
   }) async {
-    print('[ACTIVITY SERVICE] Récupération activités mises en avant (limit: $limit, useCache: $useCache)');
+    // print('[ACTIVITY SERVICE] Récupération activités mises en avant (limit: $limit, useCache: $useCache)');
 
     try {
       // Vérifier le cache d'abord si hors ligne ou cache activé
@@ -158,7 +158,7 @@ class ActivityService {
           final cacheMessage = _connectivityService.isOffline
               ? 'Mode hors ligne - Activités depuis le cache'
               : 'Activités chargées depuis le cache';
-          print('[ACTIVITY SERVICE] $cacheMessage');
+          // print('[ACTIVITY SERVICE] $cacheMessage');
 
           final activities = cachedActivities
               .map((json) => SimpleActivity.fromJson(json))
@@ -169,7 +169,7 @@ class ActivityService {
 
       // Si hors ligne et pas de cache, retourner liste vide
       if (_connectivityService.isOffline) {
-        print('[ACTIVITY SERVICE] Mode hors ligne - Aucune donnée en cache disponible');
+        // print('[ACTIVITY SERVICE] Mode hors ligne - Aucune donnée en cache disponible');
         return [];
       }
 
@@ -182,19 +182,19 @@ class ActivityService {
         },
       );
 
-      print('[ACTIVITY SERVICE] Response status: ${response.statusCode}');
+      // print('[ACTIVITY SERVICE] Response status: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final data = response.data['data'] as List;
-        print('[ACTIVITY SERVICE] Nombre d\'activités dans data: ${data.length}');
+        // print('[ACTIVITY SERVICE] Nombre d\'activités dans data: ${data.length}');
 
         final activities = data.map((item) {
           try {
             return SimpleActivity.fromJson(item);
-          } catch (e, stackTrace) {
-            print('[ACTIVITY SERVICE] Erreur parsing activité individuelle: $e');
-            print('[ACTIVITY SERVICE] Item qui a échoué: $item');
-            print('[ACTIVITY SERVICE] StackTrace: $stackTrace');
+          } catch (e) {
+            // print('[ACTIVITY SERVICE] Erreur parsing activité individuelle: $e');
+            // print('[ACTIVITY SERVICE] Item qui a échoué: $item');
+            // print('[ACTIVITY SERVICE] StackTrace: $stackTrace');
             rethrow;
           }
         }).toList();
@@ -204,18 +204,18 @@ class ActivityService {
           await _cacheService.cacheActivities(
             activities.map((activity) => activity.toJson()).toList(),
           );
-          print('[ACTIVITY SERVICE] ${activities.length} activités mises en cache');
+          // print('[ACTIVITY SERVICE] ${activities.length} activités mises en cache');
         }
 
-        print('[ACTIVITY SERVICE] Activités featured parsées avec succès: ${activities.length}');
+        // print('[ACTIVITY SERVICE] Activités featured parsées avec succès: ${activities.length}');
         return activities;
       } else {
-        print('[ACTIVITY SERVICE] Status code non-200: ${response.statusCode}');
+        // print('[ACTIVITY SERVICE] Status code non-200: ${response.statusCode}');
         return [];
       }
-    } catch (e, stackTrace) {
-      print('[ACTIVITY SERVICE] Erreur chargement featured: $e');
-      print('[ACTIVITY SERVICE] StackTrace: $stackTrace');
+    } catch (e) {
+      // print('[ACTIVITY SERVICE] Erreur chargement featured: $e');
+      // print('[ACTIVITY SERVICE] StackTrace: $stackTrace');
       return [];
     }
   }
@@ -231,7 +231,7 @@ class ActivityService {
     String? guestEmail,
     String? guestPhone,
   }) async {
-    print('[ACTIVITY SERVICE] Inscription à l\'activité: $activityId');
+    // print('[ACTIVITY SERVICE] Inscription à l\'activité: $activityId');
 
     final body = <String, dynamic>{
       'number_of_people': numberOfPeople,
@@ -256,7 +256,7 @@ class ActivityService {
       body['guest_phone'] = guestPhone;
     }
 
-    print('[ACTIVITY SERVICE] Body inscription: $body');
+    // print('[ACTIVITY SERVICE] Body inscription: $body');
 
     try {
       final response = await _apiClient.post(
@@ -264,17 +264,17 @@ class ActivityService {
         data: body,
       );
 
-      print('[ACTIVITY SERVICE] Statut inscription: ${response.statusCode}');
+      // print('[ACTIVITY SERVICE] Statut inscription: ${response.statusCode}');
 
       if (response.statusCode == 201 || response.statusCode == 200) {
         final registrationResponse = ActivityRegistrationResponse.fromJson(response.data);
-        print('[ACTIVITY SERVICE] Inscription créée: ID ${registrationResponse.data.id}');
+        // print('[ACTIVITY SERVICE] Inscription créée: ID ${registrationResponse.data.id}');
         return registrationResponse;
       } else {
         throw Exception('Erreur lors de l\'inscription: ${response.statusCode}');
       }
     } catch (e) {
-      print('[ACTIVITY SERVICE] Erreur inscription: $e');
+      // print('[ACTIVITY SERVICE] Erreur inscription: $e');
       rethrow;
     }
   }
@@ -285,7 +285,7 @@ class ActivityService {
     int perPage = 15,
     int page = 1,
   }) async {
-    print('[ACTIVITY SERVICE] Récupération de mes inscriptions');
+    // print('[ACTIVITY SERVICE] Récupération de mes inscriptions');
 
     final queryParameters = <String, dynamic>{
       'per_page': perPage,
@@ -302,17 +302,17 @@ class ActivityService {
         queryParameters: queryParameters,
       );
 
-      print('[ACTIVITY SERVICE] Statut réponse inscriptions: ${response.statusCode}');
+      // print('[ACTIVITY SERVICE] Statut réponse inscriptions: ${response.statusCode}');
 
       if (response.statusCode == 200) {
         final registrationListResponse = ActivityRegistrationListResponse.fromJson(response.data);
-        print('[ACTIVITY SERVICE] Inscriptions récupérées: ${registrationListResponse.data.length}');
+        // print('[ACTIVITY SERVICE] Inscriptions récupérées: ${registrationListResponse.data.length}');
         return registrationListResponse;
       } else {
         throw Exception('Erreur lors du chargement des inscriptions');
       }
     } catch (e) {
-      print('[ACTIVITY SERVICE] Erreur: $e');
+      // print('[ACTIVITY SERVICE] Erreur: $e');
       rethrow;
     }
   }
@@ -322,7 +322,7 @@ class ActivityService {
     required int registrationId,
     String? reason,
   }) async {
-    print('[ACTIVITY SERVICE] Annulation inscription: $registrationId');
+    // print('[ACTIVITY SERVICE] Annulation inscription: $registrationId');
 
     final body = <String, dynamic>{};
     if (reason != null && reason.isNotEmpty) {
@@ -335,16 +335,16 @@ class ActivityService {
         data: body,
       );
 
-      print('[ACTIVITY SERVICE] Statut annulation: ${response.statusCode}');
+      // print('[ACTIVITY SERVICE] Statut annulation: ${response.statusCode}');
 
       if (response.statusCode == 200) {
-        print('[ACTIVITY SERVICE] Inscription annulée avec succès');
+        // print('[ACTIVITY SERVICE] Inscription annulée avec succès');
         return true;
       } else {
         throw Exception('Erreur lors de l\'annulation');
       }
     } catch (e) {
-      print('[ACTIVITY SERVICE] Erreur annulation: $e');
+      // print('[ACTIVITY SERVICE] Erreur annulation: $e');
       rethrow;
     }
   }
@@ -353,23 +353,23 @@ class ActivityService {
   Future<bool> deleteRegistrationPermanently({
     required int registrationId,
   }) async {
-    print('[ACTIVITY SERVICE] Suppression définitive inscription: $registrationId');
+    // print('[ACTIVITY SERVICE] Suppression définitive inscription: $registrationId');
 
     try {
       final response = await _apiClient.delete(
         ApiConstants.activityRegistrationDelete(registrationId),
       );
 
-      print('[ACTIVITY SERVICE] Statut suppression définitive: ${response.statusCode}');
+      // print('[ACTIVITY SERVICE] Statut suppression définitive: ${response.statusCode}');
 
       if (response.statusCode == 200) {
-        print('[ACTIVITY SERVICE] Inscription supprimée définitivement avec succès');
+        // print('[ACTIVITY SERVICE] Inscription supprimée définitivement avec succès');
         return true;
       } else {
         throw Exception('Erreur lors de la suppression définitive');
       }
     } catch (e) {
-      print('[ACTIVITY SERVICE] Erreur suppression définitive: $e');
+      // print('[ACTIVITY SERVICE] Erreur suppression définitive: $e');
       rethrow;
     }
   }

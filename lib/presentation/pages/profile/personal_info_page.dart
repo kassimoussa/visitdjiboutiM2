@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/services/anonymous_auth_service.dart';
 import '../../../core/models/anonymous_user.dart';
 import '../../../core/utils/responsive.dart';
+import '../../../core/utils/retry_helper.dart';
 import '../../../generated/l10n/app_localizations.dart';
 
 class PersonalInfoPage extends StatefulWidget {
@@ -377,7 +378,7 @@ class _PersonalInfoPageState extends State<PersonalInfoPage> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context)!.personalInfoError(e.toString())),
+            content: Text(AppLocalizations.of(context)!.personalInfoError(RetryHelper.getErrorMessage(e))),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(

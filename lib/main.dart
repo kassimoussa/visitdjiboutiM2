@@ -105,8 +105,8 @@ void main() async {
     },
     (error, stack) {
       // Catch Async Dart Errors
-      print('[CRITICAL ERROR] $error');
-      print('[STACK TRACE] $stack');
+      // print('[CRITICAL ERROR] $error');
+      // print('[STACK TRACE] $stack');
       // Ici on pourrait envoyer l'erreur à Crashlytics
     },
   );
