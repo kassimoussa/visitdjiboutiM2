@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:vd_gem/core/utils/responsive.dart';
 import '../../core/models/tour.dart';
@@ -139,12 +140,13 @@ class _TourReservationFormWidgetState extends State<TourReservationFormWidget> {
           ClipRRect(
             borderRadius: BorderRadius.circular(8.r),
             child: widget.tour.hasImages
-                ? Image.network(
-                    widget.tour.firstImageUrl,
+                ? CachedNetworkImage(
+                    imageUrl: widget.tour.firstImageUrl,
                     width: 60.w,
                     height: 60.h,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => _buildPlaceholderImage(),
+                    errorWidget: (context, url, error) => _buildPlaceholderImage(),
+                    placeholder: (context, url) => _buildPlaceholderImage(),
                   )
                 : _buildPlaceholderImage(),
           ),

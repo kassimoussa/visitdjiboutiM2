@@ -238,6 +238,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonFieldRequired => 'هذا الحقل مطلوب';
 
   @override
+  String commonFieldMinChars(int count) {
+    return 'يجب أن يحتوي هذا الحقل على $count أحرف على الأقل';
+  }
+
+  @override
   String get commonFilters => 'الفلاتر';
 
   @override

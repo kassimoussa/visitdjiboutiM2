@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../core/models/event.dart';
@@ -13,6 +14,7 @@ import '../widgets/contact_operator_button.dart';
 import '../../generated/l10n/app_localizations.dart';
 import 'event_gallery_page.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/services/in_app_review_service.dart';
 
 class EventDetailPage extends StatefulWidget {
   final Event event;
@@ -228,6 +230,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
   }
 
   void _showRegistrationSuccess(EventRegistrationResponse registration) {
+    InAppReviewService().onSignificantAction();
     // Recharger les informations de réservation pour mettre à jour le bouton
     _checkUserReservation();
     _loadEventDetails();
@@ -532,32 +535,21 @@ class _EventDetailPageState extends State<EventDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return Image.network(
-                  imageUrls[index],
+                return CachedNetworkImage(
+                  imageUrl: imageUrls[index],
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: Icon(
-                          Icons.event,
-                          size: 80,
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
+                  errorWidget: (context, url, error) => Container(
+                    color: const Color(0xFFE8D5A3),
+                    child: const Center(
+                      child: Icon(Icons.event, size: 80, color: Color(0xFF3860F8)),
+                    ),
+                  ),
+                  placeholder: (context, url) => Container(
+                    color: const Color(0xFFE8D5A3),
+                    child: const Center(
+                      child: CircularProgressIndicator(color: Color(0xFF3860F8)),
+                    ),
+                  ),
                 );
               },
             ),

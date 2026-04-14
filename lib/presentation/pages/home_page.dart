@@ -1,8 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
-import '../../core/services/poi_service.dart';
-import '../../core/services/event_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/services/tour_service.dart';
 import '../../core/services/activity_service.dart';
 import '../../core/services/cache_service.dart';
@@ -15,9 +14,6 @@ import '../widgets/event_card.dart';
 import '../widgets/tour_card.dart';
 import '../widgets/simple_activity_card.dart';
 import '../../core/models/event.dart';
-import '../../core/models/poi_list_response.dart';
-import '../../core/models/event_list_response.dart';
-import '../../core/models/api_response.dart';
 import 'region_detail_page.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../../core/utils/responsive.dart';
@@ -28,29 +24,27 @@ import 'essentials_page.dart';
 import 'embassies_page.dart';
 import '../../core/utils/retry_helper.dart';
 import '../widgets/error_state_widget.dart';
+import '../../providers/poi_provider.dart';
+import '../../providers/events_provider.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends ConsumerStatefulWidget {
   final Function(int) onTabChange;
   const HomePage({super.key, required this.onTabChange});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  ConsumerState<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
-  final PoiService _poiService = PoiService();
-  final EventService _eventService = EventService();
+class _HomePageState extends ConsumerState<HomePage> {
   final TourService _tourService = TourService();
   final ActivityService _activityService = ActivityService();
   final CacheService _cacheService = CacheService();
   final LocalizationService _localizationService = LocalizationService();
 
-  List<Poi> _featuredPois = [];
-  List<Event> _upcomingEvents = [];
+  // POIs shufflés localement depuis le provider (pas d'appel API)
+  List<Poi> _shuffledPois = [];
   List<Tour> _featuredTours = [];
   List<SimpleActivity> _featuredActivities = [];
-  bool _isLoadingPois = true;
-  bool _isLoadingEvents = true;
   bool _isLoadingTours = true;
   bool _isLoadingActivities = true;
 
@@ -64,30 +58,20 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     _eventsPageController = PageController(viewportFraction: 0.85);
-    
-    // Écouter les changements de langue
     _localizationService.addListener(_onLanguageChanged);
-    
-    _cacheService.clearAllCache().then((_) {
-      _loadFeaturedPois();
-      _loadUpcomingEvents();
-      _loadFeaturedTours();
-      _loadFeaturedActivities();
-    });
+    // POIs et Events déjà chargés par le splash via les providers
+    _loadFeaturedTours();
+    _loadFeaturedActivities();
   }
 
   void _onLanguageChanged() {
-    // Recharger les données quand la langue change
-    // print('[HOME PAGE] Langue changée - Rechargement forcé des données');
-    
-    // Vider tout le cache local immédiatement
     _cacheService.clearAllCache();
-    
-    // Ajouter un petit délai pour laisser le temps au service de mettre à jour les headers
     Future.delayed(const Duration(milliseconds: 300), () {
-      // print('[HOME PAGE] Rechargement avec nouveaux headers');
-      _loadFeaturedPoisForced();
-      _loadUpcomingEventsForced();
+      // Rafraîchir les providers pour les nouvelles traductions
+      ref.read(poiListProvider.notifier).loadPois(perPage: 100);
+      ref.read(eventListProvider.notifier).loadEvents(perPage: 15);
+      // Réinitialiser le shuffle pour refléter les nouvelles données
+      setState(() => _shuffledPois = []);
       _loadFeaturedToursForced();
     });
   }
@@ -102,120 +86,24 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  Future<void> _loadFeaturedPois() async {
-    // print('🏠 [HOME] Chargement POIs - Langue: ${_localizationService.currentLanguageCode}');
-
-    setState(() => _isLoadingPois = true);
-
-    try {
-      final ApiResponse<PoiListData> response = await RetryHelper.apiCall(
-        apiRequest: () => _poiService.getPois(
-          perPage: 15,
-          useCache: true,
-        ),
-        maxAttempts: 3,
-        operationName: "Chargement POIs featured HomePage",
-      );
-
-      // print('🏠 [HOME] Réponse API reçue - Success: ${response.isSuccess}');
-      if (response.isSuccess && response.hasData) {
-        final allPois = response.data!.pois;
-        allPois.shuffle();
-
-        if (mounted) {
-          setState(() {
-            _featuredPois = allPois.take(8).toList();
-            _isLoadingPois = false;
-          });
-
-          // print('🏠 [HOME] POIs chargés: ${_featuredPois.length} items');
-          // print('🏠 [HOME] Premier POI: ${_featuredPois.isNotEmpty ? _featuredPois.first.name : "aucun"}');
-
-          if (_featuredPois.length > 1) {
-            _setupCarousel();
-          }
-        }
-      } else {
-        throw Exception(response.message ?? 'Erreur de chargement POIs');
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() => _isLoadingPois = false);
-
-        ErrorSnackBar.show(
-          context,
-          title: 'Erreur POIs',
-          message: RetryHelper.getErrorMessage(e),
-          onRetry: _loadFeaturedPois,
-        );
-      }
-    }
+  /// Tire 8 POIs aléatoires depuis la liste du provider et initialise le carousel.
+  void _reshufflePois(List<Poi> allPois) {
+    if (allPois.isEmpty) return;
+    final copy = List<Poi>.from(allPois)..shuffle();
+    setState(() {
+      _shuffledPois = copy.take(8).toList();
+    });
+    _setupCarousel();
   }
 
   void _setupCarousel() {
-    _currentPage = _featuredPois.isNotEmpty ? _featuredPois.length * 10 : 0;
+    _currentPage = _shuffledPois.isNotEmpty ? _shuffledPois.length * 10 : 0;
     _poisPageController?.dispose();
     _poisPageController = PageController(
       viewportFraction: 0.8,
       initialPage: _currentPage,
     );
-    _startAutoScroll();
-  }
-
-  void _startAutoScroll() {
-    // Auto-scroll désactivé temporairement - Mode manuel uniquement
     _timer?.cancel();
-    // if (_featuredPois.length > 1) {
-    //   _timer = Timer.periodic(const Duration(seconds: 4), (timer) {
-    //     if (_poisPageController != null && _poisPageController!.hasClients) {
-    //       _currentPage++;
-    //       _poisPageController!.animateToPage(
-    //         _currentPage,
-    //         duration: const Duration(milliseconds: 800),
-    //         curve: Curves.easeInOut,
-    //       );
-    //     }
-    //   });
-    // }
-  }
-
-  Future<void> _loadUpcomingEvents() async {
-    setState(() => _isLoadingEvents = true);
-
-    try {
-      final ApiResponse<EventListData> response = await RetryHelper.apiCall(
-        apiRequest: () => _eventService.getEvents(
-          status: 'upcoming',
-          perPage: 5,
-          sortBy: 'start_date',
-          sortOrder: 'asc',
-        ),
-        maxAttempts: 3,
-        operationName: "Chargement événements HomePage",
-      );
-
-      if (response.isSuccess && response.hasData) {
-        if (mounted) {
-          setState(() {
-            _upcomingEvents = response.data!.events;
-            _isLoadingEvents = false;
-          });
-        }
-      } else {
-        throw Exception(response.message ?? 'Erreur de chargement événements');
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() => _isLoadingEvents = false);
-
-        ErrorSnackBar.show(
-          context,
-          title: 'Erreur événements',
-          message: RetryHelper.getErrorMessage(e),
-          onRetry: _loadUpcomingEvents,
-        );
-      }
-    }
   }
 
   Future<void> _loadFeaturedTours() async {
@@ -279,96 +167,6 @@ class _HomePageState extends State<HomePage> {
   }
 
   /// Version forcée qui bypass le cache pour les changements de langue
-  Future<void> _loadFeaturedPoisForced() async {
-    setState(() => _isLoadingPois = true);
-
-    try {
-      final ApiResponse<PoiListData> response = await RetryHelper.apiCall(
-        apiRequest: () => _poiService.getPois(
-          perPage: 15,
-          useCache: false,
-        ),
-        maxAttempts: 3,
-        operationName: "Rechargement POIs forcé (changement langue)",
-      );
-
-      if (response.isSuccess && response.hasData) {
-        final allPois = response.data!.pois;
-        allPois.shuffle();
-
-        if (mounted) {
-          setState(() {
-            _featuredPois = allPois.take(8).toList();
-            _isLoadingPois = false;
-          });
-          // print('[HOME PAGE] POIs rechargés: ${_featuredPois.length} items (langue: ${_localizationService.currentLanguageCode})');
-
-          if (_featuredPois.length > 1) {
-            _setupCarousel();
-          }
-        }
-      } else {
-        throw Exception(response.message ?? 'Erreur rechargement POIs');
-      }
-    } catch (e) {
-      // print('[HOME PAGE] Erreur rechargement POIs: $e');
-      if (mounted) {
-        setState(() => _isLoadingPois = false);
-
-        ErrorSnackBar.show(
-          context,
-          title: 'Erreur rechargement POIs',
-          message: RetryHelper.getErrorMessage(e),
-          onRetry: _loadFeaturedPoisForced,
-        );
-      }
-    }
-  }
-
-  /// Version forcée qui bypass le cache pour les changements de langue
-  Future<void> _loadUpcomingEventsForced() async {
-    setState(() => _isLoadingEvents = true);
-
-    try {
-      final ApiResponse<EventListData> response = await RetryHelper.apiCall(
-        apiRequest: () => _eventService.getEvents(
-          status: 'upcoming',
-          perPage: 5,
-          sortBy: 'start_date',
-          sortOrder: 'asc',
-          useCache: false,
-        ),
-        maxAttempts: 3,
-        operationName: "Rechargement événements forcé (changement langue)",
-      );
-
-      if (response.isSuccess && response.hasData) {
-        if (mounted) {
-          setState(() {
-            _upcomingEvents = response.data!.events;
-            _isLoadingEvents = false;
-          });
-          // print('[HOME PAGE] Événements rechargés: ${_upcomingEvents.length} items (langue: ${_localizationService.currentLanguageCode})');
-        }
-      } else {
-        throw Exception(response.message ?? 'Erreur rechargement événements');
-      }
-    } catch (e) {
-      // print('[HOME PAGE] Erreur rechargement événements: $e');
-      if (mounted) {
-        setState(() => _isLoadingEvents = false);
-
-        ErrorSnackBar.show(
-          context,
-          title: 'Erreur rechargement événements',
-          message: RetryHelper.getErrorMessage(e),
-          onRetry: _loadUpcomingEventsForced,
-        );
-      }
-    }
-  }
-
-  /// Version forcée qui bypass le cache pour les changements de langue
   Future<void> _loadFeaturedToursForced() async {
     setState(() => _isLoadingTours = true);
 
@@ -405,13 +203,11 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _refreshAll() async {
-    // Vider tout le cache
     await _cacheService.clearAllCache();
-
-    // Recharger toutes les données en parallèle
+    setState(() => _shuffledPois = []);
+    ref.read(poiListProvider.notifier).refresh();
+    ref.read(eventListProvider.notifier).refresh();
     await Future.wait([
-      _loadFeaturedPoisForced(),
-      _loadUpcomingEventsForced(),
       _loadFeaturedToursForced(),
       _loadFeaturedActivities(),
     ]);
@@ -423,6 +219,19 @@ class _HomePageState extends State<HomePage> {
     final screenWidth = MediaQuery.of(context).size.width;
     final isSmallScreen = screenWidth < 400;
 
+    final poiState = ref.watch(poiListProvider);
+    final eventState = ref.watch(eventListProvider);
+
+    // Initialiser le shuffle dès que les données arrivent
+    if (_shuffledPois.isEmpty && poiState.pois.isNotEmpty) {
+      Future.microtask(() => _reshufflePois(poiState.pois));
+    }
+
+    final displayPois = _shuffledPois.isNotEmpty
+        ? _shuffledPois
+        : poiState.pois.take(8).toList();
+    final displayEvents = eventState.events.take(5).toList();
+
     return RefreshIndicator(
       onRefresh: _refreshAll,
       color: const Color(0xFF3860F8),
@@ -433,11 +242,11 @@ class _HomePageState extends State<HomePage> {
           children: [
             _buildSectionHeader(
               title: AppLocalizations.of(context)!.homeFeaturedPois,
-              onShuffle: _isLoadingPois ? null : _loadFeaturedPois,
+              onShuffle: poiState.pois.isEmpty ? null : () => _reshufflePois(poiState.pois),
               onSeeAll: () => widget.onTabChange(1),
             ),
             SizedBox(height: ResponsiveConstants.smallSpace),
-            _buildFeaturedPoisCarousel(isSmallScreen),
+            _buildFeaturedPoisCarousel(isSmallScreen, displayPois),
 
             SizedBox(height: ResponsiveConstants.largeSpace),
 
@@ -446,7 +255,7 @@ class _HomePageState extends State<HomePage> {
               onSeeAll: () => widget.onTabChange(2),
             ),
             SizedBox(height: ResponsiveConstants.smallSpace),
-            _buildUpcomingEventsCarousel(),
+            _buildUpcomingEventsCarousel(displayEvents),
 
             SizedBox(height: ResponsiveConstants.largeSpace),
 
@@ -565,12 +374,10 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildFeaturedPoisCarousel(bool isSmallScreen) {
+  Widget _buildFeaturedPoisCarousel(bool isSmallScreen, List<Poi> pois) {
     return SizedBox(
       height: 350.h,
-      child: _isLoadingPois
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF3860F8)))
-          : _featuredPois.isEmpty
+      child: pois.isEmpty
               ? Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -591,19 +398,10 @@ class _HomePageState extends State<HomePage> {
                     ],
                   ),
                 )
-              : NotificationListener<ScrollNotification>(
-                  onNotification: (notification) {
-                    if (notification is UserScrollNotification) {
-                      _timer?.cancel();
-                    } else if (notification is ScrollEndNotification) {
-                      _startAutoScroll();
-                    }
-                    return true;
-                  },
-                  child: PageView.builder(
+              : PageView.builder(
                     controller: _poisPageController,
                     itemBuilder: (context, index) {
-                      final poi = _featuredPois[index % _featuredPois.length];
+                      final poi = pois[index % pois.length];
                       return AnimatedBuilder(
                         animation: _poisPageController!,
                         builder: (context, child) {
@@ -625,16 +423,13 @@ class _HomePageState extends State<HomePage> {
                       );
                     },
                   ),
-                ),
     );
   }
 
-  Widget _buildUpcomingEventsCarousel() {
+  Widget _buildUpcomingEventsCarousel(List<Event> events) {
     return SizedBox(
       height: 350.h,
-      child: _isLoadingEvents
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF3860F8)))
-          : _upcomingEvents.isEmpty
+      child: events.isEmpty
               ? Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -657,9 +452,9 @@ class _HomePageState extends State<HomePage> {
                 )
               : PageView.builder(
                   controller: _eventsPageController,
-                  itemCount: _upcomingEvents.length,
+                  itemCount: events.length,
                   itemBuilder: (context, index) {
-                    final event = _upcomingEvents[index];
+                    final event = events[index];
                     return AnimatedBuilder(
                       animation: _eventsPageController!,
                       builder: (context, child) {

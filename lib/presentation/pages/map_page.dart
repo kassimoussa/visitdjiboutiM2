@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../core/models/poi.dart';
@@ -45,6 +46,9 @@ class _MapPageState extends State<MapPage> {
 
   // Mode d'affichage : true = tous les contenus, false = POIs seulement
   final bool _showAllContent = true;
+
+  // Filtre par type de contenu (null = tous les types)
+  ContentType? _selectedContentType;
 
   // Données pour le mode POI uniquement
   List<Poi> _pois = [];
@@ -427,13 +431,27 @@ class _MapPageState extends State<MapPage> {
     await _createMarkers(_filteredPois);
   }
 
+  /// Filtrer par type de contenu (null = tous)
+  void _applyTypeFilter(ContentType? type) {
+    setState(() {
+      _selectedContentType = type;
+      _filteredContent = type == null
+          ? _allContent
+          : _allContent.where((c) => c.type == type).toList();
+    });
+    _createMarkersFromContent(_filteredContent);
+  }
+
   /// Filtrer les contenus unifiés (POIs, Events, Activities, Tours)
   void _filterContent(String query) async {
     setState(() {
+      final base = _selectedContentType == null
+          ? _allContent
+          : _allContent.where((c) => c.type == _selectedContentType).toList();
       if (query.isEmpty) {
-        _filteredContent = _allContent;
+        _filteredContent = base;
       } else {
-        _filteredContent = _allContent.where((content) {
+        _filteredContent = base.where((content) {
           final searchQuery = query.toLowerCase();
 
           // Recherche dans le nom d'affichage
@@ -523,21 +541,22 @@ class _MapPageState extends State<MapPage> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
                   child: poi.imageUrl.isNotEmpty
-                      ? Image.network(
-                          poi.imageUrl,
+                      ? CachedNetworkImage(
+                          imageUrl: poi.imageUrl,
                           width: 60.w,
                           height: 60.h,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Container(
-                                width: 60.w,
-                                height: 60.h,
-                                color: const Color(0xFF3860F8).withValues(alpha: 0.1),
-                                child: const Icon(
-                                  Icons.place,
-                                  color: Color(0xFF3860F8),
-                                ),
-                              ),
+                          errorWidget: (context, url, error) => Container(
+                            width: 60.w,
+                            height: 60.h,
+                            color: const Color(0xFF3860F8).withValues(alpha: 0.1),
+                            child: const Icon(Icons.place, color: Color(0xFF3860F8)),
+                          ),
+                          placeholder: (context, url) => Container(
+                            width: 60.w,
+                            height: 60.h,
+                            color: const Color(0xFF3860F8).withValues(alpha: 0.1),
+                          ),
                         )
                       : Container(
                           width: 60.w,
@@ -633,23 +652,22 @@ class _MapPageState extends State<MapPage> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
                   child: content.imageUrl.isNotEmpty
-                      ? Image.network(
-                          content.imageUrl,
+                      ? CachedNetworkImage(
+                          imageUrl: content.imageUrl,
                           width: 60.w,
                           height: 60.h,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Container(
-                                width: 60.w,
-                                height: 60.h,
-                                color: _getContentTypeColor(
-                                  content.type,
-                                ).withValues(alpha: 0.1),
-                                child: Icon(
-                                  _getContentTypeIcon(content.type),
-                                  color: _getContentTypeColor(content.type),
-                                ),
-                              ),
+                          errorWidget: (context, url, error) => Container(
+                            width: 60.w,
+                            height: 60.h,
+                            color: _getContentTypeColor(content.type).withValues(alpha: 0.1),
+                            child: Icon(_getContentTypeIcon(content.type), color: _getContentTypeColor(content.type)),
+                          ),
+                          placeholder: (context, url) => Container(
+                            width: 60.w,
+                            height: 60.h,
+                            color: _getContentTypeColor(content.type).withValues(alpha: 0.1),
+                          ),
                         )
                       : Container(
                           width: 60.w,
@@ -779,6 +797,45 @@ class _MapPageState extends State<MapPage> {
       case ContentType.tour:
         return Icons.hiking;
     }
+  }
+
+  /// Construit un chip de filtre par type de contenu
+  Widget _buildTypeChip(ContentType? type, String label, IconData icon) {
+    final isSelected = _selectedContentType == type;
+    final color = type != null ? _getContentTypeColor(type) : const Color(0xFF3860F8);
+    return GestureDetector(
+      onTap: () => _applyTypeFilter(type),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+        decoration: BoxDecoration(
+          color: isSelected ? color : Colors.white,
+          borderRadius: BorderRadius.circular(20.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.15),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14.sp, color: isSelected ? Colors.white : color),
+            SizedBox(width: 4.w),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w600,
+                color: isSelected ? Colors.white : Colors.black87,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// Navigate vers les détails d'un contenu
@@ -1380,9 +1437,33 @@ class _MapPageState extends State<MapPage> {
               ),
             ),
 
+          // Barre de filtres par type de contenu
+          Positioned(
+            top: isSmallScreen ? 8 : 12,
+            left: 0,
+            right: 56,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              child: Row(
+                children: [
+                  _buildTypeChip(null, 'Tous', Icons.layers),
+                  SizedBox(width: 6.w),
+                  _buildTypeChip(ContentType.poi, 'Lieux', Icons.place),
+                  SizedBox(width: 6.w),
+                  _buildTypeChip(ContentType.event, 'Événements', Icons.event),
+                  SizedBox(width: 6.w),
+                  _buildTypeChip(ContentType.tour, 'Tours', Icons.tour),
+                  SizedBox(width: 6.w),
+                  _buildTypeChip(ContentType.activity, 'Activités', Icons.directions_bike),
+                ],
+              ),
+            ),
+          ),
+
           // Boutons de contrôle (haut)
           Positioned(
-            top: isSmallScreen ? 12 : 16,
+            top: isSmallScreen ? 48 : 52,
             right: isSmallScreen ? 12 : 16,
             child: Column(
               children: [

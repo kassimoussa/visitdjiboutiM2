@@ -538,6 +538,12 @@ abstract class AppLocalizations {
   /// **'Ce champ est requis'**
   String get commonFieldRequired;
 
+  /// No description provided for @commonFieldMinChars.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce champ doit contenir au moins {count} caractères'**
+  String commonFieldMinChars(int count);
+
   /// No description provided for @commonFilters.
   ///
   /// In fr, this message translates to:

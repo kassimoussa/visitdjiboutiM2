@@ -1,13 +1,15 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 // Google Maps import - utilisé seulement sur Android
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../core/models/poi.dart';
 import '../../core/services/poi_service.dart';
-import '../../core/services/favorites_service.dart';
 import '../../core/models/api_response.dart';
+import '../../providers/favorites_provider.dart';
 import '../widgets/reservation_form_widget.dart';
 import '../widgets/reviews_section.dart';
 import '../widgets/ratings_summary_widget.dart';
@@ -17,24 +19,23 @@ import '../../core/utils/retry_helper.dart';
 import 'tour_operator_detail_page.dart';
 import 'poi_gallery_page.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/services/in_app_review_service.dart';
 
-class PoiDetailPage extends StatefulWidget {
+class PoiDetailPage extends ConsumerStatefulWidget {
   final Poi poi;
 
   const PoiDetailPage({super.key, required this.poi});
 
   @override
-  State<PoiDetailPage> createState() => _PoiDetailPageState();
+  ConsumerState<PoiDetailPage> createState() => _PoiDetailPageState();
 }
 
-class _PoiDetailPageState extends State<PoiDetailPage> {
+class _PoiDetailPageState extends ConsumerState<PoiDetailPage> {
   final PoiService _poiService = PoiService();
-  final FavoritesService _favoritesService = FavoritesService();
   final PageController _imagePageController = PageController();
   final ScrollController _scrollController = ScrollController();
   int _currentImageIndex = 0;
-  bool _isFavorite = false;
-  bool _isLoading = true;
+  bool _isLoading = false;
   bool _showTitle = false;
   Poi? _detailedPoi;
   String? _errorMessage;
@@ -42,7 +43,6 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
   @override
   void initState() {
     super.initState();
-    _isFavorite = widget.poi.isFavorited;
     _loadPoiDetails();
     _scrollController.addListener(_onScroll);
   }
@@ -338,9 +338,9 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
                             if (poi.allowReservations)
                               _buildReservationSection(poi),
 
-                            // SizedBox(height: 32.h),
-                            // _buildShareSection(poi),
-                            // SizedBox(height: 32.h),
+                            SizedBox(height: 32.h),
+                            _buildShareSection(poi),
+                            SizedBox(height: 32.h),
                           ],
                         ),
                       ),
@@ -435,25 +435,26 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
                           ),
                           child: IconButton(
                             onPressed: () {
-                              setState(() {
-                                _isFavorite = !_isFavorite;
-                              });
+                              ref.read(favoritesProvider.notifier).togglePoi(widget.poi.id);
+                              final isFav = ref.read(favoritesProvider).isPoiFavorited(widget.poi.id);
+                              if (isFav) InAppReviewService().onSignificantAction();
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    _isFavorite
-                                        ? 'Ajouté aux favoris'
-                                        : 'Retiré des favoris',
+                                    isFav ? 'Ajouté aux favoris' : 'Retiré des favoris',
                                   ),
                                   duration: const Duration(seconds: 2),
                                 ),
                               );
                             },
-                            icon: Icon(
-                              _isFavorite
-                                  ? Icons.favorite
-                                  : Icons.favorite_border,
-                              color: _isFavorite ? Colors.red : Colors.black87,
+                            icon: Consumer(
+                              builder: (context, ref, _) {
+                                final isFav = ref.watch(favoritesProvider).isPoiFavorited(widget.poi.id);
+                                return Icon(
+                                  isFav ? Icons.favorite : Icons.favorite_border,
+                                  color: isFav ? Colors.red : Colors.black87,
+                                );
+                              },
                             ),
                           ),
                         ),
@@ -491,27 +492,28 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
                 ),
                 child: IconButton(
                   onPressed: () {
-                    setState(() {
-                      _isFavorite = !_isFavorite;
-                    });
+                    ref.read(favoritesProvider.notifier).togglePoi(widget.poi.id);
+                    final isFav = ref.read(favoritesProvider).isPoiFavorited(widget.poi.id);
+                    if (isFav) InAppReviewService().onSignificantAction();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          _isFavorite
-                              ? AppLocalizations.of(
-                                  context,
-                                )!.favoritesAddedToFavorites
-                              : AppLocalizations.of(
-                                  context,
-                                )!.favoritesRemovedFromFavorites,
+                          isFav
+                              ? AppLocalizations.of(context)!.favoritesAddedToFavorites
+                              : AppLocalizations.of(context)!.favoritesRemovedFromFavorites,
                         ),
                         duration: const Duration(seconds: 2),
                       ),
                     );
                   },
-                  icon: Icon(
-                    _isFavorite ? Icons.favorite : Icons.favorite_border,
-                    color: _isFavorite ? Colors.red : Colors.white,
+                  icon: Consumer(
+                    builder: (context, ref, _) {
+                      final isFav = ref.watch(favoritesProvider).isPoiFavorited(widget.poi.id);
+                      return Icon(
+                        isFav ? Icons.favorite : Icons.favorite_border,
+                        color: isFav ? Colors.red : Colors.white,
+                      );
+                    },
                   ),
                 ),
               ),
@@ -561,32 +563,27 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return Image.network(
-                  imageUrls[index],
+                return CachedNetworkImage(
+                  imageUrl: imageUrls[index],
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: Icon(
-                          Icons.place,
-                          size: 80,
-                          color: Color(0xFF3860F8),
-                        ),
+                  errorWidget: (context, url, error) => Container(
+                    color: const Color(0xFFE8D5A3),
+                    child: const Center(
+                      child: Icon(
+                        Icons.place,
+                        size: 80,
+                        color: Color(0xFF3860F8),
                       ),
-                    );
-                  },
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF3860F8),
-                        ),
+                    ),
+                  ),
+                  placeholder: (context, url) => Container(
+                    color: const Color(0xFFE8D5A3),
+                    child: const Center(
+                      child: CircularProgressIndicator(
+                        color: Color(0xFF3860F8),
                       ),
-                    );
-                  },
+                    ),
+                  ),
                 );
               },
             ),
@@ -1428,7 +1425,10 @@ ${poi.shortDescription?.isNotEmpty == true ? poi.shortDescription! : '${AppLocal
 📱 ${AppLocalizations.of(context)!.commonSharedFrom}
 ''';
 
-          Share.share(shareText, subject: poi.name);
+          SharePlus.instance.share(ShareParams(
+            text: shareText,
+            subject: poi.name,
+          ));
         },
         icon: const Icon(Icons.share),
         label: Text(AppLocalizations.of(context)!.commonSharePlace),

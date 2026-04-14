@@ -4,6 +4,8 @@ import 'package:vd_gem/presentation/pages/auth/login_page.dart';
 import 'package:vd_gem/core/services/anonymous_auth_service.dart';
 import 'package:vd_gem/core/services/favorites_service.dart';
 import 'package:vd_gem/core/services/event_registration_service.dart';
+import 'package:vd_gem/core/services/reservation_service.dart';
+import 'package:vd_gem/core/services/review_service.dart';
 import 'package:vd_gem/core/services/localization_service.dart';
 import 'package:vd_gem/core/models/anonymous_user.dart';
 import 'package:vd_gem/core/utils/responsive.dart';
@@ -22,12 +24,16 @@ class _ProfilePageState extends State<ProfilePage> {
   final AnonymousAuthService _authService = AnonymousAuthService();
   final FavoritesService _favoritesService = FavoritesService();
   final EventRegistrationService _registrationService = EventRegistrationService();
+  final ReservationService _reservationService = ReservationService();
+  final ReviewService _reviewService = ReviewService();
   final LocalizationService _localizationService = LocalizationService();
-  
+
   bool _isLoading = false;
   User? _user;
   Map<String, dynamic>? _favoritesStats;
   Map<String, dynamic>? _registrationsStats;
+  int _reservationsCount = 0;
+  int _reviewsCount = 0;
   
   @override
   void initState() {
@@ -73,17 +79,21 @@ class _ProfilePageState extends State<ProfilePage> {
   
   Future<void> _loadStats() async {
     try {
-      final futures = await Future.wait([
+      final statsResults = await Future.wait([
         _favoritesService.getFavoritesStats(),
         _registrationService.getRegistrationsStats(),
       ]);
-      
+      final reservationResponse = await _reservationService.getReservations(perPage: 1);
+      final reviewResponse = await _reviewService.getMyReviews(perPage: 1);
+
       setState(() {
-        _favoritesStats = futures[0];
-        _registrationsStats = futures[1];
+        _favoritesStats = statsResults[0];
+        _registrationsStats = statsResults[1];
+        _reservationsCount = reservationResponse.data?.pagination.total ?? 0;
+        _reviewsCount = reviewResponse.meta?.total ?? 0;
       });
     } catch (e) {
-      // print('[DEBUG PROFILE] Erreur lors du chargement des stats: $e');
+      // Stats load silently
     }
   }
 
@@ -109,8 +119,8 @@ class _ProfilePageState extends State<ProfilePage> {
             child: Column(
               children: [
                 SizedBox(height: ResponsiveConstants.largeSpace),
-                // _buildStatsCards(), // TODO: Temporairement masqué
-                // SizedBox(height: ResponsiveConstants.extraLargeSpace),
+                _buildStatsCards(),
+                SizedBox(height: ResponsiveConstants.extraLargeSpace),
                 _buildProfileSections(),
               ],
             ),
@@ -327,29 +337,20 @@ class _ProfilePageState extends State<ProfilePage> {
         'color': const Color(0xFFFF9800), // Orange
         'onTap': () => _navigateToRegistrations(),
       },
-      /* // TODO: Décommenter quand les données du backend seront disponibles
       {
         'title': 'Réservations',
-        'value': '0', // TODO: Récupérer du backend
+        'value': _reservationsCount.toString(),
         'icon': Icons.book_online,
-        'color': const Color(0xFF3860F8), // Blue
+        'color': const Color(0xFF3860F8),
         'onTap': () => _navigateToReservations(),
       },
       {
         'title': 'Avis',
-        'value': '0', // TODO: Récupérer du backend
+        'value': _reviewsCount.toString(),
         'icon': Icons.rate_review,
-        'color': const Color(0xFF9C27B0), // Purple
+        'color': const Color(0xFF9C27B0),
         'onTap': null,
       },
-      {
-        'title': 'Points visités',
-        'value': '0', // TODO: Récupérer du backend
-        'icon': Icons.location_on,
-        'color': const Color(0xFF009639), // Green
-        'onTap': null,
-      },
-      */
     ];
 
     return SizedBox(

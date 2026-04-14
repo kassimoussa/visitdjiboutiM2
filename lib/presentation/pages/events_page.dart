@@ -1,170 +1,69 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../../core/services/event_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/services/localization_service.dart';
-import '../../core/models/event.dart';
-import '../../core/models/event_list_response.dart';
-import '../../core/models/api_response.dart';
 import '../../core/models/category.dart';
 import '../../generated/l10n/app_localizations.dart';
-import '../../core/utils/retry_helper.dart';
 import '../widgets/error_state_widget.dart';
 import '../widgets/event_card.dart';
 import '../../core/utils/responsive.dart';
+import '../../providers/events_provider.dart';
 
-class EventsPage extends StatefulWidget {
+class EventsPage extends ConsumerStatefulWidget {
   const EventsPage({super.key});
 
   @override
-  State<EventsPage> createState() => _EventsPageState();
+  ConsumerState<EventsPage> createState() => _EventsPageState();
 }
 
-class _EventsPageState extends State<EventsPage> {
-  final EventService _eventService = EventService();
+class _EventsPageState extends ConsumerState<EventsPage> {
   final LocalizationService _localizationService = LocalizationService();
   final TextEditingController _searchController = TextEditingController();
   Timer? _debounce;
 
-  List<Event> _events = [];
-  List<Category> _categories = [];
-  bool _isLoading = true;
-  String? _errorMessage;
-  String _selectedCategory = 'Tous';
-  String _selectedStatus = 'all'; // Afficher tous les événements par défaut
-  int _currentPage = 1;
-  bool _hasMorePages = false;
-  bool _isLoadingMore = false;
+  // État UI local — les données viennent de eventListProvider
+  String _selectedCategoryName = 'Tous';
+  String _selectedStatus = 'all';
   bool _isSearching = false;
 
   @override
   void initState() {
     super.initState();
-
-    // Écouter les changements de langue
     _localizationService.addListener(_onLanguageChanged);
-
-    _loadEvents();
   }
 
   void _onLanguageChanged() {
-    // Recharger les données quand la langue change
-    // print('[EVENTS PAGE] Langue changée - Rechargement forcé des données');
-
-    // Réinitialiser et recharger
-    _resetPagination();
-    _loadEventsForced();
+    _reloadWithCurrentFilters();
   }
 
-  Future<void> _loadEvents({bool loadMore = false}) async {
-    if (loadMore) {
-      if (!_hasMorePages || _isLoadingMore) return;
-      setState(() => _isLoadingMore = true);
-    } else {
-      setState(() {
-        _isLoading = true;
-        _errorMessage = null;
-        _currentPage = 1;
-        _events.clear();
-      });
-    }
-
-    try {
-      final ApiResponse<EventListData> response = await RetryHelper.apiCall(
-        apiRequest: () => _eventService.getEvents(
+  void _reloadWithCurrentFilters() {
+    final categories = ref.read(eventListProvider).categories;
+    final categoryId = _resolveCategoryId(categories);
+    ref.read(eventListProvider.notifier).loadEvents(
           search: _searchController.text.isEmpty ? null : _searchController.text,
-          categoryId: _selectedCategory == 'Tous'
-              ? null
-              : _categories
-                    .firstWhere(
-                      (c) => c.name == _selectedCategory,
-                      orElse: () => const Category(id: -1, name: '', slug: ''),
-                    )
-                    .id,
           status: _selectedStatus == 'all' ? null : _selectedStatus,
-          page: loadMore ? _currentPage + 1 : 1,
-          perPage: 10,
-          useCache: false,
-        ),
-        maxAttempts: 3,
-        operationName:
-            "Chargement événements EventsPage${loadMore ? ' (load more)' : ''}",
-      );
-
-      if (response.isSuccess && response.hasData) {
-        final eventsData = response.data!;
-        setState(() {
-          if (loadMore) {
-            _events.addAll(eventsData.events);
-            _currentPage++;
-          } else {
-            _events = eventsData.events;
-            // Filtrer pour n'afficher que les catégories parentes
-            final parentCategories = eventsData.filters.categories
-                .where((cat) => cat.isParentCategory)
-                .toList();
-            _categories = [
-              const Category(id: -1, name: 'Tous', slug: 'tous'),
-              ...parentCategories,
-            ];
-            _currentPage = eventsData.pagination.currentPage;
-          }
-          _hasMorePages = eventsData.pagination.hasNextPage;
-          _isLoading = false;
-          _isLoadingMore = false;
-          _errorMessage = null;
-        });
-      } else {
-        throw Exception(response.message ?? 'Erreur de chargement événements');
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-          _isLoadingMore = false;
-          _errorMessage = RetryHelper.getErrorMessage(e);
-        });
-
-        // Afficher une snackbar seulement si ce n'est pas un load more
-        if (!loadMore) {
-          ErrorSnackBar.show(
-            context,
-            title: 'Erreur de chargement',
-            message: RetryHelper.getErrorMessage(e),
-            onRetry: _loadEvents,
-          );
-        }
-      }
-    }
+          categoryId: categoryId,
+        );
   }
 
-  void _resetPagination() {
-    _currentPage = 1;
-    _hasMorePages = true;
-    _events.clear();
-  }
-
-  Future<void> _loadEventsForced() async {
-    await _loadEvents();
-  }
-
-  Future<void> _refreshEvents() async {
-    await _loadEvents();
-  }
-
-  void _onStatusChanged(String status) {
-    if (_selectedStatus != status) {
-      setState(() {
-        _selectedStatus = status;
-      });
-      _loadEvents();
-    }
+  int? _resolveCategoryId(List<Category> categories) {
+    if (_selectedCategoryName == 'Tous') return null;
+    final match = categories.firstWhere(
+      (c) => c.name == _selectedCategoryName,
+      orElse: () => const Category(id: -1, name: '', slug: ''),
+    );
+    return match.id == -1 ? null : match.id;
   }
 
   void _onSearchChanged(String query) {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 500), () {
-      _loadEvents();
+      _reloadWithCurrentFilters();
     });
+  }
+
+  bool _hasActiveFilters() {
+    return _selectedCategoryName != 'Tous' || _selectedStatus != 'all';
   }
 
   @override
@@ -172,6 +71,8 @@ class _EventsPageState extends State<EventsPage> {
     Responsive.init(context);
     final screenWidth = MediaQuery.of(context).size.width;
     final isSmallScreen = screenWidth < 400;
+
+    final eventState = ref.watch(eventListProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -210,8 +111,8 @@ class _EventsPageState extends State<EventsPage> {
               setState(() {
                 _isSearching = false;
                 _searchController.clear();
-                _loadEvents();
               });
+              _reloadWithCurrentFilters();
             } else {
               Scaffold.of(context).openDrawer();
             }
@@ -225,14 +126,14 @@ class _EventsPageState extends State<EventsPage> {
                 _isSearching = !_isSearching;
                 if (!_isSearching) {
                   _searchController.clear();
-                  _loadEvents();
                 }
               });
+              if (!_isSearching) _reloadWithCurrentFilters();
             },
           ),
           IconButton(
             icon: const Icon(Icons.tune, color: Colors.white),
-            onPressed: _showFiltersBottomSheet,
+            onPressed: () => _showFiltersBottomSheet(eventState.categories),
             tooltip: 'Filtres',
           ),
         ],
@@ -244,15 +145,15 @@ class _EventsPageState extends State<EventsPage> {
             _buildActiveFiltersChips(),
           ],
           SizedBox(height: ResponsiveConstants.smallSpace),
-          // Contenu principal
-          Expanded(child: _buildContent(isSmallScreen)),
+          Expanded(
+            child: _buildContent(
+              isSmallScreen: isSmallScreen,
+              eventState: eventState,
+            ),
+          ),
         ],
       ),
     );
-  }
-
-  bool _hasActiveFilters() {
-    return _selectedCategory != 'Tous' || _selectedStatus != 'all';
   }
 
   Widget _buildActiveFiltersChips() {
@@ -267,21 +168,17 @@ class _EventsPageState extends State<EventsPage> {
               label: Text(_getStatusLabel(_selectedStatus)),
               deleteIcon: const Icon(Icons.close, size: 18),
               onDeleted: () {
-                setState(() {
-                  _selectedStatus = 'all';
-                });
-                _loadEvents();
+                setState(() => _selectedStatus = 'all');
+                _reloadWithCurrentFilters();
               },
             ),
-          if (_selectedCategory != 'Tous')
+          if (_selectedCategoryName != 'Tous')
             Chip(
-              label: Text(_selectedCategory),
+              label: Text(_selectedCategoryName),
               deleteIcon: const Icon(Icons.close, size: 18),
               onDeleted: () {
-                setState(() {
-                  _selectedCategory = 'Tous';
-                });
-                _loadEvents();
+                setState(() => _selectedCategoryName = 'Tous');
+                _reloadWithCurrentFilters();
               },
             ),
         ],
@@ -302,7 +199,7 @@ class _EventsPageState extends State<EventsPage> {
     }
   }
 
-  void _showFiltersBottomSheet() {
+  void _showFiltersBottomSheet(List<Category> categories) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -310,11 +207,11 @@ class _EventsPageState extends State<EventsPage> {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
       ),
-      builder: (context) => _buildFiltersSheet(),
+      builder: (context) => _buildFiltersSheet(categories),
     );
   }
 
-  Widget _buildFiltersSheet() {
+  Widget _buildFiltersSheet(List<Category> categories) {
     return StatefulBuilder(
       builder: (context, setModalState) {
         return Container(
@@ -341,11 +238,11 @@ class _EventsPageState extends State<EventsPage> {
                       TextButton(
                         onPressed: () {
                           setModalState(() {
-                            _selectedCategory = 'Tous';
+                            _selectedCategoryName = 'Tous';
                             _selectedStatus = 'all';
                           });
                           setState(() {
-                            _selectedCategory = 'Tous';
+                            _selectedCategoryName = 'Tous';
                             _selectedStatus = 'all';
                           });
                         },
@@ -371,45 +268,29 @@ class _EventsPageState extends State<EventsPage> {
                       FilterChip(
                         label: Text(AppLocalizations.of(context)!.eventsAll),
                         selected: _selectedStatus == 'all',
-                        onSelected: (selected) {
-                          setModalState(() {
-                            _selectedStatus = 'all';
-                          });
-                          setState(() {
-                            _selectedStatus = 'all';
-                          });
+                        onSelected: (_) {
+                          setModalState(() => _selectedStatus = 'all');
+                          setState(() => _selectedStatus = 'all');
                         },
                         selectedColor: const Color(0xFF3860F8).withValues(alpha: 0.2),
                         checkmarkColor: const Color(0xFF3860F8),
                       ),
                       FilterChip(
-                        label: Text(
-                          AppLocalizations.of(context)!.eventsUpcoming,
-                        ),
+                        label: Text(AppLocalizations.of(context)!.eventsUpcoming),
                         selected: _selectedStatus == 'upcoming',
-                        onSelected: (selected) {
-                          setModalState(() {
-                            _selectedStatus = 'upcoming';
-                          });
-                          setState(() {
-                            _selectedStatus = 'upcoming';
-                          });
+                        onSelected: (_) {
+                          setModalState(() => _selectedStatus = 'upcoming');
+                          setState(() => _selectedStatus = 'upcoming');
                         },
                         selectedColor: const Color(0xFF3860F8).withValues(alpha: 0.2),
                         checkmarkColor: const Color(0xFF3860F8),
                       ),
                       FilterChip(
-                        label: Text(
-                          AppLocalizations.of(context)!.eventsOngoing,
-                        ),
+                        label: Text(AppLocalizations.of(context)!.eventsOngoing),
                         selected: _selectedStatus == 'ongoing',
-                        onSelected: (selected) {
-                          setModalState(() {
-                            _selectedStatus = 'ongoing';
-                          });
-                          setState(() {
-                            _selectedStatus = 'ongoing';
-                          });
+                        onSelected: (_) {
+                          setModalState(() => _selectedStatus = 'ongoing');
+                          setState(() => _selectedStatus = 'ongoing');
                         },
                         selectedColor: const Color(0xFF3860F8).withValues(alpha: 0.2),
                         checkmarkColor: const Color(0xFF3860F8),
@@ -419,7 +300,7 @@ class _EventsPageState extends State<EventsPage> {
                   SizedBox(height: 20.h),
 
                   // Catégories
-                  if (_categories.isNotEmpty) ...[
+                  if (categories.isNotEmpty) ...[
                     Text(
                       'Catégorie',
                       style: TextStyle(
@@ -431,26 +312,17 @@ class _EventsPageState extends State<EventsPage> {
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
-                      children: _categories.map((category) {
-                        final isSelected = _selectedCategory == category.name;
+                      children: categories.map((category) {
+                        final isSelected = _selectedCategoryName == category.name;
                         return FilterChip(
                           label: Text(category.name),
                           selected: isSelected,
                           onSelected: (selected) {
-                            setModalState(() {
-                              _selectedCategory = selected
-                                  ? category.name
-                                  : 'Tous';
-                            });
-                            setState(() {
-                              _selectedCategory = selected
-                                  ? category.name
-                                  : 'Tous';
-                            });
+                            final name = selected ? category.name : 'Tous';
+                            setModalState(() => _selectedCategoryName = name);
+                            setState(() => _selectedCategoryName = name);
                           },
-                          selectedColor: const Color(
-                            0xFF3860F8,
-                          ).withValues(alpha: 0.2),
+                          selectedColor: const Color(0xFF3860F8).withValues(alpha: 0.2),
                           checkmarkColor: const Color(0xFF3860F8),
                         );
                       }).toList(),
@@ -464,7 +336,7 @@ class _EventsPageState extends State<EventsPage> {
                     child: ElevatedButton(
                       onPressed: () {
                         Navigator.pop(context);
-                        _loadEvents();
+                        _reloadWithCurrentFilters();
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF3860F8),
@@ -493,8 +365,11 @@ class _EventsPageState extends State<EventsPage> {
     );
   }
 
-  Widget _buildContent(bool isSmallScreen) {
-    if (_isLoading) {
+  Widget _buildContent({
+    required bool isSmallScreen,
+    required EventListState eventState,
+  }) {
+    if (eventState.isLoading && eventState.events.isEmpty) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -507,15 +382,15 @@ class _EventsPageState extends State<EventsPage> {
       );
     }
 
-    if (_errorMessage != null) {
+    if (eventState.hasError && eventState.events.isEmpty) {
       return ErrorStateWidget.loading(
         resourceName: "événements",
-        errorDetails: _errorMessage,
-        onRetry: _loadEvents,
+        errorDetails: eventState.error,
+        onRetry: () => ref.read(eventListProvider.notifier).refresh(),
       );
     }
 
-    if (_events.isEmpty) {
+    if (eventState.events.isEmpty) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -530,14 +405,16 @@ class _EventsPageState extends State<EventsPage> {
               ),
             ),
             if (_searchController.text.isNotEmpty ||
-                _selectedCategory != 'Tous' ||
+                _selectedCategoryName != 'Tous' ||
                 _selectedStatus != 'all')
               TextButton(
                 onPressed: () {
                   _searchController.clear();
-                  _selectedCategory = 'Tous';
-                  _selectedStatus = 'all';
-                  _loadEvents();
+                  setState(() {
+                    _selectedCategoryName = 'Tous';
+                    _selectedStatus = 'all';
+                  });
+                  _reloadWithCurrentFilters();
                 },
                 child: Text(AppLocalizations.of(context)!.eventsClearFilters),
               ),
@@ -546,20 +423,22 @@ class _EventsPageState extends State<EventsPage> {
       );
     }
 
+    final showLoadMore = eventState.hasMore;
+
     return RefreshIndicator(
-      onRefresh: _refreshEvents,
+      onRefresh: () => ref.read(eventListProvider.notifier).refresh(),
       color: const Color(0xFF3860F8),
       child: ListView.builder(
         padding: EdgeInsets.symmetric(
           horizontal: ResponsiveConstants.mediumSpace,
         ),
-        itemCount: _events.length + (_hasMorePages ? 1 : 0),
+        itemCount: eventState.events.length + (showLoadMore ? 1 : 0),
         itemBuilder: (context, index) {
-          if (index >= _events.length) {
-            // Indicateur de chargement pour plus de données
-            if (!_isLoadingMore) {
-              // Déclencher le chargement automatiquement
-              Future.microtask(() => _loadEvents(loadMore: true));
+          if (index >= eventState.events.length) {
+            if (!eventState.isLoadingMore) {
+              Future.microtask(
+                () => ref.read(eventListProvider.notifier).loadMore(),
+              );
             }
             return Container(
               padding: EdgeInsets.all(ResponsiveConstants.mediumSpace),
@@ -568,9 +447,7 @@ class _EventsPageState extends State<EventsPage> {
               ),
             );
           }
-
-          final event = _events[index];
-          return EventCard(event: event);
+          return EventCard(event: eventState.events[index]);
         },
       ),
     );

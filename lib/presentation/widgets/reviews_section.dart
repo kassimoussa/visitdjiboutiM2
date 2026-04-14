@@ -194,8 +194,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
           ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
-              // TODO: Naviguer vers la page de connexion/inscription
-              // Navigator.pushNamed(context, '/login');
+              Navigator.pushNamed(context, '/login');
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Color(0xFF3860F8),

@@ -91,6 +91,12 @@
   },
   "commonEvent": "حدث",
   "commonFieldRequired": "هذا الحقل مطلوب",
+  "commonFieldMinChars": "يجب أن يحتوي هذا الحقل على {count} أحرف على الأقل",
+  "@commonFieldMinChars": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "commonFilters": "الفلاتر",
   "commonExploreOnSite": "استكشف في الموقع",
   "commonInformations": "معلومات",

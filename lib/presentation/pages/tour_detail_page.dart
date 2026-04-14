@@ -1,6 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../core/models/tour.dart';
 import '../../core/models/tour_operator.dart';
 import '../../core/models/tour_reservation.dart';
@@ -382,6 +384,17 @@ class _TourDetailPageState extends State<TourDetailPage> {
                           shape: BoxShape.circle,
                         ),
                         child: IconButton(
+                          onPressed: () => _shareTour(tour),
+                          icon: const Icon(Icons.share, color: Colors.black87),
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.black.withValues(alpha: 0.1),
+                          shape: BoxShape.circle,
+                        ),
+                        child: IconButton(
                           onPressed: _toggleFavorite,
                           icon: Icon(
                             _isFavorite ? Icons.favorite : Icons.favorite_border,
@@ -413,6 +426,21 @@ class _TourDetailPageState extends State<TourDetailPage> {
                   Icons.arrow_back,
                   color: Colors.white,
                 ),
+              ),
+            ),
+          ),
+
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 10,
+            right: 64,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.4),
+                shape: BoxShape.circle,
+              ),
+              child: IconButton(
+                onPressed: () => _shareTour(tour),
+                icon: const Icon(Icons.share, color: Colors.white),
               ),
             ),
           ),
@@ -499,32 +527,21 @@ class _TourDetailPageState extends State<TourDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return Image.network(
-                  imageUrls[index],
+                return CachedNetworkImage(
+                  imageUrl: imageUrls[index],
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: Icon(
-                          Icons.tour,
-                          size: 80,
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
+                  errorWidget: (context, url, error) => Container(
+                    color: const Color(0xFFE8D5A3),
+                    child: const Center(
+                      child: Icon(Icons.tour, size: 80, color: Color(0xFF3860F8)),
+                    ),
+                  ),
+                  placeholder: (context, url) => Container(
+                    color: const Color(0xFFE8D5A3),
+                    child: const Center(
+                      child: CircularProgressIndicator(color: Color(0xFF3860F8)),
+                    ),
+                  ),
                 );
               },
             ),
@@ -1100,28 +1117,14 @@ class _TourDetailPageState extends State<TourDetailPage> {
                         borderRadius: BorderRadius.circular(11.r),
                         child: Padding(
                           padding: Responsive.all(8),
-                          child: Image.network(
-                            operator.logoUrl,
+                          child: CachedNetworkImage(
+                            imageUrl: operator.logoUrl,
                             fit: BoxFit.contain,
-                            loadingBuilder: (context, child, loadingProgress) {
-                              if (loadingProgress == null) return child;
-                              return Center(
-                                child: CircularProgressIndicator(
-                                  value: loadingProgress.expectedTotalBytes != null
-                                      ? loadingProgress.cumulativeBytesLoaded /
-                                          loadingProgress.expectedTotalBytes!
-                                      : null,
-                                  strokeWidth: 2,
-                                  color: const Color(0xFF3860F8),
-                                ),
-                              );
-                            },
-                            errorBuilder: (context, error, stackTrace) => Center(
-                              child: Icon(
-                                Icons.business,
-                                color: Colors.grey[400],
-                                size: 40,
-                              ),
+                            placeholder: (context, url) => const Center(
+                              child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF3860F8)),
+                            ),
+                            errorWidget: (context, url, error) => Center(
+                              child: Icon(Icons.business, color: Colors.grey[400], size: 40),
                             ),
                           ),
                         ),
@@ -1235,23 +1238,24 @@ class _TourDetailPageState extends State<TourDetailPage> {
                   margin: Responsive.only(right: 12),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12.r),
-                    child: Image.network(
-                      media[index],
+                    child: CachedNetworkImage(
+                      imageUrl: media[index],
                       width: 160.w,
                       height: 120.h,
                       fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
+                      errorWidget: (context, url, error) => Container(
                         width: 160.w,
                         height: 120.h,
                         decoration: BoxDecoration(
                           color: const Color(0xFFE8D5A3),
                           borderRadius: BorderRadius.circular(12.r),
                         ),
-                        child: const Icon(
-                          Icons.image,
-                          color: Color(0xFF3860F8),
-                          size: 40,
-                        ),
+                        child: const Icon(Icons.image, color: Color(0xFF3860F8), size: 40),
+                      ),
+                      placeholder: (context, url) => Container(
+                        width: 160.w,
+                        height: 120.h,
+                        color: const Color(0xFFE8D5A3),
                       ),
                     ),
                   ),
@@ -1399,6 +1403,21 @@ class _TourDetailPageState extends State<TourDetailPage> {
   }
 
   void _shareTour(Tour tour) {
-    // TODO: Implémenter le partage
+    final price = tour.isFree ? 'Gratuit' : (tour.formattedPrice ?? '${tour.price} ${tour.currency}');
+    final duration = tour.duration.formatted;
+    final shareText = '''
+🗺️ ${tour.title ?? 'Tour — Visit Djibouti'}
+
+${tour.shortDescription ?? tour.description ?? ''}
+
+⏱️ Durée : $duration
+💰 Prix : $price
+
+📱 Découvrez Djibouti avec l'app Visit Djibouti
+''';
+    SharePlus.instance.share(ShareParams(
+      text: shareText.trim(),
+      subject: tour.title ?? 'Visit Djibouti — Tour',
+    ));
   }
 }

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../core/models/activity.dart';
@@ -545,32 +546,21 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return Image.network(
-                  imageUrls[index],
+                return CachedNetworkImage(
+                  imageUrl: imageUrls[index],
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: Icon(
-                          Icons.kayaking,
-                          size: 80,
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
+                  errorWidget: (context, url, error) => Container(
+                    color: const Color(0xFFE8D5A3),
+                    child: const Center(
+                      child: Icon(Icons.kayaking, size: 80, color: Color(0xFF3860F8)),
+                    ),
+                  ),
+                  placeholder: (context, url) => Container(
+                    color: const Color(0xFFE8D5A3),
+                    child: const Center(
+                      child: CircularProgressIndicator(color: Color(0xFF3860F8)),
+                    ),
+                  ),
                 );
               },
             ),
@@ -1242,28 +1232,17 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                         borderRadius: BorderRadius.circular(11.r),
                         child: Padding(
                           padding: Responsive.all(8),
-                          child: Image.network(
-                            operator.logoUrl,
+                          child: CachedNetworkImage(
+                            imageUrl: operator.logoUrl,
                             fit: BoxFit.contain,
-                            loadingBuilder: (context, child, loadingProgress) {
-                              if (loadingProgress == null) return child;
-                              return Center(
-                                child: CircularProgressIndicator(
-                                  value: loadingProgress.expectedTotalBytes != null
-                                      ? loadingProgress.cumulativeBytesLoaded /
-                                          loadingProgress.expectedTotalBytes!
-                                      : null,
-                                  strokeWidth: 2,
-                                  color: const Color(0xFF3860F8),
-                                ),
-                              );
-                            },
-                            errorBuilder: (context, error, stackTrace) => Center(
-                              child: Icon(
-                                Icons.business,
-                                color: Colors.grey[400],
-                                size: 40,
+                            placeholder: (context, url) => const Center(
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Color(0xFF3860F8),
                               ),
+                            ),
+                            errorWidget: (context, url, error) => Center(
+                              child: Icon(Icons.business, color: Colors.grey[400], size: 40),
                             ),
                           ),
                         ),

@@ -24,11 +24,37 @@ import 'package:vd_gem/core/services/connectivity_service.dart';
 import 'package:vd_gem/core/services/fcm_service.dart';
 import 'package:vd_gem/core/services/favorites_service.dart';
 import 'package:vd_gem/core/utils/responsive.dart';
+import 'package:vd_gem/core/utils/navigation_key.dart';
+import 'package:vd_gem/core/services/poi_service.dart';
+import 'package:vd_gem/core/services/event_service.dart';
+import 'package:vd_gem/presentation/pages/poi_detail_page.dart';
+import 'package:vd_gem/presentation/pages/event_detail_page.dart';
 import 'package:vd_gem/generated/l10n/app_localizations.dart';
 import 'package:vd_gem/firebase_options.dart';
 
-// GlobalKey pour pouvoir naviguer depuis les services
-final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+/// Navigation depuis les notifications push (type + id viennent du payload FCM).
+void _handleNotificationNavigation(String type, int id) async {
+  final state = navigatorKey.currentState;
+  if (state == null) return;
+
+  if (type == 'poi') {
+    final response = await PoiService().getPoiById(id);
+    if (response.data != null) {
+      state.push(MaterialPageRoute(
+        builder: (_) => PoiDetailPage(poi: response.data!),
+      ));
+    }
+  } else if (type == 'event') {
+    final response = await EventService().getEventById(id);
+    if (response.data != null) {
+      state.push(MaterialPageRoute(
+        builder: (_) => EventDetailPage(event: response.data!),
+      ));
+    }
+  } else {
+    state.pushNamedAndRemoveUntil('/main', (route) => false);
+  }
+}
 
 // Handler pour les messages Firebase en background
 @pragma('vm:entry-point')
@@ -100,6 +126,9 @@ void main() async {
 
       // Initialize FCM service
       await FCMService().initialize();
+
+      // Brancher le callback de navigation pour les notifications push
+      FCMService.onNavigate = _handleNotificationNavigation;
 
       runApp(const ProviderScope(child: VdGemApp()));
     },

@@ -851,21 +851,16 @@ class _TourOperatorDetailPageState extends State<TourOperatorDetailPage> {
                   ),
                   child: tour.hasImages
                       ? ClipRRect(
-                          borderRadius:  BorderRadius.vertical(top: Radius.circular(12.r)),
-                          child: Image.network(
-                            tour.firstImageUrl,
+                          borderRadius: BorderRadius.vertical(top: Radius.circular(12.r)),
+                          child: CachedNetworkImage(
+                            imageUrl: tour.firstImageUrl,
                             fit: BoxFit.cover,
                             width: double.infinity,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Container(
-                                color: Colors.grey[200],
-                                child: const Icon(
-                                  Icons.tour,
-                                  size: 40,
-                                  color: Colors.grey,
-                                ),
-                              );
-                            },
+                            errorWidget: (context, url, error) => Container(
+                              color: Colors.grey[200],
+                              child: const Icon(Icons.tour, size: 40, color: Colors.grey),
+                            ),
+                            placeholder: (context, url) => Container(color: Colors.grey[200]),
                           ),
                         )
                       : Container(

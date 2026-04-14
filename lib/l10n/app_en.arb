@@ -92,6 +92,12 @@
   },
   "commonEvent": "Event",
   "commonFieldRequired": "This field is required",
+  "commonFieldMinChars": "This field must contain at least {count} characters",
+  "@commonFieldMinChars": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "commonFilters": "Filters",
   "commonExploreOnSite": "Explore on site",
   "commonInformations": "Information",

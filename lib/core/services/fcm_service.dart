@@ -1,14 +1,23 @@
+import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:io';
 import '../api/api_client.dart';
+import '../utils/navigation_key.dart';
+
+/// Callback de navigation défini depuis main.dart pour éviter les imports circulaires.
+/// Appelé avec (type, id) quand une notification est tappée.
+/// Exemples de types : 'poi', 'event', 'tour'.
+typedef NotificationNavigationCallback = void Function(String type, int id);
 
 /// Service pour gérer les notifications Firebase Cloud Messaging (FCM)
 class FCMService {
   static final FCMService _instance = FCMService._internal();
   factory FCMService() => _instance;
   FCMService._internal();
+
+  /// Brancher ce callback depuis main.dart pour gérer la navigation.
+  static NotificationNavigationCallback? onNavigate;
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _localNotifications =
@@ -244,28 +253,54 @@ class FCMService {
 
   /// Gérer la navigation selon les données de notification
   void _handleNotificationNavigation(Map<String, dynamic> data) {
-    // TODO: Implémenter la logique de navigation selon le type de notification
-    // Exemples:
-    // - type: 'event' -> Navigator vers EventDetailPage
-    // - type: 'poi' -> Navigator vers PoiDetailPage
-    // - type: 'tour' -> Navigator vers TourDetailPage
+    if (!data.containsKey('type')) return;
 
-    // print('[FCM] Navigation data: $data');
+    final type = data['type'] as String?;
+    final idRaw = data['id'];
+    final id = idRaw is int ? idRaw : int.tryParse(idRaw?.toString() ?? '');
 
-    if (data.containsKey('type')) {
-      final type = data['type'];
-      final id = data['id'];
+    if (type == null || id == null) return;
 
-      // print('[FCM] Type: $type, ID: $id');
+    // Délai court pour laisser le widget tree se monter si l'app vient de démarrer
+    Future.delayed(const Duration(milliseconds: 500), () {
+      _navigateToContent(type, id);
+    });
+  }
 
-      // La navigation sera gérée par la page qui écoute
+  void _navigateToContent(String type, int id) {
+    if (onNavigate != null) {
+      onNavigate!(type, id);
+    } else {
+      // Fallback : naviguer vers le menu principal via la clé globale
+      navigatorKey.currentState?.pushNamedAndRemoveUntil(
+        '/main',
+        (route) => false,
+      );
     }
   }
 
   /// Handler pour le tap sur notification locale
   void _onNotificationTap(NotificationResponse response) {
-    // print('[FCM] Notification tapped: ${response.payload}');
-    // TODO: Gérer la navigation
+    if (response.payload == null) return;
+    final payload = response.payload!;
+    final typeMatch = RegExp(r'type:\s*(\w+)').firstMatch(payload);
+    final idMatch = RegExp(r'id:\s*(\d+)').firstMatch(payload);
+    if (typeMatch != null && idMatch != null) {
+      final type = typeMatch.group(1)!;
+      final id = int.tryParse(idMatch.group(1)!);
+      if (id != null) {
+        Future.delayed(const Duration(milliseconds: 500), () {
+          _navigateToContent(type, id);
+        });
+        return;
+      }
+    }
+    Future.delayed(const Duration(milliseconds: 500), () {
+      navigatorKey.currentState?.pushNamedAndRemoveUntil(
+        '/main',
+        (route) => false,
+      );
+    });
   }
 
   /// S'abonner à un topic

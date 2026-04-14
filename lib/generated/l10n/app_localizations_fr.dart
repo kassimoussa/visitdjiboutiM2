@@ -242,6 +242,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonFieldRequired => 'Ce champ est requis';
 
   @override
+  String commonFieldMinChars(int count) {
+    return 'Ce champ doit contenir au moins $count caractères';
+  }
+
+  @override
   String get commonFilters => 'Filtres';
 
   @override

@@ -1,25 +1,27 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/services/anonymous_auth_service.dart';
-import '../../core/services/image_preloader_service.dart';
+import '../../providers/poi_provider.dart';
+import '../../providers/events_provider.dart';
 import 'main_navigation_page.dart';
 import 'auth/auth_decision_page.dart';
 import '../../../core/utils/responsive.dart';
 
-class SplashPage extends StatefulWidget {
+class SplashPage extends ConsumerStatefulWidget {
   const SplashPage({super.key});
 
   @override
-  State<SplashPage> createState() => _SplashPageState();
+  ConsumerState<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
+class _SplashPageState extends ConsumerState<SplashPage> with TickerProviderStateMixin {
   late AnimationController _logoController;
   late AnimationController _fadeController;
   late Animation<double> _logoAnimation;
   late Animation<double> _fadeAnimation;
 
   final AnonymousAuthService _authService = AnonymousAuthService();
-  final ImagePreloaderService _imagePreloader = ImagePreloaderService();
   bool _isInitialized = false;
   String _currentStatus = 'Initialisation...';
 
@@ -77,26 +79,26 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
         );
       }
 
-      // Phase 2: Préchargement des images
+      // Phase 2: Pré-chauffer les providers Riverpod (POIs + Events)
+      // Les notifiers démarrent leur chargement en arrière-plan pendant les animations
+      setState(() {
+        _currentStatus = 'Chargement des contenus...';
+      });
+      ref.read(poiListProvider.notifier).loadPois(perPage: 100);
+      ref.read(eventListProvider.notifier).loadEvents(perPage: 15);
+
+      // Phase 3: Préchargement des images depuis les données déjà chargées
       setState(() {
         _currentStatus = 'Préchargement des images...';
       });
 
-      // Démarrer le préchargement des images en arrière-plan
-      _imagePreloader
-          .startPreloading(context)
-          .then((value) {
-            final stats = _imagePreloader.getPreloadingStats();
-            print(
-              '[SPLASH] Images préchargées: ${stats['preloaded']}/${stats['total']}',
-            );
-          })
-          .catchError((e) {
-            print('[SPLASH] Erreur lors du préchargement: $e');
-          });
-
-      // Délai minimum pour l'affichage des phases
+      // Attendre que les providers aient le temps de charger
       await Future.delayed(const Duration(milliseconds: 2000));
+
+      // Précacher les images en utilisant les données déjà fetchées par les providers
+      if (mounted) {
+        _precacheProviderImages();
+      }
 
       setState(() {
         _isInitialized = true;
@@ -140,6 +142,26 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
           MaterialPageRoute(builder: (context) => const MainNavigationPage()),
         );
       }
+    }
+  }
+
+  /// Précache les images en utilisant les données déjà chargées par les providers.
+  /// Aucun appel API supplémentaire — on réutilise ce qui est déjà en mémoire.
+  void _precacheProviderImages() {
+    final poiState = ref.read(poiListProvider);
+    final eventState = ref.read(eventListProvider);
+
+    final urls = <String>{};
+
+    for (final poi in poiState.pois) {
+      if (poi.imageUrl.isNotEmpty) urls.add(poi.imageUrl);
+    }
+    for (final event in eventState.events) {
+      if (event.imageUrl.isNotEmpty) urls.add(event.imageUrl);
+    }
+
+    for (final url in urls) {
+      precacheImage(CachedNetworkImageProvider(url), context);
     }
   }
 

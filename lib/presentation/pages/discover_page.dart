@@ -1,41 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/utils/responsive.dart';
-import '../../core/services/poi_service.dart';
 import '../../core/services/cache_service.dart';
 import '../../core/services/localization_service.dart';
 import '../../core/models/poi.dart';
-import '../../core/models/poi_list_response.dart';
-import '../../core/models/api_response.dart';
 import '../../core/models/category.dart';
+import '../../providers/poi_provider.dart';
 import '../widgets/poi_card.dart';
 import '../../generated/l10n/app_localizations.dart';
-import '../../core/utils/retry_helper.dart';
 import '../widgets/error_state_widget.dart';
 
-class DiscoverPage extends StatefulWidget {
+class DiscoverPage extends ConsumerStatefulWidget {
   const DiscoverPage({super.key});
 
   @override
-  State<DiscoverPage> createState() => _DiscoverPageState();
+  ConsumerState<DiscoverPage> createState() => _DiscoverPageState();
 }
 
-class _DiscoverPageState extends State<DiscoverPage> {
-  final PoiService _poiService = PoiService();
+class _DiscoverPageState extends ConsumerState<DiscoverPage> {
+  // Services utilitaires conservés (pas de données)
   final CacheService _cacheService = CacheService();
   final LocalizationService _localizationService = LocalizationService();
   final TextEditingController _searchController = TextEditingController();
 
-  List<Poi> _allPois = []; // Tous les POIs chargés
-  List<Poi> _filteredPois = []; // POIs après filtrage local
-  List<Category> _categories = [];
-  bool _isLoading = true;
-  String? _errorMessage;
+  // État purement UI — les données viennent de poiListProvider
   Category? _selectedCategory;
   String? _selectedRegion;
   String _currentSearchQuery = '';
-  int _currentPage = 1;
-  bool _hasMorePages = false;
-  bool _isLoadingMore = false;
 
   // Liste des régions de Djibouti
   static const List<String> _regions = [
@@ -50,187 +41,27 @@ class _DiscoverPageState extends State<DiscoverPage> {
   @override
   void initState() {
     super.initState();
-
-    // Écouter les changements de langue
     _localizationService.addListener(_onLanguageChanged);
-
-    // Vider le cache POI au démarrage pour forcer le rechargement
-    _cacheService.clearPoiCache().then((_) => _loadAllPois());
   }
 
   void _onLanguageChanged() {
-    // Recharger les données quand la langue change
-    print('[DISCOVER PAGE] Langue changée - Rechargement forcé des données');
-
-    // Vider le cache et recharger
     _cacheService.clearPoiCache();
-    _resetPagination();
-    _loadAllPoisForced();
+    ref.read(poiListProvider.notifier).loadPois(perPage: 50);
   }
 
-  // Charge tous les POIs une seule fois depuis l'API
-  Future<void> _loadAllPois({bool loadMore = false}) async {
-    if (loadMore) {
-      if (!_hasMorePages || _isLoadingMore) return;
-      setState(() => _isLoadingMore = true);
-    } else {
-      setState(() {
-        _isLoading = true;
-        _errorMessage = null;
-        _currentPage = 1;
-        _allPois.clear();
-        _filteredPois.clear();
-      });
-    }
+  /// Applique les filtres locaux sur la liste du provider.
+  List<Poi> _computeFilteredPois(List<Poi> allPois) {
+    List<Poi> filtered = List.from(allPois);
 
-    try {
-      final ApiResponse<PoiListData> response = await RetryHelper.apiCall(
-        apiRequest: () => _poiService.getPois(
-          page: loadMore ? _currentPage + 1 : 1,
-          perPage: 100,
-          useCache: true,
-        ),
-        maxAttempts: 3,
-        operationName:
-            "Chargement POIs DiscoverPage${loadMore ? ' (load more)' : ''}",
-      );
-
-      print(
-        '[DISCOVER PAGE] Réponse API reçue - success: ${response.isSuccess}, hasData: ${response.hasData}',
-      );
-
-      if (response.isSuccess && response.hasData) {
-        final poisData = response.data!;
-        print('[DISCOVER PAGE] Nombre de POIs reçus: ${poisData.pois.length}');
-
-        setState(() {
-          if (loadMore) {
-            _allPois.addAll(poisData.pois);
-            _currentPage++;
-          } else {
-            _allPois = poisData.pois;
-            // Créer des catégories avec hiérarchie pour l'écran Découvrir
-            _categories = _buildCategoriesHierarchy(
-              poisData.filters.categories,
-            );
-            _currentPage = poisData.pagination.currentPage;
-          }
-          _hasMorePages = poisData.pagination.hasNextPage;
-          _isLoading = false;
-          _isLoadingMore = false;
-          _errorMessage = null;
-        });
-
-        // Appliquer les filtres actuels après le chargement
-        _applyFilters();
-      } else {
-        throw Exception(response.message ?? 'Erreur de chargement POIs');
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-          _isLoadingMore = false;
-          _errorMessage = RetryHelper.getErrorMessage(e);
-        });
-
-        // Afficher une snackbar seulement si ce n'est pas un load more
-        if (!loadMore) {
-          ErrorSnackBar.show(
-            context,
-            title: 'Erreur de chargement',
-            message: RetryHelper.getErrorMessage(e),
-            onRetry: _loadAllPois,
-          );
-        }
-      }
-    }
-  }
-
-  /// Remet à zéro la pagination
-  void _resetPagination() {
-    _currentPage = 1;
-    _hasMorePages = true;
-    _allPois.clear();
-    _filteredPois.clear();
-  }
-
-  /// Version forcée qui bypass le cache pour les changements de langue
-  Future<void> _loadAllPoisForced() async {
-    if (mounted) {
-      setState(() {
-        _isLoading = true;
-        _errorMessage = null;
-      });
-    }
-
-    try {
-      final ApiResponse<PoiListData> response = await RetryHelper.apiCall(
-        apiRequest: () =>
-            _poiService.getPois(perPage: 50, page: 1, useCache: false),
-        maxAttempts: 3,
-        operationName:
-            "Rechargement POIs forcé DiscoverPage (changement langue)",
-      );
-
-      if (response.isSuccess && response.hasData) {
-        final poisData = response.data!;
-
-        if (mounted) {
-          setState(() {
-            _allPois = poisData.pois;
-            _categories = _buildCategoriesHierarchy(
-              poisData.filters.categories,
-            );
-            _currentPage = poisData.pagination.currentPage + 1;
-            _hasMorePages = poisData.pagination.hasNextPage;
-            _isLoading = false;
-            _errorMessage = null;
-          });
-
-          print(
-            '[DISCOVER PAGE] POIs rechargés: ${_allPois.length} items (langue: ${_localizationService.currentLanguageCode})',
-          );
-
-          // Appliquer les filtres après le rechargement
-          _applyFilters();
-        }
-      } else {
-        throw Exception(response.message ?? 'Erreur rechargement POIs');
-      }
-    } catch (e) {
-      print('[DISCOVER PAGE] Erreur rechargement forcé: $e');
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-          _errorMessage = RetryHelper.getErrorMessage(e);
-        });
-
-        ErrorSnackBar.show(
-          context,
-          title: 'Erreur rechargement',
-          message: RetryHelper.getErrorMessage(e),
-          onRetry: _loadAllPoisForced,
-        );
-      }
-    }
-  }
-
-  // Applique les filtres localement sans recharger depuis l'API
-  void _applyFilters() {
-    List<Poi> filtered = List.from(_allPois);
-
-    // Filtrage par recherche textuelle
     if (_currentSearchQuery.isNotEmpty) {
-      final searchQuery = _currentSearchQuery.toLowerCase();
+      final q = _currentSearchQuery.toLowerCase();
       filtered = filtered.where((poi) {
-        return poi.name.toLowerCase().contains(searchQuery) ||
-            (poi.description?.toLowerCase().contains(searchQuery) ?? false) ||
-            poi.primaryCategory.toLowerCase().contains(searchQuery);
+        return poi.name.toLowerCase().contains(q) ||
+            (poi.description?.toLowerCase().contains(q) ?? false) ||
+            poi.primaryCategory.toLowerCase().contains(q);
       }).toList();
     }
 
-    // Filtrage par région
     if (_selectedRegion != null) {
       filtered = filtered.where((poi) {
         return poi.region.toLowerCase() == _selectedRegion!.toLowerCase();
@@ -260,17 +91,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
       }).toList();
     }
 
-    setState(() {
-      _filteredPois = filtered;
-    });
-
-    print(
-      '[DISCOVER] Filtres appliqués: ${_filteredPois.length}/${_allPois.length} POIs',
-    );
-  }
-
-  Future<void> _refreshPois() async {
-    await _loadAllPois();
+    return filtered;
   }
 
   // Construit une hiérarchie de catégories avec les données reçues de l'API
@@ -333,6 +154,11 @@ class _DiscoverPageState extends State<DiscoverPage> {
     final screenWidth = MediaQuery.of(context).size.width;
     final isSmallScreen = screenWidth < 400;
 
+    // Données depuis le provider
+    final poiState = ref.watch(poiListProvider);
+    final categories = _buildCategoriesHierarchy(poiState.categories);
+    final filteredPois = _computeFilteredPois(poiState.pois);
+
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
@@ -344,10 +170,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
                 style: const TextStyle(color: Colors.white),
                 cursorColor: Colors.white,
                 onChanged: (value) {
-                  setState(() {
-                    _currentSearchQuery = value;
-                  });
-                  _applyFilters();
+                  setState(() => _currentSearchQuery = value);
                 },
                 decoration: InputDecoration(
                   hintText: AppLocalizations.of(context)!.discoverSearchHint,
@@ -376,7 +199,6 @@ class _DiscoverPageState extends State<DiscoverPage> {
                 _isSearching = false;
                 _searchController.clear();
                 _currentSearchQuery = '';
-                _applyFilters();
               });
             } else {
               Scaffold.of(context).openDrawer();
@@ -392,14 +214,13 @@ class _DiscoverPageState extends State<DiscoverPage> {
                 if (!_isSearching) {
                   _searchController.clear();
                   _currentSearchQuery = '';
-                  _applyFilters();
                 }
               });
             },
           ),
           IconButton(
             icon: const Icon(Icons.tune, color: Colors.white),
-            onPressed: _showFiltersBottomSheet,
+            onPressed: () => _showFiltersBottomSheet(categories),
             tooltip: 'Filtres',
           ),
         ],
@@ -411,8 +232,14 @@ class _DiscoverPageState extends State<DiscoverPage> {
             _buildActiveFiltersChips(),
           ],
           SizedBox(height: ResponsiveConstants.smallSpace),
-          // Contenu principal
-          Expanded(child: _buildContent(isSmallScreen)),
+          Expanded(
+            child: _buildContent(
+              isSmallScreen: isSmallScreen,
+              filteredPois: filteredPois,
+              poiState: poiState,
+              categories: categories,
+            ),
+          ),
         ],
       ),
     );
@@ -429,30 +256,20 @@ class _DiscoverPageState extends State<DiscoverPage> {
             Chip(
               label: Text(_selectedRegion!),
               deleteIcon: const Icon(Icons.close, size: 18),
-              onDeleted: () {
-                setState(() {
-                  _selectedRegion = null;
-                });
-                _applyFilters();
-              },
+              onDeleted: () => setState(() => _selectedRegion = null),
             ),
           if (_selectedCategory != null)
             Chip(
               label: Text(_selectedCategory!.name),
               deleteIcon: const Icon(Icons.close, size: 18),
-              onDeleted: () {
-                setState(() {
-                  _selectedCategory = null;
-                });
-                _applyFilters();
-              },
+              onDeleted: () => setState(() => _selectedCategory = null),
             ),
         ],
       ),
     );
   }
 
-  void _showFiltersBottomSheet() {
+  void _showFiltersBottomSheet(List<Category> categories) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -460,11 +277,11 @@ class _DiscoverPageState extends State<DiscoverPage> {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
       ),
-      builder: (context) => _buildFiltersSheet(),
+      builder: (context) => _buildFiltersSheet(categories),
     );
   }
 
-  Widget _buildFiltersSheet() {
+  Widget _buildFiltersSheet(List<Category> categories) {
     return StatefulBuilder(
       builder: (context, setModalState) {
         return Container(
@@ -538,7 +355,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
                   SizedBox(height: 20.h),
 
                   // Catégories
-                  if (_categories.isNotEmpty) ...[
+                  if (categories.isNotEmpty) ...[
                     Text(
                       'Catégorie',
                       style: TextStyle(
@@ -550,7 +367,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
-                      children: _categories.map((category) {
+                      children: categories.map((category) {
                         final isSelected = _selectedCategory?.id == category.id;
                         return FilterChip(
                           label: Text(category.name),
@@ -577,10 +394,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        _applyFilters();
-                      },
+                      onPressed: () => Navigator.pop(context),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF3860F8),
                         padding: Responsive.symmetric(vertical: 16),
@@ -608,8 +422,13 @@ class _DiscoverPageState extends State<DiscoverPage> {
     );
   }
 
-  Widget _buildContent(bool isSmallScreen) {
-    if (_isLoading) {
+  Widget _buildContent({
+    required bool isSmallScreen,
+    required List<Poi> filteredPois,
+    required PoiListState poiState,
+    required List<Category> categories,
+  }) {
+    if (poiState.isLoading && poiState.pois.isEmpty) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -622,15 +441,15 @@ class _DiscoverPageState extends State<DiscoverPage> {
       );
     }
 
-    if (_errorMessage != null) {
+    if (poiState.hasError && poiState.pois.isEmpty) {
       return ErrorStateWidget.loading(
         resourceName: "points d'intérêt",
-        errorDetails: _errorMessage,
-        onRetry: _loadAllPois,
+        errorDetails: poiState.error,
+        onRetry: () => ref.read(poiListProvider.notifier).refresh(),
       );
     }
 
-    if (_filteredPois.isEmpty) {
+    if (filteredPois.isEmpty) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -655,7 +474,6 @@ class _DiscoverPageState extends State<DiscoverPage> {
                     _selectedRegion = null;
                     _currentSearchQuery = '';
                   });
-                  _applyFilters();
                 },
                 child: Text(AppLocalizations.of(context)!.commonClearAll),
               ),
@@ -664,20 +482,22 @@ class _DiscoverPageState extends State<DiscoverPage> {
       );
     }
 
+    // Pagination : afficher un spinner en bas si plus de pages disponibles
+    final showLoadMore = poiState.hasMore &&
+        filteredPois.length == poiState.pois.length;
+
     return RefreshIndicator(
-      onRefresh: _refreshPois,
+      onRefresh: () => ref.read(poiListProvider.notifier).refresh(),
       color: const Color(0xFF3860F8),
       child: ListView.builder(
         padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 12 : 16),
-        itemCount:
-            _filteredPois.length +
-            (_hasMorePages && _filteredPois.length == _allPois.length ? 1 : 0),
+        itemCount: filteredPois.length + (showLoadMore ? 1 : 0),
         itemBuilder: (context, index) {
-          if (index >= _filteredPois.length) {
-            // Indicateur de chargement pour plus de données seulement si on affiche tous les POIs
-            if (!_isLoadingMore && _filteredPois.length == _allPois.length) {
-              // Déclencher le chargement automatiquement
-              Future.microtask(() => _loadAllPois(loadMore: true));
+          if (index >= filteredPois.length) {
+            if (!poiState.isLoadingMore) {
+              Future.microtask(
+                () => ref.read(poiListProvider.notifier).loadMore(),
+              );
             }
             return Container(
               padding: Responsive.all(16),
@@ -686,9 +506,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
               ),
             );
           }
-
-          final poi = _filteredPois[index];
-          return PoiCard(poi: poi);
+          return PoiCard(poi: filteredPois[index]);
         },
       ),
     );

@@ -274,7 +274,63 @@ class TranslationService {
 
   /// Crée un événement traduit avec les noms et descriptions dans la langue actuelle
   Event translateEvent(Event originalEvent) {
-    // Pour l'instant, retournons l'événement original car nous devons vérifier les champs exacts du modèle Event
-    return originalEvent; // TODO: Implémenter après vérification du modèle Event
+    final lang = _localizationService.currentLanguageCode;
+    return Event(
+      id: originalEvent.id,
+      slug: originalEvent.slug,
+      title: _getStaticTranslation(originalEvent.title, lang),
+      shortDescription: _getStaticTranslation(originalEvent.shortDescription, lang),
+      description: originalEvent.description != null
+          ? _getStaticTranslation(originalEvent.description!, lang)
+          : null,
+      region: translateRegionName(originalEvent.region),
+      location: _getStaticTranslation(originalEvent.location, lang),
+      locationDetails: originalEvent.locationDetails,
+      fullLocation: originalEvent.fullLocation,
+      requirements: originalEvent.requirements,
+      program: originalEvent.program,
+      additionalInfo: originalEvent.additionalInfo,
+      startDate: originalEvent.startDate,
+      endDate: originalEvent.endDate,
+      startTime: originalEvent.startTime,
+      endTime: originalEvent.endTime,
+      formattedDateRange: originalEvent.formattedDateRange,
+      price: originalEvent.price,
+      isFree: originalEvent.isFree,
+      isFeatured: originalEvent.isFeatured,
+      maxParticipants: originalEvent.maxParticipants,
+      currentParticipants: originalEvent.currentParticipants,
+      availableSpots: originalEvent.availableSpots,
+      isSoldOut: originalEvent.isSoldOut,
+      isActive: originalEvent.isActive,
+      isOngoing: originalEvent.isOngoing,
+      hasEnded: originalEvent.hasEnded,
+      organizer: originalEvent.organizer,
+      latitude: originalEvent.latitude,
+      longitude: originalEvent.longitude,
+      contactEmail: originalEvent.contactEmail,
+      contactPhone: originalEvent.contactPhone,
+      websiteUrl: originalEvent.websiteUrl,
+      ticketUrl: originalEvent.ticketUrl,
+      viewsCount: originalEvent.viewsCount,
+      featuredImage: originalEvent.featuredImage,
+      media: originalEvent.media,
+      categories: originalEvent.categories.map((cat) => Category(
+        id: cat.id,
+        name: translateCategoryName(cat),
+        slug: cat.slug,
+        description: cat.description,
+        color: cat.color,
+        icon: cat.icon,
+        parentId: cat.parentId,
+        level: cat.level,
+        subCategories: cat.subCategories,
+      )).toList(),
+      favoritesCount: originalEvent.favoritesCount,
+      isFavorited: originalEvent.isFavorited,
+      userIsRegistered: originalEvent.userIsRegistered,
+      createdAt: originalEvent.createdAt,
+      updatedAt: originalEvent.updatedAt,
+    );
   }
 }

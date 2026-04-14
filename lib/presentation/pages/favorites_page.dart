@@ -1,13 +1,11 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../core/services/favorites_service.dart';
-import '../../core/services/event_service.dart';
-import '../../core/services/conversion_trigger_service.dart';
 import '../../core/models/poi.dart';
 import '../../core/models/event.dart';
 import '../../core/models/tour.dart';
 import '../../core/models/activity.dart';
+import '../../providers/favorites_provider.dart';
 import 'poi_detail_page.dart';
 import 'event_detail_page.dart';
 import '../../generated/l10n/app_localizations.dart';
@@ -17,26 +15,15 @@ import '../widgets/tour_card.dart';
 import '../widgets/activity_card.dart';
 import '../../core/utils/responsive.dart';
 
-class FavoritesPage extends StatefulWidget {
+class FavoritesPage extends ConsumerStatefulWidget {
   const FavoritesPage({super.key});
 
   @override
-  State<FavoritesPage> createState() => _FavoritesPageState();
+  ConsumerState<FavoritesPage> createState() => _FavoritesPageState();
 }
 
-class _FavoritesPageState extends State<FavoritesPage> {
-  final FavoritesService _favoritesService = FavoritesService();
-  final EventService _eventService = EventService();
-  final ConversionTriggerService _conversionService =
-      ConversionTriggerService();
-
-  late StreamSubscription _favoritesSubscription;
-
-  List<Poi> _favoritePois = [];
-  List<Event> _favoriteEvents = [];
-  List<Tour> _favoriteTours = [];
-  List<Activity> _favoriteActivities = [];
-  bool _isLoading = true;
+class _FavoritesPageState extends ConsumerState<FavoritesPage> {
+  // État purement UI — les données viennent du favoritesProvider
   String _selectedTab = 'all'; // all, pois, events, tours, activities
   String _sortBy = 'recent';
   final List<String> _sortOptions = ['recent', 'alphabetical'];
@@ -48,59 +35,28 @@ class _FavoritesPageState extends State<FavoritesPage> {
   @override
   void initState() {
     super.initState();
-    _syncAndLoadFavorites();
-    _favoritesSubscription = _favoritesService.favoritesStream.listen((_) {
-      _loadFavorites();
+    // Sync + chargement initial via le provider
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(favoritesProvider.notifier).syncAndLoad();
     });
     _searchController.addListener(() {
       setState(() {
         _searchQuery = _searchController.text;
       });
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      // _conversionService.checkAndShowConversionTrigger(context);
-    });
-  }
-
-  /// Synchronise les favoris depuis l'API puis les charge
-  Future<void> _syncAndLoadFavorites() async {
-    // Sync depuis l'API en premier
-    await _favoritesService.syncFromAPI();
-    // Puis charge les favoris locaux
-    await _loadFavorites();
   }
 
   @override
   void dispose() {
-    _favoritesSubscription.cancel();
     _searchController.dispose();
     super.dispose();
   }
 
-  Future<void> _loadFavorites() async {
-    setState(() => _isLoading = true);
+  // Supprimé : _loadFavorites, _syncAndLoadFavorites, _favoritesSubscription
+  // → remplacés par ref.watch(favoritesProvider) + FavoritesNotifier
 
-    try {
-      final pois = await _favoritesService.getFavoritePois();
-      final events = await _favoritesService.getFavoriteEvents();
-      final tours = await _favoritesService.getFavoriteTours();
-      final activities = await _favoritesService.getFavoriteActivities();
-
-      if (mounted) {
-        setState(() {
-          _favoritePois = pois;
-          _favoriteEvents = events;
-          _favoriteTours = tours;
-          _favoriteActivities = activities;
-          _isLoading = false;
-        });
-      }
-    } catch (e) {
-      // print('Erreur lors du chargement des favoris: $e');
-      if (mounted) {
-        setState(() => _isLoading = false);
-      }
-    }
+  Future<void> _onRefresh() async {
+    await ref.read(favoritesProvider.notifier).syncAndLoad();
   }
 
   String _getTabLabel(String tab) {
@@ -138,6 +94,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
   @override
   Widget build(BuildContext context) {
     Responsive.init(context);
+    final favorites = ref.watch(favoritesProvider);
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: AppBar(
@@ -198,11 +155,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
               });
             },
           ),
-          if (!_isLoading &&
-              (_favoritePois.isNotEmpty ||
-                  _favoriteEvents.isNotEmpty ||
-                  _favoriteTours.isNotEmpty ||
-                  _favoriteActivities.isNotEmpty) &&
+          if (!favorites.isLoading &&
+              favorites.totalCount > 0 &&
               !_isSearching)
             PopupMenuButton<String>(
               icon: const Icon(Icons.sort, color: Colors.white),
@@ -224,21 +178,14 @@ class _FavoritesPageState extends State<FavoritesPage> {
       body: SafeArea(
         child: Column(
           children: [
-            if (!_isLoading &&
-                (_favoritePois.isNotEmpty ||
-                    _favoriteEvents.isNotEmpty ||
-                    _favoriteTours.isNotEmpty ||
-                    _favoriteActivities.isNotEmpty))
-              _buildTabBar(),
+            if (!favorites.isLoading && favorites.totalCount > 0)
+              _buildTabBar(favorites),
             Expanded(
-              child: _isLoading
+              child: favorites.isLoading
                   ? _buildLoadingState()
-                  : (_favoritePois.isEmpty &&
-                        _favoriteEvents.isEmpty &&
-                        _favoriteTours.isEmpty &&
-                        _favoriteActivities.isEmpty)
+                  : favorites.totalCount == 0
                   ? _buildEmptyState()
-                  : _buildFavoritesList(),
+                  : _buildFavoritesList(favorites),
             ),
           ],
         ),
@@ -246,28 +193,22 @@ class _FavoritesPageState extends State<FavoritesPage> {
     );
   }
 
-  Widget _buildTabBar() {
-    final totalCount =
-        _favoritePois.length +
-        _favoriteEvents.length +
-        _favoriteTours.length +
-        _favoriteActivities.length;
-
+  Widget _buildTabBar(FavoritesState favorites) {
     return Container(
       margin: const EdgeInsets.fromLTRB(20, 16, 20, 0),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
           children: [
-            _buildTabButton('all', totalCount),
+            _buildTabButton('all', favorites.totalCount),
             SizedBox(width: 8.w),
-            _buildTabButton('pois', _favoritePois.length),
+            _buildTabButton('pois', favorites.pois.length),
             SizedBox(width: 8.w),
-            _buildTabButton('events', _favoriteEvents.length),
+            _buildTabButton('events', favorites.events.length),
             SizedBox(width: 8.w),
-            _buildTabButton('tours', _favoriteTours.length),
+            _buildTabButton('tours', favorites.tours.length),
             SizedBox(width: 8.w),
-            _buildTabButton('activities', _favoriteActivities.length),
+            _buildTabButton('activities', favorites.activities.length),
           ],
         ),
       ),
@@ -312,8 +253,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
     );
   }
 
-  Widget _buildFavoritesList() {
-    final items = _getFilteredItems();
+  Widget _buildFavoritesList(FavoritesState favorites) {
+    final items = _getFilteredItems(favorites);
 
     if (items.isEmpty) {
       if (_searchQuery.isNotEmpty) {
@@ -331,7 +272,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
     }
 
     return RefreshIndicator(
-      onRefresh: _loadFavorites,
+      onRefresh: _onRefresh,
       child: ListView.separated(
         padding: Responsive.all(20),
         itemCount: items.length,
@@ -354,27 +295,27 @@ class _FavoritesPageState extends State<FavoritesPage> {
     );
   }
 
-  List<dynamic> _getFilteredItems() {
+  List<dynamic> _getFilteredItems(FavoritesState favorites) {
     List<dynamic> items = [];
 
     switch (_selectedTab) {
       case 'all':
-        items.addAll(_favoritePois);
-        items.addAll(_favoriteEvents);
-        items.addAll(_favoriteTours);
-        items.addAll(_favoriteActivities);
+        items.addAll(favorites.pois);
+        items.addAll(favorites.events);
+        items.addAll(favorites.tours);
+        items.addAll(favorites.activities);
         break;
       case 'pois':
-        items.addAll(_favoritePois);
+        items.addAll(favorites.pois);
         break;
       case 'events':
-        items.addAll(_favoriteEvents);
+        items.addAll(favorites.events);
         break;
       case 'tours':
-        items.addAll(_favoriteTours);
+        items.addAll(favorites.tours);
         break;
       case 'activities':
-        items.addAll(_favoriteActivities);
+        items.addAll(favorites.activities);
         break;
     }
 
@@ -564,8 +505,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
   }
 
   Future<void> _removePoiFromFavorites(int poiId) async {
-    final success = await _favoritesService.removePoiFromFavorites(poiId);
-    if (success) {
+    await ref.read(favoritesProvider.notifier).togglePoi(poiId);
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -582,19 +523,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
   }
 
   Future<void> _removeEventFromFavorites(int eventId) async {
-    final success = await _favoritesService.removeEventFromFavorites(eventId);
-    if (!success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.commonError),
-          backgroundColor: const Color(0xFFEF4444),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.r),
-          ),
-        ),
-      );
-    }
+    await ref.read(favoritesProvider.notifier).toggleEvent(eventId);
   }
 
   Widget _buildShimmerImagePlaceholder() {
