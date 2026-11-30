@@ -15,6 +15,8 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 
 **Analyse statique (`flutter analyze`) au moment de l'audit :** 0 erreur, 95 warnings, environ 220 infos.
 
+**Après les corrections du 30/11/2026 :** 0 erreur, 120 remarques au total (aucune liée aux corrections récentes).
+
 ---
 
 ## Tableau de suivi
@@ -24,13 +26,17 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 1 | Clé Google en clair dans le dépôt | 🔴 Critique | 🟡 Partiel : clé retirée du code, **reste à la révoquer** |
 | 2 | API en HTTP non chiffré | 🔴 Critique | ⬜ À faire |
 | 3 | Logs qui exposent les tokens en release | 🔴 Critique | ✅ Fait |
-| 4 | Démarrage bloquant (réseau avant `runApp`) | 🟠 Important | ⬜ À faire |
+| 4 | Démarrage bloquant (réseau avant `runApp`) | 🟠 Important | ✅ Fait, testé sans réseau sur simulateur iOS |
 | 5 | Aucune remontée des erreurs (Crashlytics) | 🟠 Important | ⬜ À faire |
 | 6 | Permission de localisation en arrière-plan | 🟠 Important | ⬜ À faire |
-| 7 | Aucun test automatisé | 🟠 Important | ⬜ À faire |
+| 7 | Aucun test automatisé | 🟠 Important | 🟡 Partiel : 78 tests ajoutés (infos pratiques, démarrage, cache, contenu hors ligne, localisation), auth / retry / favoris à tester |
 | 8 | Migration de la carte : MapLibre + OpenFreeMap | Amélioration | ✅ Fait |
 | 9 | Mise à jour de Gradle / AGP / Kotlin | Bloquant build | ✅ Fait, build debug réussi |
 | 10 | Migration vers le Built-in Kotlin (AGP 9) | Maintenance | ✅ Fait, **migration du stockage sécurisé à tester** |
+| 11 | Crash au lancement sur iOS 27 (cycle de vie UIScene) | Bloquant build | ✅ Fait, testé sur simulateur iOS 27.2 |
+| 12 | iOS : GoogleMaps retiré, MapLibre installé | Maintenance | ✅ Fait, build simulateur réussi, carte vérifiée sur simulateur (affichage, regroupements, fiche d'un lieu) |
+| 13 | Mode hors ligne inutilisable après relance | 🟠 Important | ✅ Fait, vérifié sur simulateur (reste : carte, appareil réel) |
+| 14 | Carte : points sans réaction, bouton de localisation qui tourne sans fin | 🟠 Important | ✅ Fait, vérifié sur simulateur |
 | — | Qualité du code (voir la section dédiée) | 🟡 Moyen | ⬜ À faire |
 | — | Hygiène du projet (voir la section dédiée) | 🔵 Faible | 🟡 Partiel |
 
@@ -47,7 +53,7 @@ Google Maps et la Directions API sont remplacés. Il n'y a plus **aucune clé AP
 - **Bibliothèque :** `maplibre_gl` (SDK natif MapLibre) avec les tuiles vectorielles OpenFreeMap, style `liberty`. C'est gratuit, sans clé, et l'usage en production est autorisé.
 - **Page carte** ([map_page.dart](lib/presentation/pages/map_page.dart)) :
   - Les lieux sont regroupés nativement par MapLibre ; le regroupement s'arrête au-delà du zoom 16.
-  - Toucher un groupe zoome dessus ; toucher un lieu ouvre sa fiche.
+  - Toucher un groupe zoome dessus ; toucher un lieu ouvre sa fiche (`featureTapsTriggersMapClick: true` est indispensable, voir point 14).
   - Les icônes gardent leurs couleurs par catégorie.
   - Le point bleu de position est géré nativement par MapLibre.
 - **Mini-cartes** des fiches POI et événement : [map_location_preview.dart](lib/presentation/widgets/map_location_preview.dart).
@@ -99,6 +105,15 @@ AGP 9 compile le Kotlin lui-même. Le plugin `kotlin-android` n'est plus nécess
 
 - **Résultat :** le build debug réussit, sans aucun avertissement lié à Kotlin.
 - `android.newDsl=false` est conservé : c'est un autre réglage, que certains plugins peuvent encore exiger.
+
+### Correctifs iOS (30/11/2026)
+
+Le projet ne démarrait plus sur le simulateur iOS 27 : le build échouait, puis l'app plantait au lancement.
+
+- **Cible de déploiement :** le SDK iOS 27 refuse les cibles inférieures à 15.0. Le projet était en 14.0, et plusieurs pods descendaient jusqu'à 9.0. La cible est maintenant **15.5**, la valeur exigée par `maplibre_gl`, dans `Podfile`, `project.pbxproj` et `AppFrameworkInfo.plist`. Une boucle `post_install` du `Podfile` remonte tout pod resté sous 15.0.
+- **Cycle de vie UIScene :** iOS 27 fait planter les apps qui ne l'adoptent pas (`UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`). Ajout de [SceneDelegate.swift](ios/Runner/SceneDelegate.swift), de `UIApplicationSceneManifest` dans `Info.plist`, et `AppDelegate` adopte `FlutterImplicitEngineDelegate` (les plugins sont enregistrés dans `didInitializeImplicitFlutterEngine`).
+- **Pods :** après `pod install`, GoogleMaps n'est plus installé. MapLibre arrive par Swift Package Manager, il ne reste que 2 pods (`Flutter` et `flutter_local_notifications`).
+- **Résultat :** le build simulateur réussit et l'app démarre sans aucun rapport de crash.
 
 > ⚠️ **Stockage sécurisé (tokens) :** avec `flutter_secure_storage` 10, Android change d'algorithme de chiffrement. Les données existantes sont migrées automatiquement au premier lancement, et `migrateWithBackup: true` est activé dans `anonymous_auth_service.dart` pour garder une copie pendant la migration. **Ne pas passer en v11** avant que tous les utilisateurs aient ouvert une version avec la v10 : la v11 ne sait plus lire les anciennes données.
 
@@ -158,11 +173,31 @@ AGP 9 compile le Kotlin lui-même. Le plugin `kotlin-android` n'est plus nécess
 
 ## 🟠 Important
 
-### 4. Démarrage lent, voire bloqué hors ligne — ⬜ à faire
+### 4. Démarrage lent, voire bloqué hors ligne — ✅ fait
 
-- [main.dart:79-101](lib/main.dart#L79-L101) attend plusieurs étapes avant `runApp` : Firebase, création de l'utilisateur anonyme (appel réseau), synchronisation des favoris (appel réseau) et initialisation FCM.
-- Avec une connexion mauvaise ou absente, l'utilisateur reste **au moins 5 à 10 secondes** sur l'écran natif, ce qui contredit l'objectif « 0 % de friction ».
-- [ ] Lancer `runApp` tout de suite et faire ces initialisations sans bloquer, par exemple depuis `SplashPage`.
+**Constat initial**
+
+- [main.dart](lib/main.dart) attendait plusieurs étapes avant `runApp` : Firebase, création de l'utilisateur anonyme (appel réseau), synchronisation des favoris (appel réseau) et initialisation FCM.
+- Avec une connexion mauvaise ou absente, l'utilisateur restait **au moins 5 à 10 secondes** sur l'écran natif, ce qui contredisait l'objectif « 0 % de friction ».
+- **iOS :** `FCMService().initialize()` attendait la réponse de l'utilisateur à la demande de notifications. À la première ouverture, l'écran de démarrage restait affiché derrière la fenêtre « Autorisez-vous à envoyer des notifications ? » : personne ne voyait l'app avant d'avoir répondu. `flutter_local_notifications` redemandait aussi la permission dans `initialize` (`requestAlertPermission: true`).
+- L'utilisateur anonyme était initialisé **deux fois** : dans `main` (bloquant) et dans `SplashPage`.
+
+**Corrections (30/11/2026)**
+
+- [x] **`main` ne fait plus que du local avant `runApp`** : Firebase, langue, client API, connectivité. Il n'attend plus ni le réseau ni une fenêtre système.
+- [x] **Nouveau [app_startup.dart](lib/core/services/app_startup.dart)**, appelé depuis `SplashPage` après `runApp`. Chaque étape est **bornée dans le temps** et ne lève jamais d'exception :
+  - utilisateur anonyme : 6 s maximum, puis démarrage en mode dégradé ;
+  - favoris : 3 s maximum, pendant le délai d'affichage minimum du splash, donc sans attente supplémentaire dans le cas normal ;
+  - notifications : initialisées en dernier, car l'envoi du token au backend a besoin de l'utilisateur authentifié.
+- [x] **Nouvelle tentative automatique** si l'utilisateur n'a pas pu être créé : dès le retour de la connexion, ou après 15 s. Elle resynchronise ensuite les favoris et renvoie le token de notification. L'ancien double appel (`main` puis splash) servait de seconde chance ; ce mécanisme la remplace.
+- [x] **Permission de notifications différée** ([fcm_service.dart](lib/core/services/fcm_service.dart)) : `initialize()` n'affiche plus jamais la fenêtre système et ne récupère le token que si la permission est déjà accordée. `requestPermissionAndRegister()` la demande 3 s après l'affichage de l'écran principal ([main_navigation_page.dart](lib/presentation/pages/main_navigation_page.dart)), donc après l'écran de bienvenue.
+- [x] **8 tests** ([app_startup_test.dart](test/app_startup_test.dart)) : succès, échec, exception absorbée, et surtout « ne bloque pas au-delà du délai maximum » quand le réseau ne répond jamais.
+
+**Vérification** (simulateur iOS 27.2 neuf, API volontairement injoignable) : l'écran de démarrage Flutter s'affiche en moins de 3 s ; l'écran de bienvenue apparaît en moins de 18 s, sans aucune demande de notifications ; sur l'écran principal, la demande apparaît **par-dessus l'app**, quelques secondes après son affichage.
+
+> ℹ️ **Pour les tests sur simulateur :** le Trousseau iOS survit à la désinstallation de l'app, donc l'utilisateur anonyme est retrouvé sans réseau. Une demande de notifications restée sans réponse peut aussi persister sur un simulateur et réapparaître au lancement, même avec le code corrigé. Pour un test réellement neuf, utiliser un simulateur jamais utilisé avec l'app.
+
+**Reste à faire :** `Firebase.initializeApp` reste avant `runApp` (opération locale, rapide). Le délai d'affichage minimum du splash (2,5 s) est volontaire mais pourrait être réduit.
 
 ### 5. Les erreurs en production ne sont enregistrées nulle part — ⬜ à faire
 
@@ -173,13 +208,71 @@ AGP 9 compile le Kotlin lui-même. Le plugin `kotlin-android` n'est plus nécess
 
 - La permission `ACCESS_BACKGROUND_LOCATION` est déclarée, mais l'app ne suit pas la position en arrière-plan. Google exige une justification et une vidéo pour cette permission ; sans usage réel, la soumission sera rejetée.
 - Même problème côté iOS avec `NSLocationAlwaysAndWhenInUseUsageDescription`.
+- **Demande de localisation au démarrage (corrigée le 30/11/2026) :** la barre d'onglets construisait les cinq écrans dès l'ouverture, donc `MapPage` demandait la localisation avant même que l'utilisateur ouvre la carte. Les onglets sont désormais construits à leur première ouverture.
 - [ ] Supprimer ces deux déclarations.
 
-### 7. Aucun test automatisé — ⬜ à faire
+### 7. Aucun test automatisé — 🟡 partiel
 
 - [test/widget_test.dart](test/widget_test.dart) est le test « compteur » du template Flutter. Il échoue, car l'app n'a pas de bouton `+`.
-- [ ] Remplacer ce test par de vrais tests.
+- [x] **78 vrais tests ajoutés** (30/11/2026) : 9 pour les infos pratiques, 8 pour le démarrage (point 4), 28 pour le cache, 30 pour le contenu hors ligne (point 13) et 3 pour la localisation (point 14). Détail des 9 premiers : [practical_info_test.dart](test/practical_info_test.dart) couvre le modèle (sur une vraie réponse de l'API) et la page « Infos pratiques » (chargement, échec puis nouvelle tentative, sections dépliées).
+- [ ] Remplacer le test « compteur » par de vrais tests (il échoue toujours).
 - [ ] Écrire en priorité des tests unitaires pour les services : cache, auth, retry, favoris.
+
+---
+
+### 13. Le mode hors ligne ne fonctionnait pas après une relance — ✅ fait
+
+**Constat initial**
+
+L'app affichait « Mode hors ligne – Données en cache disponibles », mais **l'accueil était vide** à la réouverture sans réseau. Reproduit sur simulateur : cache rempli en ligne, puis relancement hors ligne → « Aucun lieu / circuit recommandé » et une erreur.
+
+- **Purge du cache à chaque ouverture :** `HomePage` vidait le cache des lieux, circuits, événements et activités avant de charger, et `DiscoverPage` celui des lieux. La barre d'onglets construisant tous les écrans d'un coup, cela se produisait à chaque démarrage. Au changement de langue, `LocalizationService` vidait tout aussi.
+- **Clés de cache sans les paramètres de la requête :** `pois_all_<langue>` était écrite par six appelants différents (accueil : 15 lieux, Découvrir : 100, préchargement : lieux « à la une »…) qui se relisaient entre eux. Les circuits et activités n'avaient même pas de clé par langue.
+- **Nettoyage automatique toutes les 4 h :** `clearExpiredCache()` supprimait les entrées dont la durée de validité (30 min à 2 h) était dépassée, c'est-à-dire exactement les données de secours.
+- **Repli sur le cache seulement si iOS signale « hors ligne » :** avec le Wi-Fi ou la data actifs mais sans accès Internet, le cache périmé était supprimé et l'erreur affichée. Les listes de circuits et d'activités n'avaient aucun cache.
+- **Téléchargement hors ligne sans effet :** il écrivait des clés `offline_*` que **aucun écran ne lisait** (et téléchargeait « Ali-Sabieh » au lieu de « Ali Sabieh »). La synchronisation automatique n'était jamais démarrée.
+
+**Corrections (30/11/2026)**
+
+- [x] **Une clé de cache par requête et par langue** (`CacheKeys.forQuery`) pour les lieux, événements, circuits et activités.
+- [x] **Données périmées conservées 7 jours** : « périmé » veut dire « à rafraîchir », plus « à supprimer ». Le nettoyage ne retire que ce qui a plus de 7 jours.
+- [x] **Repli sur la dernière donnée connue** si le réseau échoue ou met plus de 4 s à répondre (lieux, événements, circuits, activités, et les détails de lieux et d'événements déjà visités). Nouveau `CacheService.fetchCached()` pour les listes de circuits et d'activités, qui n'étaient pas mises en cache.
+- [x] **Plus aucune purge** au démarrage, au rafraîchissement par glissement ni au changement de langue (les clés étant par langue, le contenu des autres langues reste utilisable hors ligne).
+- [x] **Sémantique de `useCache: false`** : force le réseau mais enregistre le résultat. La page Événements, qui l'utilisait en permanence, ne gardait rien.
+- [x] **Téléchargement hors ligne rebranché** : il remplit les vraies clés avec les requêtes exactes des écrans (accueil, Découvrir, carte, régions, Événements, Circuits, Activités) et pré-télécharge jusqu'à 80 images. Le préchargement du démarrage utilise lui aussi les requêtes des écrans.
+- [x] **Onglets construits à la demande** (voir aussi le point 6).
+- [x] **Pages de détail** (lieux, événements, circuits, activités) : mises en cache dès qu'elles sont ouvertes, et, si elles ne l'ont jamais été, **construites à partir des listes en cache** (informations partielles, mais la page s'ouvre). Le téléchargement hors ligne récupère aussi jusqu'à 80 fiches complètes.
+- [x] **Régions, tour-opérateurs, avis et réservations** mis en cache (`fetchCached`). Les réservations sont rangées **par utilisateur** (clé issue du jeton) et **supprimées à la déconnexion**.
+- [x] **Une vraie erreur n'est jamais masquée par le cache** : 401, 403, 404 et 410 (`CacheService.isAuthoritativeError`) ne déclenchent pas le repli, pour ne pas afficher un contenu supprimé ou interdit comme s'il était valide.
+- [x] **Synchronisation automatique au retour du réseau** démarrée au lancement (`AppStartup.startAutoSync`), au plus **une fois toutes les 10 minutes**, sans images ni fiches détaillées ; l'accueil se recharge aussi tout seul quand la connexion revient.
+- [x] **58 tests** : [cache_service_test.dart](test/cache_service_test.dart) et [offline_content_test.dart](test/offline_content_test.dart) (services réels, faux réseau, vraies réponses de l'API).
+
+**Vérification** (simulateur iOS 27.2 neuf, deux passes) : cache rempli en ligne, puis relancement **hors ligne** : lieux (avec photos), circuits et activités s'affichent depuis le cache, sans erreur. Deuxième passe : un lieu **jamais ouvert en ligne** (« L'archipel des Sept Frères ») s'ouvre hors ligne avec sa fiche, construite à partir de la liste en cache.
+
+**Reste à faire**
+
+- [ ] **Vérifier sur un appareil réel** (et sur Android), en mode avion.
+- [ ] **Carte :** les tuiles OpenFreeMap ne fonctionnent hors ligne que pour les zones déjà consultées. Non vérifié.
+- [ ] **Non vérifiés sur simulateur** : téléchargement hors ligne avec le vrai téléchargement d'images (testé avec `withImages: false`), synchronisation automatique au retour du réseau, pages de détail des circuits, activités, événements et régions hors ligne (couvertes par les tests, pas vues à l'écran).
+- [ ] **Fiche de secours partielle :** une fiche construite à partir de la liste n'a pas tous les champs (description longue, galerie, etc.) tant qu'elle n'a pas été ouverte en ligne ou téléchargée.
+- [ ] **Réservations en cache non chiffré** (SharedPreferences) : supprimées à la déconnexion ; à déplacer dans le stockage sécurisé si ce contenu est jugé sensible.
+- [ ] **Connectivité :** `ConnectivityService` reflète l'état de l'interface réseau, pas l'accès réel à Internet ; le repli sur le cache après 4 s compense.
+
+### 14. Carte : points sans réaction et localisation sans fin — ✅ fait
+
+**Constat** (simulateur iOS 27.2) : toucher un point ou un regroupement ne faisait rien, et le bouton de localisation tournait indéfiniment.
+
+- **Touchers ignorés :** les couches de points et de regroupements sont interactives. Avec `maplibre_gl`, un toucher dessus part en `onFeatureTapped` et n'atteint jamais `onMapClick`, sauf si `featureTapsTriggersMapClick` est activé. La page n'écoutait que `onMapClick`.
+- **Localisation sans fin :** `Geolocator.getCurrentPosition()` n'avait aucune limite de temps. iOS ignore l'erreur « position indisponible » (simulateur sans position simulée, intérieur sans signal) et attend indéfiniment.
+
+**Corrections (30/11/2026)**
+
+- [x] `featureTapsTriggersMapClick: true` dans [map_page.dart](lib/presentation/pages/map_page.dart) (**à conserver**).
+- [x] Position limitée à 10 s (`LocationService.positionTimeout`), puis dernière position connue, sinon `null`.
+- [x] Message « Position indisponible pour le moment » (fr / en / ar) quand la permission est accordée mais qu'il n'y a pas de signal, au lieu de « Permission refusée ».
+- [x] **3 tests** : [location_service_test.dart](test/location_service_test.dart) (faux plugin sans signal GPS).
+
+**Vérification** (simulateur) : le bouton cesse de tourner après 10 s, et le toucher sur un lieu ouvre sa fiche (confirmé à la main).
 
 ---
 
@@ -215,9 +308,10 @@ AGP 9 compile le Kotlin lui-même. Le plugin `kotlin-android` n'est plus nécess
 ## Nouveaux points apparus pendant les travaux
 
 - [x] Vérifier le build Android : le build debug réussit.
-- [ ] **Tester la carte sur un appareil :** affichage, regroupements, tap sur un lieu, position, ouverture de Google Maps.
+- [x] **Carte testée sur le simulateur iOS** : affichage, regroupements, tap sur un lieu (points 12 et 14).
+- [ ] **Tester la carte sur un appareil réel et sur Android :** position (point bleu), ouverture de Google Maps pour l'itinéraire.
 - [ ] Faire un **build release** (`flutter build apk --release`) pour vérifier les règles ProGuard / R8 avec MapLibre et AGP 9.
-- [ ] **iOS :** lancer `cd ios && pod install` sur un Mac pour retirer le pod GoogleMaps et installer MapLibre.
+- [x] **iOS :** `pod install` lancé sur un Mac : le pod GoogleMaps est retiré et MapLibre est installé (voir « Correctifs iOS »).
 - [x] Migrer vers le Built-in Kotlin d'AGP 9 (voir « Ce qui a été fait »).
 - [ ] **Tester la migration du stockage sécurisé :** installer l'ancienne version de l'app, créer un utilisateur anonyme (et un favori), puis mettre à jour avec la nouvelle version. L'utilisateur et ses données doivent être conservés.
 
@@ -234,6 +328,36 @@ AGP 9 compile le Kotlin lui-même. Le plugin `kotlin-android` n'est plus nécess
 
 ---
 
+## Reprise du travail sur un autre PC
+
+**Branche :** `claude/met-tpi-su-01GzSurQpS5p2cHdkHoHc8CN`. Tout le travail du 30/11/2026 y est commité ; il faut le pousser depuis le Mac, puis faire `git pull` sur l'autre PC.
+
+**Remise en route**
+
+1. `flutter pub get` puis `flutter gen-l10n` (les fichiers de traduction générés sont versionnés).
+2. iOS : `cd ios && pod install`. La cible est 15.5 et le cycle de vie UIScene est obligatoire (voir « iOS Build Constraints » dans `CLAUDE.md`).
+3. `flutter test` : 78 réussis, 1 échec connu (`widget_test.dart`, le test « compteur » du modèle Flutter).
+4. `flutter analyze` : 0 erreur, 120 remarques.
+
+**Pièges à connaître**
+
+- **Deux versions de Flutter :** ce Mac a Flutter 3.44.8, l'autre PC une version plus récente. Seule la ligne utile de `pubspec.lock` (dépendance de dev `plugin_platform_interface`) est commitée. Si `flutter pub get` modifie le fichier à cause du SDK (test_api, meta, dart), ou si `windows/flutter/generated_plugin*` change d'ordre, **ne pas commiter ce bruit**.
+- **Simulateur :** une demande de notifications ou de localisation laissée sans réponse survit à la désinstallation et masque l'app au lancement. Utiliser un simulateur jamais utilisé, ou répondre une fois à la fenêtre. Pour une position, Features > Location.
+- **Mémoire de Claude Code :** elle est locale à chaque PC. Ce qu'il faut savoir est dans `CLAUDE.md` (règles hors ligne, démarrage, carte, iOS, simulateur) et dans ce fichier.
+
+**Prochaines étapes, par priorité**
+
+1. **Révoquer la clé Google** qui a fuité (console Google Cloud, action manuelle).
+2. Passer l'API en **HTTPS** (point 2).
+3. Retirer `ACCESS_BACKGROUND_LOCATION` et `NSLocationAlwaysAndWhenInUseUsageDescription` (point 6).
+4. Ajouter **Crashlytics** (point 5).
+5. Retirer `SurfaceMode=texture` s'il est encore présent.
+6. Tester sur **appareil réel et Android** : hors ligne en mode avion, carte, migration du stockage sécurisé, build release.
+7. Tests des services : auth, retry, favoris.
+8. Hygiène : nom du projet (`vd_gem`), clés ARB inutilisées, doublons dans `CLAUDE.md`.
+
+---
+
 ## Ordre de correction recommandé
 
 1. **Immédiatement :**
@@ -243,7 +367,6 @@ AGP 9 compile le Kotlin lui-même. Le plugin `kotlin-android` n'est plus nécess
    - passer l'API en HTTPS ;
    - retirer la localisation en arrière-plan ;
    - ajouter Crashlytics ;
-   - rendre le démarrage non bloquant ;
    - retirer `SurfaceMode=texture`.
 3. **Ensuite :**
    - écrire les tests des services ;
