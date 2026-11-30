@@ -1,0 +1,327 @@
+{
+  "success": true,
+  "locale": "fr",
+  "data": {
+    "practical_info": {
+      "intro": "L’essentiel à savoir avant et pendant votre séjour à Djibouti.",
+      "disclaimer": "Informations issues du guide de l’Agence Nationale du Tourisme de Djibouti. Prix, horaires et réglementations peuvent évoluer : vérifiez-les avant de voyager.",
+      "emergency_numbers": [
+        {
+          "id": 1,
+          "label": "Police secours",
+          "number": "17",
+          "tel": "17",
+          "emphasize": true
+        },
+        {
+          "id": 2,
+          "label": "Pompiers",
+          "number": "18",
+          "tel": "18",
+          "emphasize": true
+        },
+        {
+          "id": 3,
+          "label": "Commissariat central",
+          "number": "21 35 38 91",
+          "tel": null,
+          "emphasize": false
+        },
+        {
+          "id": 4,
+          "label": "Gendarmerie",
+          "number": "21 35 10 03",
+          "tel": null,
+          "emphasize": false
+        },
+        {
+          "id": 5,
+          "label": "Dérangements",
+          "number": "13",
+          "tel": "13",
+          "emphasize": false
+        },
+        {
+          "id": 6,
+          "label": "Renseignements",
+          "number": "12 – 16",
+          "tel": null,
+          "emphasize": false
+        }
+      ],
+      "sections": [
+        {
+          "id": 1,
+          "slug": "visa",
+          "icon": "visa",
+          "title": "Visa et formalités d’entrée",
+          "blocks": [
+            {
+              "id": 1,
+              "type": "paragraph",
+              "title": null,
+              "text": "La plupart des voyageurs doivent demander un e-visa avant leur départ, sur le portail officiel du gouvernement. Les conditions (nationalités concernées, durée de séjour, tarif) peuvent changer : vérifiez-les avant de réserver.",
+              "muted": false
+            },
+            {
+              "id": 2,
+              "type": "link",
+              "label": "Portail officiel e-visa",
+              "url": "https://evisa.gouv.dj"
+            },
+            {
+              "id": 3,
+              "type": "bullets",
+              "title": null,
+              "intro": "Pour une demande de visa touristique auprès d’une ambassade de Djibouti, prévoyez :",
+              "items": [
+                "un passeport valable au moins 6 mois",
+                "2 photos d’identité",
+                "une copie du billet d’avion aller-retour",
+                "2 formulaires de demande de visa"
+              ],
+              "note": null
+            },
+            {
+              "id": 4,
+              "type": "paragraph",
+              "title": null,
+              "text": "Les coordonnées des ambassades sont dans la rubrique « Ambassades » de l’accueil.",
+              "muted": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "slug": "money",
+          "icon": "money",
+          "title": "Argent et communications",
+          "blocks": [
+            {
+              "id": 5,
+              "type": "paragraph",
+              "title": "Monnaie",
+              "text": "Franc Djibouti (DJF), à parité fixe avec le dollar américain : 1 USD = 177,721 DJF. Les cartes bancaires internationales sont acceptées.",
+              "muted": false
+            },
+            {
+              "id": 6,
+              "type": "paragraph",
+              "title": "Pourboire",
+              "text": "Il est d’usage de laisser un pourboire au restaurant (environ 500 DJF) et aux gardiens de voiture (100 DJF pour plus d’une heure).",
+              "muted": false
+            },
+            {
+              "id": 7,
+              "type": "paragraph",
+              "title": "Téléphone",
+              "text": "Pour appeler Djibouti depuis l’étranger : +253. Pour appeler l’étranger depuis Djibouti : 00 + indicatif du pays + numéro. Cartes prépayées de 500, 1 000, 2 000, 5 000 ou 10 000 DJF. Carte SIM en kiosque Djibouti Telecom : 2 000 DJF (pièce d’identité avec photo exigée).",
+              "muted": false
+            },
+            {
+              "id": 8,
+              "type": "paragraph",
+              "title": "Internet",
+              "text": "Internet est très développé dans le pays. Les cybercafés sont nombreux en ville, rue d’Éthiopie, et le Wi-Fi est de plus en plus présent dans les hôtels et les restaurants.",
+              "muted": false
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "slug": "on-site",
+          "icon": "on_site",
+          "title": "Sur place",
+          "blocks": [
+            {
+              "id": 9,
+              "type": "paragraph",
+              "title": "Décalage horaire",
+              "text": "Djibouti est à GMT+3 : ajoutez 2 heures à l’heure française en hiver, 1 heure en été.",
+              "muted": false
+            },
+            {
+              "id": 10,
+              "type": "paragraph",
+              "title": "Langues parlées",
+              "text": "Français, anglais, arabe, afar et somali.",
+              "muted": false
+            },
+            {
+              "id": 11,
+              "type": "bullets",
+              "title": "Jours fériés",
+              "intro": null,
+              "items": [
+                "1er janvier : Nouvel an",
+                "1er mai : Fête du travail",
+                "27 et 28 juin : Fête de l’indépendance",
+                "25 décembre : Noël",
+                "Aïd al-Fitr : fin du Ramadan",
+                "Aïd al-Adha : fête du sacrifice",
+                "1er Mouharram : Nouvel an musulman",
+                "Mouloud : naissance du Prophète",
+                "Al-Isra wal-Miraj : ascension du Prophète"
+              ],
+              "note": "Les fêtes musulmanes suivent le calendrier lunaire : leurs dates varient d’une année à l’autre."
+            },
+            {
+              "id": 12,
+              "type": "paragraph",
+              "title": "Législation locale",
+              "text": "La consommation d’alcool est autorisée, mais sa vente publique est interdite dans l’intérieur du pays et dans les quartiers populaires de la capitale (sauf hôtels et gîtes d’étape), ainsi qu’aux mineurs. L’ivresse publique et manifeste est un délit puni de deux ans de prison.\n\nLa consommation et le trafic de stupéfiants sont sévèrement punis (de 1 à 20 ans de prison, et amendes). Exposer, fabriquer, céder ou vendre des objets, images, films ou enregistrements contraires aux bonnes mœurs est passible de prison. Les viols, agressions sexuelles et le proxénétisme sont très sévèrement punis.",
+              "muted": false
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "slug": "climate",
+          "icon": "climate",
+          "title": "Quand partir ?",
+          "blocks": [
+            {
+              "id": 13,
+              "type": "paragraph",
+              "title": null,
+              "text": "Le climat est tropical aride et chaud. La période idéale s’étend de novembre à avril : agréable et tempérée, avec une température moyenne de 26 °C pouvant monter à 33 °C. De mai à octobre, la chaleur est élevée et les voyages sont déconseillés ; les températures peuvent atteindre 48 °C à l’ombre.\n\nLa plongée se pratique toute l’année, mais la meilleure période va de novembre à février, avec la migration des requins-baleines et des baleines.\n\nRenseignements météo (Direction de l’aviation civile et de la météorologie) : 21 35 09 90, poste 370.",
+              "muted": false
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "slug": "health",
+          "icon": "health",
+          "title": "Santé",
+          "blocks": [
+            {
+              "id": 14,
+              "type": "paragraph",
+              "title": null,
+              "text": "En cas d’urgence médicale, il est vivement conseillé de se rendre dans l’un des deux hôpitaux suivants.",
+              "muted": false
+            },
+            {
+              "id": 15,
+              "type": "contacts",
+              "title": "Hôpital militaire français (CHA Bouffard)",
+              "address": null,
+              "rows": [
+                {
+                  "label": "Soins externes",
+                  "number": "+253 21 45 30 23",
+                  "tel": "+25321453023",
+                  "emphasize": false
+                },
+                {
+                  "label": "Consultations ORL, ophtalmologie, dentiste",
+                  "number": "+253 21 45 30 09",
+                  "tel": "+25321453009",
+                  "emphasize": false
+                },
+                {
+                  "label": "Urgences",
+                  "number": "+253 21 45 30 15",
+                  "tel": "+25321453015",
+                  "emphasize": true
+                }
+              ]
+            },
+            {
+              "id": 16,
+              "type": "contacts",
+              "title": "Hôpital Peltier",
+              "address": "Avenue Maréchal-Joffre, BP 123",
+              "rows": [
+                {
+                  "label": "Téléphone",
+                  "number": "+253 21 35 27 12",
+                  "tel": "+25321352712",
+                  "emphasize": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "slug": "transport",
+          "icon": "transport",
+          "title": "Transports",
+          "blocks": [
+            {
+              "id": 17,
+              "type": "paragraph",
+              "title": "Aéroport international de Djibouti-Ambouli",
+              "text": "L’aéroport est situé à 7 km du centre-ville (environ 10 minutes de trajet). Il dispose d’un bureau de change, d’un bureau d’information de l’Office du tourisme et d’un comptoir de location de voitures. Des taxis assurent la liaison avec la ville (compter environ 1 500 DJF).",
+              "muted": false
+            },
+            {
+              "id": 18,
+              "type": "contacts",
+              "title": null,
+              "address": null,
+              "rows": [
+                {
+                  "label": "Téléphone",
+                  "number": "+253 21 34 01 01",
+                  "tel": "+25321340101",
+                  "emphasize": false
+                }
+              ]
+            },
+            {
+              "id": 19,
+              "type": "contacts",
+              "title": "Location de voiture",
+              "address": null,
+              "rows": [
+                {
+                  "label": "Ets Marill",
+                  "number": "+253 21 32 94 00",
+                  "tel": "+25321329400",
+                  "emphasize": false
+                },
+                {
+                  "label": "Pyramid Car Rental",
+                  "number": "+253 21 35 82 03",
+                  "tel": "+25321358203",
+                  "emphasize": false
+                }
+              ]
+            },
+            {
+              "id": 20,
+              "type": "paragraph",
+              "title": "Transports en commun",
+              "text": "De nombreux taxis circulent en ville (place du 27 Juin) : compter environ 600 DJF la course dans la capitale. De nombreux bus desservent la capitale (environ 40 DJF).",
+              "muted": false
+            },
+            {
+              "id": 21,
+              "type": "bullets",
+              "title": "Vers les régions",
+              "intro": null,
+              "items": [
+                "Tadjourah : départ d’Arhiba, environ 1 500 DJF",
+                "Dikhil : départ du rond-point d’Enguela, environ 700 DJF",
+                "Ali Sabieh : départ de l’avenue Nasser (2e arrondissement), environ 600 DJF",
+                "Obock : accessible uniquement par la mer"
+              ],
+              "note": null
+            },
+            {
+              "id": 22,
+              "type": "paragraph",
+              "title": null,
+              "text": "Des boutres et des bateaux rapides desservent les îles, Tadjourah et Obock au départ de l’Escale (navettes Djibouti–Obock et Djibouti–Tadjourah : environ 1 500 DJF). Des taxis-brousse desservent aussi l’intérieur du pays.",
+              "muted": false
+            }
+          ]
+        }
+      ],
+      "updated_at": "2026-11-30T09:34:31Z"
+    }
+  }
+}

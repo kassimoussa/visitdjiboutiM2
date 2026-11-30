@@ -321,17 +321,21 @@ class _MapPageState extends State<MapPage> {
           14.0,
         );
       } else {
-        // Afficher un message si la position n'est pas disponible
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                AppLocalizations.of(context)!.mapLocationPermissionDenied,
-              ),
-              backgroundColor: Colors.orange,
+        // Afficher un message si la position n'est pas disponible : permission
+        // refusée, ou simplement pas de signal (intérieur, simulateur sans position)
+        final permission = await _locationService.checkPermission();
+        if (!mounted) return;
+        final denied = permission == LocationPermission.denied ||
+            permission == LocationPermission.deniedForever;
+        final l10n = AppLocalizations.of(context)!;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              denied ? l10n.mapLocationPermissionDenied : l10n.mapLocationUnavailable,
             ),
-          );
-        }
+            backgroundColor: Colors.orange,
+          ),
+        );
       }
     }
   }
@@ -1009,6 +1013,9 @@ class _MapPageState extends State<MapPage> {
                   onMapCreated: (controller) => _mapController = controller,
                   onStyleLoadedCallback: _onStyleLoaded,
                   onMapClick: _onMapClick,
+                  // Sans cela, un toucher sur une couche interactive (nos points et
+                  // groupes) part en « feature tap » et n'atteint jamais onMapClick.
+                  featureTapsTriggersMapClick: true,
                   // Point bleu natif, seulement si la permission a été accordée
                   myLocationEnabled: _userPosition != null,
                   rotateGesturesEnabled: false,

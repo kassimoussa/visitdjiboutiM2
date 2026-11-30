@@ -17,13 +17,11 @@ import 'package:vd_gem/presentation/pages/profile_page.dart';
 import 'package:vd_gem/presentation/pages/legal/privacy_policy_page.dart';
 import 'package:vd_gem/presentation/pages/legal/terms_conditions_page.dart';
 import 'package:vd_gem/core/api/api_client.dart';
-import 'package:vd_gem/core/services/anonymous_auth_service.dart';
 import 'package:vd_gem/core/services/localization_service.dart';
 import 'package:vd_gem/core/services/api_language_sync_service.dart';
 import 'package:vd_gem/core/services/preload_service.dart';
 import 'package:vd_gem/core/services/connectivity_service.dart';
 import 'package:vd_gem/core/services/fcm_service.dart';
-import 'package:vd_gem/core/services/favorites_service.dart';
 import 'package:vd_gem/core/utils/responsive.dart';
 import 'package:vd_gem/generated/l10n/app_localizations.dart';
 import 'package:vd_gem/firebase_options.dart';
@@ -73,7 +71,11 @@ void main() async {
         _firebaseMessagingBackgroundHandler,
       );
 
-      // Initialize services in correct order
+      // Seules les initialisations LOCALES et rapides se font avant runApp.
+      // Tout ce qui touche au réseau (utilisateur anonyme, favoris) ou à une
+      // fenêtre système (permission de notifications) est fait ensuite depuis
+      // SplashPage via AppStartup, avec des délais maximum : une connexion
+      // lente ou absente ne doit jamais bloquer l'ouverture de l'app.
 
       // 1. Initialize LocalizationService FIRST (to load saved language)
       await LocalizationService().initialize();
@@ -81,26 +83,18 @@ void main() async {
       // 2. Initialize ApiClient AFTER localization (so it gets correct headers)
       ApiClient().init();
 
-      // 3. Initialize other services
-      await AnonymousAuthService().initializeAnonymousUser();
-
-      // 3.1 Sync favorites from API
-      await FavoritesService().syncFromAPI();
-
-      // 4. Initialize API-UI language synchronization
+      // 3. Initialize API-UI language synchronization
       ApiLanguageSyncService().initialize();
 
-      // 5. Force initial language sync (should be redundant now but keep it)
+      // 4. Force initial language sync (should be redundant now but keep it)
       ApiClient().updateLanguageHeader();
 
-      // Initialize simple connectivity service
+      // 5. Initialize simple connectivity service (lecture locale de l'état réseau)
       await ConnectivityService().initialize();
 
-      // Initialize preloading service
+      // 6. Initialize preloading service (le préchargement réseau démarre
+      //    après un délai, sans bloquer)
       PreloadService().initialize();
-
-      // Initialize FCM service
-      await FCMService().initialize();
 
       runApp(const ProviderScope(child: VdGemApp()));
     },

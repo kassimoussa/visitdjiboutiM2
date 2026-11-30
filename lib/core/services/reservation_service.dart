@@ -4,6 +4,10 @@ import '../models/api_response.dart';
 import '../models/reservation.dart';
 import '../models/poi.dart';
 import '../models/event.dart';
+import '../utils/cache_keys.dart';
+import 'anonymous_auth_service.dart';
+import 'cache_service.dart';
+import 'localization_service.dart';
 
 class ReservationService {
   static final ReservationService _instance = ReservationService._internal();
@@ -11,6 +15,34 @@ class ReservationService {
   ReservationService._internal();
 
   final ApiClient _apiClient = ApiClient();
+  final CacheService _cacheService = CacheService();
+  final LocalizationService _localizationService = LocalizationService();
+
+  /// GET d'une donnée **personnelle** : réseau d'abord, dernière réponse connue
+  /// en secours hors ligne. La clé est liée à l'utilisateur connecté (empreinte
+  /// de son jeton) : un autre compte sur le même téléphone ne voit jamais ces
+  /// données, et elles sont supprimées à la déconnexion.
+  Future<Map<String, dynamic>> _userGet(
+    String keyPrefix,
+    Map<String, Object?> keyParams,
+    String path, {
+    Map<String, dynamic>? queryParameters,
+  }) {
+    final token = AnonymousAuthService().authToken;
+    return _cacheService.fetchCached<Map<String, dynamic>>(
+      key: CacheKeys.forQuery(
+        keyPrefix,
+        {'user': token == null ? 'guest' : CacheKeys.fingerprint(token), ...keyParams},
+        languageCode: _localizationService.currentLanguageCode,
+      ),
+      fetch: () async {
+        final response = await _apiClient.dio.get(path, queryParameters: queryParameters);
+        return response.data as Map<String, dynamic>;
+      },
+      parse: (body) => body,
+      useCache: false,
+    );
+  }
 
   /// Récupère la liste des réservations de l'utilisateur
   Future<ApiResponse<ReservationListResponse>> getReservations({
@@ -28,22 +60,22 @@ class ReservationService {
       if (status != null) queryParams['status'] = status;
       if (type != null) queryParams['type'] = type;
 
-      final response = await _apiClient.dio.get(
+      final rawData = await _userGet(
+        'reservations_list',
+        queryParams,
         '/reservations',
         queryParameters: queryParams,
       );
-      
-      final rawData = response.data as Map<String, dynamic>;
-      
+
       if (rawData['success'] == true && rawData.containsKey('data')) {
         final reservationData = ReservationListResponse.fromJson(rawData['data']);
-        
+
         return ApiResponse<ReservationListResponse>(
           success: true,
           data: reservationData,
         );
       }
-      
+
       return ApiResponse<ReservationListResponse>(
         success: false,
         message: 'Erreur lors de la récupération des réservations',
@@ -56,7 +88,7 @@ class ReservationService {
     } catch (e) {
       return ApiResponse<ReservationListResponse>(
         success: false,
-        message: 'Erreur inattendue: $e',
+        message: 'Réservations non disponibles. Vérifiez votre connexion internet.',
       );
     }
   }
@@ -197,19 +229,21 @@ class ReservationService {
   /// Récupère les détails d'une réservation en utilisant le confirmation_number
   Future<ApiResponse<Reservation>> getReservationDetails(String confirmationNumber) async {
     try {
-      final response = await _apiClient.dio.get('/reservations/$confirmationNumber');
-      
-      final rawData = response.data as Map<String, dynamic>;
-      
+      final rawData = await _userGet(
+        'reservations_detail',
+        {'confirmation': confirmationNumber},
+        '/reservations/$confirmationNumber',
+      );
+
       if (rawData['success'] == true && rawData.containsKey('data')) {
         final reservation = Reservation.fromJson(rawData['data']['reservation']);
-        
+
         return ApiResponse<Reservation>(
           success: true,
           data: reservation,
         );
       }
-      
+
       return ApiResponse<Reservation>(
         success: false,
         message: 'Réservation introuvable',
@@ -222,7 +256,7 @@ class ReservationService {
     } catch (e) {
       return ApiResponse<Reservation>(
         success: false,
-        message: 'Erreur inattendue: $e',
+        message: 'Réservation non disponible. Vérifiez votre connexion internet.',
       );
     }
   }

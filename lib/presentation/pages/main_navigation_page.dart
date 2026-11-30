@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import '../../../core/services/fcm_service.dart';
 import '../../../core/utils/responsive.dart';
 import 'package:vd_gem/core/enums/bottom_nav_tab.dart';
 import 'package:vd_gem/presentation/pages/home_page.dart';
@@ -19,9 +22,15 @@ class MainNavigationPage extends StatefulWidget {
 class _MainNavigationPageState extends State<MainNavigationPage> {
   int _currentIndex = 0;
 
+  /// Onglets déjà ouverts. Les autres ne sont pas construits : tant que
+  /// l'utilisateur ne les ouvre pas, ils ne chargent rien (réseau, localisation
+  /// avec sa fenêtre de permission…). Une fois ouvert, un onglet garde son état.
+  final Set<int> _openedTabs = {0};
+
   void _changeTab(int index) {
     setState(() {
       _currentIndex = index;
+      _openedTabs.add(index);
     });
   }
 
@@ -37,6 +46,15 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
       const MapPage(),
       const FavoritesPage(),
     ];
+
+    // Permission de notifications : demandée une fois l'écran principal
+    // affiché (et non avant runApp, où la fenêtre système bloquerait le
+    // démarrage). Sans effet si elle a déjà été accordée ou refusée.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future.delayed(const Duration(seconds: 3), () {
+        unawaited(FCMService().requestPermissionAndRegister());
+      });
+    });
   }
 
   @override
@@ -63,15 +81,17 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
                 actions: const [ConnectivityIcon()],
               ),
         drawer: const AppDrawer(),
-        body: IndexedStack(index: _currentIndex, children: _pages),
+        body: IndexedStack(
+          index: _currentIndex,
+          children: [
+            for (var i = 0; i < _pages.length; i++)
+              _openedTabs.contains(i) ? _pages[i] : const SizedBox.shrink(),
+          ],
+        ),
         bottomNavigationBar: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           currentIndex: _currentIndex,
-          onTap: (index) {
-            setState(() {
-              _currentIndex = index;
-            });
-          },
+          onTap: _changeTab,
           selectedItemColor: const Color(0xFF3860F8),
           unselectedItemColor: const Color(0xFF64748B),
           selectedLabelStyle: TextStyle(

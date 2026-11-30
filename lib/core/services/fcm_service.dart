@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,11 +17,17 @@ class FCMService {
 
   String? _fcmToken;
   bool _isInitialized = false;
+  StreamSubscription<String>? _tokenRefreshSubscription;
 
   /// Token FCM actuel
   String? get fcmToken => _fcmToken;
 
-  /// Initialiser le service FCM
+  /// Initialiser le service FCM.
+  ///
+  /// N'affiche **jamais** la fenêtre système de permission : sur iOS elle
+  /// bloquerait le démarrage derrière l'écran de lancement. Le token n'est
+  /// récupéré que si la permission est déjà accordée ; sinon, voir
+  /// [requestPermissionAndRegister].
   Future<void> initialize() async {
     if (_isInitialized) {
       // print('[FCM] Service déjà initialisé');
@@ -30,27 +37,64 @@ class FCMService {
     try {
       // print('[FCM] Initialisation du service FCM...');
 
-      // 1. Demander la permission pour les notifications
-      await _requestPermission();
-
-      // 2. Configurer les notifications locales
+      // 1. Configurer les notifications locales (sans demander la permission)
       await _setupLocalNotifications();
 
-      // 3. Obtenir le token FCM
-      await _getToken();
-
-      // 4. Configurer les handlers de messages
+      // 2. Configurer les handlers de messages
       _setupMessageHandlers();
 
       _isInitialized = true;
+
+      // 3. Token FCM : seulement si la permission est déjà accordée
+      final settings = await _firebaseMessaging.getNotificationSettings();
+      if (_isGranted(settings.authorizationStatus)) {
+        await _getToken();
+      }
       // print('[FCM] Service FCM initialisé avec succès');
     } catch (e) {
       // print('[FCM] Erreur lors de l\'initialisation: $e');
     }
   }
 
+  /// Demande la permission de notifications si elle n'a jamais été demandée,
+  /// puis enregistre le token auprès du backend.
+  ///
+  /// À appeler une fois l'application affichée (jamais avant `runApp`). Sans
+  /// effet si la permission a déjà été accordée (récupère simplement le token)
+  /// ou refusée.
+  Future<void> requestPermissionAndRegister() async {
+    try {
+      if (!_isInitialized) await initialize();
+
+      var settings = await _firebaseMessaging.getNotificationSettings();
+      if (settings.authorizationStatus == AuthorizationStatus.notDetermined) {
+        settings = await _requestPermission() ?? settings;
+      }
+      if (_isGranted(settings.authorizationStatus)) {
+        await _getToken();
+      }
+    } catch (e) {
+      // print('[FCM] Erreur lors de la demande de permission: $e');
+    }
+  }
+
+  /// Renvoie le token courant au backend (utile si l'utilisateur anonyme n'a
+  /// pu être créé qu'après l'obtention du token, par exemple après un
+  /// démarrage hors ligne).
+  Future<void> syncTokenWithBackend() async {
+    final token = _fcmToken ??
+        (await SharedPreferences.getInstance()).getString('fcm_token');
+    if (token != null) {
+      await _saveToken(token);
+    }
+  }
+
+  bool _isGranted(AuthorizationStatus status) =>
+      status == AuthorizationStatus.authorized ||
+      status == AuthorizationStatus.provisional;
+
   /// Demander la permission pour les notifications
-  Future<void> _requestPermission() async {
+  Future<NotificationSettings?> _requestPermission() async {
     try {
       NotificationSettings settings = await _firebaseMessaging.requestPermission(
         alert: true,
@@ -71,8 +115,10 @@ class FCMService {
       } else {
         // print('[FCM] Permission refusée');
       }
+      return settings;
     } catch (e) {
       // print('[FCM] Erreur lors de la demande de permission: $e');
+      return null;
     }
   }
 
@@ -83,9 +129,10 @@ class FCMService {
 
     const DarwinInitializationSettings iosSettings =
         DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
+      // La permission est demandée plus tard par requestPermissionAndRegister().
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
     );
 
     const InitializationSettings settings = InitializationSettings(
@@ -134,8 +181,10 @@ class FCMService {
         await _saveToken(_fcmToken!);
       }
 
-      // Écouter les changements de token
-      _firebaseMessaging.onTokenRefresh.listen((newToken) {
+      // Écouter les changements de token (une seule fois, même si _getToken
+      // est appelé de nouveau après l'acceptation de la permission)
+      _tokenRefreshSubscription ??=
+          _firebaseMessaging.onTokenRefresh.listen((newToken) {
         // print('[FCM] Nouveau token: $newToken');
         _fcmToken = newToken;
         _saveToken(newToken);

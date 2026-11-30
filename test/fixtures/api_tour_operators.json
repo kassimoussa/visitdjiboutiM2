@@ -1,0 +1,59 @@
+{
+ "success": true,
+ "data": [
+  {
+   "id": 56,
+   "slug": "campement-djelelo",
+   "name": "Campement DJELELO ",
+   "description": "Le Campement de Djelelo (ou Djalelo) est un site écotouristique unique situé dans la région d'Arta, au sud-est de Djibouti. Contrairement aux campements du Nord, il se trouve au cœur d'une zone protégée gérée par l'association DECAN, dédiée à la conservation de la nature. ",
+   "phones": [
+    "+253 77 81 09 07 "
+   ],
+   "first_phone": "+253 77 81 09 07 ",
+   "emails": [],
+   "first_email": null,
+   "website": null,
+   "address": "",
+   "latitude": null,
+   "longitude": null,
+   "featured": true,
+   "logo": null,
+   "gallery_preview": []
+  },
+  {
+   "id": 1,
+   "slug": "aqua-club-diving-center",
+   "name": "AQUA CLUB DIVING CENTER",
+   "description": "Club de plongée de Djibouti qui propose divers activités tels que :\n- La plongée\n- Le snorkelling\n-",
+   "phones": [
+    "+25377823150 ",
+    " 77823174"
+   ],
+   "first_phone": "+25377823150 ",
+   "emails": [
+    "acquaclubdiving@gmail.com"
+   ],
+   "first_email": "acquaclubdiving@gmail.com",
+   "website": "https://www.facebook.com/aquadivingclub/",
+   "address": "Angle de Rue de Moscou et la Rue Pierre Currie, Djibouti Ville",
+   "latitude": "11.59418050",
+   "longitude": "43.14749710",
+   "featured": true,
+   "logo": {
+    "url": "http://91.134.241.240/storage/media/images/aqua-club_1760536127_4770.png",
+    "thumbnail_url": "http://91.134.241.240/storage/media/images/aqua-club_1760536127_4770.png",
+    "alt_text": ""
+   },
+   "gallery_preview": []
+  }
+ ],
+ "pagination": {
+  "current_page": 1,
+  "per_page": 15,
+  "total": 94,
+  "last_page": 7,
+  "has_more_pages": true
+ },
+ "filters_applied": [],
+ "locale": "fr"
+}

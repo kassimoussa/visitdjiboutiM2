@@ -5,6 +5,7 @@ import '../models/api_response.dart';
 import '../models/poi.dart';
 import '../models/poi_list_response.dart';
 import '../models/pagination.dart';
+import '../utils/cache_keys.dart';
 import 'cache_service.dart';
 import 'connectivity_service.dart';
 import 'localization_service.dart';
@@ -19,6 +20,60 @@ class PoiService {
   final ConnectivityService _connectivityService = ConnectivityService();
   final LocalizationService _localizationService = LocalizationService();
 
+  /// Clé de cache d'une requête de liste de POIs. Chaque combinaison de
+  /// paramètres a sa propre entrée (accueil : 15 lieux, Découvrir : 100 lieux,
+  /// page région : tri par nom…), sinon un écran afficherait la liste d'un autre.
+  String _poisCacheKey({
+    String? region,
+    bool? featured,
+    required String sortBy,
+    required String sortOrder,
+    required int perPage,
+  }) {
+    return CacheKeys.forQuery(
+      region != null ? 'pois_$region' : 'pois_all',
+      {
+        'featured': featured == true ? 1 : null,
+        'sort_by': sortBy,
+        'sort_order': sortOrder,
+        'per_page': perPage,
+      },
+      languageCode: _localizationService.currentLanguageCode,
+    );
+  }
+
+  /// Reconstruit une liste de POIs depuis une entrée de cache (null si vide ou
+  /// illisible).
+  PoiListData? _poiListFromCache(List<dynamic>? cached, String? region) {
+    if (cached == null) return null;
+    try {
+      final pois = <Poi>[];
+      for (final json in cached) {
+        if (json is Map<String, dynamic>) {
+          pois.add(Poi.fromJson(json));
+        }
+      }
+      if (pois.isEmpty) return null;
+      return PoiListData(
+        pois: pois,
+        pagination: Pagination(
+          currentPage: 1,
+          lastPage: 1,
+          perPage: pois.length,
+          total: pois.length,
+          from: 1,
+          to: pois.length,
+        ),
+        filters: PoiFilters(
+          regions: region != null ? [region] : [],
+          categories: [],
+        ),
+      );
+    } catch (e) {
+      return null;
+    }
+  }
+
   Future<ApiResponse<PoiListData>> getPois({
     String? search,
     int? categoryId,
@@ -30,65 +85,59 @@ class PoiService {
     int page = 1,
     bool useCache = true,
   }) async {
+    // Seules les requêtes « simples » (sans recherche ni catégorie, page 1) sont mises en cache.
+    final cacheable = search == null && categoryId == null && page == 1;
+    final cacheKey = _poisCacheKey(
+      region: region,
+      featured: featured,
+      sortBy: sortBy,
+      sortOrder: sortOrder,
+      perPage: perPage,
+    );
+    // Donnée (même périmée) à afficher si le réseau échoue.
+    List<dynamic>? stale;
+
+    ApiResponse<PoiListData>? fallback() {
+      final data = _poiListFromCache(stale, region);
+      if (data == null) return null;
+      return ApiResponse<PoiListData>(
+        success: true,
+        message: 'Données depuis le cache (connexion indisponible)',
+        data: data,
+      );
+    }
+
     try {
-      // Vérifier le cache d'abord si hors ligne, ou si cache activé pour requête simple
-      final currentLang = _localizationService.currentLanguageCode;
-      final cacheKey = region != null ? 'pois_${region}_$currentLang' : 'pois_all_$currentLang';
-      final shouldUseCache = _connectivityService.isOffline || (useCache && search == null && categoryId == null && page == 1);
-      
-      if (shouldUseCache) {
-        final cachedData = await _cacheService.getCachedData<List<dynamic>>(cacheKey, allowExpiredIfOffline: true);
-        
-        if (cachedData != null) {
-          try {
-            final pois = <Poi>[];
-            for (final json in cachedData) {
-              if (json is Map<String, dynamic>) {
-                pois.add(Poi.fromJson(json));
-              }
-            }
-            
-            if (pois.isNotEmpty) {
-              final poiListData = PoiListData(
-                pois: pois,
-                pagination: Pagination(
-                  currentPage: 1,
-                  lastPage: 1,
-                  perPage: pois.length,
-                  total: pois.length,
-                  from: 1,
-                  to: pois.length,
-                ),
-                filters: PoiFilters(
-                  regions: region != null ? [region] : [],
-                  categories: [],
-                ),
-              );
-              
-              final cacheMessage = _connectivityService.isOffline ? 'Mode hors ligne - Données depuis le cache' : 'Données chargées depuis le cache';
-              // print('[CACHE HIT] $cacheMessage pour $cacheKey (${pois.length} items)');
-              return ApiResponse<PoiListData>(
-                success: true,
-                message: cacheMessage,
-                data: poiListData,
-              );
-            }
-          } catch (e) {
-            // print('[CACHE ERROR] Erreur lors du parsing du cache: $e');
-            // Supprimer le cache corrompu
-            await _cacheService.getCachedData(cacheKey); // This will auto-remove invalid cache
+      if (cacheable) {
+        // 1. Cache valide ou, hors ligne, dernière version connue même périmée
+        if (_connectivityService.isOffline || useCache) {
+          final cached = await _cacheService.getCachedData<List<dynamic>>(
+            cacheKey,
+            allowExpiredIfOffline: true,
+          );
+          final data = _poiListFromCache(cached, region);
+          if (data != null) {
+            return ApiResponse<PoiListData>(
+              success: true,
+              message: _connectivityService.isOffline
+                  ? 'Mode hors ligne - Données depuis le cache'
+                  : 'Données chargées depuis le cache',
+              data: data,
+            );
           }
         }
+        // 2. Donnée périmée gardée en secours
+        stale = await _cacheService.getStaleData<List<dynamic>>(cacheKey);
       }
-      
-      // Si hors ligne et pas de cache, retourner erreur spécifique
+
+      // Hors ligne et rien à afficher
       if (_connectivityService.isOffline) {
         return ApiResponse<PoiListData>(
           success: false,
           message: 'Mode hors ligne - Aucune donnée en cache disponible. Connectez-vous pour télécharger les données.',
         );
       }
-      
+
       final queryParams = <String, dynamic>{
         'sort_by': sortBy,
         'sort_order': sortOrder,
@@ -109,41 +158,39 @@ class PoiService {
         queryParams['featured'] = '1';
       }
 
-      // print('[POI SERVICE] Requête API vers: ${ApiConstants.baseUrl}${ApiConstants.pois}');
-      // print('[POI SERVICE] Paramètres: $queryParams');
-      
-      final response = await _apiClient.dio.get(
+      final request = _apiClient.dio.get(
         ApiConstants.pois,
         queryParameters: queryParams,
       );
-      
-      // print('[POI SERVICE] Statut réponse: ${response.statusCode}');
-      // print('[POI SERVICE] Données reçues: ${response.data}');
+      // Avec une donnée de secours, on ne fait pas patienter l'utilisateur.
+      final response = await (stale != null
+          ? request.timeout(CacheService.staleFallbackTimeout)
+          : request);
 
       // Parse la réponse API
       final rawData = response.data as Map<String, dynamic>;
       final success = rawData['success'] as bool;
       final message = rawData['message'] as String?;
-      
+
       if (success && rawData.containsKey('data')) {
         final dataSection = rawData['data'] as Map<String, dynamic>;
-        
+
         if (dataSection.containsKey('pois')) {
           try {
-            // print('[POI SERVICE] Section data trouvée: $dataSection');
             final poiListData = PoiListData.fromJson(dataSection);
-            // print('[POI SERVICE] POIs parsés avec succès: ${poiListData.pois.length} POIs');
-            
-            // Mettre en cache les données si c'est une requête cacheable
-            if (useCache && search == null && categoryId == null && page == 1) {
-              final currentLang = _localizationService.currentLanguageCode;
-              final cacheKey = region != null ? 'pois_${region}_$currentLang' : 'pois_all_$currentLang';
+
+            // Mettre en cache les données si c'est une requête cacheable.
+            // `useCache: false` force seulement le réseau (rafraîchissement) :
+            // le résultat est quand même enregistré, il servira hors ligne.
+            if (cacheable) {
               final poisJson = poiListData.pois.map((poi) => poi.toJson()).toList();
-              await _cacheService.cacheData(cacheKey, poisJson, 
-                cacheDuration: const Duration(hours: 2));
-              // print('[CACHE STORE] Données POIs mises en cache pour $cacheKey');
+              await _cacheService.cacheData(
+                cacheKey,
+                poisJson,
+                cacheDuration: const Duration(hours: 2),
+              );
             }
-            
+
             return ApiResponse<PoiListData>(
               success: success,
               message: message,
@@ -157,55 +204,76 @@ class PoiService {
           }
         }
       }
-      
+
       return ApiResponse<PoiListData>(
         success: success,
         message: message ?? 'Réponse invalide',
       );
     } on DioException catch (e) {
-      return ApiResponse<PoiListData>(
-        success: false,
-        message: _handleDioError(e),
-      );
+      return fallback() ??
+          ApiResponse<PoiListData>(
+            success: false,
+            message: _handleDioError(e),
+          );
     } catch (e) {
-      return ApiResponse<PoiListData>(
-        success: false,
-        message: 'Une erreur inattendue s\'est produite',
-      );
+      // Inclut le dépassement de délai (TimeoutException)
+      return fallback() ??
+          ApiResponse<PoiListData>(
+            success: false,
+            message: 'Une erreur inattendue s\'est produite',
+          );
     }
   }
 
   Future<ApiResponse<Poi>> getPoiById(dynamic id) async {
-    try {
-      // Vérifier le cache d'abord si hors ligne
-      final currentLang = _localizationService.currentLanguageCode;
-      final cacheKey = 'poi_detail_${id}_$currentLang';
-      if (_connectivityService.isOffline) {
-        final cachedData = await _cacheService.getCachedData<Map<String, dynamic>>(cacheKey, allowExpiredIfOffline: true);
-        if (cachedData != null) {
-          final poi = Poi.fromJson(cachedData);
-          // print('[POI_SERVICE] Détail POI $id chargé depuis le cache (mode hors ligne)');
-          return ApiResponse<Poi>(
-            success: true,
-            message: 'Mode hors ligne - Données depuis le cache',
-            data: poi,
+    final currentLang = _localizationService.currentLanguageCode;
+    final cacheKey = 'poi_detail_${id}_$currentLang';
+    Map<String, dynamic>? stale;
+
+    Future<ApiResponse<Poi>?> fallback(String message) async {
+      // 1. Fiche déjà ouverte en ligne ; 2. sinon, les informations de la liste
+      //    où ce lieu est apparu (fiche moins complète, mais mieux que rien).
+      final cached = stale ??
+          await _cacheService.findInCachedLists(
+            prefix: 'pois',
+            languageCode: currentLang,
+            items: (data) => data is List
+                ? data
+                : (data is Map ? data['pois'] as List<dynamic>? : null),
+            match: (item) => '${item['id']}' == '$id' || item['slug'] == id,
           );
-        }
-        
-        // Pas de cache et hors ligne - erreur
+      if (cached == null) return null;
+      try {
         return ApiResponse<Poi>(
-          success: false,
-          message: 'Mode hors ligne - Détails du POI non disponibles. Connectez-vous pour les télécharger.',
+          success: true,
+          message: message,
+          data: Poi.fromJson(cached),
         );
+      } catch (e) {
+        return null;
+      }
+    }
+
+    try {
+      // Dernière version connue (même périmée), utile hors ligne ou si le réseau échoue
+      stale = await _cacheService.getStaleData<Map<String, dynamic>>(cacheKey);
+
+      if (_connectivityService.isOffline) {
+        return await fallback('Mode hors ligne - Données depuis le cache') ??
+            ApiResponse<Poi>(
+              success: false,
+              message: 'Mode hors ligne - Détails du POI non disponibles. Connectez-vous pour les télécharger.',
+            );
       }
 
-      final response = await _apiClient.dio.get(
-        ApiConstants.poisById(id),
-      );
+      final request = _apiClient.dio.get(ApiConstants.poisById(id));
+      final response = await (stale != null
+          ? request.timeout(CacheService.staleFallbackTimeout)
+          : request);
 
       final poiData = response.data['data']['poi'] as Map<String, dynamic>;
       final poi = Poi.fromJson(poiData);
-      
+
       // Mettre en cache pour usage hors ligne
       await _cacheService.cacheData(cacheKey, poiData);
 
@@ -215,15 +283,24 @@ class PoiService {
         data: poi,
       );
     } on DioException catch (e) {
-      return ApiResponse<Poi>(
-        success: false,
-        message: _handleDioError(e),
-      );
+      // Réponse définitive du serveur (fiche supprimée, accès refusé) : pas de repli
+      if (CacheService.isAuthoritativeError(e)) {
+        return ApiResponse<Poi>(
+          success: false,
+          message: _handleDioError(e),
+        );
+      }
+      return await fallback('Données depuis le cache (connexion indisponible)') ??
+          ApiResponse<Poi>(
+            success: false,
+            message: _handleDioError(e),
+          );
     } catch (e) {
-      return ApiResponse<Poi>(
-        success: false,
-        message: 'Une erreur inattendue s\'est produite',
-      );
+      return await fallback('Données depuis le cache (connexion indisponible)') ??
+          ApiResponse<Poi>(
+            success: false,
+            message: 'Une erreur inattendue s\'est produite',
+          );
     }
   }
 
@@ -294,41 +371,51 @@ class PoiService {
     int perPage = 50,
     int page = 1,
   }) async {
-    try {
-      // Vérifier le cache si hors ligne
-      final currentLang = _localizationService.currentLanguageCode;
-      final cacheKey = 'pois_category_${categoryId}_page_${page}_$currentLang';
-      if (_connectivityService.isOffline) {
-        final cachedData = await _cacheService.getCachedData<Map<String, dynamic>>(cacheKey, allowExpiredIfOffline: true);
-        if (cachedData != null) {
-          final poiListData = PoiListData.fromJson(cachedData);
-          // print('[POI_SERVICE] POIs catégorie $categoryId chargés depuis le cache (mode hors ligne)');
-          return ApiResponse<PoiListData>(
-            success: true,
-            message: 'Mode hors ligne - Données depuis le cache',
-            data: poiListData,
-          );
-        }
-        
+    final currentLang = _localizationService.currentLanguageCode;
+    final cacheKey = 'pois_category_${categoryId}_page_${page}_${perPage}_$currentLang';
+    Map<String, dynamic>? stale;
+
+    ApiResponse<PoiListData>? fallback(String message) {
+      final cached = stale;
+      if (cached == null) return null;
+      try {
         return ApiResponse<PoiListData>(
-          success: false,
-          message: 'Mode hors ligne - POIs de cette catégorie non disponibles. Connectez-vous pour les télécharger.',
+          success: true,
+          message: message,
+          data: PoiListData.fromJson(cached),
         );
+      } catch (e) {
+        return null;
+      }
+    }
+
+    try {
+      stale = await _cacheService.getStaleData<Map<String, dynamic>>(cacheKey);
+
+      if (_connectivityService.isOffline) {
+        return fallback('Mode hors ligne - Données depuis le cache') ??
+            ApiResponse<PoiListData>(
+              success: false,
+              message: 'Mode hors ligne - POIs de cette catégorie non disponibles. Connectez-vous pour les télécharger.',
+            );
       }
 
-      final response = await _apiClient.dio.get(
+      final request = _apiClient.dio.get(
         ApiConstants.poisByCategory(categoryId),
         queryParameters: {
           'per_page': perPage,
           'page': page,
         },
       );
+      final response = await (stale != null
+          ? request.timeout(CacheService.staleFallbackTimeout)
+          : request);
 
       final result = ApiResponse<PoiListData>.fromJson(
         response.data,
         (json) => PoiListData.fromJson(json as Map<String, dynamic>),
       );
-      
+
       // Mettre en cache si succès
       if (result.isSuccess && result.data != null) {
         await _cacheService.cacheData(cacheKey, response.data['data']);
@@ -336,15 +423,17 @@ class PoiService {
 
       return result;
     } on DioException catch (e) {
-      return ApiResponse<PoiListData>(
-        success: false,
-        message: _handleDioError(e),
-      );
+      return fallback('Données depuis le cache (connexion indisponible)') ??
+          ApiResponse<PoiListData>(
+            success: false,
+            message: _handleDioError(e),
+          );
     } catch (e) {
-      return ApiResponse<PoiListData>(
-        success: false,
-        message: 'Une erreur inattendue s\'est produite',
-      );
+      return fallback('Données depuis le cache (connexion indisponible)') ??
+          ApiResponse<PoiListData>(
+            success: false,
+            message: 'Une erreur inattendue s\'est produite',
+          );
     }
   }
 

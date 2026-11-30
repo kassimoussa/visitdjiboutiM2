@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:connectivity_plus/connectivity_plus.dart';
 
 class ConnectivityService {
@@ -12,6 +13,14 @@ class ConnectivityService {
   bool _isOnline = true;
   bool get isOnline => _isOnline;
   bool get isOffline => !_isOnline;
+
+  /// Force l'état réseau (réservé aux tests).
+  @visibleForTesting
+  void debugSetOnline(bool online) {
+    final wasOnline = _isOnline;
+    _isOnline = online;
+    if (wasOnline != online) _connectivityController.add(online);
+  }
 
   // Stream pour écouter les changements de connectivité
   final StreamController<bool> _connectivityController = StreamController<bool>.broadcast();

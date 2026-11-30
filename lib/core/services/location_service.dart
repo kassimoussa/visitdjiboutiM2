@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:geolocator/geolocator.dart';
 
 /// Service de géolocalisation pour obtenir la position de l'utilisateur
@@ -8,6 +10,12 @@ class LocationService {
 
   Position? _currentPosition;
   Position? get currentPosition => _currentPosition;
+
+  /// Durée maximale d'attente d'une position. Sans limite, iOS ignore l'erreur
+  /// « position indisponible » et `getCurrentPosition` ne se termine jamais
+  /// (simulateur sans position simulée, intérieur sans signal) : le bouton de
+  /// localisation tournerait indéfiniment.
+  static const Duration positionTimeout = Duration(seconds: 10);
 
   /// Vérifie si les services de localisation sont activés
   Future<bool> isLocationServiceEnabled() async {
@@ -26,7 +34,9 @@ class LocationService {
 
   /// Obtient la position actuelle de l'utilisateur
   /// Retourne null si les permissions sont refusées ou le service désactivé
-  Future<Position?> getCurrentPosition() async {
+  Future<Position?> getCurrentPosition({
+    Duration timeout = positionTimeout,
+  }) async {
     try {
       // Vérifier si le service est activé
       bool serviceEnabled = await isLocationServiceEnabled();
@@ -51,8 +61,17 @@ class LocationService {
         return null;
       }
 
-      // Obtenir la position avec haute précision
-      _currentPosition = await Geolocator.getCurrentPosition();
+      // Obtenir la position (haute précision), sans attendre indéfiniment
+      try {
+        _currentPosition = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high,
+          timeLimit: timeout,
+        );
+      } on TimeoutException {
+        // Pas de signal : se rabattre sur la dernière position connue, s'il y en a une
+        _currentPosition =
+            await Geolocator.getLastKnownPosition() ?? _currentPosition;
+      }
 
       // print('[LOCATION] Position obtenue: ${_currentPosition!.latitude}, ${_currentPosition!.longitude}');
       return _currentPosition;

@@ -3,8 +3,9 @@ import '../api/api_constants.dart';
 import '../models/activity.dart';
 import '../models/simple_activity.dart';
 import '../models/activity_registration.dart';
+import '../utils/cache_keys.dart';
 import 'cache_service.dart';
-import 'connectivity_service.dart';
+import 'localization_service.dart';
 
 class ActivityService {
   static final ActivityService _instance = ActivityService._internal();
@@ -13,7 +14,7 @@ class ActivityService {
 
   final ApiClient _apiClient = ApiClient();
   final CacheService _cacheService = CacheService();
-  final ConnectivityService _connectivityService = ConnectivityService();
+  final LocalizationService _localizationService = LocalizationService();
 
   /// Récupérer la liste des activités avec filtres
   Future<ActivityListResponse> getActivities({
@@ -27,6 +28,7 @@ class ActivityService {
     String sortOrder = 'desc',
     int perPage = 15,
     int page = 1,
+    bool useCache = true,
   }) async {
     // print('[ACTIVITY SERVICE] Requête API vers: ${ApiConstants.activities}');
 
@@ -56,51 +58,71 @@ class ActivityService {
       queryParameters['has_spots'] = hasSpots ? 1 : 0;
     }
 
-    // print('[ACTIVITY SERVICE] Paramètres: $queryParameters');
-
-    try {
+    Future<Map<String, dynamic>> fetch() async {
       final response = await _apiClient.get(
         ApiConstants.activities,
         queryParameters: queryParameters,
       );
-
-      // print('[ACTIVITY SERVICE] Statut réponse: ${response.statusCode}');
-
       if (response.statusCode == 200) {
-        final activityListResponse = ActivityListResponse.fromJson(response.data);
-        // print('[ACTIVITY SERVICE] Activités parsées: ${activityListResponse.data.length}');
-        return activityListResponse;
-      } else {
-        throw Exception('Erreur lors du chargement des activités: ${response.statusCode}');
+        return response.data as Map<String, dynamic>;
       }
-    } catch (e) {
-      // print('[ACTIVITY SERVICE] Erreur: $e');
-      rethrow;
+      throw Exception('Erreur lors du chargement des activités: ${response.statusCode}');
     }
+
+    // Seules les requêtes simples (page 1, sans recherche) sont mises en cache,
+    // avec une clé par requête et par langue.
+    final cacheable = page == 1 && (search == null || search.isEmpty);
+    if (!cacheable) {
+      return ActivityListResponse.fromJson(await fetch());
+    }
+
+    final cacheKey = CacheKeys.forQuery(
+      'activities_list',
+      {...queryParameters}..remove('page'),
+      languageCode: _localizationService.currentLanguageCode,
+    );
+    return _cacheService.fetchCached<ActivityListResponse>(
+      key: cacheKey,
+      fetch: fetch,
+      parse: ActivityListResponse.fromJson,
+      useCache: useCache,
+      ttl: const Duration(minutes: 30),
+    );
   }
 
   /// Récupérer les détails d'une activité
   Future<Activity> getActivityDetails(dynamic id) async {
-    // print('[ACTIVITY SERVICE] Récupération détails activité: $id');
-
+    final lang = _localizationService.currentLanguageCode;
     try {
-      final response = await _apiClient.get(ApiConstants.activityById(id));
-
-      // print('[ACTIVITY SERVICE] Statut réponse détails: ${response.statusCode}');
-
-      if (response.statusCode == 200) {
-        final data = response.data['data'] as Map<String, dynamic>;
-
-        // print('[ACTIVITY SERVICE] Activity data keys: ${data.keys.toList()}');
-
-        final activity = Activity.fromJson(data);
-        // print('[ACTIVITY SERVICE] Détails activité parsés: ${activity.title}');
-        return activity;
-      } else {
-        throw Exception('Activité non trouvée: ${response.statusCode}');
-      }
+      // Réseau d'abord (détails à jour) ; la dernière fiche connue sert de secours.
+      return await _cacheService.fetchCached<Activity>(
+        key: 'activities_detail_${id}_$lang',
+        fetch: () async {
+          final response = await _apiClient.get(ApiConstants.activityById(id));
+          if (response.statusCode == 200) {
+            return response.data as Map<String, dynamic>;
+          }
+          throw Exception('Activité non trouvée: ${response.statusCode}');
+        },
+        parse: (body) => Activity.fromJson(body['data'] as Map<String, dynamic>),
+        useCache: false,
+      );
     } catch (e) {
-      // print('[ACTIVITY SERVICE] Erreur lors du chargement des détails: $e');
+      // Fiche jamais ouverte en ligne : on utilise les informations de la liste
+      // où cette activité est apparue (moins complètes, mais mieux que rien).
+      final item = await _cacheService.findInCachedLists(
+        prefix: 'activities_list',
+        languageCode: lang,
+        items: (data) => data is Map ? data['data'] as List<dynamic>? : null,
+        match: (item) => '${item['id']}' == '$id' || item['slug'] == id,
+      );
+      if (item != null) {
+        try {
+          return Activity.fromJson(item);
+        } catch (_) {
+          // Liste illisible : on retombe sur l'erreur d'origine
+        }
+      }
       rethrow;
     }
   }
@@ -141,81 +163,42 @@ class ActivityService {
     }
   }
 
-  /// Récupérer les activités mises en avant (pour page d'accueil)
+  /// Récupérer les activités mises en avant (pour page d'accueil).
+  ///
+  /// Mises en cache par langue ; si le réseau échoue, la dernière liste connue
+  /// est retournée (liste vide s'il n'y en a pas).
   Future<List<SimpleActivity>> getFeaturedActivities({
     int limit = 5,
     bool useCache = true,
   }) async {
-    // print('[ACTIVITY SERVICE] Récupération activités mises en avant (limit: $limit, useCache: $useCache)');
-
     try {
-      // Vérifier le cache d'abord si hors ligne ou cache activé
-      final shouldUseCache = _connectivityService.isOffline || useCache;
-
-      if (shouldUseCache) {
-        final cachedActivities = await _cacheService.getCachedActivities();
-        if (cachedActivities != null) {
-          final cacheMessage = _connectivityService.isOffline
-              ? 'Mode hors ligne - Activités depuis le cache'
-              : 'Activités chargées depuis le cache';
-          // print('[ACTIVITY SERVICE] $cacheMessage');
-
-          final activities = cachedActivities
-              .map((json) => SimpleActivity.fromJson(json))
-              .toList();
-          return activities.take(limit).toList();
-        }
-      }
-
-      // Si hors ligne et pas de cache, retourner liste vide
-      if (_connectivityService.isOffline) {
-        // print('[ACTIVITY SERVICE] Mode hors ligne - Aucune donnée en cache disponible');
-        return [];
-      }
-
-      // Appel API
-      final response = await _apiClient.get(
-        ApiConstants.activities,
-        queryParameters: {
-          'featured': 1,
-          'per_page': limit,
-        },
+      final cacheKey = CacheKeys.forQuery(
+        'activities_featured',
+        {'per_page': limit},
+        languageCode: _localizationService.currentLanguageCode,
       );
-
-      // print('[ACTIVITY SERVICE] Response status: ${response.statusCode}');
-
-      if (response.statusCode == 200) {
-        final data = response.data['data'] as List;
-        // print('[ACTIVITY SERVICE] Nombre d\'activités dans data: ${data.length}');
-
-        final activities = data.map((item) {
-          try {
-            return SimpleActivity.fromJson(item);
-          } catch (e) {
-            // print('[ACTIVITY SERVICE] Erreur parsing activité individuelle: $e');
-            // print('[ACTIVITY SERVICE] Item qui a échoué: $item');
-            // print('[ACTIVITY SERVICE] StackTrace: $stackTrace');
-            rethrow;
-          }
-        }).toList();
-
-        // Mettre en cache les résultats
-        if (useCache && activities.isNotEmpty) {
-          await _cacheService.cacheActivities(
-            activities.map((activity) => activity.toJson()).toList(),
+      return await _cacheService.fetchCached<List<SimpleActivity>>(
+        key: cacheKey,
+        fetch: () async {
+          final response = await _apiClient.get(
+            ApiConstants.activities,
+            queryParameters: {
+              'featured': 1,
+              'per_page': limit,
+            },
           );
-          // print('[ACTIVITY SERVICE] ${activities.length} activités mises en cache');
-        }
-
-        // print('[ACTIVITY SERVICE] Activités featured parsées avec succès: ${activities.length}');
-        return activities;
-      } else {
-        // print('[ACTIVITY SERVICE] Status code non-200: ${response.statusCode}');
-        return [];
-      }
+          if (response.statusCode == 200) {
+            return response.data as Map<String, dynamic>;
+          }
+          throw Exception('Erreur lors du chargement des activités: ${response.statusCode}');
+        },
+        parse: (body) => (body['data'] as List)
+            .map((item) => SimpleActivity.fromJson(item as Map<String, dynamic>))
+            .toList(),
+        useCache: useCache,
+        ttl: const Duration(minutes: 30),
+      );
     } catch (e) {
-      // print('[ACTIVITY SERVICE] Erreur chargement featured: $e');
-      // print('[ACTIVITY SERVICE] StackTrace: $stackTrace');
       return [];
     }
   }

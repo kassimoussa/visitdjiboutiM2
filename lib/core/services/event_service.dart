@@ -6,6 +6,7 @@ import '../models/event.dart';
 import '../models/event_list_response.dart';
 import '../models/event_registration.dart';
 import '../models/pagination.dart';
+import '../utils/cache_keys.dart';
 import 'cache_service.dart';
 import 'connectivity_service.dart';
 import 'localization_service.dart';
@@ -21,6 +22,29 @@ class EventService {
   final LocalizationService _localizationService = LocalizationService();
 
   /// Récupère la liste des événements avec filtres
+  /// Reconstruit une liste d'événements depuis une entrée de cache (null si
+  /// illisible).
+  EventListData? _eventListFromCache(List<dynamic>? cached) {
+    if (cached == null) return null;
+    try {
+      final events = cached.map((json) => Event.fromJson(json)).toList();
+      return EventListData(
+        events: events,
+        pagination: Pagination(
+          currentPage: 1,
+          lastPage: 1,
+          perPage: events.length,
+          total: events.length,
+          from: 1,
+          to: events.length,
+        ),
+        filters: const EventFilters(categories: []),
+      );
+    } catch (e) {
+      return null;
+    }
+  }
+
   Future<ApiResponse<EventListData>> getEvents({
     String? search,
     int? categoryId,
@@ -35,43 +59,68 @@ class EventService {
     int page = 1,
     bool useCache = true,
   }) async {
+    // Seules les requêtes sans recherche ni catégorie, page 1, sont mises en cache.
+    final cacheable = search == null && categoryId == null && page == 1;
+    // Une clé par requête : l'accueil (« à venir », 5) et la page Événements
+    // (tout) ne doivent pas partager la même entrée.
+    final cacheKey = CacheKeys.forQuery(
+      'events',
+      {
+        'status': status,
+        'featured': featured == true ? 1 : null,
+        'location': location,
+        'date_from': dateFrom,
+        'date_to': dateTo,
+        'sort_by': sortBy,
+        'sort_order': sortOrder,
+        'per_page': perPage,
+      },
+      languageCode: _localizationService.currentLanguageCode,
+    );
+    // Donnée (même périmée) à afficher si le réseau échoue.
+    List<dynamic>? stale;
+
+    ApiResponse<EventListData>? fallback() {
+      final data = _eventListFromCache(stale);
+      if (data == null) return null;
+      return ApiResponse<EventListData>(
+        success: true,
+        message: 'Données depuis le cache (connexion indisponible)',
+        data: data,
+      );
+    }
+
     try {
-      // Vérifier le cache d'abord si hors ligne ou cache activé pour requête simple
-      final shouldUseCache = _connectivityService.isOffline || (useCache && search == null && categoryId == null && page == 1);
-      
-      if (shouldUseCache) {
-        final currentLang = _localizationService.currentLanguageCode;
-        final cachedEvents = await _cacheService.getCachedEvents(languageCode: currentLang);
-        if (cachedEvents != null) {
-          final cacheMessage = _connectivityService.isOffline ? 'Mode hors ligne - Données depuis le cache' : 'Données chargées depuis le cache';
-          // print('[EVENT_SERVICE] $cacheMessage');
-          final events = cachedEvents.map((json) => Event.fromJson(json)).toList();
-          return ApiResponse<EventListData>(
-            success: true,
-            message: cacheMessage,
-            data: EventListData(
-              events: events,
-              pagination: Pagination(
-                currentPage: 1,
-                lastPage: 1,
-                perPage: events.length,
-                total: events.length,
-                from: 1,
-                to: events.length,
-              ),
-              filters: const EventFilters(categories: []),
-            ),
+      if (cacheable) {
+        // 1. Cache valide ou, hors ligne, dernière version connue même périmée
+        if (_connectivityService.isOffline || useCache) {
+          final cached = await _cacheService.getCachedData<List<dynamic>>(
+            cacheKey,
+            allowExpiredIfOffline: true,
           );
+          final data = _eventListFromCache(cached);
+          if (data != null) {
+            return ApiResponse<EventListData>(
+              success: true,
+              message: _connectivityService.isOffline
+                  ? 'Mode hors ligne - Données depuis le cache'
+                  : 'Données chargées depuis le cache',
+              data: data,
+            );
+          }
         }
+        // 2. Donnée périmée gardée en secours
+        stale = await _cacheService.getStaleData<List<dynamic>>(cacheKey);
       }
-      
-      // Si hors ligne et pas de cache, retourner erreur spécifique
+
+      // Hors ligne et rien à afficher
       if (_connectivityService.isOffline) {
         return ApiResponse<EventListData>(
           success: false,
           message: 'Mode hors ligne - Aucune donnée en cache disponible. Connectez-vous pour télécharger les données.',
         );
       }
+
       final queryParams = <String, dynamic>{
         'sort_by': sortBy,
         'sort_order': sortOrder,
@@ -101,12 +150,15 @@ class EventService {
         queryParams['featured'] = '1';
       }
 
-      final response = await _apiClient.dio.get(
+      final request = _apiClient.dio.get(
         ApiConstants.events,
         queryParameters: queryParams,
       );
+      // Avec une donnée de secours, on ne fait pas patienter l'utilisateur.
+      final response = await (stale != null
+          ? request.timeout(CacheService.staleFallbackTimeout)
+          : request);
 
-      // Parse la réponse API
       final rawData = response.data as Map<String, dynamic>;
       final success = rawData['success'] as bool;
       final message = rawData['message'] as String?;
@@ -118,12 +170,13 @@ class EventService {
           try {
             final eventListData = EventListData.fromJson(dataSection);
 
-            // Mettre en cache les événements si la requête est simple (pas de filtres complexes)
-            if (useCache && search == null && categoryId == null && page == 1) {
-              final currentLang = _localizationService.currentLanguageCode;
-              await _cacheService.cacheEvents(
+            // `useCache: false` force seulement le réseau (rafraîchissement) :
+            // le résultat est quand même enregistré, il servira hors ligne.
+            if (cacheable) {
+              await _cacheService.cacheData(
+                cacheKey,
                 eventListData.events.map((event) => event.toJson()).toList(),
-                languageCode: currentLang,
+                cacheDuration: const Duration(minutes: 30),
               );
             }
 
@@ -140,55 +193,75 @@ class EventService {
           }
         }
       }
-      
+
       return ApiResponse<EventListData>(
         success: success,
         message: message ?? 'Réponse invalide',
       );
     } on DioException catch (e) {
-      return ApiResponse<EventListData>(
-        success: false,
-        message: _handleDioError(e),
-      );
+      return fallback() ??
+          ApiResponse<EventListData>(
+            success: false,
+            message: _handleDioError(e),
+          );
     } catch (e) {
-      return ApiResponse<EventListData>(
-        success: false,
-        message: 'Une erreur inattendue s\'est produite',
-      );
+      // Inclut le dépassement de délai (TimeoutException)
+      return fallback() ??
+          ApiResponse<EventListData>(
+            success: false,
+            message: 'Une erreur inattendue s\'est produite',
+          );
     }
   }
 
   /// Récupère les détails d'un événement par ID ou slug
   Future<ApiResponse<Event>> getEventById(dynamic id) async {
-    try {
-      // Vérifier le cache d'abord si hors ligne
-      final currentLang = _localizationService.currentLanguageCode;
-      final cacheKey = 'event_detail_${id}_$currentLang';
-      if (_connectivityService.isOffline) {
-        final cachedData = await _cacheService.getCachedData<Map<String, dynamic>>(cacheKey, allowExpiredIfOffline: true);
-        if (cachedData != null) {
-          final event = Event.fromJson(cachedData);
-          // print('[EVENT_SERVICE] Détail événement $id chargé depuis le cache (mode hors ligne)');
-          return ApiResponse<Event>(
-            success: true,
-            message: 'Mode hors ligne - Données depuis le cache',
-            data: event,
+    final currentLang = _localizationService.currentLanguageCode;
+    final cacheKey = 'event_detail_${id}_$currentLang';
+    Map<String, dynamic>? stale;
+
+    Future<ApiResponse<Event>?> fallback(String message) async {
+      // 1. Fiche déjà ouverte en ligne ; 2. sinon, les informations de la liste
+      //    où cet événement est apparu (fiche moins complète, mais mieux que rien).
+      final cached = stale ??
+          await _cacheService.findInCachedLists(
+            prefix: 'events',
+            languageCode: currentLang,
+            items: (data) => data is List ? data : null,
+            match: (item) => '${item['id']}' == '$id' || item['slug'] == id,
           );
-        }
-        
+      if (cached == null) return null;
+      try {
         return ApiResponse<Event>(
-          success: false,
-          message: 'Mode hors ligne - Détails de l\'événement non disponibles. Connectez-vous pour les télécharger.',
+          success: true,
+          message: message,
+          data: Event.fromJson(cached),
         );
+      } catch (e) {
+        return null;
+      }
+    }
+
+    try {
+      // Dernière version connue (même périmée), utile hors ligne ou si le réseau échoue
+      stale = await _cacheService.getStaleData<Map<String, dynamic>>(cacheKey);
+
+      if (_connectivityService.isOffline) {
+        return await fallback('Mode hors ligne - Données depuis le cache') ??
+            ApiResponse<Event>(
+              success: false,
+              message: 'Mode hors ligne - Détails de l\'événement non disponibles. Connectez-vous pour les télécharger.',
+            );
       }
 
-      final response = await _apiClient.dio.get(
-        ApiConstants.eventsById(id),
-      );
+      final request = _apiClient.dio.get(ApiConstants.eventsById(id));
+      final response = await (stale != null
+          ? request.timeout(CacheService.staleFallbackTimeout)
+          : request);
 
       final eventData = response.data['data']['event'] as Map<String, dynamic>;
       final event = Event.fromJson(eventData);
-      
+
       // Mettre en cache pour usage hors ligne
       await _cacheService.cacheData(cacheKey, eventData);
 
@@ -198,15 +271,24 @@ class EventService {
         data: event,
       );
     } on DioException catch (e) {
-      return ApiResponse<Event>(
-        success: false,
-        message: _handleDioError(e),
-      );
+      // Réponse définitive du serveur (fiche supprimée, accès refusé) : pas de repli
+      if (CacheService.isAuthoritativeError(e)) {
+        return ApiResponse<Event>(
+          success: false,
+          message: _handleDioError(e),
+        );
+      }
+      return await fallback('Données depuis le cache (connexion indisponible)') ??
+          ApiResponse<Event>(
+            success: false,
+            message: _handleDioError(e),
+          );
     } catch (e) {
-      return ApiResponse<Event>(
-        success: false,
-        message: 'Une erreur inattendue s\'est produite',
-      );
+      return await fallback('Données depuis le cache (connexion indisponible)') ??
+          ApiResponse<Event>(
+            success: false,
+            message: 'Une erreur inattendue s\'est produite',
+          );
     }
   }
 

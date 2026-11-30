@@ -1,6 +1,9 @@
 import '../api/api_client.dart';
 import '../api/api_constants.dart';
 import '../models/review.dart';
+import '../utils/cache_keys.dart';
+import 'cache_service.dart';
+import 'localization_service.dart';
 
 class ReviewService {
   static final ReviewService _instance = ReviewService._internal();
@@ -8,8 +11,13 @@ class ReviewService {
   ReviewService._internal();
 
   final ApiClient _apiClient = ApiClient();
+  final CacheService _cacheService = CacheService();
+  final LocalizationService _localizationService = LocalizationService();
 
-  /// Récupérer les avis d'un POI avec statistiques
+  /// Récupérer les avis d'un POI avec statistiques.
+  ///
+  /// Réseau d'abord (un avis qu'on vient de publier doit apparaître) ; la
+  /// dernière liste connue sert de secours hors ligne.
   Future<ReviewListResponse> getPoiReviews({
     required int poiId,
     String sortBy = 'created_at',
@@ -18,8 +26,6 @@ class ReviewService {
     int perPage = 15,
     int page = 1,
   }) async {
-    // print('[REVIEW SERVICE] Récupération avis POI: $poiId');
-
     final queryParameters = <String, dynamic>{
       'sort_by': sortBy,
       'sort_order': sortOrder,
@@ -31,30 +37,25 @@ class ReviewService {
       queryParameters['rating'] = rating;
     }
 
-    // print('[REVIEW SERVICE] Paramètres: $queryParameters');
-
-    try {
-      final response = await _apiClient.get(
-        ApiConstants.poiReviews(poiId),
-        queryParameters: queryParameters,
-      );
-
-      // print('[REVIEW SERVICE] Statut réponse: ${response.statusCode}');
-
-      if (response.statusCode == 200) {
-        final reviewListResponse = ReviewListResponse.fromJson(response.data);
-        // print('[REVIEW SERVICE] Avis récupérés: ${reviewListResponse.data.length}');
-        if (reviewListResponse.statistics != null) {
-          // print('[REVIEW SERVICE] Note moyenne: ${reviewListResponse.statistics!.displayAverageRating}');
+    return _cacheService.fetchCached<ReviewListResponse>(
+      key: CacheKeys.forQuery(
+        'reviews',
+        {'poi': poiId, ...queryParameters},
+        languageCode: _localizationService.currentLanguageCode,
+      ),
+      fetch: () async {
+        final response = await _apiClient.get(
+          ApiConstants.poiReviews(poiId),
+          queryParameters: queryParameters,
+        );
+        if (response.statusCode == 200) {
+          return response.data as Map<String, dynamic>;
         }
-        return reviewListResponse;
-      } else {
         throw Exception('Erreur lors du chargement des avis: ${response.statusCode}');
-      }
-    } catch (e) {
-      // print('[REVIEW SERVICE] Erreur: $e');
-      rethrow;
-    }
+      },
+      parse: ReviewListResponse.fromJson,
+      useCache: false,
+    );
   }
 
   /// Créer un avis pour un POI

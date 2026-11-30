@@ -688,6 +688,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Permission de localisation refusée';
 
   @override
+  String get mapLocationUnavailable => 'Position indisponible pour le moment';
+
+  @override
   String get mapErrorLoading => 'Erreur de chargement';
 
   @override
@@ -2896,4 +2899,131 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get contentDirections => 'Itinéraire';
+
+  @override
+  String get homeCountryCardTitle => 'Découvrir Djibouti';
+
+  @override
+  String get homeCountryCardSubtitle => 'Présentation du pays';
+
+  @override
+  String get homeCountryCardTeaser =>
+      'Lacs salés, îles volcaniques, sites de plongée parmi les plus beaux du monde, entre mer Rouge et océan Indien.';
+
+  @override
+  String get countryPageTitle => 'Présentation du pays';
+
+  @override
+  String get countryHeroTitle => 'République de Djibouti';
+
+  @override
+  String get countryHeroSubtitle => 'Indépendante depuis le 27 juin 1977';
+
+  @override
+  String get countryFactsTitle => 'Djibouti en chiffres';
+
+  @override
+  String get countryFactAreaLabel => 'Superficie';
+
+  @override
+  String get countryFactAreaValue => '23 200 km²';
+
+  @override
+  String get countryFactCoastLabel => 'Côtes';
+
+  @override
+  String get countryFactCoastValue => '372 km';
+
+  @override
+  String get countryFactBordersLabel => 'Frontières terrestres';
+
+  @override
+  String get countryFactBordersValue => '520 km';
+
+  @override
+  String get countryFactRegionsLabel => 'Régions';
+
+  @override
+  String get countryFactRegionsValue => '5';
+
+  @override
+  String get countryFactHighestLabel => 'Point culminant (mont Moussa Ali)';
+
+  @override
+  String get countryFactHighestValue => '2 020 m';
+
+  @override
+  String get countryFactLowestLabel => 'Point le plus bas (lac Assal)';
+
+  @override
+  String get countryFactLowestValue => '−153 m';
+
+  @override
+  String get countrySectionGeographyTitle =>
+      'Géographie et position stratégique';
+
+  @override
+  String get countrySectionGeographyBody =>
+      'Indépendante depuis le 27 juin 1977, la République de Djibouti couvre une superficie de 23 200 km² et possède 520 km de frontières terrestres partagées avec l’Érythrée, l’Éthiopie et la Somalie ainsi que 372 km de côtes le long du détroit de Bab El Mandeb, du golfe de Tadjourah et du golfe d’Aden, entre les 11°00′ et 12°41′ parallèles de latitude Nord et le 41°45′ et 43°15′ de longitude Est.\n\nSituée dans la Corne de l’Afrique, à la jonction de la mer Rouge et de l’océan Indien, la République de Djibouti bénéficie d’une position géographique stratégique sur l’une des principales routes maritimes du monde. Elle constitue le débouché naturel des pays enclavés de la région.';
+
+  @override
+  String get countrySectionAdminTitle => 'Organisation administrative';
+
+  @override
+  String get countrySectionAdminBody =>
+      'Le pays est divisé en cinq régions (Ali Sabieh, Arta, Dikhil, Obock, Tadjourah). La ville de Djibouti, qui concentre la presque totalité de la vie économique et commerciale, bénéficie d’un statut particulier. Elle est découpée en trois communes (Ras Dika, Boulaos et Balbala) et accueille à elle seule un peu plus de 65% de la population totale du pays.';
+
+  @override
+  String get countrySectionReliefTitle => 'Relief';
+
+  @override
+  String get countrySectionReliefBody =>
+      'Le territoire s’organise autour de l’échancrure du golfe de Tadjourah, large de 45 kilomètres. Le relief est fort accidenté et l’altitude varie de 2020 mètres au mont Moussa Ali à –153 mètres dans la cuvette du lac Assal.';
+
+  @override
+  String get countrySectionWaterTitle => 'Lacs et îles';
+
+  @override
+  String get countrySectionWaterBody =>
+      'Les cours d’eau sont intégralement constitués d’oueds drainés vers la mer ou vers les plaines de l’ouest. Les seuls milieux aquatiques permanents sont les lacs Abbé et Assal, ce dernier étant une véritable saumure avec 370 g de sel par litre d’eau. Le milieu insulaire est représenté par les îles madréporiques de Moucha et Maskali au large de Djibouti-ville et l’archipel volcanique des Sept-Frères dans le détroit de Bab-El-Mandeb.';
+
+  @override
+  String get countrySectionClimateTitle => 'Climat';
+
+  @override
+  String get countrySectionClimateBody =>
+      'Le climat est de type tropical aride avec deux saisons bien distinctes. D’octobre à avril, c’est la saison fraîche avec des vents d’est humides et des températures comparables à celles d’un été méditerranéen. De juin à août, c’est la saison chaude avec des températures élevées et des vents d’ouest secs et brûlants. Les mois de mai et septembre sont des mois de transition pendant lesquels s’opèrent les renversements des vents qui provoquent des calmes plats augmentant ainsi l’humidité.\n\nLe régime des pluies est très irrégulier et les hauteurs annuelles de précipitations varient énormément d’une année à l’autre.';
+
+  @override
+  String get countrySectionCoastTitle => 'Littoral et biodiversité';
+
+  @override
+  String get countrySectionCoastBody =>
+      'Le littoral djiboutien est intact et les réserves halieutiques sont relativement bien conservées. Les spécialistes de la plongée sous-marine et de la vie sous les mers, depuis le Commandant Cousteau, considèrent certains sites comme de véritables jardins botaniques. Les Sept Frères sont probablement l’un des plus beaux sites de plongée sous-marine du monde. Par ailleurs, cet archipel constitué d’îles volcaniques arides représente un couloir de migration pour de nombreux oiseaux en provenance des régions boréales européennes et asiatiques. L’autre archipel, celui des îles Moucha et Maskali, possède plusieurs forêts de mangrove et des plages de sables fins.';
+
+  @override
+  String get countryPhotoCreditsTitle => 'Crédits photos';
+
+  @override
+  String get countryPhotoCreditsSource => 'Photos : Wikimedia Commons';
+
+  @override
+  String get homePracticalInfo => 'Infos pratiques';
+
+  @override
+  String get homePracticalInfoSubtitle =>
+      'Visa, monnaie, numéros utiles, santé, transports';
+
+  @override
+  String get practicalPageTitle => 'Infos pratiques';
+
+  @override
+  String get practicalEmergencyTitle => 'Numéros utiles';
+
+  @override
+  String get practicalLoadErrorTitle => 'Infos pratiques indisponibles';
+
+  @override
+  String get practicalLoadErrorMessage =>
+      'Impossible de charger les infos pratiques. Vérifiez votre connexion internet et réessayez.';
 }

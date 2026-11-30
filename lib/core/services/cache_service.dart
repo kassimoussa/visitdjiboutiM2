@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'connectivity_service.dart';
 import '../utils/cache_keys.dart';
@@ -10,6 +11,16 @@ class CacheService {
 
   static const Duration _defaultCacheDuration = Duration(minutes: 10);
   static const Duration _offlineCacheDuration = Duration(days: 7); // Cache plus long pour mode hors ligne
+
+  /// Âge maximum d'une donnée conservée « en dernier recours ». Au-delà de la
+  /// durée de validité, une entrée est **périmée** (à rafraîchir) mais reste
+  /// utilisable hors ligne ou si le réseau échoue ; elle n'est supprimée qu'après
+  /// cet âge.
+  static const Duration _maxStaleAge = Duration(days: 7);
+
+  /// Attente maximale du réseau quand une donnée périmée peut être affichée à la
+  /// place : au-delà, on affiche cette donnée plutôt que de faire patienter.
+  static const Duration staleFallbackTimeout = Duration(seconds: 4);
 
   // Configuration LRU (Least Recently Used)
   static const int _maxCacheItems = 100; // Nombre maximum d'items en cache
@@ -162,8 +173,11 @@ class CacheService {
           return cacheItem['data'] as T;
         }
 
-        // Sinon, supprimer le cache expiré
-        await prefs.remove(key);
+        // Périmée : à rafraîchir, mais conservée comme donnée de secours
+        // (voir getStaleData). Supprimée seulement si vraiment trop vieille.
+        if (now - timestamp > _maxStaleAge.inMilliseconds) {
+          await prefs.remove(key);
+        }
         return null;
       }
 
@@ -175,6 +189,150 @@ class CacheService {
       // Supprimer le cache corrompu
       await prefs.remove(key);
       return null;
+    }
+  }
+
+  /// Dernière valeur en cache **même périmée**, sans la supprimer.
+  ///
+  /// À utiliser quand le réseau échoue : mieux vaut afficher une donnée un peu
+  /// ancienne que rien. Retourne `null` si aucune donnée ou si elle a plus de
+  /// 7 jours.
+  Future<T?> getStaleData<T>(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    final cachedString = prefs.getString(key);
+    if (cachedString == null) return null;
+
+    try {
+      final cacheItem = jsonDecode(cachedString);
+      final timestamp = cacheItem['timestamp'] as int;
+      final age = DateTime.now().millisecondsSinceEpoch - timestamp;
+      if (age > _maxStaleAge.inMilliseconds) {
+        await prefs.remove(key);
+        return null;
+      }
+      await _updateLastAccess(key);
+      return cacheItem['data'] as T;
+    } catch (e) {
+      await prefs.remove(key);
+      return null;
+    }
+  }
+
+  /// Cherche un élément dans les **listes** déjà en cache.
+  ///
+  /// Sert à afficher une fiche (lieu, événement, circuit, activité) jamais ouverte
+  /// en ligne, à partir des informations de la liste où elle est apparue. Parcourt
+  /// les entrées dont la clé commence par [prefix] et finit par `_<langue>` ;
+  /// [items] extrait les éléments d'une entrée (liste directe ou corps d'API) et
+  /// [match] désigne l'élément cherché. Retourne `null` s'il n'y en a pas.
+  Future<Map<String, dynamic>?> findInCachedLists({
+    required String prefix,
+    required String languageCode,
+    required List<dynamic>? Function(Object? data) items,
+    required bool Function(Map<String, dynamic> item) match,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    final keys = prefs
+        .getKeys()
+        .where((k) => k.startsWith(prefix) && k.endsWith('_$languageCode'))
+        .toList();
+
+    for (final key in keys) {
+      final data = await getStaleData<Object>(key);
+      for (final item in items(data) ?? const <dynamic>[]) {
+        if (item is Map<String, dynamic> && match(item)) return item;
+      }
+    }
+    return null;
+  }
+
+  /// Supprime les réservations en cache (données personnelles) : à appeler
+  /// quand l'utilisateur se déconnecte ou change de compte.
+  Future<void> clearReservationCache() async {
+    final prefs = await SharedPreferences.getInstance();
+    final keys = prefs.getKeys().where((k) => k.startsWith('reservations')).toList();
+    for (final key in keys) {
+      await prefs.remove(key);
+    }
+  }
+
+  /// `true` si l'erreur est une **réponse définitive** du serveur (non autorisé,
+  /// interdit, introuvable, supprimé) et non une panne de réseau : dans ce cas on
+  /// n'affiche pas une ancienne version en cache à la place.
+  static bool isAuthoritativeError(Object error) {
+    if (error is! DioException) return false;
+    if (error.type != DioExceptionType.badResponse) return false;
+    return const {401, 403, 404, 410}.contains(error.response?.statusCode);
+  }
+
+  /// Récupère le corps JSON d'une requête avec repli sur le cache.
+  ///
+  /// 1. Appareil hors ligne : dernière réponse en cache, même périmée.
+  /// 2. Réponse en cache encore valide (et [useCache]) : retournée sans réseau.
+  /// 3. Sinon appel réseau ; s'il échoue ou dépasse [staleFallbackTimeout] et
+  ///    qu'une réponse (même périmée) existe, c'est elle qui est retournée.
+  ///
+  /// [parse] transforme le corps en résultat ; la réponse n'est mise en cache
+  /// qu'une fois [parse] réussi. Relance l'erreur s'il n'y a rien à afficher.
+  Future<T> fetchCached<T>({
+    required String key,
+    required Future<Map<String, dynamic>> Function() fetch,
+    required T Function(Map<String, dynamic> body) parse,
+    bool useCache = true,
+    Duration ttl = _defaultCacheDuration,
+    Duration staleTimeout = staleFallbackTimeout,
+  }) async {
+    final stale = await getStaleData<Map<String, dynamic>>(key);
+
+    T? fromCache() {
+      if (stale == null) return null;
+      try {
+        return parse(stale);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    if (_connectivityService.isOffline) {
+      final cached = fromCache();
+      if (cached != null) return cached;
+      throw Exception('Mode hors ligne - aucune donnée en cache disponible');
+    }
+
+    if (useCache && stale != null && await _isFresh(key)) {
+      final cached = fromCache();
+      if (cached != null) return cached;
+    }
+
+    try {
+      final request = fetch();
+      final body = await (stale != null
+          ? request.timeout(staleTimeout)
+          : request);
+      final parsed = parse(body);
+      await cacheData(key, body, cacheDuration: ttl);
+      return parsed;
+    } catch (e) {
+      // Réponse définitive du serveur (ex. 404, 401) : pas de repli sur le cache
+      if (isAuthoritativeError(e)) rethrow;
+      final cached = fromCache();
+      if (cached != null) return cached;
+      rethrow;
+    }
+  }
+
+  /// `true` si l'entrée existe et n'a pas dépassé sa durée de validité.
+  Future<bool> _isFresh(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    final cachedString = prefs.getString(key);
+    if (cachedString == null) return false;
+    try {
+      final cacheItem = jsonDecode(cachedString);
+      final timestamp = cacheItem['timestamp'] as int;
+      final duration = cacheItem['duration'] as int;
+      return DateTime.now().millisecondsSinceEpoch - timestamp <= duration;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -237,17 +395,29 @@ class CacheService {
   }
 
   // Nettoyage du cache
+  /// Supprime les entrées trop anciennes pour servir de donnée de secours
+  /// (plus de 7 jours). Les entrées simplement périmées sont conservées : elles
+  /// permettent d'afficher du contenu hors ligne.
   Future<void> clearExpiredCache() async {
     final prefs = await SharedPreferences.getInstance();
-    final keys = prefs.getKeys().where((key) => 
-      key.startsWith('pois_') || key.startsWith('events')).toList();
-    
+    final keys = prefs.getKeys().where(CacheKeys.isValidCacheKey).toList();
+    final now = DateTime.now().millisecondsSinceEpoch;
+
     for (final key in keys) {
-      await getCachedData(key); // This will auto-remove expired items
+      final cachedString = prefs.getString(key);
+      if (cachedString == null) continue;
+      try {
+        final cacheItem = jsonDecode(cachedString);
+        final timestamp = cacheItem['timestamp'] as int;
+        if (now - timestamp > _maxStaleAge.inMilliseconds) {
+          await prefs.remove(key);
+        }
+      } catch (_) {
+        // Valeur qui n'est pas une entrée de cache : on n'y touche pas.
+      }
     }
   }
-  
-  // Vider tout le cache POI
+
   Future<void> clearPoiCache() async {
     final prefs = await SharedPreferences.getInstance();
     final keys = prefs.getKeys().where((key) => key.startsWith('pois_')).toList();
@@ -339,37 +509,51 @@ class CacheService {
     );
   }
 
-  /// Obtient des statistiques sur le cache hors ligne
+  /// Statistiques sur le contenu disponible hors ligne : toutes les entrées de
+  /// cache de contenu (lieux, événements, circuits, activités, favoris), qu'elles
+  /// aient été chargées en naviguant ou par le téléchargement hors ligne.
+  ///
+  /// Les lieux et événements sont comptés par identifiant unique (un même lieu
+  /// apparaît dans plusieurs listes).
   Future<Map<String, dynamic>> getOfflineCacheStats() async {
-    final offlineKeys = await getOfflineCacheKeys();
     final prefs = await SharedPreferences.getInstance();
+    final keys = prefs.getKeys().where(
+      (key) => !key.startsWith('_') && CacheKeys.isValidCacheKey(key),
+    );
 
-    int totalSize = 0;
-    int poisCount = 0;
-    int eventsCount = 0;
-    int favoritesCount = 0;
+    var totalSize = 0;
+    var totalItems = 0;
+    var favoritesCount = 0;
+    final poiIds = <Object?>{};
+    final eventIds = <Object?>{};
 
-    for (final key in offlineKeys) {
+    for (final key in keys) {
       final cachedString = prefs.getString(key);
-      if (cachedString != null) {
-        totalSize += cachedString.length;
+      if (cachedString == null) continue;
 
-        final dataType = CacheKeys.getDataType(key);
-        if (dataType == 'POIs') {
-          poisCount++;
-        } else if (dataType == 'Events') {
-          eventsCount++;
-        } else if (dataType == 'Favorites') {
-          favoritesCount++;
+      try {
+        final data = jsonDecode(cachedString)['data'];
+        totalSize += cachedString.length;
+        totalItems++;
+
+        final type = CacheKeys.getDataType(key);
+        if (type == 'Favorites' && data is List) {
+          favoritesCount += data.length;
+        } else if (data is List) {
+          final ids = data.whereType<Map>().map((item) => item['id']);
+          if (type == 'POIs') poiIds.addAll(ids);
+          if (type == 'Events') eventIds.addAll(ids);
         }
+      } catch (e) {
+        // Ignorer les entrées illisibles
       }
     }
 
     return {
-      'totalItems': offlineKeys.length,
+      'totalItems': totalItems,
       'totalSize': totalSize,
-      'poisCount': poisCount,
-      'eventsCount': eventsCount,
+      'poisCount': poiIds.length,
+      'eventsCount': eventIds.length,
       'favoritesCount': favoritesCount,
       'sizeInKB': (totalSize / 1024).toStringAsFixed(1),
     };

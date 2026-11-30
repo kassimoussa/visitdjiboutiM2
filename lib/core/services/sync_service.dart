@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'connectivity_service.dart';
 import 'cache_service.dart';
 import 'poi_service.dart';
 import 'event_service.dart';
+import 'tour_service.dart';
+import 'activity_service.dart';
 
 class SyncService {
   static final SyncService _instance = SyncService._internal();
@@ -13,6 +16,8 @@ class SyncService {
   final CacheService _cacheService = CacheService();
   final PoiService _poiService = PoiService();
   final EventService _eventService = EventService();
+  final TourService _tourService = TourService();
+  final ActivityService _activityService = ActivityService();
 
   bool _isSyncing = false;
   bool get isSyncing => _isSyncing;
@@ -20,29 +25,53 @@ class SyncService {
   final StreamController<SyncStatus> _syncController = StreamController<SyncStatus>.broadcast();
   Stream<SyncStatus> get syncStream => _syncController.stream;
 
-  late StreamSubscription _connectivitySubscription;
+  StreamSubscription<bool>? _connectivitySubscription;
 
-  /// Initialise le service de synchronisation
+  /// Dernière synchronisation automatique (pour ne pas en enchaîner plusieurs
+  /// quand le réseau « clignote »).
+  DateTime? _lastAutoSync;
+  static const Duration _autoSyncMinInterval = Duration(minutes: 10);
+
+  /// Démarre la synchronisation automatique au retour du réseau (sans effet si
+  /// déjà démarrée).
   Future<void> initialize() async {
-    // Écouter les changements de connectivité
-    _connectivitySubscription = _connectivityService.connectivityStream.listen((isOnline) {
+    _connectivitySubscription ??= _connectivityService.connectivityStream.listen((isOnline) {
       if (isOnline) {
         _triggerAutoSync();
       }
     });
-
-    // print('[SYNC] Service de synchronisation initialisé');
   }
 
-  /// Déclenche automatiquement la synchronisation quand la connexion revient
+  /// Rafraîchit le contenu (listes, sans images ni fiches détaillées) quand la
+  /// connexion revient, au plus une fois toutes les 10 minutes.
   void _triggerAutoSync() async {
     await Future.delayed(const Duration(seconds: 2)); // Attendre que la connexion soit stable
-    if (_connectivityService.isOnline && !_isSyncing) {
-      await syncData();
-    }
+    if (!_connectivityService.isOnline || _isSyncing) return;
+
+    final last = _lastAutoSync;
+    if (last != null && DateTime.now().difference(last) < _autoSyncMinInterval) return;
+    _lastAutoSync = DateTime.now();
+
+    await syncData();
   }
 
-  /// Synchronise toutes les données
+  /// Régions de Djibouti, telles que nommées par l'API.
+  static const List<String> _allRegions = [
+    'Djibouti',
+    'Ali Sabieh',
+    'Dikhil',
+    'Tadjourah',
+    'Obock',
+    'Arta',
+  ];
+
+  /// Nombre maximum d'images pré-téléchargées par un téléchargement hors ligne.
+  static const int _maxImages = 80;
+
+  /// Nombre maximum de fiches détaillées pré-téléchargées.
+  static const int _maxDetails = 80;
+
+  /// Rafraîchit le contenu depuis le réseau (sans images).
   Future<SyncResult> syncData({bool forceSync = false}) async {
     if (_isSyncing && !forceSync) {
       return SyncResult(success: false, message: 'Synchronisation déjà en cours');
@@ -54,34 +83,22 @@ class SyncService {
 
     _isSyncing = true;
     _syncController.add(SyncStatus.syncing);
-    // print('[SYNC] Début de la synchronisation');
 
     final syncResult = SyncResult();
-    
-    try {
-      // 1. Synchroniser les POIs
-      await _syncPois(syncResult);
-      
-      // 2. Synchroniser les événements
-      await _syncEvents(syncResult);
-      
-      // 3. Synchroniser les favoris (si l'utilisateur est connecté)
-      await _syncFavorites(syncResult);
 
-      // 4. Nettoyer les anciennes données du cache
+    try {
+      await _refreshContent(syncResult);
+
+      // Supprimer les données trop anciennes pour servir de secours
       await _cleanupOldCache();
 
       _syncController.add(SyncStatus.completed);
-      // print('[SYNC] Synchronisation terminée avec succès');
-      
       return syncResult;
-      
     } catch (e) {
       _syncController.add(SyncStatus.error);
-      // print('[SYNC] Erreur lors de la synchronisation: $e');
-      
+
       return SyncResult(
-        success: false, 
+        success: false,
         message: 'Erreur de synchronisation: $e',
         syncedItems: syncResult.syncedItems,
       );
@@ -90,117 +107,194 @@ class SyncService {
     }
   }
 
-  /// Synchronise les POIs
-  Future<void> _syncPois(SyncResult result) async {
-    try {
-      // print('[SYNC] Synchronisation des POIs...');
-      
-      // Récupérer les POIs depuis l'API
-      final response = await _poiService.getPois(perPage: 100, useCache: false);
-      
-      if (response.isSuccess && response.hasData) {
-        final pois = response.data!.pois;
-        
-        // Mettre en cache pour le mode hors ligne
-        await _cacheService.cacheForOffline('offline_pois_all', pois.map((poi) => poi.toJson()).toList());
-        
-        result.syncedItems['pois'] = pois.length;
-        // print('[SYNC] ${pois.length} POIs synchronisés');
-      }
-    } catch (e) {
-      // print('[SYNC] Erreur synchronisation POIs: $e');
-      result.errors.add('POIs: $e');
-    }
-  }
-
-  /// Synchronise les événements
-  Future<void> _syncEvents(SyncResult result) async {
-    try {
-      // print('[SYNC] Synchronisation des événements...');
-      
-      // Récupérer les événements depuis l'API
-      final response = await _eventService.getEvents(perPage: 50);
-      
-      if (response.isSuccess && response.hasData) {
-        final events = response.data!.events;
-        
-        // Mettre en cache pour le mode hors ligne
-        await _cacheService.cacheForOffline('offline_events_all', events.map((event) => event.toJson()).toList());
-        
-        result.syncedItems['events'] = events.length;
-        // print('[SYNC] ${events.length} événements synchronisés');
-      }
-    } catch (e) {
-      // print('[SYNC] Erreur synchronisation événements: $e');
-      result.errors.add('Événements: $e');
-    }
-  }
-
-  /// Synchronise les favoris
-  Future<void> _syncFavorites(SyncResult result) async {
-    try {
-      // print('[SYNC] Synchronisation des favoris...');
-      // Cette partie sera implémentée quand le système d'authentification sera complet
-      result.syncedItems['favorites'] = 0;
-    } catch (e) {
-      // print('[SYNC] Erreur synchronisation favoris: $e');
-      result.errors.add('Favoris: $e');
-    }
-  }
-
-  /// Nettoie les anciennes données du cache
-  Future<void> _cleanupOldCache() async {
-    try {
-      await _cacheService.clearExpiredCache();
-      // print('[SYNC] Nettoyage du cache terminé');
-    } catch (e) {
-      // print('[SYNC] Erreur nettoyage cache: $e');
-    }
-  }
-
-  /// Télécharge les données critiques pour le mode hors ligne
-  Future<SyncResult> downloadForOffline({List<String>? regions}) async {
+  /// Télécharge le contenu **et ses images** pour une utilisation hors ligne.
+  ///
+  /// Les données sont enregistrées dans le cache normal de l'app, sous les
+  /// mêmes clés que celles lues par les écrans : elles s'affichent donc
+  /// automatiquement quand le réseau est absent.
+  Future<SyncResult> downloadForOffline({
+    List<String>? regions,
+    bool withImages = true,
+    bool withDetails = true,
+  }) async {
     if (_connectivityService.isOffline) {
       return SyncResult(success: false, message: 'Connexion requise pour télécharger');
     }
 
     _isSyncing = true;
     _syncController.add(SyncStatus.downloading);
-    
+
     final syncResult = SyncResult();
-    
+
     try {
-      // print('[SYNC] Téléchargement pour mode hors ligne...');
-      
-      // Télécharger les POIs par région
-      final regionsToDownload = regions ?? ['Djibouti', 'Ali-Sabieh', 'Dikhil', 'Tadjourah', 'Obock', 'Arta'];
-      
-      for (final region in regionsToDownload) {
-        try {
-          final response = await _poiService.getPois(region: region, perPage: 100, useCache: false);
-          if (response.isSuccess && response.hasData) {
-            final pois = response.data!.pois;
-            await _cacheService.cacheForOffline('offline_pois_$region', pois.map((poi) => poi.toJson()).toList());
-            syncResult.syncedItems['pois_$region'] = pois.length;
-          }
-        } catch (e) {
-          // print('[SYNC] Erreur téléchargement région $region: $e');
-        }
-      }
-      
-      // Télécharger les événements
-      await _syncEvents(syncResult);
-      
+      final content = await _refreshContent(syncResult, regions: regions);
+      if (withDetails) await _downloadDetails(content.ids, syncResult);
+      if (withImages) await _downloadImages(content.imageUrls, syncResult);
+
       _syncController.add(SyncStatus.completed);
-      // print('[SYNC] Téléchargement hors ligne terminé');
-      
       return syncResult;
-      
     } catch (e) {
       _syncController.add(SyncStatus.error);
       return SyncResult(success: false, message: 'Erreur téléchargement: $e');
     } finally {
       _isSyncing = false;
+    }
+  }
+
+  /// Recharge depuis le réseau les listes affichées par les écrans.
+  ///
+  /// Chaque requête a sa propre entrée de cache : les paramètres ci-dessous
+  /// reprennent donc **exactement** ceux des écrans (accueil, Découvrir, carte,
+  /// pages région, Événements, Circuits, Activités). S'ils changent dans un
+  /// écran, les mettre à jour ici, sinon le contenu téléchargé ne lui servira pas.
+  ///
+  /// Retourne les URL des images principales et les identifiants rencontrés.
+  Future<({Set<String> imageUrls, Map<String, Set<Object?>> ids})> _refreshContent(
+    SyncResult result, {
+    List<String>? regions,
+  }) async {
+    final imageUrls = <String>{};
+    final ids = <String, Set<Object?>>{
+      'pois': {},
+      'events': {},
+      'tours': {},
+      'activities': {},
+    };
+
+    /// Exécute une requête, compte les éléments uniques et collecte leurs images.
+    Future<void> run(
+      String type,
+      Future<Iterable<Object?>> Function() query,
+    ) async {
+      try {
+        for (final item in await query()) {
+          ids[type]!.add((item as dynamic).id);
+          final url = _imageUrl(item);
+          if (url != null) imageUrls.add(url);
+        }
+      } catch (e) {
+        result.errors.add('$type: $e');
+      }
+    }
+
+    await Future.wait([
+      // Lieux : accueil, Découvrir, carte, pages région
+      run('pois', () async => _poiList(await _poiService.getPois(perPage: 15, useCache: false))),
+      run('pois', () async => _poiList(await _poiService.getPois(perPage: 100, useCache: false))),
+      run('pois', () async => _poiList(await _poiService.getPois(useCache: false))),
+      for (final region in regions ?? _allRegions)
+        run(
+          'pois',
+          () async => _poiList(await _poiService.getPois(
+            region: region,
+            perPage: 20,
+            sortBy: 'name',
+            sortOrder: 'asc',
+            useCache: false,
+          )),
+        ),
+      // Événements : accueil (à venir) et page Événements
+      run('events', () async => _eventList(await _eventService.getEvents(status: 'upcoming', perPage: 5, useCache: false))),
+      run('events', () async => _eventList(await _eventService.getEvents(perPage: 10, useCache: false))),
+      // Circuits : accueil et page Circuits
+      run('tours', () async => (await _tourService.getFeaturedTours(limit: 5, useCache: false)).data.tours),
+      run('tours', () async => (await _tourService.getTours(perPage: 20, useCache: false)).data.tours),
+      // Activités : accueil et page Activités
+      run('activities', () => _activityService.getFeaturedActivities(limit: 5, useCache: false)),
+      run('activities', () async => (await _activityService.getActivities(perPage: 50, useCache: false)).data),
+    ]);
+
+    ids.forEach((type, set) => result.syncedItems[type] = set.length);
+    return (imageUrls: imageUrls, ids: ids);
+  }
+
+  /// Éléments d'une réponse de liste de lieux ; une réponse « échec » est
+  /// signalée comme une erreur (au lieu d'être comptée comme « 0 élément »).
+  Iterable<Object?> _poiList(dynamic response) {
+    if (!response.isSuccess || !response.hasData) {
+      throw Exception(response.message ?? 'Réponse invalide');
+    }
+    return response.data!.pois as Iterable<Object?>;
+  }
+
+  Iterable<Object?> _eventList(dynamic response) {
+    if (!response.isSuccess || !response.hasData) {
+      throw Exception(response.message ?? 'Réponse invalide');
+    }
+    return response.data!.events as Iterable<Object?>;
+  }
+
+  /// URL de l'image principale d'un lieu, événement, circuit ou activité.
+  String? _imageUrl(Object? item) {
+    try {
+      final image = (item as dynamic).featuredImage;
+      if (image is Map) return image['url'] as String?;
+      final url = (image as dynamic)?.url;
+      return url is String && url.isNotEmpty ? url : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Télécharge les **fiches détaillées** (lieux, événements, circuits,
+  /// activités) pour qu'elles s'ouvrent complètes hors ligne. Limité à
+  /// [_maxDetails] fiches, 4 à la fois.
+  Future<void> _downloadDetails(
+    Map<String, Set<Object?>> ids,
+    SyncResult result,
+  ) async {
+    final jobs = <Future<bool> Function()>[
+      for (final id in ids['pois']!) () async => (await _poiService.getPoiById(id)).isSuccess,
+      for (final id in ids['events']!) () async => (await _eventService.getEventById(id)).isSuccess,
+      for (final id in ids['tours']!) () async {
+        await _tourService.getTourDetails(id);
+        return true;
+      },
+      for (final id in ids['activities']!) () async {
+        await _activityService.getActivityDetails(id);
+        return true;
+      },
+    ].take(_maxDetails).toList();
+
+    var downloaded = 0;
+    for (var i = 0; i < jobs.length; i += 4) {
+      await Future.wait(jobs.skip(i).take(4).map((job) async {
+        try {
+          if (await job()) downloaded++;
+        } catch (_) {
+          // Une fiche qui échoue ne doit pas faire échouer le téléchargement
+        }
+      }));
+    }
+    result.syncedItems['details'] = downloaded;
+  }
+
+  /// Pré-télécharge les images (dans le cache d'images de l'app) pour qu'elles
+  /// s'affichent hors ligne. Limité à [_maxImages], 4 à la fois.
+  Future<void> _downloadImages(Set<String> urls, SyncResult result) async {
+    final queue = urls.take(_maxImages).toList();
+    var downloaded = 0;
+
+    for (var i = 0; i < queue.length; i += 4) {
+      final batch = queue.skip(i).take(4);
+      await Future.wait(batch.map((url) async {
+        try {
+          await DefaultCacheManager().downloadFile(url);
+          downloaded++;
+        } catch (_) {
+          // Une image qui échoue ne doit pas faire échouer le téléchargement
+        }
+      }));
+    }
+    result.syncedItems['images'] = downloaded;
+  }
+
+  /// Nettoie les anciennes données du cache
+  Future<void> _cleanupOldCache() async {
+    try {
+      await _cacheService.clearExpiredCache();
+    } catch (e) {
+      // Nettoyage non essentiel : on ignore l'erreur
     }
   }
 
@@ -218,7 +312,7 @@ class SyncService {
 
   /// Nettoie les ressources
   void dispose() {
-    _connectivitySubscription.cancel();
+    _connectivitySubscription?.cancel();
     _syncController.close();
   }
 }

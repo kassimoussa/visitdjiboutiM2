@@ -679,6 +679,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapLocationPermissionDenied => 'تم رفض إذن الموقع';
 
   @override
+  String get mapLocationUnavailable => 'الموقع غير متاح حالياً';
+
+  @override
   String get mapErrorLoading => 'خطأ في التحميل';
 
   @override
@@ -2854,4 +2857,130 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contentDirections => 'الاتجاهات';
+
+  @override
+  String get homeCountryCardTitle => 'اكتشف جيبوتي';
+
+  @override
+  String get homeCountryCardSubtitle => 'تقديم البلد';
+
+  @override
+  String get homeCountryCardTeaser =>
+      'بحيرات مالحة وجزر بركانية ومن أجمل مواقع الغوص في العالم، بين البحر الأحمر والمحيط الهندي.';
+
+  @override
+  String get countryPageTitle => 'تقديم البلد';
+
+  @override
+  String get countryHeroTitle => 'جمهورية جيبوتي';
+
+  @override
+  String get countryHeroSubtitle => 'مستقلة منذ 27 يونيو 1977';
+
+  @override
+  String get countryFactsTitle => 'جيبوتي بالأرقام';
+
+  @override
+  String get countryFactAreaLabel => 'المساحة';
+
+  @override
+  String get countryFactAreaValue => '23,200 كم²';
+
+  @override
+  String get countryFactCoastLabel => 'الساحل';
+
+  @override
+  String get countryFactCoastValue => '372 كم';
+
+  @override
+  String get countryFactBordersLabel => 'الحدود البرية';
+
+  @override
+  String get countryFactBordersValue => '520 كم';
+
+  @override
+  String get countryFactRegionsLabel => 'المناطق';
+
+  @override
+  String get countryFactRegionsValue => '5';
+
+  @override
+  String get countryFactHighestLabel => 'أعلى نقطة (جبل موسى علي)';
+
+  @override
+  String get countryFactHighestValue => '2,020 م';
+
+  @override
+  String get countryFactLowestLabel => 'أخفض نقطة (بحيرة عسل)';
+
+  @override
+  String get countryFactLowestValue => '‎−153 م';
+
+  @override
+  String get countrySectionGeographyTitle => 'الجغرافيا والموقع الاستراتيجي';
+
+  @override
+  String get countrySectionGeographyBody =>
+      'نالت جمهورية جيبوتي استقلالها في 27 يونيو 1977، وتبلغ مساحتها 23,200 كيلومتر مربع، ولها حدود برية طولها 520 كيلومتراً مع إريتريا وإثيوبيا والصومال، وساحل طوله 372 كيلومتراً على امتداد مضيق باب المندب وخليج تاجورة وخليج عدن، بين خطي عرض 11°00′ و12°41′ شمالاً وخطي طول 41°45′ و43°15′ شرقاً.\n\nتقع جمهورية جيبوتي في القرن الأفريقي، عند ملتقى البحر الأحمر والمحيط الهندي، وتتمتع بموقع جغرافي استراتيجي على أحد أهم طرق الملاحة البحرية في العالم، وهي المنفذ الطبيعي لدول المنطقة غير الساحلية.';
+
+  @override
+  String get countrySectionAdminTitle => 'التنظيم الإداري';
+
+  @override
+  String get countrySectionAdminBody =>
+      'تنقسم البلاد إلى خمس مناطق (علي صبيح، عرتا، دخيل، أوبوك، تاجورة). أما مدينة جيبوتي، التي تتركز فيها شبه كامل الحياة الاقتصادية والتجارية، فتتمتع بوضع خاص، وهي مقسمة إلى ثلاث بلديات (رأس ديكا وبولاوس وبلبلا) وتضم وحدها أكثر قليلاً من 65% من مجموع سكان البلاد.';
+
+  @override
+  String get countrySectionReliefTitle => 'التضاريس';
+
+  @override
+  String get countrySectionReliefBody =>
+      'تتمحور أراضي البلاد حول تجويف خليج تاجورة الذي يبلغ عرضه 45 كيلومتراً. والتضاريس وعرة جداً، ويتراوح الارتفاع بين 2,020 متراً عند جبل موسى علي وانخفاض يبلغ 153 متراً تحت مستوى سطح البحر في منخفض بحيرة عسل.';
+
+  @override
+  String get countrySectionWaterTitle => 'البحيرات والجزر';
+
+  @override
+  String get countrySectionWaterBody =>
+      'المجاري المائية عبارة بالكامل عن أودية موسمية تصرّف مياهها نحو البحر أو نحو السهول الغربية. والبيئتان المائيتان الدائمتان الوحيدتان هما بحيرتا آبي وعسل، وهذه الأخيرة محلول ملحي حقيقي يحتوي على 370 غراماً من الملح في كل لتر من الماء. أما البيئة الجزرية فتتمثل في الجزر المرجانية موشا ومسكالي قبالة مدينة جيبوتي، وأرخبيل الإخوة السبعة البركاني في مضيق باب المندب.';
+
+  @override
+  String get countrySectionClimateTitle => 'المناخ';
+
+  @override
+  String get countrySectionClimateBody =>
+      'المناخ مداري جاف يتميز بفصلين متمايزين. من أكتوبر إلى أبريل يسود الفصل البارد، برياح شرقية رطبة ودرجات حرارة تشبه صيف البحر الأبيض المتوسط. ومن يونيو إلى أغسطس يسود الفصل الحار، بدرجات حرارة مرتفعة ورياح غربية جافة ولافحة. أما شهرا مايو وسبتمبر فهما شهران انتقاليان تنقلب فيهما اتجاهات الرياح، مما يتسبب في فترات سكون تام ترفع نسبة الرطوبة.\n\nويتسم نظام الأمطار بعدم الانتظام الشديد، إذ تتفاوت كميات الهطول السنوية تفاوتاً كبيراً من سنة إلى أخرى.';
+
+  @override
+  String get countrySectionCoastTitle => 'الساحل والتنوع البيولوجي';
+
+  @override
+  String get countrySectionCoastBody =>
+      'ساحل جيبوتي بكر، ومخزونات الثروة السمكية فيه محفوظة نسبياً بشكل جيد. ويعتبر المتخصصون في الغوص وفي الحياة البحرية، منذ القائد كوستو، أن بعض المواقع حدائق نباتية حقيقية تحت الماء. ويُعدّ أرخبيل الإخوة السبعة على الأرجح من أجمل مواقع الغوص في العالم. كما يشكل هذا الأرخبيل، المكوّن من جزر بركانية قاحلة، ممراً لهجرة العديد من الطيور القادمة من المناطق الشمالية في أوروبا وآسيا. أما الأرخبيل الآخر، جزر موشا ومسكالي، فيضم عدة غابات من أشجار المانغروف وشواطئ ذات رمال ناعمة.';
+
+  @override
+  String get countryPhotoCreditsTitle => 'حقوق الصور';
+
+  @override
+  String get countryPhotoCreditsSource => 'الصور: ويكيميديا كومنز';
+
+  @override
+  String get homePracticalInfo => 'معلومات عملية';
+
+  @override
+  String get homePracticalInfoSubtitle =>
+      'التأشيرة، العملة، أرقام مفيدة، الصحة، النقل';
+
+  @override
+  String get practicalPageTitle => 'معلومات عملية';
+
+  @override
+  String get practicalEmergencyTitle => 'أرقام مفيدة';
+
+  @override
+  String get practicalLoadErrorTitle => 'المعلومات العملية غير متاحة';
+
+  @override
+  String get practicalLoadErrorMessage =>
+      'تعذر تحميل المعلومات العملية. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.';
 }

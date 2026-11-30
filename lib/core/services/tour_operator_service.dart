@@ -2,46 +2,71 @@ import 'package:dio/dio.dart';
 import '../models/tour_operator.dart';
 import '../models/api_response.dart';
 import '../api/api_client.dart';
+import '../utils/cache_keys.dart';
+import 'cache_service.dart';
+import 'localization_service.dart';
 
 /// Service pour gérer les opérateurs touristiques
 class TourOperatorService {
   final ApiClient _apiClient = ApiClient();
+  final CacheService _cacheService = CacheService();
+  final LocalizationService _localizationService = LocalizationService();
+
+  /// GET mis en cache (par langue) : cache valide d'abord, sinon réseau, et
+  /// dernière réponse connue si le réseau échoue.
+  Future<Map<String, dynamic>> _cachedGet(
+    String keyPrefix,
+    Map<String, Object?> keyParams,
+    String path,
+  ) {
+    return _cacheService.fetchCached<Map<String, dynamic>>(
+      key: CacheKeys.forQuery(
+        keyPrefix,
+        keyParams,
+        languageCode: _localizationService.currentLanguageCode,
+      ),
+      fetch: () async {
+        final response = await _apiClient.dio.get(path);
+        if (response.statusCode == 200) {
+          return response.data as Map<String, dynamic>;
+        }
+        throw Exception('Erreur de chargement ($path): ${response.statusCode}');
+      },
+      parse: (body) => body,
+      ttl: const Duration(minutes: 30),
+    );
+  }
 
   /// Récupère tous les opérateurs touristiques
   Future<ApiResponse<List<TourOperator>>> getTourOperators() async {
     try {
-      final response = await _apiClient.dio.get('/tour-operators');
+      final body = await _cachedGet('operators_list', const {}, '/tour-operators');
+      final List<dynamic> data = body['data'] ?? [];
+      final List<TourOperator> operators = [];
 
-      if (response.statusCode == 200) {
-        final List<dynamic> data = response.data['data'] ?? [];
-        final List<TourOperator> operators = [];
-        
-        for (var json in data) {
-          try {
-            final operator = TourOperator.fromJson(json as Map<String, dynamic>);
-            operators.add(operator);
-          } catch (e) {
-            // Ignorer les opérateurs avec des données invalides
-            // print('Erreur parsing tour operator: $e');
-            continue;
-          }
+      for (var json in data) {
+        try {
+          operators.add(TourOperator.fromJson(json as Map<String, dynamic>));
+        } catch (e) {
+          // Ignorer les opérateurs avec des données invalides
+          continue;
         }
-
-        return ApiResponse<List<TourOperator>>(
-          success: true,
-          data: operators,
-          message: 'Opérateurs chargés avec succès',
-        );
-      } else {
-        return ApiResponse<List<TourOperator>>(
-          success: false,
-          message: 'Erreur lors du chargement des opérateurs',
-        );
       }
+
+      return ApiResponse<List<TourOperator>>(
+        success: true,
+        data: operators,
+        message: 'Opérateurs chargés avec succès',
+      );
     } on DioException catch (e) {
       return ApiResponse<List<TourOperator>>(
         success: false,
         message: _handleDioError(e),
+      );
+    } catch (e) {
+      return ApiResponse<List<TourOperator>>(
+        success: false,
+        message: 'Opérateurs non disponibles. Vérifiez votre connexion internet.',
       );
     }
   }
@@ -49,38 +74,22 @@ class TourOperatorService {
   /// Récupère un opérateur par son ID
   Future<ApiResponse<TourOperator>> getTourOperatorById(int id) async {
     try {
-      final response = await _apiClient.dio.get('/tour-operators/$id');
+      final body = await _cachedGet('operators_detail', {'id': id}, '/tour-operators/$id');
 
-      if (response.statusCode == 200) {
-        // print('[TOUR OPERATOR SERVICE] Raw response data: ${response.data}');
-        final data = response.data['data'];
-        // print('[TOUR OPERATOR SERVICE] Operator data: $data');
-        // print('[TOUR OPERATOR SERVICE] Tours in data: ${data['tours']}');
-
-        final operator = TourOperator.fromJson(data);
-        // print('[TOUR OPERATOR SERVICE] Parsed operator tours: ${operator.tours?.length ?? 0}');
-
-        if (operator.tours != null) {
-          for (var tour in operator.tours!) {
-            // print('[TOUR OPERATOR SERVICE] Tour: ${tour.title} (${tour.id})');
-          }
-        }
-
-        return ApiResponse<TourOperator>(
-          success: true,
-          data: operator,
-          message: 'Opérateur chargé avec succès',
-        );
-      } else {
-        return ApiResponse<TourOperator>(
-          success: false,
-          message: 'Opérateur non trouvé',
-        );
-      }
+      return ApiResponse<TourOperator>(
+        success: true,
+        data: TourOperator.fromJson(body['data']),
+        message: 'Opérateur chargé avec succès',
+      );
     } on DioException catch (e) {
       return ApiResponse<TourOperator>(
         success: false,
         message: _handleDioError(e),
+      );
+    } catch (e) {
+      return ApiResponse<TourOperator>(
+        success: false,
+        message: 'Opérateur non disponible. Vérifiez votre connexion internet.',
       );
     }
   }

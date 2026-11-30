@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
 import '../../core/services/poi_service.dart';
-import '../../core/services/cache_service.dart';
 import '../../core/services/localization_service.dart';
 import '../../core/models/poi.dart';
 import '../../core/models/poi_list_response.dart';
@@ -22,7 +21,6 @@ class DiscoverPage extends StatefulWidget {
 
 class _DiscoverPageState extends State<DiscoverPage> {
   final PoiService _poiService = PoiService();
-  final CacheService _cacheService = CacheService();
   final LocalizationService _localizationService = LocalizationService();
   final TextEditingController _searchController = TextEditingController();
 
@@ -55,16 +53,16 @@ class _DiscoverPageState extends State<DiscoverPage> {
     // Écouter les changements de langue
     _localizationService.addListener(_onLanguageChanged);
 
-    // Vider le cache POI au démarrage pour forcer le rechargement
-    _cacheService.clearPoiCache().then((_) => _loadAllPois());
+    // Pas de purge du cache au démarrage : les lieux en cache s'affichent tout de
+    // suite (et hors ligne) ; ils sont rechargés depuis le réseau s'ils sont périmés.
+    _loadAllPois();
   }
 
   void _onLanguageChanged() {
     // Recharger les données quand la langue change
     logDebug('[DISCOVER PAGE] Langue changée - Rechargement forcé des données');
 
-    // Vider le cache et recharger
-    _cacheService.clearPoiCache();
+    // Le cache est par langue : on recharge simplement dans la nouvelle langue.
     _resetPagination();
     _loadAllPoisForced();
   }

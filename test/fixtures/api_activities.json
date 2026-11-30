@@ -1,0 +1,115 @@
+{
+ "success": true,
+ "data": [
+  {
+   "id": 4,
+   "slug": "nuitee",
+   "title": "Nuitee",
+   "short_description": "test",
+   "price": 10000,
+   "currency": "DJF",
+   "difficulty_level": "easy",
+   "difficulty_label": "Facile",
+   "duration": {
+    "hours": null,
+    "minutes": null,
+    "formatted": "Non spécifié"
+   },
+   "region": "Arta",
+   "location": {
+    "address": "",
+    "latitude": null,
+    "longitude": null
+   },
+   "participants": {
+    "min": 1,
+    "max": null,
+    "current": 2,
+    "available_spots": null
+   },
+   "age_restrictions": {
+    "has_restrictions": false,
+    "min_age": null,
+    "max_age": null,
+    "text": "Aucune restriction"
+   },
+   "featured_image": null,
+   "gallery": [],
+   "tour_operator": {
+    "id": 56,
+    "name": "Campement DJELELO ",
+    "slug": "campement-djelelo",
+    "email": null,
+    "phone": null,
+    "logo": null
+   },
+   "is_featured": true,
+   "weather_dependent": true,
+   "views_count": 14,
+   "registrations_count": 0
+  },
+  {
+   "id": 1,
+   "slug": "plonge",
+   "title": "Plongé",
+   "short_description": "plongé dans le golf de Tadjourah",
+   "price": 10000,
+   "currency": "DJF",
+   "difficulty_level": "easy",
+   "difficulty_label": "Facile",
+   "duration": {
+    "hours": 2,
+    "minutes": 59,
+    "formatted": "2h 59min"
+   },
+   "region": "Tadjourah",
+   "location": {
+    "address": "",
+    "latitude": 11.6218804,
+    "longitude": 43.1547589
+   },
+   "participants": {
+    "min": 1,
+    "max": null,
+    "current": 1,
+    "available_spots": null
+   },
+   "age_restrictions": {
+    "has_restrictions": false,
+    "min_age": null,
+    "max_age": null,
+    "text": "Aucune restriction"
+   },
+   "featured_image": {
+    "id": 21,
+    "url": "http://91.134.241.240/storage/media/images/lacabbe3_1760526880_1735.jpeg",
+    "thumbnail_url": "http://91.134.241.240/storage/media/images/lacabbe3_1760526880_1735.jpeg"
+   },
+   "gallery": [
+    {
+     "id": 33,
+     "url": "http://91.134.241.240/storage/media/images/lac-assal2_1760527596_3207.jpg",
+     "thumbnail_url": "http://91.134.241.240/storage/media/images/lac-assal2_1760527596_3207.jpg"
+    }
+   ],
+   "tour_operator": {
+    "id": 2,
+    "name": "VOYAGE VOYAGE",
+    "slug": "voyage-voyage",
+    "email": null,
+    "phone": null,
+    "logo": "http://91.134.241.240/storage/media/images/logovoyage_1767374752_5277.png"
+   },
+   "is_featured": false,
+   "weather_dependent": true,
+   "views_count": 354,
+   "registrations_count": 0
+  }
+ ],
+ "meta": {
+  "current_page": 1,
+  "last_page": 1,
+  "per_page": 2,
+  "total": 2
+ }
+}

@@ -38,7 +38,10 @@ class ApiConstants {
   // Organization endpoints
   static const String organization = '/organization';
   static const String externalLinks = '/external-links';
-  
+
+  // Practical info endpoint (écran « Infos pratiques »)
+  static const String practicalInfo = '/practical-info';
+
   // Embassies endpoints
   static const String embassies = '/embassies';
   static const String embassiesNearby = '/embassies/nearby';

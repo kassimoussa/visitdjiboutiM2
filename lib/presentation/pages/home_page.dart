@@ -5,7 +5,7 @@ import '../../core/services/poi_service.dart';
 import '../../core/services/event_service.dart';
 import '../../core/services/tour_service.dart';
 import '../../core/services/activity_service.dart';
-import '../../core/services/cache_service.dart';
+import '../../core/services/connectivity_service.dart';
 import '../../core/services/localization_service.dart';
 import '../../core/models/poi.dart';
 import '../../core/models/tour.dart';
@@ -26,8 +26,11 @@ import 'tours_page.dart';
 import 'activities_page.dart';
 import 'essentials_page.dart';
 import 'embassies_page.dart';
+import 'country_presentation_page.dart';
+import 'practical_info_page.dart';
 import '../../core/utils/retry_helper.dart';
 import '../widgets/error_state_widget.dart';
+import '../widgets/country_presentation_card.dart';
 
 class HomePage extends StatefulWidget {
   final Function(int) onTabChange;
@@ -42,7 +45,6 @@ class _HomePageState extends State<HomePage> {
   final EventService _eventService = EventService();
   final TourService _tourService = TourService();
   final ActivityService _activityService = ActivityService();
-  final CacheService _cacheService = CacheService();
   final LocalizationService _localizationService = LocalizationService();
 
   List<Poi> _featuredPois = [];
@@ -58,6 +60,7 @@ class _HomePageState extends State<HomePage> {
   PageController? _eventsPageController;
   PageController? _toursPageController;
   Timer? _timer;
+  StreamSubscription<bool>? _connectivitySubscription;
   int _currentPage = 0;
 
   @override
@@ -67,34 +70,48 @@ class _HomePageState extends State<HomePage> {
     
     // Écouter les changements de langue
     _localizationService.addListener(_onLanguageChanged);
-    
-    _cacheService.clearAllCache().then((_) {
-      _loadFeaturedPois();
-      _loadUpcomingEvents();
-      _loadFeaturedTours();
-      _loadFeaturedActivities();
+
+    // Quand la connexion revient, l'accueil affiche encore la dernière version
+    // connue : on le recharge pour le mettre à jour.
+    _connectivitySubscription =
+        ConnectivityService().connectivityStream.listen((isOnline) {
+      if (isOnline) {
+        Future.delayed(const Duration(seconds: 2), () {
+          if (mounted && ConnectivityService().isOnline) _refreshAll();
+        });
+      }
     });
+    
+    // Pas de purge du cache au démarrage : les données en cache s'affichent
+    // tout de suite et servent de secours hors ligne (chaque requête a sa
+    // propre entrée, par langue).
+    _loadFeaturedPois();
+    _loadUpcomingEvents();
+    _loadFeaturedTours();
+    _loadFeaturedActivities();
   }
 
   void _onLanguageChanged() {
     // Recharger les données quand la langue change
     // print('[HOME PAGE] Langue changée - Rechargement forcé des données');
     
-    // Vider tout le cache local immédiatement
-    _cacheService.clearAllCache();
-    
+    // Le cache est par langue : pas besoin de le vider (et on garde ainsi le
+    // contenu des autres langues utilisable hors ligne).
+
     // Ajouter un petit délai pour laisser le temps au service de mettre à jour les headers
     Future.delayed(const Duration(milliseconds: 300), () {
       // print('[HOME PAGE] Rechargement avec nouveaux headers');
       _loadFeaturedPoisForced();
       _loadUpcomingEventsForced();
       _loadFeaturedToursForced();
+      _loadFeaturedActivities(forceRefresh: true);
     });
   }
 
   @override
   void dispose() {
     _localizationService.removeListener(_onLanguageChanged);
+    _connectivitySubscription?.cancel();
     _timer?.cancel();
     _poisPageController?.dispose();
     _eventsPageController?.dispose();
@@ -248,12 +265,15 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  Future<void> _loadFeaturedActivities() async {
+  Future<void> _loadFeaturedActivities({bool forceRefresh = false}) async {
     setState(() => _isLoadingActivities = true);
 
     try {
       final activities = await RetryHelper.apiCall(
-        apiRequest: () => _activityService.getFeaturedActivities(limit: 5),
+        apiRequest: () => _activityService.getFeaturedActivities(
+          limit: 5,
+          useCache: !forceRefresh,
+        ),
         maxAttempts: 3,
         operationName: "Chargement activités HomePage",
       );
@@ -272,7 +292,7 @@ class _HomePageState extends State<HomePage> {
           context,
           title: 'Erreur activités',
           message: RetryHelper.getErrorMessage(e),
-          onRetry: _loadFeaturedActivities,
+          onRetry: () => _loadFeaturedActivities(),
         );
       }
     }
@@ -373,9 +393,6 @@ class _HomePageState extends State<HomePage> {
     setState(() => _isLoadingTours = true);
 
     try {
-      // Vider le cache des tours avant de recharger
-      await _cacheService.clearTourCache();
-
       final response = await RetryHelper.apiCall(
         apiRequest: () => _tourService.getFeaturedTours(limit: 5, useCache: false),
         maxAttempts: 3,
@@ -405,15 +422,13 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _refreshAll() async {
-    // Vider tout le cache
-    await _cacheService.clearAllCache();
-
-    // Recharger toutes les données en parallèle
+    // Force le réseau sans vider le cache : si la connexion échoue, la dernière
+    // version connue reste affichée.
     await Future.wait([
       _loadFeaturedPoisForced(),
       _loadUpcomingEventsForced(),
       _loadFeaturedToursForced(),
-      _loadFeaturedActivities(),
+      _loadFeaturedActivities(forceRefresh: true),
     ]);
   }
 
@@ -431,6 +446,24 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            CountryPresentationCard(
+              onSeeAll: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const CountryPresentationPage()),
+              ),
+            ),
+
+            SizedBox(height: ResponsiveConstants.largeSpace),
+
+            _buildSectionHeader(
+              title: AppLocalizations.of(context)!.homeDiscoverByRegion,
+              subtitle: AppLocalizations.of(context)!.homeDiscoverByRegionSubtitle,
+            ),
+            SizedBox(height: ResponsiveConstants.smallSpace),
+            _buildRegionGrid(isSmallScreen),
+
+            SizedBox(height: ResponsiveConstants.largeSpace),
+
             _buildSectionHeader(
               title: AppLocalizations.of(context)!.homeFeaturedPois,
               onShuffle: _isLoadingPois ? null : _loadFeaturedPois,
@@ -438,15 +471,6 @@ class _HomePageState extends State<HomePage> {
             ),
             SizedBox(height: ResponsiveConstants.smallSpace),
             _buildFeaturedPoisCarousel(isSmallScreen),
-
-            SizedBox(height: ResponsiveConstants.largeSpace),
-
-            _buildSectionHeader(
-              title: AppLocalizations.of(context)!.homeUpcomingEvents,
-              onSeeAll: () => widget.onTabChange(2),
-            ),
-            SizedBox(height: ResponsiveConstants.smallSpace),
-            _buildUpcomingEventsCarousel(),
 
             SizedBox(height: ResponsiveConstants.largeSpace),
 
@@ -474,14 +498,18 @@ class _HomePageState extends State<HomePage> {
 
             SizedBox(height: ResponsiveConstants.largeSpace),
 
-            _buildSectionHeader(
-              title: AppLocalizations.of(context)!.homeDiscoverByRegion,
-              subtitle: AppLocalizations.of(context)!.homeDiscoverByRegionSubtitle,
-            ),
-            SizedBox(height: ResponsiveConstants.smallSpace),
-            _buildRegionGrid(isSmallScreen),
+            // Événements : affichés uniquement s'il y en a à venir
+            if (!_isLoadingEvents && _upcomingEvents.isNotEmpty) ...[
+              _buildSectionHeader(
+                title: AppLocalizations.of(context)!.homeUpcomingEvents,
+                onSeeAll: () => widget.onTabChange(2),
+              ),
+              SizedBox(height: ResponsiveConstants.smallSpace),
+              _buildUpcomingEventsCarousel(),
 
-            SizedBox(height: ResponsiveConstants.largeSpace),
+              SizedBox(height: ResponsiveConstants.largeSpace),
+            ],
+
             _buildSectionHeader(title: AppLocalizations.of(context)!.homeEssentials),
             SizedBox(height: ResponsiveConstants.smallSpace),
             _buildEssentialsSection(),
@@ -629,58 +657,37 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  /// Carrousel des événements à venir. N'est construit que si la liste n'est
+  /// pas vide (voir [build]).
   Widget _buildUpcomingEventsCarousel() {
     return SizedBox(
       height: 350.h,
-      child: _isLoadingEvents
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF3860F8)))
-          : _upcomingEvents.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.event_busy,
-                        size: 64.sp,
-                        color: Colors.grey[400],
-                      ),
-                      SizedBox(height: ResponsiveConstants.mediumSpace),
-                      Text(
-                        AppLocalizations.of(context)!.homeNoUpcomingEvents,
-                        style: TextStyle(
-                          color: Colors.grey[600],
-                          fontSize: ResponsiveConstants.body1,
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              : PageView.builder(
-                  controller: _eventsPageController,
-                  itemCount: _upcomingEvents.length,
-                  itemBuilder: (context, index) {
-                    final event = _upcomingEvents[index];
-                    return AnimatedBuilder(
-                      animation: _eventsPageController!,
-                      builder: (context, child) {
-                        double scale = 1.0;
-                        if (_eventsPageController!.position.haveDimensions) {
-                          double page = _eventsPageController!.page ?? 0.0;
-                          double difference = (page - index).abs();
-                          scale = max(0.85, 1.0 - difference * 0.15);
-                        }
-                        return Transform.scale(
-                          scale: scale,
-                          child: child,
-                        );
-                      },
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 4.w),
-                        child: EventCard(event: event),
-                      ),
-                    );
-                  },
-                ),
+      child: PageView.builder(
+        controller: _eventsPageController,
+        itemCount: _upcomingEvents.length,
+        itemBuilder: (context, index) {
+          final event = _upcomingEvents[index];
+          return AnimatedBuilder(
+            animation: _eventsPageController!,
+            builder: (context, child) {
+              double scale = 1.0;
+              if (_eventsPageController!.position.haveDimensions) {
+                double page = _eventsPageController!.page ?? 0.0;
+                double difference = (page - index).abs();
+                scale = max(0.85, 1.0 - difference * 0.15);
+              }
+              return Transform.scale(
+                scale: scale,
+                child: child,
+              );
+            },
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 4.w),
+              child: EventCard(event: event),
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -913,6 +920,13 @@ class _HomePageState extends State<HomePage> {
   Widget _buildEssentialsSection() {
     return Column(
       children: [
+        _buildEssentialLink(
+          icon: Icons.tips_and_updates_outlined,
+          title: AppLocalizations.of(context)!.homePracticalInfo,
+          subtitle: AppLocalizations.of(context)!.homePracticalInfoSubtitle,
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PracticalInfoPage())),
+        ),
+        SizedBox(height: ResponsiveConstants.smallSpace),
         _buildEssentialLink(
           icon: Icons.business_center,
           title: AppLocalizations.of(context)!.homeTourOperators,

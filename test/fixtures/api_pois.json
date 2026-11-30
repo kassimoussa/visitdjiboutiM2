@@ -1,0 +1,422 @@
+{
+ "success": true,
+ "data": {
+  "pois": [
+   {
+    "id": 27,
+    "slug": "campement-day",
+    "name": "Campement DAY",
+    "short_description": " C’est une étape privilégiée pour découvrir l'unique écosystème forestier d'importance du pays.",
+    "address": "",
+    "region": "Tadjourah",
+    "full_address": "Tadjourah",
+    "latitude": "11.7843104",
+    "longitude": "42.6395773",
+    "is_featured": false,
+    "allow_reservations": false,
+    "website": "",
+    "contacts": [],
+    "has_contacts": false,
+    "contacts_count": 0,
+    "primary_contact": null,
+    "featured_image": {
+     "id": 105,
+     "url": "http://91.134.241.240/storage/media/images/campement-day_1776118286_7610.jpg",
+     "alt": ""
+    },
+    "categories": [
+     {
+      "id": 19,
+      "name": "Campings & Éco-lodges",
+      "slug": "campings-eco-lodges",
+      "level": 1,
+      "parent_id": 15,
+      "parent_name": "Où Dormir"
+     },
+     {
+      "id": 15,
+      "name": "Où Dormir",
+      "slug": "ou-dormir",
+      "level": 0,
+      "parent_id": null,
+      "parent_name": null
+     }
+    ],
+    "tour_operators": [
+     {
+      "id": 29,
+      "name": "Campement DAY",
+      "description": "Le Campement Day est un site d'hébergement touristique niché au cœur du massif des monts Goda à Djibouti. Situé à environ 1 500 mètres d'altitude, il offre un contraste saisissant avec la chaleur de la capitale, ce qui en fait un refuge prisé, notamment pendant les mois d'été.",
+      "slug": "campement-day",
+      "service_type": "accommodation",
+      "service_type_label": "Hébergement",
+      "is_primary": true,
+      "notes": "",
+      "phone": "+253 77 82 97 74",
+      "email": null,
+      "website": "",
+      "website_url": null,
+      "address": "",
+      "latitude": "11.78431040",
+      "longitude": "42.63957730",
+      "is_active": true,
+      "featured": false,
+      "logo": null,
+      "created_at": "2026-03-16T09:55:02.000000Z",
+      "updated_at": "2026-03-16T09:55:02.000000Z"
+     }
+    ],
+    "has_tour_operators": true,
+    "tour_operators_count": 1,
+    "primary_tour_operator": {
+     "id": 29,
+     "name": "Campement DAY",
+     "description": "Le Campement Day est un site d'hébergement touristique niché au cœur du massif des monts Goda à Djibouti. Situé à environ 1 500 mètres d'altitude, il offre un contraste saisissant avec la chaleur de la capitale, ce qui en fait un refuge prisé, notamment pendant les mois d'été.",
+     "slug": "campement-day",
+     "service_type": "accommodation",
+     "service_type_label": "Hébergement",
+     "is_primary": true,
+     "notes": "",
+     "phone": "+253 77 82 97 74",
+     "email": null,
+     "website": "",
+     "website_url": null,
+     "address": "",
+     "latitude": "11.78431040",
+     "longitude": "42.63957730",
+     "logo": null
+    },
+    "favorites_count": 0,
+    "is_favorited": false,
+    "created_at": "2026-03-16T08:14:21.000000Z",
+    "updated_at": "2026-04-13T22:12:57.000000Z"
+   },
+   {
+    "id": 26,
+    "slug": "campement-bankoualeh",
+    "name": "Campement BANKOUALEH",
+    "short_description": "Le campement touristique de Bankoualé est situé dans les Monts Goda, dans la région de Tadjourah à Djibouti. Il est réputé pour son oasis, ses cascades et comme point de départ de randonnées. ",
+    "address": "MONTS GODA",
+    "region": "Tadjourah",
+    "full_address": "MONTS GODA, Tadjourah",
+    "latitude": "11.8242470",
+    "longitude": "42.6747316",
+    "is_featured": false,
+    "allow_reservations": false,
+    "website": "",
+    "contacts": [],
+    "has_contacts": false,
+    "contacts_count": 0,
+    "primary_contact": null,
+    "featured_image": {
+     "id": 111,
+     "url": "http://91.134.241.240/storage/media/images/img-20230608-wa0019_1776118286_3296.jpg",
+     "alt": ""
+    },
+    "categories": [
+     {
+      "id": 19,
+      "name": "Campings & Éco-lodges",
+      "slug": "campings-eco-lodges",
+      "level": 1,
+      "parent_id": 15,
+      "parent_name": "Où Dormir"
+     },
+     {
+      "id": 15,
+      "name": "Où Dormir",
+      "slug": "ou-dormir",
+      "level": 0,
+      "parent_id": null,
+      "parent_name": null
+     }
+    ],
+    "tour_operators": [
+     {
+      "id": 14,
+      "name": "SAFAR (EXCURSION ET CIRCUIT)",
+      "description": "Depuis 1996, le guide pionnier Houmed Ali et son équipe vous emmènent au cœur des plus beaux paysages de Djibouti. En 4x4 ou en circuit privé, profitez d'excursions adaptées à votre budget et à vos envies : des paysages lunaires du Lac Abbé au sel étincelant du Lac Assal, en passant par la « ville blanche » de Tadjourah. Confiez votre aventure à un expert historique pour un séjour inoubliable !",
+      "slug": "safar-excursion-et-circuit",
+      "service_type": "full_package",
+      "service_type_label": "Package complet",
+      "is_primary": true,
+      "notes": "",
+      "phone": "+25377814115",
+      "email": "safar.djibouti@gmail.com",
+      "website": "",
+      "website_url": null,
+      "address": "Tadjourah",
+      "latitude": null,
+      "longitude": null,
+      "is_active": true,
+      "featured": false,
+      "logo": null,
+      "created_at": "2025-12-31T07:59:53.000000Z",
+      "updated_at": "2025-12-31T07:59:53.000000Z"
+     }
+    ],
+    "has_tour_operators": true,
+    "tour_operators_count": 1,
+    "primary_tour_operator": {
+     "id": 14,
+     "name": "SAFAR (EXCURSION ET CIRCUIT)",
+     "description": "Depuis 1996, le guide pionnier Houmed Ali et son équipe vous emmènent au cœur des plus beaux paysages de Djibouti. En 4x4 ou en circuit privé, profitez d'excursions adaptées à votre budget et à vos envies : des paysages lunaires du Lac Abbé au sel étincelant du Lac Assal, en passant par la « ville blanche » de Tadjourah. Confiez votre aventure à un expert historique pour un séjour inoubliable !",
+     "slug": "safar-excursion-et-circuit",
+     "service_type": "full_package",
+     "service_type_label": "Package complet",
+     "is_primary": true,
+     "notes": "",
+     "phone": "+25377814115",
+     "email": "safar.djibouti@gmail.com",
+     "website": "",
+     "website_url": null,
+     "address": "Tadjourah",
+     "latitude": null,
+     "longitude": null,
+     "logo": null
+    },
+    "favorites_count": 0,
+    "is_favorited": false,
+    "created_at": "2026-03-16T08:03:08.000000Z",
+    "updated_at": "2026-04-13T22:17:38.000000Z"
+   }
+  ],
+  "pagination": {
+   "current_page": 1,
+   "last_page": 12,
+   "per_page": 2,
+   "total": 24,
+   "from": 1,
+   "to": 2
+  },
+  "filters": {
+   "regions": [
+    "Djibouti",
+    "Ali Sabieh",
+    "Dikhil",
+    "Tadjourah",
+    "Obock",
+    "Arta"
+   ],
+   "categories": [
+    {
+     "id": 5,
+     "name": "À voir, À Faire",
+     "slug": "a-voir-a-faire"
+    },
+    {
+     "id": 6,
+     "name": "Sites Naturels",
+     "slug": "sites-naturels"
+    },
+    {
+     "id": 7,
+     "name": "Sites Historiques",
+     "slug": "sites-historiques"
+    },
+    {
+     "id": 8,
+     "name": "Architecture",
+     "slug": "architecture"
+    },
+    {
+     "id": 9,
+     "name": "Musées & Culture",
+     "slug": "musees-culture"
+    },
+    {
+     "id": 10,
+     "name": "Sports Nautiques",
+     "slug": "sports-nautiques"
+    },
+    {
+     "id": 11,
+     "name": "Randonnée & Trekking",
+     "slug": "randonnee-trekking"
+    },
+    {
+     "id": 12,
+     "name": "Safari & Observation",
+     "slug": "safari-observation"
+    },
+    {
+     "id": 13,
+     "name": "Aventure & Extrême",
+     "slug": "aventure-extreme"
+    },
+    {
+     "id": 14,
+     "name": "Détente & Bien-être",
+     "slug": "detente-bien-etre"
+    },
+    {
+     "id": 15,
+     "name": "Où Dormir",
+     "slug": "ou-dormir"
+    },
+    {
+     "id": 16,
+     "name": "Hôtels de Luxe",
+     "slug": "hotels-de-luxe"
+    },
+    {
+     "id": 17,
+     "name": "Hôtels Standard",
+     "slug": "hotels-standard"
+    },
+    {
+     "id": 18,
+     "name": "Auberges & Guesthouses",
+     "slug": "auberges-guesthouses"
+    },
+    {
+     "id": 19,
+     "name": "Campings & Éco-lodges",
+     "slug": "campings-eco-lodges"
+    },
+    {
+     "id": 20,
+     "name": "Où Manger",
+     "slug": "ou-manger"
+    },
+    {
+     "id": 21,
+     "name": "Cuisine Locale",
+     "slug": "cuisine-locale"
+    },
+    {
+     "id": 22,
+     "name": "Africaine",
+     "slug": "cuisine-internationale"
+    },
+    {
+     "id": 23,
+     "name": "International",
+     "slug": "fruits-de-mer"
+    },
+    {
+     "id": 24,
+     "name": "Cafés & Pâtisseries",
+     "slug": "cafes-patisseries"
+    },
+    {
+     "id": 25,
+     "name": "Street Food",
+     "slug": "street-food"
+    },
+    {
+     "id": 26,
+     "name": "Shopping",
+     "slug": "shopping"
+    },
+    {
+     "id": 27,
+     "name": "Artisanat Local",
+     "slug": "artisanat-local"
+    },
+    {
+     "id": 28,
+     "name": "Marchés Traditionnels",
+     "slug": "marches-traditionnels"
+    },
+    {
+     "id": 29,
+     "name": "Centres Commerciaux",
+     "slug": "centres-commerciaux"
+    },
+    {
+     "id": 30,
+     "name": "Bijouterie & Parfums",
+     "slug": "bijouterie-parfums"
+    },
+    {
+     "id": 31,
+     "name": "DECOUVRIR DJIBOUTI",
+     "slug": "decouvrir-djibouti"
+    },
+    {
+     "id": 32,
+     "name": "EXPLORER",
+     "slug": "explorer"
+    },
+    {
+     "id": 33,
+     "name": "LOISIRE",
+     "slug": "loisire"
+    },
+    {
+     "id": 34,
+     "name": "MER",
+     "slug": "mer"
+    },
+    {
+     "id": 35,
+     "name": "NOS SELECTIONS",
+     "slug": "nos-selections"
+    },
+    {
+     "id": 37,
+     "name": "ETHIOPIEN",
+     "slug": "ethiopien"
+    },
+    {
+     "id": 38,
+     "name": "YEMEN",
+     "slug": "yemen"
+    },
+    {
+     "id": 39,
+     "name": "ASIATIQUE",
+     "slug": "asiatique"
+    },
+    {
+     "id": 40,
+     "name": "EUROPEENNE",
+     "slug": "europeenne"
+    }
+   ],
+   "contact_types": [
+    {
+     "key": "general",
+     "label": "Contact général"
+    },
+    {
+     "key": "restaurant",
+     "label": "Restaurant"
+    },
+    {
+     "key": "tour_operator",
+     "label": "Opérateur de tourisme"
+    },
+    {
+     "key": "guide",
+     "label": "Guide local"
+    },
+    {
+     "key": "accommodation",
+     "label": "Hébergement"
+    },
+    {
+     "key": "park_office",
+     "label": "Bureau du parc"
+    },
+    {
+     "key": "emergency",
+     "label": "Urgence"
+    },
+    {
+     "key": "transport",
+     "label": "Transport"
+    },
+    {
+     "key": "shop",
+     "label": "Boutique/Commerce"
+    },
+    {
+     "key": "other",
+     "label": "Autre"
+    }
+   ]
+  }
+ }
+}

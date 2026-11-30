@@ -1,0 +1,103 @@
+{
+ "success": true,
+ "data": {
+  "tours": [
+   {
+    "id": 5,
+    "slug": "explorer-djibouti-avec-nous",
+    "title": "EXPLORER DJIBOUTI AVEC NOUS",
+    "type": "mixed",
+    "type_label": "Circuit mixte",
+    "difficulty_level": "moderate",
+    "difficulty_label": "Modéré",
+    "start_date": "2026-10-22",
+    "end_date": "2026-10-25",
+    "formatted_date_range": "22/10/2026 - 25/10/2026",
+    "duration": {
+     "hours": null,
+     "days": 4,
+     "formatted": "4 jours"
+    },
+    "price": "70000.00",
+    "formatted_price": "70 000 DJF",
+    "is_free": false,
+    "is_featured": false,
+    "max_participants": 9,
+    "min_participants": 1,
+    "available_spots": 8,
+    "tour_operator": {
+     "id": 1,
+     "name": "AQUA CLUB DIVING CENTER",
+     "slug": "aqua-club-diving-center",
+     "logo": "storage/media/images/aqua-club_1760536127_4770.png"
+    },
+    "featured_image": {
+     "id": 91,
+     "url": "http://91.134.241.240/storage/media/images/plongee-1_1768891931_1882.jpg",
+     "alt": ""
+    },
+    "created_at": "2026-02-17T13:14:47.000000Z",
+    "updated_at": "2026-11-29T19:59:38.000000Z"
+   }
+  ],
+  "pagination": {
+   "current_page": 1,
+   "last_page": 1,
+   "per_page": 2,
+   "total": 1,
+   "from": 1,
+   "to": 1
+  },
+  "filters": {
+   "operators": [],
+   "types": [
+    {
+     "value": "poi",
+     "label": "Visite de site"
+    },
+    {
+     "value": "event",
+     "label": "Accompagnement événement"
+    },
+    {
+     "value": "mixed",
+     "label": "Circuit mixte"
+    },
+    {
+     "value": "cultural",
+     "label": "Culturel"
+    },
+    {
+     "value": "adventure",
+     "label": "Aventure"
+    },
+    {
+     "value": "nature",
+     "label": "Nature"
+    },
+    {
+     "value": "gastronomic",
+     "label": "Gastronomique"
+    }
+   ],
+   "difficulties": [
+    {
+     "value": "easy",
+     "label": "Facile"
+    },
+    {
+     "value": "moderate",
+     "label": "Modéré"
+    },
+    {
+     "value": "difficult",
+     "label": "Difficile"
+    },
+    {
+     "value": "expert",
+     "label": "Expert"
+    }
+   ]
+  }
+ }
+}

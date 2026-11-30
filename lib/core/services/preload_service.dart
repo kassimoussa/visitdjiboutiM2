@@ -43,10 +43,10 @@ class PreloadService {
   /// Précharge les données de la page d'accueil
   Future<void> _preloadMainPageData({bool forceRefresh = false}) async {
     try {
-      // POIs populaires pour l'écran d'accueil
+      // Mêmes paramètres que l'écran d'accueil : chaque requête a sa propre
+      // entrée de cache, donc le préchargement ne sert que s'ils sont identiques.
       await _poiService.getPois(
-        featured: true,
-        perPage: 10,
+        perPage: 15,
         useCache: !forceRefresh,
       );
       // print('[PRELOAD] POIs populaires préchargés');
@@ -59,9 +59,12 @@ class PreloadService {
   Future<void> _preloadCriticalRegions({bool forceRefresh = false}) async {
     final futures = _criticalRegions.map((region) async {
       try {
+        // Mêmes paramètres que la page région (RegionPage)
         await _poiService.getPois(
           region: region,
-          perPage: 15,
+          perPage: 20,
+          sortBy: 'name',
+          sortOrder: 'asc',
           useCache: !forceRefresh,
         );
         // print('[PRELOAD] Région $region préchargée');
@@ -76,9 +79,10 @@ class PreloadService {
   /// Précharge les événements à venir
   Future<void> _preloadUpcomingEvents({bool forceRefresh = false}) async {
     try {
+      // Mêmes paramètres que l'écran d'accueil
       await _eventService.getEvents(
         status: 'upcoming',
-        perPage: 10,
+        perPage: 5,
         sortBy: 'start_date',
         sortOrder: 'asc',
         useCache: !forceRefresh,
@@ -98,6 +102,8 @@ class PreloadService {
       await _poiService.getPois(
         region: region,
         perPage: 20,
+        sortBy: 'name',
+        sortOrder: 'asc',
         useCache: true,
       );
     } catch (e) {

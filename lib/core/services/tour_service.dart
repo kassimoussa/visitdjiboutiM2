@@ -2,8 +2,9 @@ import '../api/api_client.dart';
 import '../api/api_constants.dart';
 import '../models/tour.dart';
 import '../models/tour_reservation.dart';
+import '../utils/cache_keys.dart';
 import 'cache_service.dart';
-import 'connectivity_service.dart';
+import 'localization_service.dart';
 
 class TourService {
   static final TourService _instance = TourService._internal();
@@ -12,7 +13,7 @@ class TourService {
 
   final ApiClient _apiClient = ApiClient();
   final CacheService _cacheService = CacheService();
-  final ConnectivityService _connectivityService = ConnectivityService();
+  final LocalizationService _localizationService = LocalizationService();
 
   Future<TourListResponse> getTours({
     String? search,
@@ -31,6 +32,7 @@ class TourService {
     String sortOrder = 'desc',
     int perPage = 15,
     int page = 1,
+    bool useCache = true,
   }) async {
     // print('[TOUR SERVICE] Requête API vers: ${ApiConstants.tours}');
 
@@ -78,140 +80,108 @@ class TourService {
       queryParameters['radius'] = radius;
     }
 
-    // print('[TOUR SERVICE] Paramètres: $queryParameters');
-
-    try {
+    Future<Map<String, dynamic>> fetch() async {
       final response = await _apiClient.get(
         ApiConstants.tours,
         queryParameters: queryParameters,
       );
-
-      // print('[TOUR SERVICE] Statut réponse: ${response.statusCode}');
-      // print('[TOUR SERVICE] Données reçues: ${response.data}');
-
       if (response.statusCode == 200) {
-        final tourListResponse = TourListResponse.fromJson(response.data);
-        // print('[TOUR SERVICE] Tours parsés avec succès: ${tourListResponse.data.tours.length} tours');
-        return tourListResponse;
-      } else {
-        throw Exception('Erreur lors du chargement des tours: ${response.statusCode}');
+        return response.data as Map<String, dynamic>;
       }
-    } catch (e) {
-      // print('[TOUR SERVICE] Erreur: $e');
-      rethrow;
+      throw Exception('Erreur lors du chargement des tours: ${response.statusCode}');
     }
+
+    // Seules les requêtes simples (page 1, sans recherche ni position GPS) sont
+    // mises en cache, avec une clé par requête et par langue.
+    final cacheable = page == 1 && (search == null || search.isEmpty) && latitude == null;
+    if (!cacheable) {
+      return TourListResponse.fromJson(await fetch());
+    }
+
+    final cacheKey = CacheKeys.forQuery(
+      'tours_list',
+      {...queryParameters}..remove('page'),
+      languageCode: _localizationService.currentLanguageCode,
+    );
+    return _cacheService.fetchCached<TourListResponse>(
+      key: cacheKey,
+      fetch: fetch,
+      parse: TourListResponse.fromJson,
+      useCache: useCache,
+      ttl: const Duration(minutes: 30),
+    );
   }
 
   Future<Tour> getTourDetails(dynamic id) async {
-    // print('[TOUR SERVICE] Récupération détails tour: $id');
-
+    final lang = _localizationService.currentLanguageCode;
     try {
-      final response = await _apiClient.get('${ApiConstants.tours}/$id');
-
-      // print('[TOUR SERVICE] Statut réponse détails: ${response.statusCode}');
-
-      if (response.statusCode == 200) {
-        final data = response.data['data'] as Map<String, dynamic>;
-        final tourData = data['tour'] as Map<String, dynamic>;
-
-        // Debug: afficher les données reçues
-        // print('[TOUR SERVICE] Tour data keys: ${tourData.keys.toList()}');
-        // print('[TOUR SERVICE] featured_image: ${tourData['featured_image']}');
-        // print('[ TOUR SERVICE] tour_operator: ${tourData['tour_operator']}');
-        // print('[ TOUR SERVICE] meeting_point: ${tourData['meeting_point']}');
-        // print('[ TOUR SERVICE] duration: ${tourData['duration']}');
-        // print('[ TOUR SERVICE] media: ${tourData['media']}');
-        // print('[ TOUR SERVICE] upcoming_schedules: ${tourData['upcoming_schedules']}');
-        // print('[ TOUR SERVICE] age_restrictions: ${tourData['age_restrictions']}');
-
-        try {
-          final tour = Tour.fromJson(tourData);
-          // print('[TOUR SERVICE] Détails tour parsés: ${tour.title}');
-          return tour;
-        } catch (e) {
-          // print('[TOUR SERVICE] Erreur parsing détaillée: $e');
-          // print('[TOUR SERVICE] Stack trace: $stackTrace');
-          rethrow;
-        }
-      } else {
-        throw Exception('Tour non trouvé: ${response.statusCode}');
-      }
+      // Réseau d'abord (détails à jour) ; la dernière fiche connue sert de secours.
+      return await _cacheService.fetchCached<Tour>(
+        key: 'tours_detail_${id}_$lang',
+        fetch: () async {
+          final response = await _apiClient.get('${ApiConstants.tours}/$id');
+          if (response.statusCode == 200) {
+            return response.data as Map<String, dynamic>;
+          }
+          throw Exception('Tour non trouvé: ${response.statusCode}');
+        },
+        parse: (body) => Tour.fromJson(
+          (body['data'] as Map<String, dynamic>)['tour'] as Map<String, dynamic>,
+        ),
+        useCache: false,
+      );
     } catch (e) {
-      // print('[TOUR SERVICE] Erreur lors du chargement des détails: $e');
-      // print('[ TOUR SERVICE] Type erreur: ${e.runtimeType}');
+      // Fiche jamais ouverte en ligne : on utilise les informations de la liste
+      // où ce circuit est apparu (moins complètes, mais mieux que rien).
+      final item = await _cacheService.findInCachedLists(
+        prefix: 'tours_list',
+        languageCode: lang,
+        items: (data) => data is Map && data['data'] is Map
+            ? (data['data'] as Map)['tours'] as List<dynamic>?
+            : null,
+        match: (item) => '${item['id']}' == '$id' || item['slug'] == id,
+      );
+      if (item != null) {
+        try {
+          return Tour.fromJson(item);
+        } catch (_) {
+          // Liste illisible : on retombe sur l'erreur d'origine
+        }
+      }
       rethrow;
     }
   }
 
-  /// Récupérer les tours mis en avant (featured)
+  /// Récupérer les tours mis en avant (featured).
+  ///
+  /// S'appuie sur [getTours], qui met chaque requête en cache (par langue) et
+  /// retombe sur la dernière réponse connue si le réseau échoue.
   Future<TourListResponse> getFeaturedTours({
     int limit = 10,
     int page = 1,
     bool useCache = true,
   }) async {
-    // print('[TOUR SERVICE] Récupération tours featured (limit: $limit, useCache: $useCache)');
+    var response = await getTours(
+      featured: true,
+      perPage: limit,
+      page: page,
+      sortBy: 'created_at',
+      sortOrder: 'desc',
+      useCache: useCache,
+    );
 
-    try {
-      // Vérifier le cache d'abord si hors ligne ou cache activé
-      final shouldUseCache = _connectivityService.isOffline || (useCache && page == 1);
-
-      if (shouldUseCache) {
-        final cachedTours = await _cacheService.getCachedTours();
-        if (cachedTours != null) {
-          final cacheMessage = _connectivityService.isOffline
-              ? 'Mode hors ligne - Tours depuis le cache'
-              : 'Tours chargés depuis le cache';
-          // print('[TOUR SERVICE] $cacheMessage');
-
-          final tours = cachedTours.map((json) => Tour.fromJson(json)).toList();
-          return TourListResponse(
-            success: true,
-            data: TourData(tours: tours.take(limit).toList()),
-          );
-        }
-      }
-
-      // Si hors ligne et pas de cache, retourner erreur spécifique
-      if (_connectivityService.isOffline) {
-        return TourListResponse(
-          success: false,
-          data: TourData(tours: []),
-        );
-      }
-
-      // Appel API - essayer les featured d'abord
-      var response = await getTours(
-        featured: true,
+    // Fallback : si aucun tour featured, charger tous les tours
+    if (response.success && response.data.tours.isEmpty) {
+      response = await getTours(
         perPage: limit,
         page: page,
         sortBy: 'created_at',
         sortOrder: 'desc',
+        useCache: useCache,
       );
-
-      // Fallback : si aucun tour featured, charger tous les tours
-      if (response.success && response.data.tours.isEmpty) {
-        // print('[TOUR SERVICE] Aucun tour featured, fallback vers tous les tours');
-        response = await getTours(
-          perPage: limit,
-          page: page,
-          sortBy: 'created_at',
-          sortOrder: 'desc',
-        );
-      }
-
-      // Mettre en cache les résultats pour la première page
-      if (useCache && page == 1 && response.success && response.data.tours.isNotEmpty) {
-        await _cacheService.cacheTours(
-          response.data.tours.map((tour) => tour.toJson()).toList(),
-        );
-        // print('[TOUR SERVICE] ${response.data.tours.length} tours mis en cache');
-      }
-
-      return response;
-    } catch (e) {
-      // print('[TOUR SERVICE] Erreur lors du chargement des tours featured: $e');
-      rethrow;
     }
+
+    return response;
   }
 
   /// Créer une réservation pour un tour

@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "description": "Contenu initial de l'écran « Infos pratiques » (app Visit Djibouti). Source : guide de l'ANT (guide.visitdjibouti.dj), visa mis à jour (e-visa). Chaque champ traduisible est un objet {fr,en,ar}. Les espaces insécables (U+00A0) dans les nombres doivent être conservés tels quels.",
+  "settings": {
+    "intro": {
+      "fr": "L’essentiel à savoir avant et pendant votre séjour à Djibouti.",
+      "en": "Everything you need to know before and during your stay in Djibouti.",
+      "ar": "أهم ما تحتاج إلى معرفته قبل إقامتك في جيبوتي وخلالها."
+    },
+    "disclaimer": {
+      "fr": "Informations issues du guide de l’Agence Nationale du Tourisme de Djibouti. Prix, horaires et réglementations peuvent évoluer : vérifiez-les avant de voyager.",
+      "en": "Information taken from the guide of the Djibouti National Tourism Agency. Prices, opening hours and regulations may change: please check before you travel.",
+      "ar": "المعلومات مأخوذة من دليل الوكالة الوطنية للسياحة في جيبوتي. قد تتغير الأسعار والمواعيد والأنظمة، لذا يُرجى التحقق منها قبل السفر."
+    }
+  },
+  "emergency_numbers": [
+    {
+      "label": {
+        "fr": "Police secours",
+        "en": "Police emergency",
+        "ar": "نجدة الشرطة"
+      },
+      "number": "17",
+      "tel": "17",
+      "emphasize": true,
+      "sort_order": 1
+    },
+    {
+      "label": {
+        "fr": "Pompiers",
+        "en": "Fire brigade",
+        "ar": "الإطفاء"
+      },
+      "number": "18",
+      "tel": "18",
+      "emphasize": true,
+      "sort_order": 2
+    },
+    {
+      "label": {
+        "fr": "Commissariat central",
+        "en": "Central police station",
+        "ar": "مفوضية الشرطة المركزية"
+      },
+      "number": "35 38 91",
+      "tel": null,
+      "emphasize": false,
+      "sort_order": 3
+    },
+    {
+      "label": {
+        "fr": "Gendarmerie",
+        "en": "Gendarmerie",
+        "ar": "الدرك"
+      },
+      "number": "35 10 03",
+      "tel": null,
+      "emphasize": false,
+      "sort_order": 4
+    },
+    {
+      "label": {
+        "fr": "Dérangements",
+        "en": "Telephone faults",
+        "ar": "أعطال الهاتف"
+      },
+      "number": "13",
+      "tel": "13",
+      "emphasize": false,
+      "sort_order": 5
+    },
+    {
+      "label": {
+        "fr": "Renseignements",
+        "en": "Directory enquiries",
+        "ar": "الاستعلامات"
+      },
+      "number": "12 – 16",
+      "tel": null,
+      "emphasize": false,
+      "sort_order": 6
+    }
+  ],
+  "sections": [
+    {
+      "slug": "visa",
+      "icon": "visa",
+      "title": {
+        "fr": "Visa et formalités d’entrée",
+        "en": "Visa and entry requirements",
+        "ar": "التأشيرة وشروط الدخول"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "text": {
+            "fr": "La plupart des voyageurs doivent demander un e-visa avant leur départ, sur le portail officiel du gouvernement. Les conditions (nationalités concernées, durée de séjour, tarif) peuvent changer : vérifiez-les avant de réserver.",
+            "en": "Most travellers need to apply for an e-visa before departure, on the government’s official portal. Conditions (eligible nationalities, length of stay, fee) may change: check them before you book.",
+            "ar": "يتعين على معظم المسافرين طلب تأشيرة إلكترونية قبل المغادرة عبر البوابة الرسمية للحكومة. قد تتغير الشروط (الجنسيات المعنية ومدة الإقامة والرسوم)، لذا تحقق منها قبل الحجز."
+          },
+          "muted": false
+        },
+        {
+          "type": "link",
+          "label": {
+            "fr": "Portail officiel e-visa",
+            "en": "Official e-visa portal",
+            "ar": "البوابة الرسمية للتأشيرة الإلكترونية"
+          },
+          "url": "https://evisa.gouv.dj"
+        },
+        {
+          "type": "bullets",
+          "title": null,
+          "intro": {
+            "fr": "Pour une demande de visa touristique auprès d’une ambassade de Djibouti, prévoyez :",
+            "en": "To apply for a tourist visa at a Djiboutian embassy, you will need:",
+            "ar": "لتقديم طلب تأشيرة سياحية لدى إحدى سفارات جيبوتي، يلزمك ما يلي:"
+          },
+          "items": [
+            {
+              "fr": "un passeport valable au moins 6 mois",
+              "en": "a passport valid for at least 6 months",
+              "ar": "جواز سفر ساري المفعول لمدة 6 أشهر على الأقل"
+            },
+            {
+              "fr": "2 photos d’identité",
+              "en": "2 passport photos",
+              "ar": "صورتان شخصيتان"
+            },
+            {
+              "fr": "une copie du billet d’avion aller-retour",
+              "en": "a copy of your return flight ticket",
+              "ar": "نسخة من تذكرة الطيران ذهاباً وإياباً"
+            },
+            {
+              "fr": "2 formulaires de demande de visa",
+              "en": "2 visa application forms",
+              "ar": "استمارتان لطلب التأشيرة"
+            }
+          ],
+          "note": null
+        },
+        {
+          "type": "paragraph",
+          "title": null,
+          "text": {
+            "fr": "Les coordonnées des ambassades sont dans la rubrique « Ambassades » de l’accueil.",
+            "en": "Embassy contact details are in the “Embassies” section of the home screen.",
+            "ar": "تجد بيانات الاتصال بالسفارات في قسم «السفارات» في الصفحة الرئيسية."
+          },
+          "muted": true
+        }
+      ],
+      "sort_order": 1
+    },
+    {
+      "slug": "money",
+      "icon": "money",
+      "title": {
+        "fr": "Argent et communications",
+        "en": "Money and communications",
+        "ar": "المال والاتصالات"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": {
+            "fr": "Monnaie",
+            "en": "Currency",
+            "ar": "العملة"
+          },
+          "text": {
+            "fr": "Franc Djibouti (DJF), à parité fixe avec le dollar américain : 1 USD = 177,721 DJF. Les cartes bancaires internationales sont acceptées.",
+            "en": "The Djibouti franc (DJF) is pegged to the US dollar: 1 USD = 177.721 DJF. International credit cards are accepted.",
+            "ar": "الفرنك الجيبوتي (DJF) مرتبط بسعر صرف ثابت مع الدولار الأمريكي: الدولار الواحد يعادل 177.721 فرنكاً جيبوتياً. تُقبل بطاقات الائتمان الدولية."
+          },
+          "muted": false
+        },
+        {
+          "type": "paragraph",
+          "title": {
+            "fr": "Pourboire",
+            "en": "Tipping",
+            "ar": "البقشيش"
+          },
+          "text": {
+            "fr": "Il est d’usage de laisser un pourboire au restaurant (environ 500 DJF) et aux gardiens de voiture (100 DJF pour plus d’une heure).",
+            "en": "It is customary to tip in restaurants (about 500 DJF) and car guards (100 DJF for more than an hour).",
+            "ar": "من المعتاد ترك بقشيش في المطاعم (حوالي 500 فرنك) ولحراس السيارات (100 فرنك لأكثر من ساعة)."
+          },
+          "muted": false
+        },
+        {
+          "type": "paragraph",
+          "title": {
+            "fr": "Téléphone",
+            "en": "Telephone",
+            "ar": "الهاتف"
+          },
+          "text": {
+            "fr": "Pour appeler Djibouti depuis l’étranger : +253. Pour appeler l’étranger depuis Djibouti : 00 + indicatif du pays + numéro. Cartes prépayées de 500, 1 000, 2 000, 5 000 ou 10 000 DJF. Carte SIM en kiosque Djibouti Telecom : 2 000 DJF (pièce d’identité avec photo exigée).",
+            "en": "To call Djibouti from abroad: +253. To call abroad from Djibouti: 00 + country code + number. Prepaid cards come in 500, 1,000, 2,000, 5,000 or 10,000 DJF. SIM cards are sold at Djibouti Telecom kiosks for 2,000 DJF (photo ID required).",
+            "ar": "للاتصال بجيبوتي من الخارج: ‎+253. وللاتصال بالخارج من جيبوتي: 00 + رمز البلد + الرقم. بطاقات الشحن المسبق متوفرة بفئات 500 و1,000 و2,000 و5,000 و10,000 فرنك. وتُباع شرائح الاتصال في أكشاك جيبوتي للاتصالات بسعر 2,000 فرنك (مع إبراز هوية بصورة)."
+          },
+          "muted": false
+        },
+        {
+          "type": "paragraph",
+          "title": {
+            "fr": "Internet",
+            "en": "Internet",
+            "ar": "الإنترنت"
+          },
+          "text": {
+            "fr": "Internet est très développé dans le pays. Les cybercafés sont nombreux en ville, rue d’Éthiopie, et le Wi-Fi est de plus en plus présent dans les hôtels et les restaurants.",
+            "en": "Internet is widely available. There are many internet cafés in town, on Rue d’Éthiopie, and Wi-Fi is increasingly common in hotels and restaurants.",
+            "ar": "الإنترنت متطور جداً في البلاد. تنتشر مقاهي الإنترنت في المدينة، في شارع إثيوبيا، ويزداد توفر الواي فاي في الفنادق والمطاعم."
+          },
+          "muted": false
+        }
+      ],
+      "sort_order": 2
+    },
+    {
+      "slug": "on-site",
+      "icon": "on_site",
+      "title": {
+        "fr": "Sur place",
+        "en": "On the ground",
+        "ar": "في عين المكان"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": {
+            "fr": "Décalage horaire",
+            "en": "Time difference",
+            "ar": "فارق التوقيت"
+          },
+          "text": {
+            "fr": "Djibouti est à GMT+3 : ajoutez 2 heures à l’heure française en hiver, 1 heure en été.",
+            "en": "Djibouti is on GMT+3: add 2 hours to French time in winter and 1 hour in summer.",
+            "ar": "توقيت جيبوتي يسبق توقيت غرينتش بثلاث ساعات: أضف ساعتين إلى التوقيت الفرنسي شتاءً وساعة واحدة صيفاً."
+          },
+          "muted": false
+        },
+        {
+          "type": "paragraph",
+          "title": {
+            "fr": "Langues parlées",
+            "en": "Languages spoken",
+            "ar": "اللغات المتداولة"
+          },
+          "text": {
+            "fr": "Français, anglais, arabe, afar et somali.",
+            "en": "French, English, Arabic, Afar and Somali.",
+            "ar": "الفرنسية والإنجليزية والعربية والعفرية والصومالية."
+          },
+          "muted": false
+        },
+        {
+          "type": "bullets",
+          "title": {
+            "fr": "Jours fériés",
+            "en": "Public holidays",
+            "ar": "العطل الرسمية"
+          },
+          "intro": null,
+          "items": [
+            {
+              "fr": "1er janvier : Nouvel an",
+              "en": "1 January: New Year’s Day",
+              "ar": "1 يناير: رأس السنة الميلادية"
+            },
+            {
+              "fr": "1er mai : Fête du travail",
+              "en": "1 May: Labour Day",
+              "ar": "1 مايو: عيد العمال"
+            },
+            {
+              "fr": "27 et 28 juin : Fête de l’indépendance",
+              "en": "27 and 28 June: Independence Day",
+              "ar": "27 و28 يونيو: عيد الاستقلال"
+            },
+            {
+              "fr": "25 décembre : Noël",
+              "en": "25 December: Christmas",
+              "ar": "25 ديسمبر: عيد الميلاد"
+            },
+            {
+              "fr": "Aïd al-Fitr : fin du Ramadan",
+              "en": "Eid al-Fitr: end of Ramadan",
+              "ar": "عيد الفطر: نهاية رمضان"
+            },
+            {
+              "fr": "Aïd al-Adha : fête du sacrifice",
+              "en": "Eid al-Adha: feast of the sacrifice",
+              "ar": "عيد الأضحى: عيد النحر"
+            },
+            {
+              "fr": "1er Mouharram : Nouvel an musulman",
+              "en": "1 Muharram: Islamic New Year",
+              "ar": "1 محرم: رأس السنة الهجرية"
+            },
+            {
+              "fr": "Mouloud : naissance du Prophète",
+              "en": "Mawlid: birth of the Prophet",
+              "ar": "المولد النبوي: ميلاد النبي"
+            },
+            {
+              "fr": "Al-Isra wal-Miraj : ascension du Prophète",
+              "en": "Isra and Mi’raj: ascension of the Prophet",
+              "ar": "الإسراء والمعراج"
+            }
+          ],
+          "note": {
+            "fr": "Les fêtes musulmanes suivent le calendrier lunaire : leurs dates varient d’une année à l’autre.",
+            "en": "Islamic holidays follow the lunar calendar, so their dates change from year to year.",
+            "ar": "تتبع الأعياد الإسلامية التقويم القمري، لذا تتغير تواريخها من سنة إلى أخرى."
+          }
+        },
+        {
+          "type": "paragraph",
+          "title": {
+            "fr": "Législation locale",
+            "en": "Local laws",
+            "ar": "القوانين المحلية"
+          },
+          "text": {
+            "fr": "La consommation d’alcool est autorisée, mais sa vente publique est interdite dans l’intérieur du pays et dans les quartiers populaires de la capitale (sauf hôtels et gîtes d’étape), ainsi qu’aux mineurs. L’ivresse publique et manifeste est un délit puni de deux ans de prison.\n\nLa consommation et le trafic de stupéfiants sont sévèrement punis (de 1 à 20 ans de prison, et amendes). Exposer, fabriquer, céder ou vendre des objets, images, films ou enregistrements contraires aux bonnes mœurs est passible de prison. Les viols, agressions sexuelles et le proxénétisme sont très sévèrement punis.",
+            "en": "Drinking alcohol is permitted, but public sale of alcohol is prohibited in the interior of the country and in the working-class districts of the capital (except in hotels and lodges), as well as to minors. Public drunkenness is an offence punishable by two years in prison.\n\nDrug use and trafficking are severely punished (1 to 20 years in prison, plus fines). Displaying, producing, handing over or selling objects, images, films or recordings contrary to public decency is punishable by imprisonment. Rape, sexual assault and procuring are very severely punished.",
+            "ar": "شرب الكحول مسموح به، لكن بيعه علناً ممنوع في المناطق الداخلية من البلاد وفي الأحياء الشعبية بالعاصمة (باستثناء الفنادق ومحطات الإيواء) وكذلك للقاصرين. والسكر العلني الظاهر جنحة عقوبتها السجن لمدة سنتين.\n\nيُعاقَب بشدة على تعاطي المخدرات والاتجار بها (السجن من 1 إلى 20 سنة مع غرامات). وعرض أو صنع أو تسليم أو بيع أشياء أو صور أو أفلام أو تسجيلات منافية للآداب العامة يعرّض صاحبه للسجن. أما الاغتصاب والاعتداء الجنسي والقوادة فعقوبتها شديدة جداً."
+          },
+          "muted": false
+        }
+      ],
+      "sort_order": 3
+    },
+    {
+      "slug": "climate",
+      "icon": "climate",
+      "title": {
+        "fr": "Quand partir ?",
+        "en": "When to go",
+        "ar": "متى تسافر؟"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "text": {
+            "fr": "Le climat est tropical aride et chaud. La période idéale s’étend de novembre à avril : agréable et tempérée, avec une température moyenne de 26 °C pouvant monter à 33 °C. De mai à octobre, la chaleur est élevée et les voyages sont déconseillés ; les températures peuvent atteindre 48 °C à l’ombre.\n\nLa plongée se pratique toute l’année, mais la meilleure période va de novembre à février, avec la migration des requins-baleines et des baleines.\n\nRenseignements météo (Direction de l’aviation civile et de la météorologie) : 21 35 09 90, poste 370.",
+            "en": "The climate is hot and arid tropical. The ideal period runs from November to April: pleasant and mild, with an average temperature of 26 °C that can rise to 33 °C. From May to October the heat is intense and travel is not recommended; temperatures can reach 48 °C in the shade.\n\nDiving is possible all year round, but the best period is November to February, during the migration of whale sharks and whales.\n\nWeather information (Civil Aviation and Meteorology Department): 21 35 09 90, extension 370.",
+            "ar": "المناخ مداري جاف وحار. الفترة المثالية من نوفمبر إلى أبريل: معتدلة ولطيفة، بمتوسط حرارة 26 درجة مئوية قد يصل إلى 33 درجة. ومن مايو إلى أكتوبر ترتفع الحرارة ويُنصح بعدم السفر؛ فقد تبلغ الحرارة 48 درجة مئوية في الظل.\n\nيمكن ممارسة الغوص طوال السنة، لكن أفضل فترة هي من نوفمبر إلى فبراير مع هجرة أسماك القرش الحوتية والحيتان.\n\nمعلومات الطقس (إدارة الطيران المدني والأرصاد الجوية): 21 35 09 90، التحويلة 370."
+          },
+          "muted": false
+        }
+      ],
+      "sort_order": 4
+    },
+    {
+      "slug": "health",
+      "icon": "health",
+      "title": {
+        "fr": "Santé",
+        "en": "Health",
+        "ar": "الصحة"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": null,
+          "text": {
+            "fr": "En cas d’urgence médicale, il est vivement conseillé de se rendre dans l’un des deux hôpitaux suivants.",
+            "en": "In a medical emergency, you are strongly advised to go to one of the following two hospitals.",
+            "ar": "في حالة الطوارئ الطبية، يُنصح بشدة بالتوجه إلى أحد المستشفيين التاليين."
+          },
+          "muted": false
+        },
+        {
+          "type": "contacts",
+          "title": {
+            "fr": "Hôpital militaire français (CHA Bouffard)",
+            "en": "French Military Hospital (CHA Bouffard)",
+            "ar": "المستشفى العسكري الفرنسي (CHA Bouffard)"
+          },
+          "address": null,
+          "rows": [
+            {
+              "label": {
+                "fr": "Soins externes",
+                "en": "Outpatient care",
+                "ar": "العلاج الخارجي"
+              },
+              "number": "+253 21 45 30 23",
+              "tel": "+25321453023",
+              "emphasize": false
+            },
+            {
+              "label": {
+                "fr": "Consultations ORL, ophtalmologie, dentiste",
+                "en": "ENT, ophthalmology and dental consultations",
+                "ar": "استشارات الأنف والأذن والحنجرة والعيون والأسنان"
+              },
+              "number": "+253 21 45 30 09",
+              "tel": "+25321453009",
+              "emphasize": false
+            },
+            {
+              "label": {
+                "fr": "Urgences",
+                "en": "Emergencies",
+                "ar": "الطوارئ"
+              },
+              "number": "+253 21 45 30 15",
+              "tel": "+25321453015",
+              "emphasize": true
+            }
+          ]
+        },
+        {
+          "type": "contacts",
+          "title": {
+            "fr": "Hôpital Peltier",
+            "en": "Peltier Hospital",
+            "ar": "مستشفى بيلتييه"
+          },
+          "address": {
+            "fr": "Avenue Maréchal-Joffre, BP 123",
+            "en": "Avenue Maréchal-Joffre, PO Box 123",
+            "ar": "شارع المارشال جوفر، ص.ب 123"
+          },
+          "rows": [
+            {
+              "label": {
+                "fr": "Téléphone",
+                "en": "Telephone",
+                "ar": "الهاتف"
+              },
+              "number": "+253 21 35 27 12",
+              "tel": "+25321352712",
+              "emphasize": false
+            }
+          ]
+        }
+      ],
+      "sort_order": 5
+    },
+    {
+      "slug": "transport",
+      "icon": "transport",
+      "title": {
+        "fr": "Transports",
+        "en": "Transport",
+        "ar": "النقل"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": {
+            "fr": "Aéroport international de Djibouti-Ambouli",
+            "en": "Djibouti-Ambouli International Airport",
+            "ar": "مطار جيبوتي الدولي – امبولي"
+          },
+          "text": {
+            "fr": "L’aéroport est situé à 7 km du centre-ville (environ 10 minutes de trajet). Il dispose d’un bureau de change, d’un bureau d’information de l’Office du tourisme et d’un comptoir de location de voitures. Des taxis assurent la liaison avec la ville (compter environ 1 500 DJF).",
+            "en": "The airport is 7 km from the city centre (about a 10-minute drive). It has a currency exchange office, a Tourist Office information desk and a car rental counter. Taxis connect the airport to the city (allow about 1,500 DJF).",
+            "ar": "يقع المطار على بعد 7 كيلومترات من وسط المدينة (حوالي 10 دقائق بالسيارة). وفيه مكتب صرافة ومكتب استعلامات تابع لمكتب السياحة ومنصة لتأجير السيارات. وتؤمّن سيارات الأجرة الربط مع المدينة (حوالي 1,500 فرنك)."
+          },
+          "muted": false
+        },
+        {
+          "type": "contacts",
+          "title": null,
+          "address": null,
+          "rows": [
+            {
+              "label": {
+                "fr": "Téléphone",
+                "en": "Telephone",
+                "ar": "الهاتف"
+              },
+              "number": "+253 21 34 01 01",
+              "tel": "+25321340101",
+              "emphasize": false
+            }
+          ]
+        },
+        {
+          "type": "contacts",
+          "title": {
+            "fr": "Location de voiture",
+            "en": "Car rental",
+            "ar": "تأجير السيارات"
+          },
+          "address": null,
+          "rows": [
+            {
+              "label": {
+                "fr": "Ets Marill",
+                "en": "Ets Marill",
+                "ar": "Ets Marill"
+              },
+              "number": "+253 21 32 94 00",
+              "tel": "+25321329400",
+              "emphasize": false
+            },
+            {
+              "label": {
+                "fr": "Pyramid Car Rental",
+                "en": "Pyramid Car Rental",
+                "ar": "Pyramid Car Rental"
+              },
+              "number": "+253 21 35 82 03",
+              "tel": "+25321358203",
+              "emphasize": false
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "title": {
+            "fr": "Transports en commun",
+            "en": "Public transport",
+            "ar": "النقل العام"
+          },
+          "text": {
+            "fr": "De nombreux taxis circulent en ville (place du 27 Juin) : compter environ 600 DJF la course dans la capitale. De nombreux bus desservent la capitale (environ 40 DJF).",
+            "en": "Many taxis run in town (27 June Square): allow about 600 DJF for a ride in the capital. Many buses serve the capital (about 40 DJF).",
+            "ar": "تتوفر سيارات أجرة كثيرة في المدينة (ساحة 27 يونيو): تبلغ كلفة المشوار في العاصمة حوالي 600 فرنك. وتخدم العاصمة حافلات كثيرة (حوالي 40 فرنكاً)."
+          },
+          "muted": false
+        },
+        {
+          "type": "bullets",
+          "title": {
+            "fr": "Vers les régions",
+            "en": "To the regions",
+            "ar": "نحو المناطق"
+          },
+          "intro": null,
+          "items": [
+            {
+              "fr": "Tadjourah : départ d’Arhiba, environ 1 500 DJF",
+              "en": "Tadjourah: departs from Arhiba, about 1,500 DJF",
+              "ar": "تاجورة: الانطلاق من أرهيبا، حوالي 1,500 فرنك"
+            },
+            {
+              "fr": "Dikhil : départ du rond-point d’Enguela, environ 700 DJF",
+              "en": "Dikhil: departs from Enguela roundabout, about 700 DJF",
+              "ar": "دخيل: الانطلاق من دوار إنقيلا، حوالي 700 فرنك"
+            },
+            {
+              "fr": "Ali Sabieh : départ de l’avenue Nasser (2e arrondissement), environ 600 DJF",
+              "en": "Ali Sabieh: departs from Avenue Nasser (2nd district), about 600 DJF",
+              "ar": "علي صبيح: الانطلاق من شارع ناصر (الدائرة الثانية)، حوالي 600 فرنك"
+            },
+            {
+              "fr": "Obock : accessible uniquement par la mer",
+              "en": "Obock: accessible only by sea",
+              "ar": "أوبوك: لا يمكن الوصول إليها إلا بحراً"
+            }
+          ],
+          "note": null
+        },
+        {
+          "type": "paragraph",
+          "title": null,
+          "text": {
+            "fr": "Des boutres et des bateaux rapides desservent les îles, Tadjourah et Obock au départ de l’Escale (navettes Djibouti–Obock et Djibouti–Tadjourah : environ 1 500 DJF). Des taxis-brousse desservent aussi l’intérieur du pays.",
+            "en": "Dhows and fast boats serve the islands, Tadjourah and Obock from the Escale (Djibouti–Obock and Djibouti–Tadjourah shuttles: about 1,500 DJF). Bush taxis also serve the interior of the country.",
+            "ar": "تربط المراكب الشراعية والقوارب السريعة الجزر وتاجورة وأوبوك، انطلاقاً من الإسكال (رحلات جيبوتي–أوبوك وجيبوتي–تاجورة: حوالي 1,500 فرنك). كما تخدم سيارات الأجرة الريفية المناطق الداخلية من البلاد."
+          },
+          "muted": false
+        }
+      ],
+      "sort_order": 6
+    }
+  ]
+}

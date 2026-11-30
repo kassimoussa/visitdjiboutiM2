@@ -13,6 +13,46 @@ class CacheKeys {
   static const String _activitiesPrefix = 'activities';
   static const String _favoritesPrefix = 'favorites';
   static const String _reservationsPrefix = 'reservations';
+  static const String _regionsPrefix = 'regions';
+  static const String _operatorsPrefix = 'operators';
+  static const String _reviewsPrefix = 'reviews';
+
+  // ========== Clés par requête ==========
+
+  /// Clé de cache propre à **une requête** : préfixe + empreinte des paramètres
+  /// qui influencent la réponse + langue.
+  ///
+  /// Deux requêtes différentes (ex. « 15 lieux » de l'accueil et « 100 lieux »
+  /// de Découvrir) ne doivent jamais partager la même entrée, sinon l'une
+  /// affiche les données de l'autre. Les paramètres `null` ou vides sont
+  /// ignorés et l'ordre n'a pas d'importance.
+  static String forQuery(
+    String prefix,
+    Map<String, Object?> params, {
+    required String languageCode,
+  }) {
+    final parts = params.entries
+        .where((e) => e.value != null && '${e.value}'.isNotEmpty)
+        .map((e) => '${e.key}=${e.value}')
+        .toList()
+      ..sort();
+    return '${prefix}_${_fingerprint(parts.join('&'))}_$languageCode';
+  }
+
+  /// Empreinte courte et stable d'une valeur (par exemple d'un jeton), pour la
+  /// mettre dans une clé sans l'y écrire en clair.
+  static String fingerprint(String input) => _fingerprint(input);
+
+  /// Empreinte FNV-1a 32 bits, en hexadécimal (8 caractères) : stable d'un
+  /// lancement à l'autre (contrairement à `hashCode`) et courte.
+  static String _fingerprint(String input) {
+    var hash = 0x811c9dc5;
+    for (final unit in input.codeUnits) {
+      hash ^= unit;
+      hash = (hash * 0x01000193) & 0xFFFFFFFF;
+    }
+    return hash.toRadixString(16).padLeft(8, '0');
+  }
 
   // ========== POIs ==========
 
@@ -148,6 +188,9 @@ class CacheKeys {
     _activitiesPrefix,
     _favoritesPrefix,
     _reservationsPrefix,
+    _regionsPrefix,
+    _operatorsPrefix,
+    _reviewsPrefix,
   ];
 
   /// Vérifie si une clé est une clé de cache valide
@@ -165,6 +208,9 @@ class CacheKeys {
     if (key.startsWith(_favoritesPrefix)) return 'Favorites';
     if (key.startsWith(_reservationsPrefix)) return 'Reservations';
     if (key.startsWith(_offlinePrefix)) return 'Offline Data';
+    if (key.startsWith(_regionsPrefix)) return 'Regions';
+    if (key.startsWith(_operatorsPrefix)) return 'Operators';
+    if (key.startsWith(_reviewsPrefix)) return 'Reviews';
     if (key.startsWith(_nearbyPrefix)) return 'Nearby';
     return 'Unknown';
   }

@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../../core/services/anonymous_auth_service.dart';
+import '../../core/services/app_startup.dart';
 import '../../core/services/image_preloader_service.dart';
 import 'main_navigation_page.dart';
 import 'auth/auth_decision_page.dart';
@@ -67,7 +70,22 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
         _currentStatus = 'Initialisation de l\'utilisateur...';
       });
 
-      final initSuccess = await _authService.initializeAnonymousUser();
+      // Borné dans le temps (AppStartup.userTimeout) : réseau lent ou absent
+      // => on continue en mode dégradé au lieu de rester bloqué ici.
+      final initSuccess = await AppStartup.initializeUser();
+
+      // Notifications : initialisées sans fenêtre de permission (celle-ci est
+      // demandée plus tard, une fois l'app affichée). Lancé après l'utilisateur
+      // car l'envoi du token au backend nécessite l'authentification.
+      unawaited(AppStartup.initializeNotifications());
+
+      // Rafraîchit le contenu quand le réseau revient (au plus toutes les 10 min).
+      unawaited(AppStartup.startAutoSync());
+
+      // Favoris : synchronisés pendant le délai d'affichage ci-dessous, donc sans
+      // attente supplémentaire dans le cas normal (plafonnée à 3 s sinon).
+      final favoritesSync =
+          initSuccess ? AppStartup.syncFavorites() : Future<void>.value();
 
       if (initSuccess) {
         logDebug('Utilisateur anonyme initialisé avec succès');
@@ -96,8 +114,12 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
             logDebug('[SPLASH] Erreur lors du préchargement: $e');
           });
 
-      // Délai minimum pour l'affichage des phases
-      await Future.delayed(const Duration(milliseconds: 2000));
+      // Délai minimum pour l'affichage des phases (la synchro des favoris s'y
+      // déroule en parallèle)
+      await Future.wait([
+        Future.delayed(const Duration(milliseconds: 2000)),
+        favoritesSync,
+      ]);
 
       setState(() {
         _isInitialized = true;

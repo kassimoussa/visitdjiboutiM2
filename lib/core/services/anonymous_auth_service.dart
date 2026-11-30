@@ -1,3 +1,4 @@
+import 'cache_service.dart';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -851,6 +852,9 @@ class AnonymousAuthService {
 
       _currentUser = null;
       _authToken = null;
+
+      // Les réservations en cache sont des données personnelles
+      await CacheService().clearReservationCache();
     } catch (e) {
       // print('Erreur lors de la suppression des données utilisateur: $e');
     }

@@ -1,0 +1,47 @@
+{
+ "success": true,
+ "data": [
+  {
+   "name": "Djibouti",
+   "pois_count": 2,
+   "events_count": 0,
+   "activities_count": 0,
+   "total_count": 2
+  },
+  {
+   "name": "Ali Sabieh",
+   "pois_count": 4,
+   "events_count": 0,
+   "activities_count": 0,
+   "total_count": 4
+  },
+  {
+   "name": "Dikhil",
+   "pois_count": 1,
+   "events_count": 0,
+   "activities_count": 0,
+   "total_count": 1
+  },
+  {
+   "name": "Tadjourah",
+   "pois_count": 8,
+   "events_count": 0,
+   "activities_count": 1,
+   "total_count": 9
+  },
+  {
+   "name": "Obock",
+   "pois_count": 5,
+   "events_count": 0,
+   "activities_count": 0,
+   "total_count": 5
+  },
+  {
+   "name": "Arta",
+   "pois_count": 4,
+   "events_count": 0,
+   "activities_count": 1,
+   "total_count": 5
+  }
+ ]
+}

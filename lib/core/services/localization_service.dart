@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'device_info_service.dart';
 import '../api/api_client.dart';
-import 'cache_service.dart';
 
 import 'package:vd_gem/core/utils/app_logger.dart';
 class LocalizationService extends ChangeNotifier {
@@ -25,7 +24,6 @@ class LocalizationService extends ChangeNotifier {
 
   Locale _currentLocale = supportedLocales.first;
   final DeviceInfoService _deviceInfoService = DeviceInfoService();
-  final CacheService _cacheService = CacheService();
 
   Locale get currentLocale => _currentLocale;
   String get currentLanguageCode => _currentLocale.languageCode;
@@ -86,19 +84,9 @@ class LocalizationService extends ChangeNotifier {
 
         logDebug('🔄 [LANGUAGE CHANGE] Changement vers: $languageCode');
         logDebug('📱 [LANGUAGE CHANGE] Header API: ${getApiLanguageHeader()}');
-        logDebug('🧹 [LANGUAGE CHANGE] Vidage de TOUS les caches...');
-
-        // VIDER TOUS LES CACHES COMPLÈTEMENT EN ARRIÈRE-PLAN
-        _cacheService
-            .clearAllCaches()
-            .then((_) {
-              logDebug(
-                '✅ [LANGUAGE CHANGE] Caches vidés - Contenus seront rechargés dans la nouvelle langue',
-              );
-            })
-            .catchError((e) {
-              logDebug('❌ [LANGUAGE CHANGE] Erreur lors du vidage des caches: $e');
-            });
+        // Pas de vidage du cache : toutes les entrées sont propres à une langue
+        // (clé « …_<langue> »). Les contenus des autres langues restent donc
+        // utilisables hors ligne et ceux de la nouvelle langue sont rechargés.
       }
     } catch (e) {
       logDebug('Erreur lors du changement de langue: $e');
