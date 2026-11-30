@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../../core/utils/responsive.dart';
@@ -12,6 +13,46 @@ class AboutPage extends StatefulWidget {
 
 class _AboutPageState extends State<AboutPage> {
   String _version = '1.0.0';
+  int _versionTaps = 0;
+
+  /// Outil interne caché : 7 touchers sur la version ouvrent un menu pour
+  /// vérifier que Crashlytics reçoit bien les erreurs d'un build release.
+  void _onVersionTap() {
+    _versionTaps++;
+    if (_versionTaps < 7) return;
+    _versionTaps = 0;
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Test Crashlytics'),
+        content: const Text(
+          "Outil de test interne. Le crash natif ferme l'application ; "
+          'le rapport apparaît dans la console Firebase au lancement suivant.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Annuler'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              FirebaseCrashlytics.instance.recordError(
+                StateError('Erreur de test Crashlytics (non fatale)'),
+                StackTrace.current,
+                reason: 'Test manuel depuis la page À propos',
+              );
+            },
+            child: const Text('Erreur Dart'),
+          ),
+          TextButton(
+            onPressed: () => FirebaseCrashlytics.instance.crash(),
+            child: const Text('Crash natif'),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -90,13 +131,17 @@ class _AboutPageState extends State<AboutPage> {
               SizedBox(height: ResponsiveConstants.smallSpace),
 
               // Version
-              Text(
-                AppLocalizations.of(context)!.aboutVersion(_version),
-                style: TextStyle(
-                  fontSize: ResponsiveConstants.body1,
-                  color: Colors.grey[600],
+              // 7 touchers sur la version : test Crashlytics (outil interne)
+              GestureDetector(
+                onTap: _onVersionTap,
+                child: Text(
+                  AppLocalizations.of(context)!.aboutVersion(_version),
+                  style: TextStyle(
+                    fontSize: ResponsiveConstants.body1,
+                    color: Colors.grey[600],
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
               ),
 
               SizedBox(height: ResponsiveConstants.extraLargeSpace),

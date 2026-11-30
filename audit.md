@@ -27,8 +27,8 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 2 | API en HTTP non chiffré | 🔴 Critique | ⬜ À faire |
 | 3 | Logs qui exposent les tokens en release | 🔴 Critique | ✅ Fait |
 | 4 | Démarrage bloquant (réseau avant `runApp`) | 🟠 Important | ✅ Fait, testé sans réseau sur simulateur iOS |
-| 5 | Aucune remontée des erreurs (Crashlytics) | 🟠 Important | ⬜ À faire |
-| 6 | Permission de localisation en arrière-plan | 🟠 Important | ⬜ À faire |
+| 5 | Aucune remontée des erreurs (Crashlytics) | 🟠 Important | 🟡 Partiel : intégré (Dart, Android, symboles iOS), **reste à vérifier** sur un vrai crash (Android et Mac) |
+| 6 | Permission de localisation en arrière-plan | 🟠 Important | ✅ Fait |
 | 7 | Aucun test automatisé | 🟠 Important | 🟡 Partiel : 78 tests ajoutés (infos pratiques, démarrage, cache, contenu hors ligne, localisation), auth / retry / favoris à tester |
 | 8 | Migration de la carte : MapLibre + OpenFreeMap | Amélioration | ✅ Fait |
 | 9 | Mise à jour de Gradle / AGP / Kotlin | Bloquant build | ✅ Fait, build debug réussi |
@@ -199,17 +199,36 @@ Le projet ne démarrait plus sur le simulateur iOS 27 : le build échouait, puis
 
 **Reste à faire :** `Firebase.initializeApp` reste avant `runApp` (opération locale, rapide). Le délai d'affichage minimum du splash (2,5 s) est volontaire mais pourrait être réduit.
 
-### 5. Les erreurs en production ne sont enregistrées nulle part — ⬜ à faire
+### 5. Les erreurs en production ne sont enregistrées nulle part — 🟡 partiel
 
-- Le handler de `runZonedGuarded` est vide, et `FlutterError.onError` se contente d'écrire dans la console.
-- [ ] Ajouter **Firebase Crashlytics**. Firebase est déjà intégré, l'ajout est simple.
+**Constat initial :** le handler de `runZonedGuarded` était vide, et `FlutterError.onError` se contentait d'écrire dans la console.
+
+**Corrections (30/11/2026)**
+
+- [x] Paquet `firebase_crashlytics` ajouté.
+- [x] [main.dart](lib/main.dart) envoie à Crashlytics :
+  - les erreurs du framework Flutter (`FlutterError.onError`) ;
+  - les erreurs asynchrones remontées par le moteur (`PlatformDispatcher.instance.onError`) ;
+  - les erreurs Dart non interceptées de la zone (`runZonedGuarded`).
+- [x] Collecte **désactivée en debug** (`setCrashlyticsCollectionEnabled(!kDebugMode)`).
+- [x] Android : plugin Gradle `com.google.firebase.crashlytics` 3.0.6, pour envoyer le fichier de correspondance R8 et rendre lisibles les crashs des builds release.
+
+**Reste à faire**
+
+- [x] **iOS :** étape de build « Crashlytics Upload Symbols » ajoutée au projet Xcode (après « Thin Binary »). Elle envoie les symboles (dSYM) hors Debug, avec le script `Crashlytics/run` de Firebase (installé par Swift Package Manager) et `Runner/GoogleService-Info.plist`. Si le script est introuvable, le build continue avec un avertissement.
+- [x] **Outil de test caché :** 7 touchers sur le numéro de version de la page « À propos » ouvrent un menu « Erreur Dart » (non fatale) / « Crash natif ».
+
+**Reste à faire**
+
+- [ ] **Vérifier dans la console Firebase** qu'une erreur et un crash de test remontent, sur un build release Android puis iOS. Le rapport d'un crash natif n'est envoyé qu'au lancement suivant.
+- [ ] **Sur le Mac :** construire l'app en Release et vérifier que l'étape « Crashlytics Upload Symbols » passe (projet Xcode modifié depuis Windows, non vérifié dans Xcode).
 
 ### 6. Risque de rejet sur le Play Store et l'App Store — ⬜ à faire
 
 - La permission `ACCESS_BACKGROUND_LOCATION` est déclarée, mais l'app ne suit pas la position en arrière-plan. Google exige une justification et une vidéo pour cette permission ; sans usage réel, la soumission sera rejetée.
 - Même problème côté iOS avec `NSLocationAlwaysAndWhenInUseUsageDescription`.
 - **Demande de localisation au démarrage (corrigée le 30/11/2026) :** la barre d'onglets construisait les cinq écrans dès l'ouverture, donc `MapPage` demandait la localisation avant même que l'utilisateur ouvre la carte. Les onglets sont désormais construits à leur première ouverture.
-- [ ] Supprimer ces deux déclarations.
+- [x] **Supprimé (30/11/2026) :** `ACCESS_BACKGROUND_LOCATION` du manifest Android et `NSLocationAlwaysAndWhenInUseUsageDescription` de `Info.plist`. Aucun code ne demandait la localisation en arrière-plan ; seule la permission « pendant l'utilisation » reste.
 
 ### 7. Aucun test automatisé — 🟡 partiel
 
@@ -300,17 +319,22 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 - [ ] Plus de 120 paquets ont des versions majeures plus récentes (`flutter pub outdated`).
 - [ ] Commits non descriptifs (« jan2026 update », « last fix »…) : l'historique ne permet pas de comprendre les changements.
 - [ ] `CLAUDE.md` : la mauvaise URL d'API reste à corriger, Riverpod, les tours et FCM ne sont pas documentés, et plusieurs sections sont en double. *Les sections Maps sont à jour.*
-- [ ] `SurfaceMode=texture` dans `AndroidManifest.xml` (changement local non commité) : c'était probablement un contournement pour Google Maps. Il ne sert plus et ralentit l'affichage de toute l'app, il faut le retirer.
+- [x] `SurfaceMode=texture` retiré de `AndroidManifest.xml` (30/11/2026) : c'était probablement un contournement pour Google Maps, inutile avec MapLibre, et il ralentissait l'affichage de toute l'app.
 - [ ] Clés de traduction devenues inutiles après la migration de la carte : `mapCalculatingRoute`, `mapRouteInApp`, `mapShowOnMap`, etc.
 
 ---
 
 ## Nouveaux points apparus pendant les travaux
 
+- [ ] **Identifiants d'app incohérents** (trouvé le 30/11/2026) :
+  - Android : `com.visitdjibouti.app` ; mais `firebase_options.dart` donne l'identifiant Firebase de l'app `com.example.visitdjibouti`. Côté natif (Crashlytics, notifications), Android utilise l'app Firebase `com.visitdjibouti.app` de `google-services.json`.
+  - iOS : `com.example.visitdjibouti` en Debug et Release, mais `com.visitdjibouti.app` en Profile. `GoogleService-Info.plist` est déclaré pour `com.example.visitdjibouti`.
+  - **À décider avant publication :** un identifiant définitif unique (probablement `com.visitdjibouti.app`), déclaré dans Firebase pour Android et iOS, puis `flutterfire configure` pour régénérer `firebase_options.dart`, `google-services.json` et `GoogleService-Info.plist`. Google Play refuse les identifiants `com.example.*`.
+
 - [x] Vérifier le build Android : le build debug réussit.
 - [x] **Carte testée sur le simulateur iOS** : affichage, regroupements, tap sur un lieu (points 12 et 14).
 - [ ] **Tester la carte sur un appareil réel et sur Android :** position (point bleu), ouverture de Google Maps pour l'itinéraire.
-- [ ] Faire un **build release** (`flutter build apk --release`) pour vérifier les règles ProGuard / R8 avec MapLibre et AGP 9.
+- [x] **Build release Android** (`flutter build apk --release`) réussi le 30/11/2026 avec R8, MapLibre, AGP 9 et Crashlytics (APK de 95,7 Mo, fichier de correspondance R8 généré). Reste à lancer cet APK sur un appareil.
 - [x] **iOS :** `pod install` lancé sur un Mac : le pod GoogleMaps est retiré et MapLibre est installé (voir « Correctifs iOS »).
 - [x] Migrer vers le Built-in Kotlin d'AGP 9 (voir « Ce qui a été fait »).
 - [ ] **Tester la migration du stockage sécurisé :** installer l'ancienne version de l'app, créer un utilisateur anonyme (et un favori), puis mettre à jour avec la nouvelle version. L'utilisateur et ses données doivent être conservés.
@@ -349,9 +373,9 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 
 1. **Révoquer la clé Google** qui a fuité (console Google Cloud, action manuelle).
 2. Passer l'API en **HTTPS** (point 2).
-3. Retirer `ACCESS_BACKGROUND_LOCATION` et `NSLocationAlwaysAndWhenInUseUsageDescription` (point 6).
-4. Ajouter **Crashlytics** (point 5).
-5. Retirer `SurfaceMode=texture` s'il est encore présent.
+3. ~~Retirer la localisation en arrière-plan (point 6)~~ ✅
+4. ~~Ajouter Crashlytics (point 5)~~ ✅ ; reste l'envoi des symboles iOS (sur le Mac).
+5. ~~Retirer `SurfaceMode=texture`~~ ✅
 6. Tester sur **appareil réel et Android** : hors ligne en mode avion, carte, migration du stockage sécurisé, build release.
 7. Tests des services : auth, retry, favoris.
 8. Hygiène : nom du projet (`vd_gem`), clés ARB inutilisées, doublons dans `CLAUDE.md`.
@@ -365,9 +389,9 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
    - tester sur un appareil la nouvelle carte et la conservation de l'utilisateur après mise à jour.
 2. **Avant publication :**
    - passer l'API en HTTPS ;
-   - retirer la localisation en arrière-plan ;
-   - ajouter Crashlytics ;
-   - retirer `SurfaceMode=texture`.
+   - ~~retirer la localisation en arrière-plan~~ ✅ ;
+   - ~~ajouter Crashlytics~~ ✅ (symboles iOS à brancher) ;
+   - ~~retirer `SurfaceMode=texture`~~ ✅.
 3. **Ensuite :**
    - écrire les tests des services ;
    - nettoyer les warnings d'analyse ;

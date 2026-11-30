@@ -6,6 +6,7 @@ plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
     id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
     // END: FlutterFire Configuration
     // Kotlin : support intégré d'AGP 9 (Built-in Kotlin), plus de plugin kotlin-android
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.

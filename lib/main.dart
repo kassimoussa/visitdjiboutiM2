@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show kDebugMode, PlatformDispatcher;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vd_gem/presentation/pages/auth/forgot_password_page.dart';
@@ -6,6 +6,7 @@ import 'package:vd_gem/presentation/pages/auth/reset_password_otp_page.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:vd_gem/presentation/pages/splash_page.dart';
 import 'package:vd_gem/presentation/pages/main_navigation_page.dart';
 import 'package:vd_gem/presentation/pages/auth/signup_page.dart';
@@ -46,10 +47,22 @@ void main() async {
         options: DefaultFirebaseOptions.currentPlatform,
       );
 
-      // Configure Flutter Error Handling (UI Errors)
+      // Crashlytics : collecte désactivée en debug pour ne pas polluer la
+      // console Firebase avec les erreurs de développement.
+      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+        !kDebugMode,
+      );
+
+      // Erreurs du framework Flutter (build, layout, rendu)
       FlutterError.onError = (FlutterErrorDetails details) {
         FlutterError.dumpErrorToConsole(details);
-        // Ici on pourrait envoyer l'erreur à Crashlytics
+        FirebaseCrashlytics.instance.recordFlutterError(details);
+      };
+
+      // Erreurs asynchrones remontées par le moteur, hors de la zone
+      PlatformDispatcher.instance.onError = (error, stack) {
+        FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+        return true;
       };
 
       // Customize Error Widget (Replace Red/Grey Screen)
@@ -99,8 +112,8 @@ void main() async {
       runApp(const ProviderScope(child: VdGemApp()));
     },
     (error, stack) {
-      // Catch Async Dart Errors
-      // Ici on pourrait envoyer l'erreur à Crashlytics
+      // Erreurs Dart asynchrones non interceptées dans la zone
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     },
     // Filet de sécurité : en release, tout print() restant (code de l'app ou
     // plugin) est ignoré, pour ne rien exposer dans adb logcat / la console.
