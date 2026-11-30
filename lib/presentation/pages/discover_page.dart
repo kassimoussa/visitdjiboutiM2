@@ -12,6 +12,7 @@ import '../../generated/l10n/app_localizations.dart';
 import '../../core/utils/retry_helper.dart';
 import '../widgets/error_state_widget.dart';
 
+import 'package:vd_gem/core/utils/app_logger.dart';
 class DiscoverPage extends StatefulWidget {
   const DiscoverPage({super.key});
 
@@ -60,7 +61,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
 
   void _onLanguageChanged() {
     // Recharger les données quand la langue change
-    print('[DISCOVER PAGE] Langue changée - Rechargement forcé des données');
+    logDebug('[DISCOVER PAGE] Langue changée - Rechargement forcé des données');
 
     // Vider le cache et recharger
     _cacheService.clearPoiCache();
@@ -95,13 +96,13 @@ class _DiscoverPageState extends State<DiscoverPage> {
             "Chargement POIs DiscoverPage${loadMore ? ' (load more)' : ''}",
       );
 
-      print(
+      logDebug(
         '[DISCOVER PAGE] Réponse API reçue - success: ${response.isSuccess}, hasData: ${response.hasData}',
       );
 
       if (response.isSuccess && response.hasData) {
         final poisData = response.data!;
-        print('[DISCOVER PAGE] Nombre de POIs reçus: ${poisData.pois.length}');
+        logDebug('[DISCOVER PAGE] Nombre de POIs reçus: ${poisData.pois.length}');
 
         setState(() {
           if (loadMore) {
@@ -188,7 +189,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
             _errorMessage = null;
           });
 
-          print(
+          logDebug(
             '[DISCOVER PAGE] POIs rechargés: ${_allPois.length} items (langue: ${_localizationService.currentLanguageCode})',
           );
 
@@ -199,7 +200,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
         throw Exception(response.message ?? 'Erreur rechargement POIs');
       }
     } catch (e) {
-      print('[DISCOVER PAGE] Erreur rechargement forcé: $e');
+      logDebug('[DISCOVER PAGE] Erreur rechargement forcé: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -264,7 +265,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
       _filteredPois = filtered;
     });
 
-    print(
+    logDebug(
       '[DISCOVER] Filtres appliqués: ${_filteredPois.length}/${_allPois.length} POIs',
     );
   }
@@ -275,14 +276,14 @@ class _DiscoverPageState extends State<DiscoverPage> {
 
   // Construit une hiérarchie de catégories avec les données reçues de l'API
   List<Category> _buildCategoriesHierarchy(List<Category> flatCategories) {
-    print('[DISCOVER] Nombre de catégories reçues: ${flatCategories.length}');
+    logDebug('[DISCOVER] Nombre de catégories reçues: ${flatCategories.length}');
 
     // Séparer les catégories parentes (level 0 ou IDs spécifiques) et enfants
     final parentCategories = <Category>[];
     final childCategories = <Category>[];
 
     for (final category in flatCategories) {
-      print(
+      logDebug(
         '[DISCOVER] Catégorie: ${category.name} (ID: ${category.id}, Level: ${category.level}, ParentId: ${category.parentId})',
       );
 

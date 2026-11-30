@@ -1,12 +1,9 @@
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-/// Helper pour créer des markers personnalisés pour Google Maps
+/// Couleurs, icônes et images des marqueurs de carte, par catégorie de POI.
 class MapMarkerHelper {
-  /// Cache des icônes de markers pour éviter de les recréer
-  static final Map<String, BitmapDescriptor> _markerIconCache = {};
-
   /// Couleurs par catégorie de POI
   static const Map<String, Color> categoryColors = {
     // Nature et paysages
@@ -68,7 +65,7 @@ class MapMarkerHelper {
   };
 
   /// Détermine la catégorie à partir du nom de catégorie du POI
-  static String _determineCategoryKey(String category) {
+  static String categoryKeyFor(String category) {
     final categoryLower = category.toLowerCase();
 
     // Nature
@@ -98,79 +95,75 @@ class MapMarkerHelper {
     return 'default';
   }
 
-  /// Crée une icône de marker personnalisée avec couleur et icône
-  static Future<BitmapDescriptor> createCustomMarkerIcon({
-    required String category,
-    double size = 120,
-  }) async {
-    // Vérifier le cache
-    final cacheKey = '${category}_$size';
-    if (_markerIconCache.containsKey(cacheKey)) {
-      return _markerIconCache[cacheKey]!;
-    }
-
-    final categoryKey = _determineCategoryKey(category);
-    final color = categoryColors[categoryKey] ?? categoryColors['default']!;
-    final iconData = categoryIcons[categoryKey] ?? categoryIcons['default']!;
-
-    // Créer le marker icon
-    final pictureRecorder = ui.PictureRecorder();
-    final canvas = Canvas(pictureRecorder);
-    final paint = Paint()..color = color;
-
-    // Dessiner le cercle de fond
-    final radius = size / 2;
-    canvas.drawCircle(Offset(radius, radius), radius, paint);
-
-    // Dessiner le contour blanc
-    final strokePaint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size * 0.05;
-    canvas.drawCircle(Offset(radius, radius), radius - size * 0.025, strokePaint);
-
-    // Dessiner l'icône
-    final textPainter = TextPainter(textDirection: TextDirection.ltr);
-    textPainter.text = TextSpan(
-      text: String.fromCharCode(iconData.codePoint),
-      style: TextStyle(
-        fontSize: size * 0.5,
-        fontFamily: iconData.fontFamily,
-        color: Colors.white,
-      ),
-    );
-    textPainter.layout();
-    textPainter.paint(
-      canvas,
-      Offset(
-        radius - textPainter.width / 2,
-        radius - textPainter.height / 2,
-      ),
-    );
-
-    // Convertir en image
-    final image = await pictureRecorder.endRecording().toImage(
-          size.toInt(),
-          size.toInt(),
-        );
-    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-
-    final bitmapDescriptor = BitmapDescriptor.fromBytes(bytes!.buffer.asUint8List());
-
-    // Mettre en cache
-    _markerIconCache[cacheKey] = bitmapDescriptor;
-
-    return bitmapDescriptor;
-  }
-
   /// Obtient la couleur d'une catégorie
   static Color getCategoryColor(String category) {
-    final categoryKey = _determineCategoryKey(category);
+    final categoryKey = categoryKeyFor(category);
     return categoryColors[categoryKey] ?? categoryColors['default']!;
   }
 
-  /// Vide le cache des icônes
-  static void clearCache() {
-    _markerIconCache.clear();
+  /// Obtient l'icône d'une catégorie
+  static IconData getCategoryIcon(String category) {
+    final categoryKey = categoryKeyFor(category);
+    return categoryIcons[categoryKey] ?? categoryIcons['default']!;
+  }
+
+  /// Nom de l'image MapLibre associée à une clé de catégorie.
+  static String imageNameFor(String categoryKey) => 'marker_$categoryKey';
+
+  /// Dessine le marqueur d'une catégorie (cercle coloré + icône blanche)
+  /// en PNG, pour l'enregistrer dans le style MapLibre via `addImage`.
+  /// [logicalSize] en points ; l'image est rendue à [pixelRatio]x.
+  static Future<Uint8List> renderMarkerPng(
+    String categoryKey, {
+    double logicalSize = 40,
+    double pixelRatio = 3,
+  }) async {
+    final color = categoryColors[categoryKey] ?? categoryColors['default']!;
+    final iconData = categoryIcons[categoryKey] ?? categoryIcons['default']!;
+    final size = logicalSize * pixelRatio;
+    final radius = size / 2;
+
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+
+    // Ombre légère
+    canvas.drawCircle(
+      Offset(radius, radius + size * 0.03),
+      radius * 0.92,
+      Paint()
+        ..color = Colors.black26
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, size * 0.03),
+    );
+    // Fond coloré
+    canvas.drawCircle(Offset(radius, radius), radius * 0.9, Paint()..color = color);
+    // Contour blanc
+    canvas.drawCircle(
+      Offset(radius, radius),
+      radius * 0.9,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = size * 0.06,
+    );
+    // Icône
+    final textPainter = TextPainter(textDirection: TextDirection.ltr)
+      ..text = TextSpan(
+        text: String.fromCharCode(iconData.codePoint),
+        style: TextStyle(
+          fontSize: size * 0.48,
+          fontFamily: iconData.fontFamily,
+          package: iconData.fontPackage,
+          color: Colors.white,
+        ),
+      )
+      ..layout();
+    textPainter.paint(
+      canvas,
+      Offset(radius - textPainter.width / 2, radius - textPainter.height / 2),
+    );
+
+    final image = await recorder.endRecording().toImage(size.toInt(), size.toInt());
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    return bytes!.buffer.asUint8List();
   }
 }

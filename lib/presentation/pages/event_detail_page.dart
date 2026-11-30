@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:maplibre_gl/maplibre_gl.dart' show LatLng;
+import '../widgets/map_location_preview.dart';
 import '../../core/models/event.dart';
 import '../../core/models/event_registration.dart';
 import '../../core/models/reservation.dart';
@@ -1222,29 +1223,9 @@ class _EventDetailPageState extends State<EventDetailPage> {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12.r),
-              child: GoogleMap(
-                initialCameraPosition: CameraPosition(
-                  target: LatLng(event.latitude!, event.longitude!),
-                  zoom: 13.0,
-                ),
-                markers: {
-                  Marker(
-                    markerId: MarkerId('event_${event.id}'),
-                    position: LatLng(event.latitude!, event.longitude!),
-                    infoWindow: InfoWindow(
-                      title: event.title ?? 'Événement',
-                      snippet: event.displayLocation,
-                    ),
-                  ),
-                },
-                zoomControlsEnabled: false,
-                myLocationButtonEnabled: false,
-                mapToolbarEnabled: false,
-                scrollGesturesEnabled: true,
-                zoomGesturesEnabled: true,
-                rotateGesturesEnabled: false,
-                tiltGesturesEnabled: false,
-                compassEnabled: false,
+              child: MapLocationPreview(
+                position: LatLng(event.latitude!, event.longitude!),
+                pinColor: const Color(0xFFE91E63),
               ),
             ),
           ),

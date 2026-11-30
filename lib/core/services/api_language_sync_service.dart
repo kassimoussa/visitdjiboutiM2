@@ -1,6 +1,7 @@
 import 'localization_service.dart';
 import '../api/api_client.dart';
 
+import 'package:vd_gem/core/utils/app_logger.dart';
 /// Service dédié pour synchroniser la langue entre l'UI et l'API
 class ApiLanguageSyncService {
   static final ApiLanguageSyncService _instance = ApiLanguageSyncService._internal();
@@ -18,16 +19,16 @@ class ApiLanguageSyncService {
     _localizationService.addListener(_onLanguageChanged);
     _isInitialized = true;
 
-    print('[API_LANG_SYNC] Service initialized - API will sync with language changes');
+    logDebug('[API_LANG_SYNC] Service initialized - API will sync with language changes');
   }
 
   /// Callback appelé quand la langue change
   void _onLanguageChanged() {
     try {
       ApiClient().updateLanguageHeader();
-      print('[API_LANG_SYNC] Language synchronized with API: ${_localizationService.currentLanguageCode}');
+      logDebug('[API_LANG_SYNC] Language synchronized with API: ${_localizationService.currentLanguageCode}');
     } catch (e) {
-      print('[API_LANG_SYNC] Error syncing language: $e');
+      logDebug('[API_LANG_SYNC] Error syncing language: $e');
     }
   }
 

@@ -15,7 +15,14 @@ class AnonymousAuthService {
   AnonymousAuthService._internal();
 
   final ApiClient _apiClient = ApiClient();
-  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
+  // v10 : les données chiffrées avec les anciens algorithmes (v9) sont migrées
+  // automatiquement à la première lecture. migrateWithBackup garde une copie
+  // pendant la migration pour ne pas perdre le token si l'app est interrompue.
+  // Ne pas passer en v11 tant que tous les utilisateurs n'ont pas ouvert
+  // une version de l'app avec la v10 (sinon les anciennes données sont perdues).
+  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage(
+    aOptions: AndroidOptions(migrateWithBackup: true),
+  );
   final DeviceInfoService _deviceInfoService = DeviceInfoService();
 
   // Clés de stockage

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vd_gem/presentation/pages/auth/forgot_password_page.dart';
@@ -105,10 +106,16 @@ void main() async {
     },
     (error, stack) {
       // Catch Async Dart Errors
-      // print('[CRITICAL ERROR] $error');
-      // print('[STACK TRACE] $stack');
       // Ici on pourrait envoyer l'erreur à Crashlytics
     },
+    // Filet de sécurité : en release, tout print() restant (code de l'app ou
+    // plugin) est ignoré, pour ne rien exposer dans adb logcat / la console.
+    // Pour logger en développement, utiliser logDebug() (core/utils/app_logger.dart).
+    zoneSpecification: ZoneSpecification(
+      print: (self, parent, zone, line) {
+        if (kDebugMode) parent.print(zone, line);
+      },
+    ),
   );
 }
 

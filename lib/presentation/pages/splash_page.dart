@@ -5,6 +5,7 @@ import 'main_navigation_page.dart';
 import 'auth/auth_decision_page.dart';
 import '../../../core/utils/responsive.dart';
 
+import 'package:vd_gem/core/utils/app_logger.dart';
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -69,10 +70,10 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
       final initSuccess = await _authService.initializeAnonymousUser();
 
       if (initSuccess) {
-        print('Utilisateur anonyme initialisé avec succès');
-        print('ID: ${_authService.currentAnonymousUser?.anonymousId}');
+        logDebug('Utilisateur anonyme initialisé avec succès');
+        logDebug('ID: ${_authService.currentAnonymousUser?.anonymousId}');
       } else {
-        print(
+        logDebug(
           'Échec de l\'initialisation utilisateur anonyme - continuant en mode dégradé',
         );
       }
@@ -87,12 +88,12 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
           .startPreloading(context)
           .then((value) {
             final stats = _imagePreloader.getPreloadingStats();
-            print(
+            logDebug(
               '[SPLASH] Images préchargées: ${stats['preloaded']}/${stats['total']}',
             );
           })
           .catchError((e) {
-            print('[SPLASH] Erreur lors du préchargement: $e');
+            logDebug('[SPLASH] Erreur lors du préchargement: $e');
           });
 
       // Délai minimum pour l'affichage des phases
@@ -126,7 +127,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
         );
       }
     } catch (e) {
-      print('Erreur lors de linitialisation: $e');
+      logDebug('Erreur lors de linitialisation: $e');
 
       setState(() {
         _isInitialized = true;

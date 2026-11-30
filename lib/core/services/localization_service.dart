@@ -4,6 +4,7 @@ import 'device_info_service.dart';
 import '../api/api_client.dart';
 import 'cache_service.dart';
 
+import 'package:vd_gem/core/utils/app_logger.dart';
 class LocalizationService extends ChangeNotifier {
   static final LocalizationService _instance = LocalizationService._internal();
   factory LocalizationService() => _instance;
@@ -56,11 +57,11 @@ class LocalizationService extends ChangeNotifier {
       // Mettre à jour le header API à l'initialisation
       _updateApiLanguage();
 
-      print('🌍 [INIT] Langue initialisée: ${_currentLocale.languageCode}');
-      print('📡 [INIT] Header API: ${getApiLanguageHeader()}');
+      logDebug('🌍 [INIT] Langue initialisée: ${_currentLocale.languageCode}');
+      logDebug('📡 [INIT] Header API: ${getApiLanguageHeader()}');
       notifyListeners();
     } catch (e) {
-      print('Erreur lors de l\'initialisation de la localisation: $e');
+      logDebug('Erreur lors de l\'initialisation de la localisation: $e');
       _currentLocale = supportedLocales.first; // Fallback vers français
     }
   }
@@ -83,24 +84,24 @@ class LocalizationService extends ChangeNotifier {
         // Notifier l'UI pour reconstruire les widgets
         notifyListeners();
 
-        print('🔄 [LANGUAGE CHANGE] Changement vers: $languageCode');
-        print('📱 [LANGUAGE CHANGE] Header API: ${getApiLanguageHeader()}');
-        print('🧹 [LANGUAGE CHANGE] Vidage de TOUS les caches...');
+        logDebug('🔄 [LANGUAGE CHANGE] Changement vers: $languageCode');
+        logDebug('📱 [LANGUAGE CHANGE] Header API: ${getApiLanguageHeader()}');
+        logDebug('🧹 [LANGUAGE CHANGE] Vidage de TOUS les caches...');
 
         // VIDER TOUS LES CACHES COMPLÈTEMENT EN ARRIÈRE-PLAN
         _cacheService
             .clearAllCaches()
             .then((_) {
-              print(
+              logDebug(
                 '✅ [LANGUAGE CHANGE] Caches vidés - Contenus seront rechargés dans la nouvelle langue',
               );
             })
             .catchError((e) {
-              print('❌ [LANGUAGE CHANGE] Erreur lors du vidage des caches: $e');
+              logDebug('❌ [LANGUAGE CHANGE] Erreur lors du vidage des caches: $e');
             });
       }
     } catch (e) {
-      print('Erreur lors du changement de langue: $e');
+      logDebug('Erreur lors du changement de langue: $e');
       rethrow;
     }
   }
@@ -126,7 +127,7 @@ class LocalizationService extends ChangeNotifier {
     try {
       ApiClient().updateLanguageHeader();
     } catch (e) {
-      print('Erreur lors de la mise à jour de la langue API: $e');
+      logDebug('Erreur lors de la mise à jour de la langue API: $e');
     }
   }
 
@@ -151,7 +152,7 @@ class LocalizationService extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_languageKey, languageCode);
     } catch (e) {
-      print('Erreur lors de la sauvegarde de la langue: $e');
+      logDebug('Erreur lors de la sauvegarde de la langue: $e');
     }
   }
 
@@ -161,7 +162,7 @@ class LocalizationService extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       return prefs.getString(_languageKey);
     } catch (e) {
-      print('Erreur lors de la récupération de la langue: $e');
+      logDebug('Erreur lors de la récupération de la langue: $e');
       return null;
     }
   }

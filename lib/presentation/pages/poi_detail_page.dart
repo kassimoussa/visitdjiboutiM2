@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 // Google Maps import - utilisé seulement sur Android
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:maplibre_gl/maplibre_gl.dart' show LatLng;
+import '../widgets/map_location_preview.dart';
+import '../../core/services/directions_service.dart';
 import '../../core/models/poi.dart';
 import '../../core/services/poi_service.dart';
 import '../../core/services/favorites_service.dart';
@@ -171,15 +173,11 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
   }
 
   Future<void> _openInGoogleMaps(Poi poi) async {
-    final url = Uri.parse(
-      'https://www.google.com/maps/dir/?api=1&destination=${poi.latitude},${poi.longitude}&destination_place_id=${Uri.encodeComponent(poi.name ?? '')}',
+    final opened = await DirectionsService().openGoogleMapsDirections(
+      latitude: poi.latitude,
+      longitude: poi.longitude,
     );
-
-    if (await canLaunchUrl(url)) {
-      await launchUrl(url, mode: LaunchMode.externalApplication);
-    } else {
-      throw 'Could not launch Google Maps';
-    }
+    if (!opened) throw 'Could not launch Google Maps';
   }
 
   Future<void> _openInAppleMaps(Poi poi) async {
@@ -830,7 +828,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
               borderRadius: BorderRadius.circular(12.r),
               color: const Color(0xFF3860F8).withValues(alpha: 0.1),
             ),
-            child: _buildGoogleMapView(poi),
+            child: _buildMapView(poi),
           ),
           SizedBox(height: 16.h),
           _buildInfoRow(
@@ -924,34 +922,13 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
     );
   }
 
-  Widget _buildGoogleMapView(Poi poi) {
+  Widget _buildMapView(Poi poi) {
     return Stack(
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(12.r),
-          child: GoogleMap(
-            initialCameraPosition: CameraPosition(
-              target: LatLng(poi.latitude, poi.longitude),
-              zoom: 13.0,
-            ),
-            markers: {
-              Marker(
-                markerId: MarkerId('poi_${poi.id}'),
-                position: LatLng(poi.latitude, poi.longitude),
-                infoWindow: InfoWindow(
-                  title: poi.name ?? 'Lieu inconnu',
-                  snippet: poi.displayAddress,
-                ),
-              ),
-            },
-            zoomControlsEnabled: false,
-            myLocationButtonEnabled: false,
-            mapToolbarEnabled: false,
-            scrollGesturesEnabled: true,
-            zoomGesturesEnabled: true,
-            rotateGesturesEnabled: false,
-            tiltGesturesEnabled: false,
-            compassEnabled: false,
+          child: MapLocationPreview(
+            position: LatLng(poi.latitude, poi.longitude),
           ),
         ),
         Positioned(
@@ -1428,7 +1405,9 @@ ${poi.shortDescription?.isNotEmpty == true ? poi.shortDescription! : '${AppLocal
 📱 ${AppLocalizations.of(context)!.commonSharedFrom}
 ''';
 
-          Share.share(shareText, subject: poi.name);
+          SharePlus.instance.share(
+            ShareParams(text: shareText, subject: poi.name),
+          );
         },
         icon: const Icon(Icons.share),
         label: Text(AppLocalizations.of(context)!.commonSharePlace),

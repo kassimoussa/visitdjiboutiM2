@@ -43,27 +43,23 @@ dependencies:
   json_annotation: ^4.8.1
   
   # Storage and state management
-  shared_preferences: ^2.2.0
-  flutter_secure_storage: ^9.0.0
+  shared_preferences: ^2.5.6
+  flutter_secure_storage: ^10.3.1
   
   # Image caching
   #cached_network_image: ^3.3.0
   flutter_cache_manager: ^3.3.1
   
   # Google Maps and URL launcher
-  google_maps_flutter: ^2.5.0
-  google_maps_cluster_manager: ^3.0.0
   url_launcher: ^6.2.0
   geolocator: ^12.0.0
-  flutter_polyline_points: ^2.0.0
-  
   # Image Caching and Loading States
   cached_network_image: ^3.3.1
   shimmer: ^3.0.0
 
   # Device information
-  device_info_plus: ^10.1.0
-  package_info_plus: ^8.0.0
+  device_info_plus: ^13.3.0
+  package_info_plus: ^10.2.2
   connectivity_plus: ^6.0.5
 
   # Firebase
@@ -72,9 +68,9 @@ dependencies:
   flutter_local_notifications: ^18.0.1
   flutter_riverpod: ^2.6.1
   pinput: ^6.0.2
-  share_plus: ^12.0.1
+  share_plus: ^13.3.1
   country_flags: ^4.1.1
-
+  maplibre_gl: ^0.28.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

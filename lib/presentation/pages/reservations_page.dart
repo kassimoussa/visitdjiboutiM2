@@ -11,6 +11,7 @@ import '../widgets/cached_image_widget.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../../core/utils/responsive.dart';
 
+import 'package:vd_gem/core/utils/app_logger.dart';
 class ReservationsPage extends StatefulWidget {
   const ReservationsPage({super.key});
 
@@ -62,7 +63,7 @@ class _ReservationsPageState extends State<ReservationsPage> {
     });
 
     try {
-      print(
+      logDebug(
         '[RESERVATIONS] Loading all reservations (POI/Event + Tours + Activities)...',
       );
 
@@ -154,18 +155,18 @@ class _ReservationsPageState extends State<ReservationsPage> {
           _isLoading = false;
         });
 
-        print(
+        logDebug(
           '[RESERVATIONS] Loaded ${_allReservations.length} POI/Event reservations',
         );
-        print(
+        logDebug(
           '[RESERVATIONS] Loaded ${_allTourReservations.length} tour reservations',
         );
-        print(
+        logDebug(
           '[RESERVATIONS] Loaded ${_allActivityRegistrations.length} activity registrations',
         );
       }
     } catch (e) {
-      print('[RESERVATIONS] Error loading: $e');
+      logDebug('[RESERVATIONS] Error loading: $e');
       if (mounted) {
         setState(() {
           _isLoading = false;

@@ -8,6 +8,7 @@ import '../../core/services/reservation_service.dart';
 import '../../core/services/anonymous_auth_service.dart';
 import '../../generated/l10n/app_localizations.dart';
 
+import 'package:vd_gem/core/utils/app_logger.dart';
 class ReservationFormWidget extends StatefulWidget {
   final Poi? poi;
   final Event? event;
@@ -384,11 +385,11 @@ class _ReservationFormWidgetState extends State<ReservationFormWidget> {
     try {
       final numberOfPeople = int.parse(_peopleController.text);
 
-      print('[FORM] Calling reservation service...');
+      logDebug('[FORM] Calling reservation service...');
       ApiResponse<Reservation> response;
 
       if (_isPoi) {
-        print('[FORM] Making POI reservation for ${widget.poi!.name}');
+        logDebug('[FORM] Making POI reservation for ${widget.poi!.name}');
         response = await _reservationService.reservePoi(
           widget.poi!,
           people: numberOfPeople,
@@ -406,7 +407,7 @@ class _ReservationFormWidgetState extends State<ReservationFormWidget> {
               : null,
         );
       } else {
-        print('[FORM] Making Event reservation for ${widget.event!.title}');
+        logDebug('[FORM] Making Event reservation for ${widget.event!.title}');
         response = await _reservationService.reserveEvent(
           widget.event!,
           people: numberOfPeople,
@@ -425,13 +426,13 @@ class _ReservationFormWidgetState extends State<ReservationFormWidget> {
         );
       }
 
-      print(
+      logDebug(
         '[FORM] Response received: success=${response.isSuccess}, message=${response.message}',
       );
 
       if (mounted) {
         if (response.isSuccess) {
-          print('[FORM] Success! Showing snackbar and navigating to home');
+          logDebug('[FORM] Success! Showing snackbar and navigating to home');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
@@ -448,21 +449,21 @@ class _ReservationFormWidgetState extends State<ReservationFormWidget> {
 
           // Appeler le callback onSuccess si fourni
           if (widget.onSuccess != null) {
-            print('[FORM] Calling onSuccess callback');
+            logDebug('[FORM] Calling onSuccess callback');
             widget.onSuccess!();
           }
 
           // Naviguer vers l'écran d'accueil après un court délai
           Future.delayed(const Duration(milliseconds: 300), () {
             if (mounted) {
-              print('[FORM] Navigating to home screen');
+              logDebug('[FORM] Navigating to home screen');
               Navigator.of(
                 context,
               ).pushNamedAndRemoveUntil('/', (route) => false);
             }
           });
         } else {
-          print('[FORM] Error: ${response.message}');
+          logDebug('[FORM] Error: ${response.message}');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
@@ -474,7 +475,7 @@ class _ReservationFormWidgetState extends State<ReservationFormWidget> {
           );
         }
       } else {
-        print('[FORM] Widget not mounted, skipping UI updates');
+        logDebug('[FORM] Widget not mounted, skipping UI updates');
       }
     } catch (e) {
       if (mounted) {

@@ -13,6 +13,7 @@ import 'anonymous_auth_service.dart';
 import 'connectivity_service.dart';
 import 'cache_service.dart';
 
+import 'package:vd_gem/core/utils/app_logger.dart';
 enum FavoriteType { poi, event, tour, activity }
 
 class FavoritesService {
@@ -148,7 +149,7 @@ class FavoritesService {
       // Notify listeners that the favorites have changed
       _favoritesController.add(null);
     } catch (e) {
-      print('Erreur lors de la sauvegarde des favoris: $e');
+      logDebug('Erreur lors de la sauvegarde des favoris: $e');
     }
   }
 
@@ -218,7 +219,7 @@ class FavoritesService {
           final tour = await _tourService.getTourDetails(id);
           favorites.add(tour);
         } catch (e) {
-          print('Erreur lors du chargement du tour $id: $e');
+          logDebug('Erreur lors du chargement du tour $id: $e');
         }
       }
 
@@ -249,7 +250,7 @@ class FavoritesService {
           favorites.add(activity);
           validIds.add(id);
         } catch (e) {
-          print('Erreur lors du chargement de l\'activité $id: $e');
+          logDebug('Erreur lors du chargement de l\'activité $id: $e');
           // Ne pas ajouter l'ID invalide (404) à validIds — il sera nettoyé
         }
       }
@@ -296,7 +297,7 @@ class FavoritesService {
       }
       return false; // Déjà en favori
     } catch (e) {
-      print('Erreur lors de l\'ajout POI aux favoris: $e');
+      logDebug('Erreur lors de l\'ajout POI aux favoris: $e');
       return false;
     }
   }
@@ -320,7 +321,7 @@ class FavoritesService {
       }
       return false; // Déjà en favori
     } catch (e) {
-      print('Erreur lors de l\'ajout Event aux favoris: $e');
+      logDebug('Erreur lors de l\'ajout Event aux favoris: $e');
       return false;
     }
   }
@@ -344,7 +345,7 @@ class FavoritesService {
       }
       return false; // Déjà en favori
     } catch (e) {
-      print('Erreur lors de l\'ajout Tour aux favoris: $e');
+      logDebug('Erreur lors de l\'ajout Tour aux favoris: $e');
       return false;
     }
   }
@@ -368,7 +369,7 @@ class FavoritesService {
       }
       return false; // Déjà en favori
     } catch (e) {
-      print('Erreur lors de l\'ajout Activity aux favoris: $e');
+      logDebug('Erreur lors de l\'ajout Activity aux favoris: $e');
       return false;
     }
   }
@@ -398,7 +399,7 @@ class FavoritesService {
       }
       return false; // N'était pas en favori
     } catch (e) {
-      print('Erreur lors de la suppression POI des favoris: $e');
+      logDebug('Erreur lors de la suppression POI des favoris: $e');
       return false;
     }
   }
@@ -422,7 +423,7 @@ class FavoritesService {
       }
       return false; // N'était pas en favori
     } catch (e) {
-      print('Erreur lors de la suppression Event des favoris: $e');
+      logDebug('Erreur lors de la suppression Event des favoris: $e');
       return false;
     }
   }
@@ -446,7 +447,7 @@ class FavoritesService {
       }
       return false; // N'était pas en favori
     } catch (e) {
-      print('Erreur lors de la suppression Tour des favoris: $e');
+      logDebug('Erreur lors de la suppression Tour des favoris: $e');
       return false;
     }
   }
@@ -470,7 +471,7 @@ class FavoritesService {
       }
       return false; // N'était pas en favori
     } catch (e) {
-      print('Erreur lors de la suppression Activity des favoris: $e');
+      logDebug('Erreur lors de la suppression Activity des favoris: $e');
       return false;
     }
   }
@@ -729,7 +730,7 @@ class FavoritesService {
     try {
       final token = _authService.authToken;
       if (token == null) {
-        print('Pas de token d\'authentification pour synchroniser les favoris');
+        logDebug('Pas de token d\'authentification pour synchroniser les favoris');
         return;
       }
 
@@ -755,11 +756,11 @@ class FavoritesService {
         await _apiClient.dio.delete(endpoint);
       }
 
-      print(
+      logDebug(
         'Favori ${isAdding ? 'ajouté' : 'supprimé'} sur l\'API: $type $itemId',
       );
     } catch (e) {
-      print('Erreur lors de la synchronisation API des favoris: $e');
+      logDebug('Erreur lors de la synchronisation API des favoris: $e');
       // Ne pas faire échouer l'opération locale si l'API échoue
     }
   }
@@ -769,7 +770,7 @@ class FavoritesService {
     try {
       final token = _authService.authToken;
       if (token == null) {
-        print('Pas de token d\'authentification pour synchroniser');
+        logDebug('Pas de token d\'authentification pour synchroniser');
         return;
       }
 
@@ -777,9 +778,9 @@ class FavoritesService {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_lastSyncKey, DateTime.now().toIso8601String());
 
-      print('Synchronisation des favoris avec l\'API terminée');
+      logDebug('Synchronisation des favoris avec l\'API terminée');
     } catch (e) {
-      print('Erreur lors de la synchronisation API: $e');
+      logDebug('Erreur lors de la synchronisation API: $e');
     }
   }
 
@@ -788,11 +789,11 @@ class FavoritesService {
     try {
       final token = _authService.authToken;
       if (token == null) {
-        print('[FAVORITES] Pas de token pour synchroniser depuis l\'API');
+        logDebug('[FAVORITES] Pas de token pour synchroniser depuis l\'API');
         return;
       }
 
-      print('[FAVORITES] Synchronisation depuis l\'API en cours...');
+      logDebug('[FAVORITES] Synchronisation depuis l\'API en cours...');
 
       final List<int> poiFavorites = [];
       final List<int> eventFavorites = [];
@@ -801,23 +802,23 @@ class FavoritesService {
 
       // Essayer d'abord l'endpoint principal /favorites
       try {
-        print('[FAVORITES] Appel de l\'endpoint principal /favorites...');
+        logDebug('[FAVORITES] Appel de l\'endpoint principal /favorites...');
         final response = await _apiClient.dio.get('/favorites');
-        print('[FAVORITES] Status: ${response.statusCode}');
+        logDebug('[FAVORITES] Status: ${response.statusCode}');
 
         if (response.statusCode == 200 && response.data != null) {
           final data = response.data as Map<String, dynamic>;
-          print('[FAVORITES] Data keys: ${data.keys}');
+          logDebug('[FAVORITES] Data keys: ${data.keys}');
 
           // Structure réelle: {data: {favorites: [{id, type, ...}, ...], total, pois_count, ...}}
           if (data.containsKey('data') && data['data'] is Map) {
             final dataMap = data['data'] as Map<String, dynamic>;
-            print('[FAVORITES] DataMap keys: ${dataMap.keys}');
+            logDebug('[FAVORITES] DataMap keys: ${dataMap.keys}');
 
             // Extraire la liste de favoris
             if (dataMap.containsKey('favorites') && dataMap['favorites'] is List) {
               final favorites = dataMap['favorites'] as List;
-              print('[FAVORITES] Trouvé ${favorites.length} favoris au total');
+              logDebug('[FAVORITES] Trouvé ${favorites.length} favoris au total');
 
               // Parcourir et séparer par type
               for (var item in favorites) {
@@ -839,20 +840,20 @@ class FavoritesService {
                     activityFavorites.add(id);
                     break;
                   default:
-                    print('[FAVORITES] Type inconnu: $type pour id=$id');
+                    logDebug('[FAVORITES] Type inconnu: $type pour id=$id');
                 }
               }
 
-              print('[FAVORITES] Trouvé ${poiFavorites.length} POIs favoris');
-              print('[FAVORITES] Trouvé ${eventFavorites.length} Events favoris');
-              print('[FAVORITES] Trouvé ${tourFavorites.length} Tours favoris');
-              print('[FAVORITES] Trouvé ${activityFavorites.length} Activities favoris');
+              logDebug('[FAVORITES] Trouvé ${poiFavorites.length} POIs favoris');
+              logDebug('[FAVORITES] Trouvé ${eventFavorites.length} Events favoris');
+              logDebug('[FAVORITES] Trouvé ${tourFavorites.length} Tours favoris');
+              logDebug('[FAVORITES] Trouvé ${activityFavorites.length} Activities favoris');
             }
           }
         }
       } catch (e) {
-        print('[FAVORITES] Erreur avec endpoint /favorites: $e');
-        print('[FAVORITES] Fallback vers /favorites/pois...');
+        logDebug('[FAVORITES] Erreur avec endpoint /favorites: $e');
+        logDebug('[FAVORITES] Fallback vers /favorites/pois...');
 
         // Fallback: essayer l'endpoint /favorites/pois si /favorites échoue
         try {
@@ -864,12 +865,12 @@ class FavoritesService {
               if (dataMap.containsKey('pois')) {
                 final pois = dataMap['pois'] as List;
                 poiFavorites.addAll(pois.map((p) => p['id'] as int));
-                print('[FAVORITES] Trouvé ${poiFavorites.length} POIs favoris (via fallback)');
+                logDebug('[FAVORITES] Trouvé ${poiFavorites.length} POIs favoris (via fallback)');
               }
             }
           }
         } catch (e2) {
-          print('[FAVORITES] Erreur fallback POIs: $e2');
+          logDebug('[FAVORITES] Erreur fallback POIs: $e2');
         }
       }
 
@@ -903,11 +904,11 @@ class FavoritesService {
       // Notify listeners that the favorites have changed
       _favoritesController.add(null);
 
-      print(
+      logDebug(
         '[FAVORITES] Synchronisation terminée: ${poiFavorites.length} POIs, ${eventFavorites.length} Events, ${tourFavorites.length} Tours, ${activityFavorites.length} Activities',
       );
     } catch (e) {
-      print('[FAVORITES] Erreur lors de la synchronisation depuis l\'API: $e');
+      logDebug('[FAVORITES] Erreur lors de la synchronisation depuis l\'API: $e');
     }
   }
 

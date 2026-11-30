@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'dart:math' show Point;
+import 'package:maplibre_gl/maplibre_gl.dart';
+import '../../core/config/map_config.dart';
 import '../../core/models/poi.dart';
 import '../../core/models/content.dart';
 import '../../core/services/poi_service.dart';
@@ -20,6 +22,7 @@ import '../../generated/l10n/app_localizations.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../core/utils/responsive.dart';
 
+import 'package:vd_gem/core/utils/app_logger.dart';
 class MapPage extends StatefulWidget {
   const MapPage({super.key});
 
@@ -28,7 +31,8 @@ class MapPage extends StatefulWidget {
 }
 
 class _MapPageState extends State<MapPage> {
-  GoogleMapController? _mapController;
+  MapLibreMapController? _mapController;
+  bool _styleLoaded = false;
   final PoiService _poiService = PoiService();
   final EventService _eventService = EventService();
   final TourService _tourService = TourService();
@@ -36,12 +40,6 @@ class _MapPageState extends State<MapPage> {
   final ConnectivityService _connectivityService = ConnectivityService();
   final LocationService _locationService = LocationService();
   final DirectionsService _directionsService = DirectionsService();
-
-  // Cluster Manager natif pour grouper les markers
-  late ClusterManager _clusterManager;
-  Map<MarkerId, Poi> _markerPoiMap = {}; // Association marker ID -> POI
-  Map<MarkerId, Content> _markerContentMap =
-      {}; // Association marker ID -> Content
 
   // Mode d'affichage : true = tous les contenus, false = POIs seulement
   final bool _showAllContent = true;
@@ -54,8 +52,9 @@ class _MapPageState extends State<MapPage> {
   List<Content> _allContent = [];
   List<Content> _filteredContent = [];
 
-  Set<Marker> _markers = {};
-  Set<Polyline> _polylines = {};
+  // Points affichés sur la carte (GeoJSON) et action au tap, par id
+  List<Map<String, dynamic>> _features = [];
+  final Map<String, VoidCallback> _featureTaps = {};
   bool _isLoading = true;
   bool _hasError = false;
   String? _errorMessage;
@@ -67,20 +66,9 @@ class _MapPageState extends State<MapPage> {
   bool _isLocatingUser = false;
   bool _isSearching = false;
 
-  // POI ou Content sélectionné pour les directions
-  Poi? _selectedPoiForDirections;
-  Content? _selectedContentForDirections;
-
-  // Coordonnées centrées sur le pays de Djibouti
-  static const CameraPosition _initialPosition = CameraPosition(
-    target: LatLng(11.6000, 42.8500),
-    zoom: 8.0,
-  );
-
   @override
   void initState() {
     super.initState();
-    _initializeClusterManager();
     _loadData();
     _getUserLocation();
   }
@@ -97,112 +85,193 @@ class _MapPageState extends State<MapPage> {
   @override
   void dispose() {
     _searchController.dispose();
-    _mapController?.dispose();
     super.dispose();
   }
 
-  /// Initialise le cluster manager natif
-  void _initializeClusterManager() {
-    _clusterManager = ClusterManager(
-      clusterManagerId: ClusterManagerId('poi_cluster'),
-    );
+  static const String _sourceId = 'content';
+  static const String _clusterLayerId = 'content-clusters';
+  static const String _clusterCountLayerId = 'content-cluster-count';
+  static const String _pointLayerId = 'content-points';
+
+  Map<String, dynamic> _feature({
+    required String id,
+    required double latitude,
+    required double longitude,
+    required String category,
+    required VoidCallback onTap,
+  }) {
+    _featureTaps[id] = onTap;
+    final key = MapMarkerHelper.categoryKeyFor(category);
+    return {
+      'type': 'Feature',
+      'properties': {'id': id, 'icon': MapMarkerHelper.imageNameFor(key)},
+      'geometry': {
+        'type': 'Point',
+        'coordinates': [longitude, latitude],
+      },
+    };
   }
 
-  /// Crée les markers avec clustering natif (pour POIs)
-  Future<void> _createMarkers(List<Poi> pois) async {
-    final markers = <Marker>{};
-    final markerPoiMap = <MarkerId, Poi>{};
+  Map<String, dynamic> get _featureCollection => {
+    'type': 'FeatureCollection',
+    'features': _features,
+  };
 
-    for (final poi in pois) {
-      final markerId = MarkerId('poi_${poi.id}');
-      markerPoiMap[markerId] = poi;
-
-      final marker = Marker(
-        markerId: markerId,
-        position: LatLng(poi.latitude, poi.longitude),
-        clusterManagerId: _clusterManager.clusterManagerId,
-        onTap: () => _showPoiBottomSheet(poi),
-        icon: await MapMarkerHelper.createCustomMarkerIcon(
-          category: poi.primaryCategory,
-          size: 120,
-        ),
-      );
-      markers.add(marker);
-    }
-
-    setState(() {
-      _markers = markers;
-      _markerPoiMap = markerPoiMap;
-    });
+  /// Crée les markers (pour POIs)
+  void _createMarkers(List<Poi> pois) {
+    _featureTaps.clear();
+    _features = pois
+        .map(
+          (poi) => _feature(
+            id: 'poi_${poi.id}',
+            latitude: poi.latitude,
+            longitude: poi.longitude,
+            category: poi.primaryCategory,
+            onTap: () => _showPoiBottomSheet(poi),
+          ),
+        )
+        .toList();
+    _updateMapSource();
   }
 
   /// Crée les markers à partir de tous les types de contenus
-  Future<void> _createMarkersFromContent(List<Content> contents) async {
-    final markers = <Marker>{};
-    final markerContentMap = <MarkerId, Content>{};
-
-    for (final content in contents) {
-      final markerId = MarkerId('${content.type.name}_${content.id}');
-      markerContentMap[markerId] = content;
-
-      // Choisir l'icône selon le type de contenu
-      BitmapDescriptor icon;
-      switch (content.type) {
-        case ContentType.poi:
-          icon = await MapMarkerHelper.createCustomMarkerIcon(
-            category: content.primaryCategorySlug,
-            size: 120,
-          );
-          break;
-        case ContentType.event:
-          icon = await _createEventMarkerIcon();
-          break;
-        case ContentType.activity:
-          icon = await _createActivityMarkerIcon();
-          break;
-        case ContentType.tour:
-          icon = await _createTourMarkerIcon();
-          break;
-      }
-
-      final marker = Marker(
-        markerId: markerId,
-        position: LatLng(content.latitudeDouble, content.longitudeDouble),
-        clusterManagerId: _clusterManager.clusterManagerId,
+  void _createMarkersFromContent(List<Content> contents) {
+    _featureTaps.clear();
+    _features = contents.map((content) {
+      // Catégorie utilisée pour la couleur/icône selon le type de contenu
+      final category = switch (content.type) {
+        ContentType.poi => content.primaryCategorySlug,
+        ContentType.event => 'cultural', // Rose
+        ContentType.activity => 'activity', // Teal
+        ContentType.tour => 'adventure', // Bleu-gris
+      };
+      return _feature(
+        id: '${content.type.name}_${content.id}',
+        latitude: content.latitudeDouble,
+        longitude: content.longitudeDouble,
+        category: category,
         onTap: () => _showContentBottomSheet(content),
-        icon: icon,
       );
-      markers.add(marker);
+    }).toList();
+    _updateMapSource();
+  }
+
+  /// Met à jour les points de la source GeoJSON si la carte est prête
+  Future<void> _updateMapSource() async {
+    final controller = _mapController;
+    if (!_styleLoaded || controller == null) return;
+    await controller.setGeoJsonSource(_sourceId, _featureCollection);
+  }
+
+  /// Appelé quand le style OpenFreeMap est chargé : enregistre les icônes,
+  /// la source clusterisée et les couches (groupes, compteurs, points).
+  Future<void> _onStyleLoaded() async {
+    final controller = _mapController;
+    if (controller == null) return;
+
+    for (final key in MapMarkerHelper.categoryColors.keys) {
+      final png = await MapMarkerHelper.renderMarkerPng(key);
+      await controller.addImage(MapMarkerHelper.imageNameFor(key), png, false, 3);
     }
 
-    setState(() {
-      _markers = markers;
-      _markerContentMap = markerContentMap;
-    });
+    await controller.addSource(
+      _sourceId,
+      GeojsonSourceProperties(
+        data: _featureCollection,
+        cluster: true,
+        clusterRadius: MapConfig.clusterRadius,
+        clusterMaxZoom: MapConfig.clusterMaxZoom,
+      ),
+    );
+
+    await controller.addCircleLayer(
+      _sourceId,
+      _clusterLayerId,
+      const CircleLayerProperties(
+        circleColor: '#3860F8',
+        circleRadius: [
+          'step',
+          ['get', 'point_count'],
+          20,
+          10,
+          24,
+          50,
+          30,
+        ],
+        circleStrokeColor: '#FFFFFF',
+        circleStrokeWidth: 3,
+      ),
+      filter: ['has', 'point_count'],
+    );
+
+    await controller.addSymbolLayer(
+      _sourceId,
+      _clusterCountLayerId,
+      const SymbolLayerProperties(
+        textField: ['get', 'point_count_abbreviated'],
+        textFont: MapConfig.labelFont,
+        textSize: 14,
+        textColor: '#FFFFFF',
+        textAllowOverlap: true,
+        textIgnorePlacement: true,
+      ),
+      filter: ['has', 'point_count'],
+    );
+
+    await controller.addSymbolLayer(
+      _sourceId,
+      _pointLayerId,
+      const SymbolLayerProperties(
+        iconImage: ['get', 'icon'],
+        iconAllowOverlap: true,
+        iconIgnorePlacement: true,
+      ),
+      filter: [
+        '!',
+        ['has', 'point_count'],
+      ],
+    );
+
+    _styleLoaded = true;
+    // Les données ont pu arriver entre-temps
+    await _updateMapSource();
   }
 
-  /// Crée une icône pour les événements (utilise 'cultural' qui est violet/rose)
-  Future<BitmapDescriptor> _createEventMarkerIcon() async {
-    return MapMarkerHelper.createCustomMarkerIcon(
-      category: 'cultural', // Rose pour les événements
-      size: 120,
+  /// Tap sur la carte : zoom sur un groupe, ou ouverture d'un point
+  Future<void> _onMapClick(Point<double> point, LatLng coordinates) async {
+    final controller = _mapController;
+    if (!_styleLoaded || controller == null) return;
+
+    final clusters = await controller.queryRenderedFeatures(
+      point,
+      [_clusterLayerId],
+      null,
     );
+    if (clusters.isNotEmpty) {
+      final zoom = controller.cameraPosition?.zoom ?? MapConfig.defaultZoom;
+      final coords = (clusters.first['geometry']['coordinates'] as List)
+          .cast<num>();
+      _moveCamera(
+        LatLng(coords[1].toDouble(), coords[0].toDouble()),
+        (zoom + 2).clamp(MapConfig.minZoom, MapConfig.maxZoom),
+      );
+      return;
+    }
+
+    final points = await controller.queryRenderedFeatures(
+      point,
+      [_pointLayerId],
+      null,
+    );
+    if (points.isNotEmpty) {
+      final id = points.first['properties']?['id'] as String?;
+      if (id != null) _featureTaps[id]?.call();
+    }
   }
 
-  /// Crée une icône pour les activités (utilise 'activity' qui est teal/vert)
-  Future<BitmapDescriptor> _createActivityMarkerIcon() async {
-    return MapMarkerHelper.createCustomMarkerIcon(
-      category: 'activity', // Teal pour les activités
-      size: 120,
-    );
-  }
-
-  /// Crée une icône pour les tours (utilise 'adventure' qui est bleu-gris)
-  Future<BitmapDescriptor> _createTourMarkerIcon() async {
-    return MapMarkerHelper.createCustomMarkerIcon(
-      category: 'adventure', // Bleu-gris pour les tours
-      size: 120,
-    );
+  /// Déplace la caméra si la carte est affichée
+  void _moveCamera(LatLng target, double zoom) {
+    _mapController?.animateCamera(CameraUpdate.newLatLngZoom(target, zoom));
   }
 
   /// Obtient la position de l'utilisateur
@@ -219,7 +288,7 @@ class _MapPageState extends State<MapPage> {
           _userPosition = position;
           _isLocatingUser = false;
         });
-        print(
+        logDebug(
           '[MAP] Position utilisateur obtenue: ${position.latitude}, ${position.longitude}',
         );
       } else {
@@ -228,7 +297,7 @@ class _MapPageState extends State<MapPage> {
         });
       }
     } catch (e) {
-      print('[MAP] Erreur lors de l\'obtention de la position: $e');
+      logDebug('[MAP] Erreur lors de l\'obtention de la position: $e');
       setState(() {
         _isLocatingUser = false;
       });
@@ -237,27 +306,19 @@ class _MapPageState extends State<MapPage> {
 
   /// Centre la carte sur la position de l'utilisateur
   Future<void> _centerOnUserLocation() async {
-    if (_userPosition != null && _mapController != null) {
-      _mapController!.animateCamera(
-        CameraUpdate.newCameraPosition(
-          CameraPosition(
-            target: LatLng(_userPosition!.latitude, _userPosition!.longitude),
-            zoom: 14.0,
-          ),
-        ),
+    if (_userPosition != null) {
+      _moveCamera(
+        LatLng(_userPosition!.latitude, _userPosition!.longitude),
+        14.0,
       );
     } else {
       // Demander la position si non disponible
       await _getUserLocation();
 
-      if (_userPosition != null && _mapController != null) {
-        _mapController!.animateCamera(
-          CameraUpdate.newCameraPosition(
-            CameraPosition(
-              target: LatLng(_userPosition!.latitude, _userPosition!.longitude),
-              zoom: 14.0,
-            ),
-          ),
+      if (_userPosition != null) {
+        _moveCamera(
+          LatLng(_userPosition!.latitude, _userPosition!.longitude),
+          14.0,
         );
       } else {
         // Afficher un message si la position n'est pas disponible
@@ -276,22 +337,20 @@ class _MapPageState extends State<MapPage> {
   }
 
   /// Zoom in sur la carte
-  Future<void> _zoomIn() async {
-    if (_mapController != null) {
-      _mapController!.animateCamera(CameraUpdate.zoomIn());
-    }
+  void _zoomIn() {
+    _mapController?.animateCamera(CameraUpdate.zoomIn());
   }
 
   /// Zoom out sur la carte
-  Future<void> _zoomOut() async {
-    if (_mapController != null) {
-      _mapController!.animateCamera(CameraUpdate.zoomOut());
-    }
+  void _zoomOut() {
+    _mapController?.animateCamera(CameraUpdate.zoomOut());
   }
 
   Future<void> _loadPois() async {
     setState(() {
       _isLoading = true;
+      _styleLoaded = false;
+      _mapController = null;
       _hasError = false;
       _errorMessage = null;
     });
@@ -307,8 +366,7 @@ class _MapPageState extends State<MapPage> {
       if (response.success && response.data != null) {
         final pois = response.data!.pois;
 
-        // Créer les markers avec clustering natif
-        await _createMarkers(pois);
+        _createMarkers(pois);
 
         setState(() {
           _pois = pois;
@@ -343,6 +401,8 @@ class _MapPageState extends State<MapPage> {
   Future<void> _loadAllContent() async {
     setState(() {
       _isLoading = true;
+      _styleLoaded = false;
+      _mapController = null;
       _hasError = false;
       _errorMessage = null;
     });
@@ -359,7 +419,7 @@ class _MapPageState extends State<MapPage> {
         final contents = response.data!;
 
         // Créer les markers pour tous les contenus
-        await _createMarkersFromContent(contents);
+        _createMarkersFromContent(contents);
 
         setState(() {
           _allContent = contents;
@@ -368,14 +428,14 @@ class _MapPageState extends State<MapPage> {
           _hasError = false;
         });
 
-        print('[MAP] Contenus chargés: ${contents.length} items');
-        print(
+        logDebug('[MAP] Contenus chargés: ${contents.length} items');
+        logDebug(
           '[MAP] POIs: ${contents.where((c) => c.type == ContentType.poi).length}',
         );
-        print(
+        logDebug(
           '[MAP] Events: ${contents.where((c) => c.type == ContentType.event).length}',
         );
-        print(
+        logDebug(
           '[MAP] Activities: ${contents.where((c) => c.type == ContentType.activity).length}',
         );
       } else {
@@ -408,7 +468,7 @@ class _MapPageState extends State<MapPage> {
     );
   }
 
-  void _filterPois(String query) async {
+  void _filterPois(String query) {
     setState(() {
       if (query.isEmpty) {
         _filteredPois = _pois;
@@ -424,11 +484,11 @@ class _MapPageState extends State<MapPage> {
     });
 
     // Recréer les markers avec les POIs filtrés
-    await _createMarkers(_filteredPois);
+    _createMarkers(_filteredPois);
   }
 
   /// Filtrer les contenus unifiés (POIs, Events, Activities, Tours)
-  void _filterContent(String query) async {
+  void _filterContent(String query) {
     setState(() {
       if (query.isEmpty) {
         _filteredContent = _allContent;
@@ -477,7 +537,7 @@ class _MapPageState extends State<MapPage> {
     });
 
     // Recréer les markers avec les contenus filtrés
-    await _createMarkersFromContent(_filteredContent);
+    _createMarkersFromContent(_filteredContent);
   }
 
   @override
@@ -500,8 +560,8 @@ class _MapPageState extends State<MapPage> {
       return _buildOfflineMapView();
     }
 
-    // Google Maps sur toutes les plateformes
-    return _buildGoogleMapView();
+    // Carte MapLibre (OpenFreeMap) sur toutes les plateformes
+    return _buildMapView();
   }
 
   void _showPoiBottomSheet(Poi poi) {
@@ -599,7 +659,7 @@ class _MapPageState extends State<MapPage> {
                   child: OutlinedButton.icon(
                     onPressed: () {
                       Navigator.pop(context);
-                      _showDirectionsOptions(poi);
+                      _openDirections(poi.latitude, poi.longitude);
                     },
                     icon: const Icon(Icons.directions),
                     label: Text(AppLocalizations.of(context)!.mapGetDirections),
@@ -739,7 +799,7 @@ class _MapPageState extends State<MapPage> {
                   child: OutlinedButton.icon(
                     onPressed: () {
                       Navigator.pop(context);
-                      _showDirectionsOptionsForContent(content);
+                      _openDirections(content.latitudeDouble, content.longitudeDouble);
                     },
                     icon: const Icon(Icons.directions),
                     label: Text('Itinéraire'),
@@ -812,338 +872,21 @@ class _MapPageState extends State<MapPage> {
     }
   }
 
-  /// Affiche les options de directions pour un Content
-  void _showDirectionsOptionsForContent(Content content) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        margin: Responsive.all(16),
-        padding: Responsive.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppLocalizations.of(context)!.mapGetDirections,
-              style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8.h),
-            Text(
-              'Vers: ${content.displayName}',
-              style: const TextStyle(color: Colors.grey),
-            ),
-            SizedBox(height: 16.h),
-            ListTile(
-              leading: Icon(
-                Icons.navigation,
-                color: _getContentTypeColor(content.type),
-              ),
-              title: Text(AppLocalizations.of(context)!.mapOpenGoogleMaps),
-              subtitle: Text(AppLocalizations.of(context)!.mapNavigationGPS),
-              onTap: () async {
-                Navigator.pop(context);
-                final success = await _directionsService
-                    .openGoogleMapsDirections(
-                      destination: LatLng(
-                        content.latitudeDouble,
-                        content.longitudeDouble,
-                      ),
-                      destinationName: content.displayName,
-                    );
-
-                if (!success && mounted) {
-                  ErrorSnackBar.show(
-                    context,
-                    message: AppLocalizations.of(context)!.mapErrorOpenMaps,
-                  );
-                }
-              },
-            ),
-            const Divider(),
-            ListTile(
-              leading: Icon(
-                Icons.map,
-                color: _getContentTypeColor(content.type),
-              ),
-              title: Text(AppLocalizations.of(context)!.mapShowOnMap),
-              subtitle: Text(AppLocalizations.of(context)!.mapRouteInApp),
-              onTap: () async {
-                Navigator.pop(context);
-                await _showDirectionsOnMapForContent(content);
-              },
-            ),
-            if (_userPosition != null) ...[
-              const Divider(),
-              Padding(
-                padding: Responsive.symmetric(horizontal: 16, vertical: 8),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.info_outline,
-                      size: 16,
-                      color: Colors.grey,
-                    ),
-                    SizedBox(width: 8.w),
-                    Expanded(
-                      child: Text(
-                        'Distance: ${_locationService.formatDistance(_locationService.calculateDistance(_userPosition!.latitude, _userPosition!.longitude, content.latitudeDouble, content.longitudeDouble))}',
-                        style: TextStyle(fontSize: 12.sp, color: Colors.grey),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
+  /// Ouvre l'itinéraire dans l'application Google Maps
+  Future<void> _openDirections(double latitude, double longitude) async {
+    final success = await _directionsService.openGoogleMapsDirections(
+      latitude: latitude,
+      longitude: longitude,
     );
-  }
-
-  /// Affiche l'itinéraire sur la carte pour un Content
-  Future<void> _showDirectionsOnMapForContent(Content content) async {
-    if (_userPosition == null) {
-      ErrorSnackBar.showWarning(
-        context,
-        message: AppLocalizations.of(context)!.mapErrorLocationUnavailable,
-        onAction: _getUserLocation,
-        actionLabel: AppLocalizations.of(context)!.mapActivate,
-      );
-      return;
-    }
-
-    // Afficher un indicateur de chargement
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => Center(
-        child: Card(
-          child: Padding(
-            padding: Responsive.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircularProgressIndicator(),
-                SizedBox(height: 16.h),
-                Text(AppLocalizations.of(context)!.mapCalculatingRoute),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-
-    // Obtenir les directions
-    final result = await _directionsService.getDirections(
-      origin: LatLng(_userPosition!.latitude, _userPosition!.longitude),
-      destination: LatLng(content.latitudeDouble, content.longitudeDouble),
-    );
-
-    // Fermer le dialog
-    if (mounted) {
-      Navigator.pop(context);
-    }
-
-    if (result != null && mounted) {
-      // Créer la polyline
-      final polyline = _directionsService.createPolyline(
-        id: 'route_to_${content.type.name}_${content.id}',
-        points: result.points,
-      );
-
-      setState(() {
-        _polylines = {polyline};
-        _selectedContentForDirections = content;
-      });
-
-      // Ajuster la caméra pour afficher tout l'itinéraire
-      final bounds = _directionsService.calculateBounds(result.points);
-      _mapController?.animateCamera(CameraUpdate.newLatLngBounds(bounds, 50));
-
-      // Afficher les infos de l'itinéraire
-      ErrorSnackBar.showInfo(
-        context,
-        message: 'Distance: ${result.distance} • Durée: ${result.duration}',
-        duration: const Duration(seconds: 10),
-      );
-    } else if (mounted) {
+    if (!success && mounted) {
       ErrorSnackBar.show(
         context,
-        message: AppLocalizations.of(context)!.mapErrorCalculatingRoute,
-        onRetry: () => _showDirectionsOnMapForContent(content),
+        message: AppLocalizations.of(context)!.mapErrorOpenMaps,
       );
     }
   }
 
-  /// Affiche les options de directions pour un POI
-  void _showDirectionsOptions(Poi poi) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        margin: Responsive.all(16),
-        padding: Responsive.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppLocalizations.of(context)!.mapGetDirections,
-              style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 8.h),
-            Text(
-              'Vers: ${poi.name}',
-              style: const TextStyle(color: Colors.grey),
-            ),
-            SizedBox(height: 16.h),
-            ListTile(
-              leading: const Icon(Icons.navigation, color: Color(0xFF3860F8)),
-              title: Text(AppLocalizations.of(context)!.mapOpenGoogleMaps),
-              subtitle: Text(AppLocalizations.of(context)!.mapNavigationGPS),
-              onTap: () async {
-                Navigator.pop(context);
-                final success = await _directionsService
-                    .openGoogleMapsDirections(
-                      destination: LatLng(poi.latitude, poi.longitude),
-                      destinationName: poi.name,
-                    );
-
-                if (!success && mounted) {
-                  ErrorSnackBar.show(
-                    context,
-                    message: AppLocalizations.of(context)!.mapErrorOpenMaps,
-                  );
-                }
-              },
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.map, color: Color(0xFF3860F8)),
-              title: Text(AppLocalizations.of(context)!.mapShowOnMap),
-              subtitle: Text(AppLocalizations.of(context)!.mapRouteInApp),
-              onTap: () async {
-                Navigator.pop(context);
-                await _showDirectionsOnMap(poi);
-              },
-            ),
-            if (_userPosition != null) ...[
-              const Divider(),
-              Padding(
-                padding: Responsive.symmetric(horizontal: 16, vertical: 8),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.info_outline,
-                      size: 16,
-                      color: Colors.grey,
-                    ),
-                    SizedBox(width: 8.w),
-                    Expanded(
-                      child: Text(
-                        'Distance: ${_locationService.formatDistance(_locationService.calculateDistance(_userPosition!.latitude, _userPosition!.longitude, poi.latitude, poi.longitude))}',
-                        style: TextStyle(fontSize: 12.sp, color: Colors.grey),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// Affiche l'itinéraire sur la carte
-  Future<void> _showDirectionsOnMap(Poi poi) async {
-    if (_userPosition == null) {
-      ErrorSnackBar.showWarning(
-        context,
-        message: AppLocalizations.of(context)!.mapErrorLocationUnavailable,
-        onAction: _getUserLocation,
-        actionLabel: AppLocalizations.of(context)!.mapActivate,
-      );
-      return;
-    }
-
-    // Afficher un indicateur de chargement
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => Center(
-        child: Card(
-          child: Padding(
-            padding: Responsive.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircularProgressIndicator(),
-                SizedBox(height: 16.h),
-                Text(AppLocalizations.of(context)!.mapCalculatingRoute),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-
-    // Obtenir les directions
-    final result = await _directionsService.getDirections(
-      origin: LatLng(_userPosition!.latitude, _userPosition!.longitude),
-      destination: LatLng(poi.latitude, poi.longitude),
-    );
-
-    // Fermer le dialog
-    if (mounted) {
-      Navigator.pop(context);
-    }
-
-    if (result != null && mounted) {
-      // Créer la polyline
-      final polyline = _directionsService.createPolyline(
-        id: 'route_to_${poi.id}',
-        points: result.points,
-      );
-
-      setState(() {
-        _polylines = {polyline};
-        _selectedPoiForDirections = poi;
-      });
-
-      // Ajuster la caméra pour afficher tout l'itinéraire
-      final bounds = _directionsService.calculateBounds(result.points);
-      _mapController?.animateCamera(CameraUpdate.newLatLngBounds(bounds, 50));
-
-      // Afficher les infos de l'itinéraire
-      ErrorSnackBar.showInfo(
-        context,
-        message: 'Distance: ${result.distance} • Durée: ${result.duration}',
-        duration: const Duration(seconds: 10),
-      );
-
-      // Ajouter un bouton pour effacer dans un snackbar séparé ou utiliser le même
-      // Note: ErrorSnackBar.showInfo ne supporte pas les actions custom pour le moment
-      // On pourrait l'améliorer si nécessaire
-    } else if (mounted) {
-      ErrorSnackBar.show(
-        context,
-        message: AppLocalizations.of(context)!.mapErrorCalculatingRoute,
-        onRetry: () => _showDirectionsOnMap(poi),
-      );
-    }
-  }
-
-  Widget _buildGoogleMapView() {
+  Widget _buildMapView() {
     final screenWidth = MediaQuery.of(context).size.width;
     final isSmallScreen = screenWidth < 400;
 
@@ -1252,20 +995,28 @@ class _MapPageState extends State<MapPage> {
                     ),
                   ),
                 )
-              : GoogleMap(
-                  initialCameraPosition: _initialPosition,
-                  markers: _markers,
-                  polylines: _polylines,
-                  clusterManagers: {_clusterManager},
-                  onMapCreated: (GoogleMapController controller) {
-                    _mapController = controller;
-                  },
-                  mapType: MapType.normal,
-                  myLocationEnabled: true,
-                  myLocationButtonEnabled: false,
-                  zoomControlsEnabled: false,
+              : MapLibreMap(
+                  styleString: MapConfig.styleUrl,
+                  initialCameraPosition: const CameraPosition(
+                    target: MapConfig.djiboutiCenter,
+                    zoom: MapConfig.defaultZoom,
+                  ),
+                  minMaxZoomPreference: const MinMaxZoomPreference(
+                    MapConfig.minZoom,
+                    MapConfig.maxZoom,
+                  ),
+                  trackCameraPosition: true,
+                  onMapCreated: (controller) => _mapController = controller,
+                  onStyleLoadedCallback: _onStyleLoaded,
+                  onMapClick: _onMapClick,
+                  // Point bleu natif, seulement si la permission a été accordée
+                  myLocationEnabled: _userPosition != null,
+                  rotateGesturesEnabled: false,
+                  tiltGesturesEnabled: false,
                   compassEnabled: true,
-                  mapToolbarEnabled: false,
+                  // À gauche : les boutons flottants sont à droite
+                  attributionButtonPosition:
+                      AttributionButtonPosition.bottomLeft,
                 ),
 
           // Liste des POIs proches (conditionnelle)
@@ -1359,13 +1110,9 @@ class _MapPageState extends State<MapPage> {
                             ),
                             onTap: () {
                               // Centrer la carte sur le POI
-                              _mapController?.animateCamera(
-                                CameraUpdate.newCameraPosition(
-                                  CameraPosition(
-                                    target: LatLng(poi.latitude, poi.longitude),
-                                    zoom: 15.0,
-                                  ),
-                                ),
+                              _moveCamera(
+                                LatLng(poi.latitude, poi.longitude),
+                                15.0,
                               );
                               setState(() {
                                 _showNearbyList = false;
