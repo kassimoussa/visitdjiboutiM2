@@ -16,7 +16,6 @@ class _SettingsPageState extends State<SettingsPage> {
   final ImagePreloaderService _imagePreloader = ImagePreloaderService();
   bool _notificationsEnabled = true;
   bool _locationEnabled = true;
-  bool _offlineMode = false;
   bool _darkMode = false;
   String _selectedLanguage = 'Français';
   String _selectedRegion = 'Toutes les régions';
@@ -534,40 +533,6 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  void _showOfflineDialog() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.settingsOfflineModeTitle),
-        content: const Text(
-          'Le téléchargement des données pour le mode hors ligne consommera environ 50 MB. Voulez-vous continuer ?',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () {
-              setState(() {
-                _offlineMode = false;
-              });
-              Navigator.pop(context);
-            },
-            child: Text(AppLocalizations.of(context)!.commonCancel),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Téléchargement des données en cours...'),
-                ),
-              );
-            },
-            child: const Text('Télécharger'),
-          ),
-        ],
-      ),
-    );
-  }
-
   void _showClearCacheDialog() {
     showDialog(
       context: context,
@@ -591,7 +556,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 await _loadCacheInfo();
                 
                 if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
+                  ScaffoldMessenger.of(this.context).showSnackBar(
                     const SnackBar(
                       content: Text('Cache vidé avec succès'),
                       backgroundColor: Color(0xFF10B981),
@@ -600,7 +565,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 }
               } catch (e) {
                 if (mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
+                  ScaffoldMessenger.of(this.context).showSnackBar(
                     SnackBar(
                       content: Text(RetryHelper.getErrorMessage(e)),
                       backgroundColor: Colors.red,
@@ -738,7 +703,6 @@ class _SettingsPageState extends State<SettingsPage> {
               setState(() {
                 _notificationsEnabled = true;
                 _locationEnabled = true;
-                _offlineMode = false;
                 _darkMode = false;
                 _selectedLanguage = 'Français';
                 _selectedRegion = 'Toutes les régions';

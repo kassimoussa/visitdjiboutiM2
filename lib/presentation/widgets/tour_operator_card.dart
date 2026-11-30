@@ -64,7 +64,7 @@ class TourOperatorCard extends StatelessWidget {
                   SizedBox(width: 12.w),
                   Expanded(
                     child: Text(
-                      operator.name ?? 'Opérateur inconnu',
+                      operator.name,
                       style:  TextStyle(
                         fontSize: 18.sp,
                         fontWeight: FontWeight.bold,

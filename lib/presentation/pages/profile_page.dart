@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:vd_gem/presentation/pages/auth/signup_page.dart';
 import 'package:vd_gem/presentation/pages/auth/login_page.dart';
 import 'package:vd_gem/core/services/anonymous_auth_service.dart';
-import 'package:vd_gem/core/services/favorites_service.dart';
-import 'package:vd_gem/core/services/event_registration_service.dart';
 import 'package:vd_gem/core/services/localization_service.dart';
 import 'package:vd_gem/core/models/anonymous_user.dart';
 import 'package:vd_gem/core/utils/responsive.dart';
@@ -20,14 +18,10 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   final AnonymousAuthService _authService = AnonymousAuthService();
-  final FavoritesService _favoritesService = FavoritesService();
-  final EventRegistrationService _registrationService = EventRegistrationService();
   final LocalizationService _localizationService = LocalizationService();
   
   bool _isLoading = false;
   User? _user;
-  Map<String, dynamic>? _favoritesStats;
-  Map<String, dynamic>? _registrationsStats;
   
   @override
   void initState() {
@@ -38,53 +32,22 @@ class _ProfilePageState extends State<ProfilePage> {
   // Supprimer didChangeDependencies qui cause des appels multiples
 
   Future<void> _loadUserData() async {
-    // print('[DEBUG PROFILE] isLoggedIn: ${_authService.isLoggedIn}');
-    // print('[DEBUG PROFILE] currentUser: ${_authService.currentUser?.name}');
-    
     setState(() => _isLoading = true);
-    
+
     if (_authService.isLoggedIn) {
       // Utiliser d'abord les données en cache
       if (_authService.currentUser != null) {
         setState(() => _user = _authService.currentUser);
       }
-      
-      // Charger les données en parallèle
-      final futures = await Future.wait([
-        _authService.getProfile(),
-        _loadStats(),
-      ]);
-      
-      final profileResponse = futures[0] as dynamic;
+
+      final profileResponse = await _authService.getProfile();
+      if (!mounted) return;
       if (profileResponse.isSuccess && profileResponse.data != null) {
         setState(() => _user = profileResponse.data);
-        // print('[DEBUG PROFILE] Données utilisateur chargées: ${profileResponse.data?.name}');
-      } else {
-        // print('[DEBUG PROFILE] Échec du chargement du profil: ${profileResponse.message}');
       }
-    } else {
-      // Charger quand même les stats pour les utilisateurs anonymes
-      await _loadStats();
-      // print('[DEBUG PROFILE] Utilisateur non connecté');
     }
-    
-    setState(() => _isLoading = false);
-  }
-  
-  Future<void> _loadStats() async {
-    try {
-      final futures = await Future.wait([
-        _favoritesService.getFavoritesStats(),
-        _registrationService.getRegistrationsStats(),
-      ]);
-      
-      setState(() {
-        _favoritesStats = futures[0];
-        _registrationsStats = futures[1];
-      });
-    } catch (e) {
-      // print('[DEBUG PROFILE] Erreur lors du chargement des stats: $e');
-    }
+
+    if (mounted) setState(() => _isLoading = false);
   }
 
   @override
@@ -301,161 +264,6 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
               ],
             ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStatsCards() {
-    final favoritesCount = _favoritesStats?['total_favorites']?.toString() ?? '0';
-    final registrationsCount = _registrationsStats?['total_registrations']?.toString() ?? '0';
-
-    // Liste des cartes statistiques
-    final List<Map<String, dynamic>> statsData = [
-      {
-        'title': AppLocalizations.of(context)!.profileFavorites,
-        'value': favoritesCount,
-        'icon': Icons.favorite,
-        'color': const Color(0xFFE91E63), // Pink
-        'onTap': () => _navigateToFavorites(),
-      },
-      {
-        'title': AppLocalizations.of(context)!.profileEvents,
-        'value': registrationsCount,
-        'icon': Icons.event,
-        'color': const Color(0xFFFF9800), // Orange
-        'onTap': () => _navigateToRegistrations(),
-      },
-      /* // TODO: Décommenter quand les données du backend seront disponibles
-      {
-        'title': 'Réservations',
-        'value': '0', // TODO: Récupérer du backend
-        'icon': Icons.book_online,
-        'color': const Color(0xFF3860F8), // Blue
-        'onTap': () => _navigateToReservations(),
-      },
-      {
-        'title': 'Avis',
-        'value': '0', // TODO: Récupérer du backend
-        'icon': Icons.rate_review,
-        'color': const Color(0xFF9C27B0), // Purple
-        'onTap': null,
-      },
-      {
-        'title': 'Points visités',
-        'value': '0', // TODO: Récupérer du backend
-        'icon': Icons.location_on,
-        'color': const Color(0xFF009639), // Green
-        'onTap': null,
-      },
-      */
-    ];
-
-    return SizedBox(
-      height: 110.h,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: ResponsiveConstants.largeSpace),
-        itemCount: statsData.length,
-        itemBuilder: (context, index) {
-          final stat = statsData[index];
-          return Container(
-            width: 100.w,
-            margin: EdgeInsets.only(
-              right: index < statsData.length - 1 ? ResponsiveConstants.smallSpace : 0,
-            ),
-            child: _buildStatCard(
-              title: stat['title'],
-              value: stat['value'],
-              icon: stat['icon'],
-              color: stat['color'],
-              onTap: stat['onTap'],
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildStatCard({
-    required String title,
-    required String value,
-    required IconData icon,
-    required Color color,
-    VoidCallback? onTap,
-  }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16.r),
-        splashColor: color.withValues(alpha: 0.1),
-        highlightColor: color.withValues(alpha: 0.05),
-        child: Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: ResponsiveConstants.smallSpace,
-            vertical: ResponsiveConstants.smallSpace,
-          ),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16.r),
-            boxShadow: [
-              BoxShadow(
-                color: color.withValues(alpha: 0.15),
-                spreadRadius: 0,
-                blurRadius: 12.w,
-                offset: Offset(0, 4.h),
-              ),
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
-                spreadRadius: 0,
-                blurRadius: 6.w,
-                offset: Offset(0, 1.h),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding: EdgeInsets.all(ResponsiveConstants.tinySpace + 1.w),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  icon,
-                  size: ResponsiveConstants.mediumIcon,
-                  color: color,
-                ),
-              ),
-              SizedBox(height: ResponsiveConstants.tinySpace + 1.h),
-              Text(
-                value,
-                style: TextStyle(
-                  fontSize: ResponsiveConstants.headline6,
-                  fontWeight: FontWeight.bold,
-                  color: color,
-                  letterSpacing: -0.5,
-                ),
-              ),
-              SizedBox(height: ResponsiveConstants.tinySpace * 0.3),
-              Flexible(
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: ResponsiveConstants.caption - 0.5.sp,
-                    color: const Color(0xFF6B7280),
-                    fontWeight: FontWeight.w500,
-                  ),
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
           ),
         ),
       ),
@@ -701,20 +509,6 @@ class _ProfilePageState extends State<ProfilePage> {
       
       setState(() => _isLoading = false);
     }
-  }
-
-  void _navigateToFavorites() {
-    Navigator.pushNamed(context, '/main', arguments: 4); // Onglet favoris
-  }
-
-  void _navigateToRegistrations() {
-    // Créer une page dédiée aux événements inscrits ou naviguer vers les événements
-    Navigator.pushNamed(context, '/main', arguments: 2); // Onglet événements
-  }
-
-  void _navigateToReservations() {
-    // Navigation vers la page des réservations
-    Navigator.pushNamed(context, '/reservations');
   }
 
   void _navigateToPersonalInfo() {

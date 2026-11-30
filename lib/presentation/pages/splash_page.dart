@@ -97,6 +97,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
       }
 
       // Phase 2: Préchargement des images
+      if (!mounted) return;
       setState(() {
         _currentStatus = 'Préchargement des images...';
       });
@@ -120,6 +121,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
         Future.delayed(const Duration(milliseconds: 2000)),
         favoritesSync,
       ]);
+      if (!mounted) return;
 
       setState(() {
         _isInitialized = true;
@@ -132,6 +134,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
       if (mounted) {
         final isLoggedIn = _authService.isLoggedIn;
         final isGuestDeclared = await _authService.isGuestModeConfirmed();
+        if (!mounted) return;
 
         Navigator.of(context).pushReplacement(
           PageRouteBuilder(

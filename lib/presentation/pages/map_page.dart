@@ -366,6 +366,7 @@ class _MapPageState extends State<MapPage> {
         maxAttempts: 3,
         operationName: "Chargement POIs sur carte",
       );
+      if (!mounted) return;
 
       if (response.success && response.data != null) {
         final pois = response.data!.pois;
@@ -478,7 +479,7 @@ class _MapPageState extends State<MapPage> {
         _filteredPois = _pois;
       } else {
         _filteredPois = _pois.where((poi) {
-          return (poi.name ?? '').toLowerCase().contains(query.toLowerCase()) ||
+          return poi.name.toLowerCase().contains(query.toLowerCase()) ||
               poi.primaryCategory.toLowerCase().contains(query.toLowerCase()) ||
               (poi.shortDescription ?? '').toLowerCase().contains(
                 query.toLowerCase(),
@@ -547,9 +548,6 @@ class _MapPageState extends State<MapPage> {
   @override
   Widget build(BuildContext context) {
     Responsive.init(context);
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isSmallScreen = screenWidth < 400;
-
     // Si erreur, afficher widget d'erreur avec retry
     if (_hasError && !_isLoading) {
       return ErrorStateWidget.loading(
@@ -1197,127 +1195,6 @@ class _MapPageState extends State<MapPage> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildIOSMapView() {
-    return Column(
-      children: [
-        // Vue de la carte stylisée pour iOS
-        Container(
-          width: double.infinity,
-          height: 200.h,
-          margin: Responsive.all(16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12.r),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                const Color(0xFF3860F8).withValues(alpha: 0.2),
-                const Color(0xFFE8D5A3).withValues(alpha: 0.2),
-              ],
-            ),
-          ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.map, size: 48, color: const Color(0xFF3860F8)),
-                SizedBox(height: 12.h),
-                Text(
-                  AppLocalizations.of(context)!.mapTitle,
-                  style: TextStyle(
-                    fontSize: ResponsiveConstants.subtitle2,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF3860F8),
-                  ),
-                ),
-                SizedBox(height: 4.h),
-                Text(
-                  AppLocalizations.of(context)!.mapDefaultLocation,
-                  style: TextStyle(
-                    fontSize: ResponsiveConstants.body2,
-                    color: Colors.grey[600],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-
-        // Barre de recherche
-        Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: TextField(
-            controller: _searchController,
-            onChanged: _showAllContent ? _filterContent : _filterPois,
-            decoration: InputDecoration(
-              hintText: AppLocalizations.of(context)!.discoverSearchHint,
-              prefixIcon: const Icon(Icons.search),
-              suffixIcon: _searchController.text.isNotEmpty
-                  ? IconButton(
-                      icon: const Icon(Icons.clear),
-                      onPressed: () {
-                        _searchController.clear();
-                        if (_showAllContent) {
-                          _filterContent('');
-                        } else {
-                          _filterPois('');
-                        }
-                      },
-                    )
-                  : null,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(25.r),
-                borderSide: BorderSide.none,
-              ),
-              filled: true,
-              fillColor: Colors.white,
-            ),
-          ),
-        ),
-
-        // Liste des POIs
-        Expanded(
-          child: _isLoading
-              ? const Center(child: CircularProgressIndicator())
-              : ListView.builder(
-                  itemCount: _filteredPois.length,
-                  itemBuilder: (context, index) {
-                    final poi = _filteredPois[index];
-                    return Card(
-                      margin: Responsive.symmetric(horizontal: 16, vertical: 4),
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: const Color(
-                            0xFF3860F8,
-                          ).withValues(alpha: 0.1),
-                          backgroundImage: poi.imageUrl.isNotEmpty
-                              ? NetworkImage(poi.imageUrl)
-                              : null,
-                          child: poi.imageUrl.isEmpty
-                              ? const Icon(
-                                  Icons.place,
-                                  color: Color(0xFF3860F8),
-                                )
-                              : null,
-                        ),
-                        title: Text(
-                          poi.name,
-                          style: const TextStyle(fontWeight: FontWeight.w500),
-                        ),
-                        subtitle: Text(
-                          '${poi.primaryCategory} • ${poi.latitude.toStringAsFixed(4)}, ${poi.longitude.toStringAsFixed(4)}',
-                        ),
-                        trailing: const Icon(Icons.arrow_forward_ios),
-                        onTap: () => _navigateToPoiDetail(poi),
-                      ),
-                    );
-                  },
-                ),
-        ),
-      ],
     );
   }
 

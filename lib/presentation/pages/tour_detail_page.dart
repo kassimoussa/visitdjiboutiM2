@@ -5,7 +5,6 @@ import '../../core/models/tour.dart';
 import '../../core/models/tour_operator.dart';
 import '../../core/models/tour_reservation.dart';
 import '../../core/services/tour_service.dart';
-import '../../core/services/anonymous_auth_service.dart';
 import '../../core/services/favorites_service.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../../core/utils/retry_helper.dart';
@@ -25,7 +24,6 @@ class TourDetailPage extends StatefulWidget {
 
 class _TourDetailPageState extends State<TourDetailPage> {
   final TourService _tourService = TourService();
-  final AnonymousAuthService _authService = AnonymousAuthService();
   final FavoritesService _favoritesService = FavoritesService();
   final ScrollController _scrollController = ScrollController();
   final PageController _imagePageController = PageController();
@@ -1175,94 +1173,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
     );
   }
 
-  Future<void> _launchUrl(String urlString) async {
-    try {
-      final url = Uri.parse(urlString);
-      if (await canLaunchUrl(url)) {
-        await launchUrl(url, mode: LaunchMode.externalApplication);
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.tourCannotOpenLink),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    }
-  }
 
-
-
-  Widget _buildMediaGallery(List<String> media) {
-    return Container(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: Responsive.all(8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF3860F8).withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-                child: const Icon(
-                  Icons.photo_library,
-                  color: Color(0xFF3860F8),
-                  size: 20,
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Text(
-                AppLocalizations.of(context)!.tourPhotoGallery,
-                style:  TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 16.h),
-          SizedBox(
-            height: 120.h,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: media.length,
-              itemBuilder: (context, index) {
-                return Container(
-                  margin: Responsive.only(right: 12),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12.r),
-                    child: Image.network(
-                      media[index],
-                      width: 160.w,
-                      height: 120.h,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
-                        width: 160.w,
-                        height: 120.h,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE8D5A3),
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                        child: const Icon(
-                          Icons.image,
-                          color: Color(0xFF3860F8),
-                          size: 40,
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   Widget _buildBookingSection(Tour tour) {
     return Container(
@@ -1382,23 +1293,5 @@ class _TourDetailPageState extends State<TourDetailPage> {
     if (await canLaunchUrl(Uri.parse(url))) {
       await launchUrl(Uri.parse(url));
     }
-  }
-
-  void _launchPhone(String phone) async {
-    final url = 'tel:$phone';
-    if (await canLaunchUrl(Uri.parse(url))) {
-      await launchUrl(Uri.parse(url));
-    }
-  }
-
-  void _launchEmail(String email) async {
-    final url = 'mailto:$email';
-    if (await canLaunchUrl(Uri.parse(url))) {
-      await launchUrl(Uri.parse(url));
-    }
-  }
-
-  void _shareTour(Tour tour) {
-    // TODO: Implémenter le partage
   }
 }

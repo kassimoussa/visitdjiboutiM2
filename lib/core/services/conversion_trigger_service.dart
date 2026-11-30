@@ -83,6 +83,7 @@ class ConversionTriggerService {
   /// Affiche un trigger de conversion de manière contextuelle
   Future<bool?> _showTrigger(BuildContext context, ConversionTrigger trigger) async {
     await _markTriggerShown(trigger);
+    if (!context.mounted) return null;
 
     return await ConversionPrompt.show(
       context,

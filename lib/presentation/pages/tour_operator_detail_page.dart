@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../../../core/utils/responsive.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../core/models/tour_operator.dart';
 import '../../core/services/tour_service.dart';
 import '../../core/services/tour_operator_service.dart';
@@ -564,66 +563,6 @@ class _TourOperatorDetailPageState extends State<TourOperatorDetailPage> {
     );
   }
 
-  Widget _buildActionButtons(BuildContext context) {
-    return Container(
-      margin: Responsive.symmetric(horizontal: 24, vertical: 16),
-      child: Row(
-        children: [
-          if (operator.hasPhone) ...[
-            Expanded(
-              child: ElevatedButton.icon(
-                onPressed: () => _makePhoneCall(operator.displayPhone),
-                icon: const Icon(Icons.phone, size: 18),
-                label: Text(AppLocalizations.of(context)!.operatorCall),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF3860F8),
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(0, 50),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                ),
-              ),
-            ),
-            if (operator.hasEmail || operator.hasWebsite) SizedBox(width: 12.w),
-          ],
-          if (operator.hasEmail) ...[
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: () => _sendEmail(operator.displayEmail),
-                icon: const Icon(Icons.email, size: 18),
-                label: Text(AppLocalizations.of(context)!.operatorEmail),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF3860F8),
-                  minimumSize: const Size(0, 50),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                ),
-              ),
-            ),
-            if (operator.hasWebsite) SizedBox(width: 12.w),
-          ],
-          if (operator.hasWebsite)
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: () => _openWebsite(operator.displayWebsite),
-                icon: const Icon(Icons.language, size: 18),
-                label: Text(AppLocalizations.of(context)!.operatorWebsite),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF009639),
-                  minimumSize: const Size(0, 50),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildInfoRow(IconData icon, String label, String value, {bool isLink = false}) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -660,39 +599,6 @@ class _TourOperatorDetailPageState extends State<TourOperatorDetailPage> {
         ),
       ],
     );
-  }
-
-  void _makePhoneCall(String phone) async {
-    final uri = Uri.parse('tel:$phone');
-    try {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
-      }
-    } catch (e) {
-      // Ignore errors silently
-    }
-  }
-
-  void _sendEmail(String email) async {
-    final uri = Uri.parse('mailto:$email');
-    try {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri);
-      }
-    } catch (e) {
-      // Ignore errors silently
-    }
-  }
-
-  void _openWebsite(String website) async {
-    final uri = Uri.parse(website);
-    try {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      }
-    } catch (e) {
-      // Ignore errors silently
-    }
   }
 
   Widget _buildToursSection() {
@@ -1212,7 +1118,7 @@ class _TourOperatorDetailPageState extends State<TourOperatorDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    poi.name ?? AppLocalizations.of(context)!.operatorPlace,
+                    poi.name,
                     style:  TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
@@ -1232,7 +1138,7 @@ class _TourOperatorDetailPageState extends State<TourOperatorDetailPage> {
                       SizedBox(width: 4.w),
                       Expanded(
                         child: Text(
-                          poi.region ?? 'Djibouti',
+                          poi.region,
                           style: TextStyle(
                             fontSize: 14.sp,
                             color: Colors.grey[600],
@@ -1256,7 +1162,7 @@ class _TourOperatorDetailPageState extends State<TourOperatorDetailPage> {
                             borderRadius: BorderRadius.circular(12.r),
                           ),
                           child: Text(
-                            category.name ?? '',
+                            category.name,
                             style:  TextStyle(
                               fontSize: 11.sp,
                               color: Color(0xFF3860F8),

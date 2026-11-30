@@ -165,7 +165,7 @@ class _OfflineIndicatorState extends State<OfflineIndicator>
 
   void _checkConnection() async {
     final isOnline = await _connectivityService.checkConnectivity();
-    if (isOnline) {
+    if (isOnline && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppLocalizations.of(context)!.offlineConnectionRestored),

@@ -526,7 +526,7 @@ class _TourReservationFormWidgetState extends State<TourReservationFormWidget> {
           // print('[TOUR FORM] Success! Showing snackbar and navigating to home');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(response.message ?? AppLocalizations.of(context)!.tourRegistrationSuccessMessage),
+              content: Text(response.message.isNotEmpty ? response.message : AppLocalizations.of(context)!.tourRegistrationSuccessMessage),
               backgroundColor: Colors.green,
               duration: const Duration(seconds: 2),
             ),
@@ -552,7 +552,7 @@ class _TourReservationFormWidgetState extends State<TourReservationFormWidget> {
           // print('[TOUR FORM] Error: ${response.message}');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(response.message ?? AppLocalizations.of(context)!.tourRegistrationErrorMessage),
+              content: Text(response.message.isNotEmpty ? response.message : AppLocalizations.of(context)!.tourRegistrationErrorMessage),
               backgroundColor: Colors.red,
             ),
           );

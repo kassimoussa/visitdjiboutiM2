@@ -74,9 +74,6 @@ class RetryHelper {
 
         case DioExceptionType.unknown:
           return true; // Retry pour erreurs inconnues
-
-        default:
-          return false;
       }
     }
 
@@ -177,8 +174,6 @@ class RetryHelper {
             return 'Erreur réseau. Vérifiez votre connexion internet.';
           }
           return 'Erreur inconnue. Veuillez réessayer.';
-        default:
-          return 'Une erreur est survenue. Veuillez réessayer.';
       }
     }
 

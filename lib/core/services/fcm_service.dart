@@ -242,7 +242,6 @@ class FCMService {
   /// Afficher une notification locale
   Future<void> _showLocalNotification(RemoteMessage message) async {
     RemoteNotification? notification = message.notification;
-    AndroidNotification? android = message.notification?.android;
 
     if (notification != null) {
       await _localNotifications.show(
@@ -302,11 +301,6 @@ class FCMService {
     // print('[FCM] Navigation data: $data');
 
     if (data.containsKey('type')) {
-      final type = data['type'];
-      final id = data['id'];
-
-      // print('[FCM] Type: $type, ID: $id');
-
       // La navigation sera gérée par la page qui écoute
     }
   }

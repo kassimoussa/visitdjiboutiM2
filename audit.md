@@ -37,7 +37,7 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 12 | iOS : GoogleMaps retiré, MapLibre installé | Maintenance | ✅ Fait, build simulateur réussi, carte vérifiée sur simulateur (affichage, regroupements, fiche d'un lieu) |
 | 13 | Mode hors ligne inutilisable après relance | 🟠 Important | ✅ Fait, vérifié sur simulateur (reste : carte, appareil réel) |
 | 14 | Carte : points sans réaction, bouton de localisation qui tourne sans fin | 🟠 Important | ✅ Fait, vérifié sur simulateur |
-| — | Qualité du code (voir la section dédiée) | 🟡 Moyen | ⬜ À faire |
+| — | Qualité du code (voir la section dédiée) | 🟡 Moyen | 🟡 Partiel : analyse nettoyée (202 → 84 remarques), restent les gros chantiers |
 | — | Hygiène du projet (voir la section dédiée) | 🔵 Faible | 🟡 Partiel |
 
 **Légende :** ✅ fait · 🟡 partiel ou en cours · ⬜ à faire
@@ -295,17 +295,28 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 
 ---
 
-## 🟡 Qualité du code et maintenabilité — ⬜ à faire
+## 🟡 Qualité du code et maintenabilité — 🟡 partiel
+
+### Fait le 30/11/2026
+
+`flutter analyze` passe de **202 à 84 remarques**, sans aucune erreur ni warning (hors fichier généré). Les 84 restantes sont les 83 dépréciations `material_ui` (voir plus bas) et une fonction inutilisée dans `review.g.dart` (généré). Tests : 78 réussis, seul l'ancien test « compteur » échoue (point 7).
+
+- [x] **`BuildContext` après `await` (34 cas)** : vérifications `mounted` / `context.mounted` ajoutées. Plusieurs cas pouvaient vraiment planter : `setState` après la fermeture de la page (fiche activité, carte, écran de démarrage), et dans les Réglages le message « Cache vidé » utilisait le contexte de la boîte de dialogue déjà fermée. Le préchargement d'images s'arrête si l'écran qui l'a lancé disparaît.
+- [x] **Code mort** : 63 méthodes privées jamais appelées, 13 champs et 10 variables inutilisés, 2 `default` inatteignables et 13 imports devenus inutiles sont supprimés (environ 1 500 lignes en moins).
+- [x] **`??` inutiles (25)** sur des champs jamais nuls, retirés. Pour `response.message` (réservation de circuit), le texte de repli est conservé quand le message est vide.
+- [x] **Profil** : les statistiques (favoris, inscriptions) étaient chargées par deux appels réseau mais plus affichées nulle part. Chargement supprimé.
+- [x] **Abonnements** : `PreloadService.initialize()` est rendu idempotent (un second appel créait un minuteur et un écouteur de langue en double). Les écoutes de `FCMService` sont déjà protégées par `_isInitialized` et vivent aussi longtemps que l'app : pas de fuite.
+- [x] `withOpacity` : déjà remplacé partout par `withValues`.
+
+> ℹ️ **Dépréciations `material_ui` (83) non traitées volontairement :** Flutter 3.47+ demande de remplacer `package:flutter/material.dart` par le paquet `material_ui`. Le Mac est en Flutter 3.44.8, où ce paquet n'existe pas : migrer casserait le build iOS. À faire quand les deux machines seront sur la même version de Flutter.
+
+### Reste à faire
 
 | Problème | Détail |
 | --- | --- |
-| **Fichiers trop gros** | `reservations_page.dart` fait 2032 lignes ; `event_detail`, `poi_detail` et `activity_detail` font 1500 à 1700 lignes chacune. Il faut les découper en widgets. |
+| **Fichiers trop gros** | `reservations_page.dart` fait 2033 lignes ; `event_detail` et `poi_detail` font environ 1500 lignes, `tour_detail`, `tour_operator_detail` et `activity_detail` de 1100 à 1300 (après le retrait du code mort). Il faut les découper en widgets. |
 | **Duplication** | Les pages détail des POI, événements, activités et tours ont la même structure, de même que 4 formulaires de réservation. Un composant générique réduirait beaucoup de code. |
 | **Gestion d'état hybride** | `flutter_riverpod` est installé, mais il n'est utilisé que dans 4 fichiers. Le reste repose sur 29 singletons et `setState`. Il vaut mieux généraliser Riverpod, déjà présent, plutôt que migrer vers BLoC. |
-| **Code mort** | 40 `unused_element` (dont `_buildIOSMapView` dans `map_page.dart`), 13 variables et 12 champs inutilisés, 28 `??` inutiles. |
-| **`BuildContext` après `await`** | 38 cas `use_build_context_synchronously` : risque de crash si l'utilisateur quitte la page pendant un chargement. |
-| **APIs dépréciées** | 82 usages, surtout `withOpacity` (à remplacer par `withValues`). |
-| **Abonnements jamais annulés** | Des `.listen()` ne sont jamais annulés dans `fcm_service.dart` et `preload_service.dart`. |
 | **Traductions incomplètes** | Environ 32 `Text('…')` en dur, plus des chaînes en français dans les modèles et dans l'`ErrorWidget`. |
 | **Images** | 15 `Image.network` sans cache ni placeholder, alors que `cached_network_image` est déjà installé. |
 | **Cache** | `cache_service.dart` stocke de gros JSON dans `SharedPreferences`. Hive, Isar ou sqflite conviendraient mieux. |
@@ -361,7 +372,7 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 1. `flutter pub get` puis `flutter gen-l10n` (les fichiers de traduction générés sont versionnés).
 2. iOS : `cd ios && pod install`. La cible est 15.5 et le cycle de vie UIScene est obligatoire (voir « iOS Build Constraints » dans `CLAUDE.md`).
 3. `flutter test` : 78 réussis, 1 échec connu (`widget_test.dart`, le test « compteur » du modèle Flutter).
-4. `flutter analyze` : 0 erreur, 120 remarques.
+4. `flutter analyze` : 0 erreur, 84 remarques (83 dépréciations `material_ui` + 1 dans un fichier généré).
 
 **Pièges à connaître**
 

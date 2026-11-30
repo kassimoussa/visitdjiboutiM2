@@ -151,15 +151,6 @@ class _EventsPageState extends State<EventsPage> {
     await _loadEvents();
   }
 
-  void _onStatusChanged(String status) {
-    if (_selectedStatus != status) {
-      setState(() {
-        _selectedStatus = status;
-      });
-      _loadEvents();
-    }
-  }
-
   void _onSearchChanged(String query) {
     if (_debounce?.isActive ?? false) _debounce!.cancel();
     _debounce = Timer(const Duration(milliseconds: 500), () {

@@ -41,6 +41,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       await ref
           .read(passwordResetProvider.notifier)
           .requestOtp(_emailController.text.trim());
+      if (!mounted) return;
 
       final state = ref.read(passwordResetProvider);
 

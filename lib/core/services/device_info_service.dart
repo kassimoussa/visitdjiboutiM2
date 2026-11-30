@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -113,66 +112,6 @@ class DeviceInfoService {
     }
   }
 
-  Map<String, dynamic> _getWebDeviceInfo() {
-    return {
-      'platform': 'web',
-      'model': 'Browser',
-      'os_version': 'Web',
-      'app_version': '1.0.0',
-      'user_agent': kIsWeb ? 'Flutter Web' : 'Unknown',
-    };
-  }
-
-  Future<Map<String, dynamic>> _getAndroidDeviceInfo() async {
-    try {
-      // Utilisation de MethodChannel pour obtenir les infos Android
-      const platform = MethodChannel('device_info');
-      final result = await platform.invokeMethod('getDeviceInfo');
-      
-      return {
-        'platform': 'android',
-        'model': result['model'] ?? 'Unknown Android',
-        'manufacturer': result['manufacturer'] ?? 'Unknown',
-        'os_version': result['version'] ?? 'Unknown',
-        'api_level': result['sdk'] ?? 0,
-        'app_version': '1.0.0',
-      };
-    } catch (e) {
-      return {
-        'platform': 'android',
-        'model': 'Android Device',
-        'manufacturer': 'Unknown',
-        'os_version': 'Unknown',
-        'api_level': 0,
-        'app_version': '1.0.0',
-      };
-    }
-  }
-
-  Future<Map<String, dynamic>> _getIOSDeviceInfo() async {
-    try {
-      // Utilisation de MethodChannel pour obtenir les infos iOS
-      const platform = MethodChannel('device_info');
-      final result = await platform.invokeMethod('getDeviceInfo');
-      
-      return {
-        'platform': 'ios',
-        'model': result['model'] ?? 'Unknown iPhone',
-        'system_name': result['systemName'] ?? 'iOS',
-        'os_version': result['systemVersion'] ?? 'Unknown',
-        'app_version': '1.0.0',
-      };
-    } catch (e) {
-      return {
-        'platform': 'ios',
-        'model': 'iOS Device',
-        'system_name': 'iOS',
-        'os_version': 'Unknown',
-        'app_version': '1.0.0',
-      };
-    }
-  }
-
   Map<String, dynamic> _getDefaultDeviceInfo() {
     return {
       'platform': 'unknown',
@@ -260,8 +199,6 @@ class DeviceInfoService {
       if (kIsWeb) return false;
       
       if (Platform.isAndroid) {
-        final deviceInfo = DeviceInfoPlugin();
-        final androidInfo = await deviceInfo.androidInfo;
         // Une tablette Android a généralement une diagonale > 7 pouces
         // On peut utiliser la densité d'écran comme indicateur
         return false; // Nécessite plus de logique spécifique

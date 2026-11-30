@@ -8,7 +8,6 @@ import '../widgets/map_location_preview.dart';
 import '../../core/services/directions_service.dart';
 import '../../core/models/poi.dart';
 import '../../core/services/poi_service.dart';
-import '../../core/services/favorites_service.dart';
 import '../../core/models/api_response.dart';
 import '../widgets/reservation_form_widget.dart';
 import '../widgets/reviews_section.dart';
@@ -31,7 +30,6 @@ class PoiDetailPage extends StatefulWidget {
 
 class _PoiDetailPageState extends State<PoiDetailPage> {
   final PoiService _poiService = PoiService();
-  final FavoritesService _favoritesService = FavoritesService();
   final PageController _imagePageController = PageController();
   final ScrollController _scrollController = ScrollController();
   int _currentImageIndex = 0;
@@ -182,7 +180,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
 
   Future<void> _openInAppleMaps(Poi poi) async {
     final url = Uri.parse(
-      'https://maps.apple.com/?daddr=${poi.latitude},${poi.longitude}&q=${Uri.encodeComponent(poi.name ?? '')}',
+      'https://maps.apple.com/?daddr=${poi.latitude},${poi.longitude}&q=${Uri.encodeComponent(poi.name)}',
     );
 
     if (await canLaunchUrl(url)) {
@@ -390,10 +388,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
                           child: Padding(
                             padding: Responsive.symmetric(horizontal: 16),
                             child: Text(
-                              poi.name ??
-                                  AppLocalizations.of(
-                                    context,
-                                  )!.commonUnknownPlace,
+                              poi.name,
                               style: TextStyle(
                                 fontSize: ResponsiveConstants.subtitle2,
                                 fontWeight: FontWeight.bold,
@@ -637,7 +632,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            poi.name ?? AppLocalizations.of(context)!.commonUnknownPlace,
+            poi.name,
             style: TextStyle(
               fontSize: ResponsiveConstants.headline5,
               fontWeight: FontWeight.bold,
@@ -650,7 +645,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
               Icon(Icons.location_on, size: 20, color: Colors.grey[600]),
               SizedBox(width: 4.w),
               Text(
-                poi.region ?? AppLocalizations.of(context)!.commonUnknown,
+                poi.region,
                 style: TextStyle(fontSize: 16.sp, color: Colors.grey[600]),
               ),
               const Spacer(),
@@ -799,7 +794,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
           SizedBox(width: 12.w),
           Expanded(
             child: Text(
-              '${AppLocalizations.of(context)!.commonDiscoverPlace} ${poi.region ?? AppLocalizations.of(context)!.commonUnknown} ! ${AppLocalizations.of(context)!.commonExploreOnSite}',
+              '${AppLocalizations.of(context)!.commonDiscoverPlace} ${poi.region} ! ${AppLocalizations.of(context)!.commonExploreOnSite}',
               style: TextStyle(
                 fontSize: 16.sp,
                 color: Colors.grey[700],
@@ -847,81 +842,6 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
     );
   }
 
-  Widget _buildStaticMapView(Poi poi) {
-    return Stack(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12.r),
-          child: Container(
-            width: double.infinity,
-            height: 250.h,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  const Color(0xFF3860F8).withValues(alpha: 0.2),
-                  const Color(0xFFE8D5A3).withValues(alpha: 0.2),
-                ],
-              ),
-            ),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: Responsive.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.9),
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Column(
-                      children: [
-                        const Icon(
-                          Icons.place,
-                          size: 48,
-                          color: Color(0xFF3860F8),
-                        ),
-                        SizedBox(height: 8.h),
-                        Text(
-                          poi.name ?? 'Lieu',
-                          style: TextStyle(
-                            fontSize: ResponsiveConstants.body1,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          poi.displayAddress,
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: Colors.grey[600],
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: 12,
-          right: 12,
-          child: FloatingActionButton.small(
-            onPressed: () => _openInMaps(poi),
-            backgroundColor: const Color(0xFF3860F8),
-            foregroundColor: Colors.white,
-            child: const Icon(Icons.directions),
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildMapView(Poi poi) {
     return Stack(
       children: [
@@ -929,81 +849,6 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
           borderRadius: BorderRadius.circular(12.r),
           child: MapLocationPreview(
             position: LatLng(poi.latitude, poi.longitude),
-          ),
-        ),
-        Positioned(
-          bottom: 12,
-          right: 12,
-          child: FloatingActionButton.small(
-            onPressed: () => _openInMaps(poi),
-            backgroundColor: const Color(0xFF3860F8),
-            foregroundColor: Colors.white,
-            child: const Icon(Icons.directions),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildMapPlaceholder(Poi poi) {
-    return Stack(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12.r),
-          child: Container(
-            width: double.infinity,
-            height: 250.h,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  const Color(0xFF3860F8).withValues(alpha: 0.2),
-                  const Color(0xFFE8D5A3).withValues(alpha: 0.2),
-                ],
-              ),
-            ),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: Responsive.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.9),
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Column(
-                      children: [
-                        const Icon(
-                          Icons.place,
-                          size: 48,
-                          color: Color(0xFF3860F8),
-                        ),
-                        SizedBox(height: 8.h),
-                        Text(
-                          poi.name ?? 'Lieu',
-                          style: TextStyle(
-                            fontSize: ResponsiveConstants.body1,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          poi.displayAddress,
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: Colors.grey[600],
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ),
         ),
         Positioned(
@@ -1119,7 +964,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
               ),
             ),
             child: Text(
-              category.name ?? AppLocalizations.of(context)!.commonCategory,
+              category.name,
               style: TextStyle(
                 color: Color(0xFF3860F8),
                 fontSize: 14.sp,
@@ -1395,12 +1240,12 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
           HapticFeedback.lightImpact();
           final shareText =
               '''
-🏛️ ${poi.name ?? AppLocalizations.of(context)!.commonUnknownPlace}
+🏛️ ${poi.name}
 
 📍 ${poi.displayAddress}
-🌍 ${poi.region ?? AppLocalizations.of(context)!.commonUnknown}, Djibouti
+🌍 ${poi.region}, Djibouti
 
-${poi.shortDescription?.isNotEmpty == true ? poi.shortDescription! : '${AppLocalizations.of(context)!.commonDiscoverPlace} ${poi.region ?? AppLocalizations.of(context)!.commonUnknown} !'}
+${poi.shortDescription?.isNotEmpty == true ? poi.shortDescription! : '${AppLocalizations.of(context)!.commonDiscoverPlace} ${poi.region} !'}
 
 📱 ${AppLocalizations.of(context)!.commonSharedFrom}
 ''';

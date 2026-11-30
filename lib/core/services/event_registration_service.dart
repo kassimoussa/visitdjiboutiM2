@@ -197,7 +197,6 @@ class EventRegistrationService {
       int ongoingEvents = 0;
       int pastEvents = 0;
       
-      final now = DateTime.now();
       for (final event in events) {
         if (event.hasEnded) {
           pastEvents++;

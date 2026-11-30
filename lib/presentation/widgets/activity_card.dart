@@ -274,18 +274,6 @@ class _ActivityCardState extends State<ActivityCard> {
     );
   }
 
-  Color _getDifficultyColor(ActivityDifficulty difficulty) {
-    switch (difficulty) {
-      case ActivityDifficulty.easy:
-        return const Color(0xFF009639);
-      case ActivityDifficulty.moderate:
-        return Colors.orange;
-      case ActivityDifficulty.difficult:
-      case ActivityDifficulty.expert:
-        return Colors.red;
-    }
-  }
-
   Widget _buildFavoriteButton() {
     return Container(
       width: 32.w,

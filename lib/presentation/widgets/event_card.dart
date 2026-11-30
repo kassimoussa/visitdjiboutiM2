@@ -61,7 +61,7 @@ class _EventCardState extends State<EventCard> {
                       children: [
                         Expanded(
                           child: Text(
-                            event.title ?? 'Événement inconnu',
+                            event.title,
                             style: TextStyle(
                               fontSize: ResponsiveConstants.body1,
                               fontWeight: FontWeight.bold,
@@ -291,12 +291,14 @@ class _EventCardState extends State<EventCard> {
   Future<void> _toggleFavorite(Event event) async {
     try {
       final success = await _favoritesService.toggleEventFavorite(event.id);
-      if (success && mounted) {
+      if (!success) return;
+      final isFavorite = await _favoritesService.isEventFavorite(event.id);
+      if (mounted) {
         setState(() {});
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              await _favoritesService.isEventFavorite(event.id)
+              isFavorite
                   ? AppLocalizations.of(context)!.favoritesAddedToFavorites
                   : AppLocalizations.of(context)!.favoritesRemovedFromFavorites,
             ),

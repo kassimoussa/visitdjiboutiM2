@@ -111,9 +111,13 @@ class PreloadService {
     }
   }
 
+  Timer? _cleanupTimer;
+  bool _initialized = false;
+
   /// Nettoie le cache expiré en arrière-plan
   void backgroundCacheCleanup() {
-    Timer.periodic(const Duration(hours: 4), (timer) async {
+    // Un seul minuteur, même si cette méthode est appelée plusieurs fois.
+    _cleanupTimer ??= Timer.periodic(const Duration(hours: 4), (timer) async {
       try {
         await _cacheService.clearExpiredCache();
         // print('[PRELOAD] Nettoyage automatique du cache effectué');
@@ -143,6 +147,11 @@ class PreloadService {
 
   /// Initialise le service de préchargement
   void initialize() {
+    // Idempotent : un second appel créerait un minuteur et un écouteur de
+    // langue supplémentaires (rechargements en double à chaque changement).
+    if (_initialized) return;
+    _initialized = true;
+
     // Démarrer le nettoyage automatique du cache
     backgroundCacheCleanup();
     

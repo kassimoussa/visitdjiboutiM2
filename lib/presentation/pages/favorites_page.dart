@@ -2,14 +2,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../core/services/favorites_service.dart';
-import '../../core/services/event_service.dart';
-import '../../core/services/conversion_trigger_service.dart';
 import '../../core/models/poi.dart';
 import '../../core/models/event.dart';
 import '../../core/models/tour.dart';
 import '../../core/models/activity.dart';
-import 'poi_detail_page.dart';
-import 'event_detail_page.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../widgets/poi_card.dart';
 import '../widgets/event_card.dart';
@@ -26,9 +22,6 @@ class FavoritesPage extends StatefulWidget {
 
 class _FavoritesPageState extends State<FavoritesPage> {
   final FavoritesService _favoritesService = FavoritesService();
-  final EventService _eventService = EventService();
-  final ConversionTriggerService _conversionService =
-      ConversionTriggerService();
 
   late StreamSubscription _favoritesSubscription;
 
@@ -58,7 +51,6 @@ class _FavoritesPageState extends State<FavoritesPage> {
       });
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // _conversionService.checkAndShowConversionTrigger(context);
     });
   }
 
@@ -549,54 +541,6 @@ class _FavoritesPageState extends State<FavoritesPage> {
     );
   }
 
-  void _navigateToPoiDetail(Poi poi) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => PoiDetailPage(poi: poi)),
-    );
-  }
-
-  void _navigateToEventDetail(Event event) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => EventDetailPage(event: event)),
-    );
-  }
-
-  Future<void> _removePoiFromFavorites(int poiId) async {
-    final success = await _favoritesService.removePoiFromFavorites(poiId);
-    if (success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.favoritesRemovedFromFavorites,
-          ),
-          backgroundColor: const Color(0xFFEF4444),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.r),
-          ),
-        ),
-      );
-    }
-  }
-
-  Future<void> _removeEventFromFavorites(int eventId) async {
-    final success = await _favoritesService.removeEventFromFavorites(eventId);
-    if (!success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.commonError),
-          backgroundColor: const Color(0xFFEF4444),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.r),
-          ),
-        ),
-      );
-    }
-  }
-
   Widget _buildShimmerImagePlaceholder() {
     return Shimmer.fromColors(
       baseColor: Colors.grey[300]!,
@@ -651,78 +595,6 @@ class _FavoritesPageState extends State<FavoritesPage> {
                   ),
                 ),
               ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _formatDate(DateTime date) {
-    return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
-  }
-
-  String _formatDateString(String dateString) {
-    try {
-      final date = DateTime.parse(dateString);
-      return _formatDate(date);
-    } catch (e) {
-      return dateString.split('T').first; // Fallback
-    }
-  }
-
-  Color _getStatusColor(String status) {
-    switch (status.toLowerCase()) {
-      case 'à venir':
-      case 'upcoming':
-        return Colors.blue;
-      case 'en cours':
-      case 'ongoing':
-        return Colors.green;
-      case 'terminé':
-      case 'ended':
-        return Colors.grey;
-      default:
-        return Colors.blue;
-    }
-  }
-
-  Widget _buildInfoChip(String text, Color color) {
-    return Container(
-      padding: Responsive.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(8.r),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: color,
-          fontSize: 12.sp,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildRatingChip(double rating) {
-    return Container(
-      padding: Responsive.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.amber.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(8.r),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.star, color: Colors.amber, size: 14),
-          SizedBox(width: 4.w),
-          Text(
-            rating.toString(),
-            style: TextStyle(
-              color: Colors.amber,
-              fontSize: 12.sp,
-              fontWeight: FontWeight.w600,
             ),
           ),
         ],

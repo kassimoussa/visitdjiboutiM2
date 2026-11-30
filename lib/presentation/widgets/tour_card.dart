@@ -347,12 +347,14 @@ class _TourCardState extends State<TourCard> {
   Future<void> _toggleFavorite(Tour tour) async {
     try {
       final success = await _favoritesService.toggleTourFavorite(tour.id);
-      if (success && mounted) {
+      if (!success) return;
+      final isFavorite = await _favoritesService.isTourFavorite(tour.id);
+      if (mounted) {
         setState(() {});
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              await _favoritesService.isTourFavorite(tour.id)
+              isFavorite
                   ? AppLocalizations.of(context)!.favoritesAddedToFavorites
                   : AppLocalizations.of(context)!.favoritesRemovedFromFavorites,
             ),
@@ -369,19 +371,6 @@ class _TourCardState extends State<TourCard> {
           ),
         );
       }
-    }
-  }
-
-  Color _getDifficultyColor(TourDifficulty difficulty) {
-    switch (difficulty) {
-      case TourDifficulty.easy:
-        return const Color(0xFF009639);
-      case TourDifficulty.moderate:
-        return Colors.orange;
-      case TourDifficulty.difficult:
-        return Colors.red.shade600;
-      case TourDifficulty.expert:
-        return Colors.red.shade800;
     }
   }
 

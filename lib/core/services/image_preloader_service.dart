@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:dio/dio.dart';
 import 'poi_service.dart';
 import 'event_service.dart';
 
@@ -12,7 +11,6 @@ class ImagePreloaderService {
 
   final PoiService _poiService = PoiService();
   final EventService _eventService = EventService();
-  final Dio _dio = Dio();
   
   bool _isPreloading = false;
   final Set<String> _preloadedImages = {};
@@ -29,7 +27,8 @@ class ImagePreloaderService {
       // Précharger les images des POIs
       await _preloadPoiImages(context);
       
-      // Précharger les images des événements
+      // Précharger les images des événements (sauf si l'écran a disparu)
+      if (!context.mounted) return;
       await _preloadEventImages(context);
       
       // print('[IMAGE PRELOADER] Préchargement terminé. Images préchargées: ${_preloadedImages.length}');
@@ -51,6 +50,7 @@ class ImagePreloaderService {
         // print('[IMAGE PRELOADER] Préchargement de ${pois.length} images de POIs...');
         
         // Précharger en lots pour éviter de surcharger
+        if (!context.mounted) return;
         await _preloadImagesInBatches(context, pois.map((poi) => poi.imageUrl).where((url) => url.isNotEmpty).toList());
       }
     } catch (e) {
@@ -69,6 +69,7 @@ class ImagePreloaderService {
         // print('[IMAGE PRELOADER] Préchargement de ${events.length} images d\'événements...');
         
         // Précharger en lots
+        if (!context.mounted) return;
         await _preloadImagesInBatches(context, events.map((event) => event.imageUrl).where((url) => url.isNotEmpty).toList());
       }
     } catch (e) {
@@ -81,6 +82,8 @@ class ImagePreloaderService {
     const batchSize = 5; // Précharger 5 images à la fois
     
     for (int i = 0; i < imageUrls.length; i += batchSize) {
+      // L'écran qui a lancé le préchargement a disparu : on s'arrête.
+      if (!context.mounted) return;
       final batch = imageUrls.skip(i).take(batchSize);
       
       // Précharger le lot actuel en parallèle
@@ -105,6 +108,7 @@ class ImagePreloaderService {
       final imageProvider = CachedNetworkImageProvider(imageUrl);
       
       // Précharger l'image dans le cache Flutter
+      if (!context.mounted) return;
       await precacheImage(imageProvider, context);
       
       _preloadedImages.add(imageUrl);

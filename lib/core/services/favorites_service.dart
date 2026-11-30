@@ -10,8 +10,6 @@ import 'event_service.dart';
 import 'tour_service.dart';
 import 'activity_service.dart';
 import 'anonymous_auth_service.dart';
-import 'connectivity_service.dart';
-import 'cache_service.dart';
 
 import 'package:vd_gem/core/utils/app_logger.dart';
 enum FavoriteType { poi, event, tour, activity }
@@ -38,8 +36,6 @@ class FavoritesService {
   final ActivityService _activityService = ActivityService();
   final AnonymousAuthService _authService = AnonymousAuthService();
   final ApiClient _apiClient = ApiClient();
-  final ConnectivityService _connectivityService = ConnectivityService();
-  final CacheService _cacheService = CacheService();
 
   // Cache en mémoire pour éviter les appels répétés
   List<int>? _cachedPoiIds;

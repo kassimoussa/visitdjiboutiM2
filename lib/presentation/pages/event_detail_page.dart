@@ -211,59 +211,6 @@ class _EventDetailPageState extends State<EventDetailPage> {
     );
   }
 
-  void _showRegistrationBottomSheet() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-      ),
-      builder: (context) => _RegistrationBottomSheet(
-        event: _eventDetails ?? widget.event,
-        onRegistrationSuccess: (registration) {
-          Navigator.of(context).pop();
-          _showRegistrationSuccess(registration);
-        },
-      ),
-    );
-  }
-
-  void _showRegistrationSuccess(EventRegistrationResponse registration) {
-    // Recharger les informations de réservation pour mettre à jour le bouton
-    _checkUserReservation();
-    _loadEventDetails();
-
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(
-          Icons.check_circle,
-          color: Color(0xFF009639),
-          size: 48,
-        ),
-        title: Text(AppLocalizations.of(context)!.eventDetailRegistrationConfirmed),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('${AppLocalizations.of(context)!.eventDetailRegistrationNumber}: ${registration.registration.registrationNumber}'),
-            SizedBox(height: 8.h),
-            Text('${AppLocalizations.of(context)!.eventDetailParticipants}: ${registration.registration.participantsCount}'),
-            if (registration.registration.specialRequirements != null) ...[
-              SizedBox(height: 8.h),
-              Text('${AppLocalizations.of(context)!.eventDetailSpecialRequirements}: ${registration.registration.specialRequirements}'),
-            ],
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(AppLocalizations.of(context)!.commonOk),
-          ),
-        ],
-      ),
-    );
-  }
-
   List<String> _getImageUrls(Event event) {
     final List<String> urls = [];
     if (event.featuredImage != null) {
@@ -395,7 +342,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                           child: Padding(
                             padding: Responsive.symmetric(horizontal: 16),
                             child: Text(
-                              event.title ?? AppLocalizations.of(context)!.commonEvent,
+                              event.title,
                               style: TextStyle(
                                 fontSize: ResponsiveConstants.subtitle2,
                                 fontWeight: FontWeight.bold,
@@ -512,7 +459,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
           context,
           MaterialPageRoute(
             builder: (context) => EventGalleryPage(
-              eventName: event.title ?? AppLocalizations.of(context)!.commonUnknownEvent,
+              eventName: event.title,
               imageUrls: imageUrls,
             ),
           ),
@@ -604,7 +551,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            event.title ?? AppLocalizations.of(context)!.commonUnknownEvent,
+            event.title,
             style: TextStyle(
               fontSize: ResponsiveConstants.headline5,
               fontWeight: FontWeight.bold,
@@ -814,7 +761,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
               Text(
                 // Si maxParticipants est null ou 0 (illimité), afficher le nombre avec label
                 (event.maxParticipants == null || event.maxParticipants == 0)
-                    ? AppLocalizations.of(context)!.eventDetailParticipantsWithCount(event.currentParticipants ?? 0)
+                    ? AppLocalizations.of(context)!.eventDetailParticipantsWithCount(event.currentParticipants)
                     : '${event.currentParticipants}/${event.maxParticipants} ${AppLocalizations.of(context)!.eventDetailParticipantsLabel}',
                 style: const TextStyle(
                   color: Color(0xFF3860F8),
@@ -977,7 +924,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
               ),
               SizedBox(height: ResponsiveConstants.mediumSpace),
               Text(
-                (event.description?.isNotEmpty ?? false) ? event.description! : (event.shortDescription ?? ''),
+                (event.description?.isNotEmpty ?? false) ? event.description! : event.shortDescription,
                 style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.grey[700],
@@ -1377,7 +1324,7 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                   children: [
                     Expanded(
                       child: Text(
-                        '${AppLocalizations.of(context)!.eventDetailRegistration} - ${widget.event.title ?? AppLocalizations.of(context)!.commonEvent}',
+                        '${AppLocalizations.of(context)!.eventDetailRegistration} - ${widget.event.title}',
                         style: TextStyle(
                           fontSize: 20.sp,
                           fontWeight: FontWeight.bold,
@@ -1600,13 +1547,15 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
       
       final ApiResponse<EventRegistrationResponse> response = 
           await _eventService.registerForEvent(widget.event.id, request);
-      
+      if (!mounted) return;
+
       if (response.isSuccess && response.hasData) {
         widget.onRegistrationSuccess(response.data!);
       } else {
         _showErrorDialog(response.message ?? AppLocalizations.of(context)!.eventDetailRegistrationError);
       }
     } catch (e) {
+      if (!mounted) return;
       _showErrorDialog(AppLocalizations.of(context)!.commonUnexpectedError);
     } finally {
       if (mounted) {

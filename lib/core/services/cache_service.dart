@@ -158,7 +158,6 @@ class CacheService {
       final cacheItem = jsonDecode(cachedString);
       final timestamp = cacheItem['timestamp'] as int;
       final duration = cacheItem['duration'] as int;
-      final isOfflineData = cacheItem['isOfflineData'] as bool? ?? false;
       final now = DateTime.now().millisecondsSinceEpoch;
 
       // Vérifier si le cache a expiré
@@ -455,11 +454,6 @@ class CacheService {
     // print('[CACHE] Vérification des données critiques pour le mode hors ligne');
   }
 
-  void _preloadRegionData(String region) async {
-    // Cette méthode sera utilisée par les services pour précharger
-    // print('[CACHE] Préchargement des données pour $region');
-  }
-
   // Nouvelles méthodes pour le mode hors ligne
 
   /// Cache des données spécifiquement pour le mode hors ligne avec durée prolongée
@@ -639,8 +633,6 @@ class CacheService {
     // print('[CACHE] Début de la synchronisation des données hors ligne');
     
     // Cette méthode sera étendue quand le service de synchronisation sera créé
-    final offlineKeys = await getOfflineCacheKeys();
-    // print('[CACHE] ${offlineKeys.length} éléments à synchroniser');
   }
 
   /// Vide tout le cache (sauf les données de mode hors ligne)

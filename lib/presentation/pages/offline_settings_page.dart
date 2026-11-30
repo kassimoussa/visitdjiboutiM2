@@ -343,6 +343,7 @@ class _OfflineSettingsPageState extends State<OfflineSettingsPage> {
 
     try {
       final result = await _syncService.syncData();
+      if (!mounted) return;
 
       if (result.success) {
         _showSnackBar(AppLocalizations.of(context)!.offlineSyncSuccess('${result.totalSyncedItems}'));
@@ -351,6 +352,7 @@ class _OfflineSettingsPageState extends State<OfflineSettingsPage> {
         _showSnackBar(result.message ?? AppLocalizations.of(context)!.offlineSyncError, isError: true);
       }
     } catch (e) {
+      if (!mounted) return;
       _showSnackBar('${AppLocalizations.of(context)!.offlineSyncError}: $e', isError: true);
     }
   }
@@ -369,6 +371,7 @@ class _OfflineSettingsPageState extends State<OfflineSettingsPage> {
       _showSnackBar(AppLocalizations.of(context)!.offlineDownloadInProgress);
 
       final result = await _syncService.downloadForOffline();
+      if (!mounted) return;
 
       if (result.success) {
         _showSnackBar(AppLocalizations.of(context)!.offlineDownloadSuccess('${result.totalSyncedItems}'));
@@ -377,6 +380,7 @@ class _OfflineSettingsPageState extends State<OfflineSettingsPage> {
         _showSnackBar(result.message ?? AppLocalizations.of(context)!.offlineDownloadError, isError: true);
       }
     } catch (e) {
+      if (!mounted) return;
       _showSnackBar('${AppLocalizations.of(context)!.offlineDownloadError}: $e', isError: true);
     } finally {
       if (mounted) {
@@ -410,9 +414,11 @@ class _OfflineSettingsPageState extends State<OfflineSettingsPage> {
     if (confirmed == true) {
       try {
         await _cacheService.clearPoiCache();
+        if (!mounted) return;
         _showSnackBar(AppLocalizations.of(context)!.offlineClearCacheSuccess);
         await _loadStats();
       } catch (e) {
+        if (!mounted) return;
         _showSnackBar('${AppLocalizations.of(context)!.offlineClearCacheError}: $e', isError: true);
       }
     }

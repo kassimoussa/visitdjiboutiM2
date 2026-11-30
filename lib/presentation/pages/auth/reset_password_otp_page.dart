@@ -299,7 +299,7 @@ class _ResetPasswordOtpPageState extends ConsumerState<ResetPasswordOtpPage> {
                     await ref
                         .read(passwordResetProvider.notifier)
                         .requestOtp(widget.email);
-                    if (mounted) {
+                    if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
