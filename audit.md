@@ -307,6 +307,7 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 - [x] **Profil** : les statistiques (favoris, inscriptions) étaient chargées par deux appels réseau mais plus affichées nulle part. Chargement supprimé.
 - [x] **Abonnements** : `PreloadService.initialize()` est rendu idempotent (un second appel créait un minuteur et un écouteur de langue en double). Les écoutes de `FCMService` sont déjà protégées par `_isInitialized` et vivent aussi longtemps que l'app : pas de fuite.
 - [x] `withOpacity` : déjà remplacé partout par `withValues`.
+- [x] **Images (30/11/2026)** : les 14 `Image.network` et le dernier `NetworkImage` (liste de la carte) passent par `cached_network_image` (cache disque), avec les mêmes images de repli et indicateurs de chargement. **Effet sur le mode hors ligne :** le téléchargement hors ligne range les images dans le cache de `cached_network_image`, que `Image.network` ne lisait pas. Les carrousels des pages de détail (lieux, événements, activités, circuits), les fiches de la carte, les logos d'opérateurs et les cartes simples peuvent désormais afficher hors ligne les images déjà téléchargées ou vues.
 
 > ℹ️ **Dépréciations `material_ui` (83) non traitées volontairement :** Flutter 3.47+ demande de remplacer `package:flutter/material.dart` par le paquet `material_ui`. Le Mac est en Flutter 3.44.8, où ce paquet n'existe pas : migrer casserait le build iOS. À faire quand les deux machines seront sur la même version de Flutter.
 
@@ -318,7 +319,6 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 | **Duplication** | Les pages détail des POI, événements, activités et tours ont la même structure, de même que 4 formulaires de réservation. Un composant générique réduirait beaucoup de code. |
 | **Gestion d'état hybride** | `flutter_riverpod` est installé, mais il n'est utilisé que dans 4 fichiers. Le reste repose sur 29 singletons et `setState`. Il vaut mieux généraliser Riverpod, déjà présent, plutôt que migrer vers BLoC. |
 | **Traductions incomplètes** | Environ 32 `Text('…')` en dur, plus des chaînes en français dans les modèles et dans l'`ErrorWidget`. |
-| **Images** | 15 `Image.network` sans cache ni placeholder, alors que `cached_network_image` est déjà installé. |
 | **Cache** | `cache_service.dart` stocke de gros JSON dans `SharedPreferences`. Hive, Isar ou sqflite conviendraient mieux. |
 
 ---

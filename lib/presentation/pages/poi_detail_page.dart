@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
@@ -554,10 +555,10 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return Image.network(
-                  imageUrls[index],
+                return CachedNetworkImage(
+                  imageUrl: imageUrls[index],
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
+                  errorWidget: (context, url, error) {
                     return Container(
                       color: const Color(0xFFE8D5A3),
                       child: const Center(
@@ -569,8 +570,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
                       ),
                     );
                   },
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
+                  placeholder: (context, url) {
                     return Container(
                       color: const Color(0xFFE8D5A3),
                       child: const Center(
@@ -1040,12 +1040,12 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
                 if (operator.logoUrl?.isNotEmpty == true)
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8.r),
-                    child: Image.network(
-                      operator.logoUrl,
+                    child: CachedNetworkImage(
+                      imageUrl: operator.logoUrl,
                       width: 60.w,
                       height: 60.h,
                       fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
+                      errorWidget: (context, url, error) => Container(
                         width: 60.w,
                         height: 60.h,
                         decoration: BoxDecoration(

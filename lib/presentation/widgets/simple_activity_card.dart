@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:vd_gem/core/utils/responsive.dart';
 import '../../core/models/simple_activity.dart';
 import '../../core/services/favorites_service.dart';
@@ -104,12 +105,12 @@ class _SimpleActivityCardState extends State<SimpleActivityCard> {
             borderRadius: BorderRadius.vertical(
                 top: Radius.circular(ResponsiveConstants.mediumRadius)),
             child: widget.activity.imageUrl != null
-                ? Image.network(
-                    widget.activity.imageUrl!,
+                ? CachedNetworkImage(
+                    imageUrl: widget.activity.imageUrl!,
                     width: double.infinity,
                     height: ResponsiveConstants.cardImageHeight,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) =>
+                    errorWidget: (context, url, error) =>
                         _buildDefaultImagePlaceholder(),
                   )
                 : _buildDefaultImagePlaceholder(),

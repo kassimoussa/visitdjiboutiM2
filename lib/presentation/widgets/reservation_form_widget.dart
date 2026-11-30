@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:vd_gem/core/utils/responsive.dart';
 import '../../core/models/poi.dart';
 import '../../core/models/event.dart';
@@ -139,12 +140,12 @@ class _ReservationFormWidgetState extends State<ReservationFormWidget> {
           ClipRRect(
             borderRadius: BorderRadius.circular(8.r),
             child: _imageUrl?.isNotEmpty == true
-                ? Image.network(
-                    _imageUrl!,
+                ? CachedNetworkImage(
+                    imageUrl: _imageUrl!,
                     width: 60.w,
                     height: 60.h,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) =>
+                    errorWidget: (context, url, error) =>
                         _buildPlaceholderImage(),
                   )
                 : _buildPlaceholderImage(),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'dart:math' show Point;
 import 'package:maplibre_gl/maplibre_gl.dart';
 import '../../core/config/map_config.dart';
@@ -585,12 +586,12 @@ class _MapPageState extends State<MapPage> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
                   child: poi.imageUrl.isNotEmpty
-                      ? Image.network(
-                          poi.imageUrl,
+                      ? CachedNetworkImage(
+                          imageUrl: poi.imageUrl,
                           width: 60.w,
                           height: 60.h,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
+                          errorWidget: (context, url, error) =>
                               Container(
                                 width: 60.w,
                                 height: 60.h,
@@ -695,12 +696,12 @@ class _MapPageState extends State<MapPage> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
                   child: content.imageUrl.isNotEmpty
-                      ? Image.network(
-                          content.imageUrl,
+                      ? CachedNetworkImage(
+                          imageUrl: content.imageUrl,
                           width: 60.w,
                           height: 60.h,
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
+                          errorWidget: (context, url, error) =>
                               Container(
                                 width: 60.w,
                                 height: 60.h,
@@ -1093,7 +1094,7 @@ class _MapPageState extends State<MapPage> {
                                 0xFF3860F8,
                               ).withValues(alpha: 0.1),
                               backgroundImage: poi.imageUrl.isNotEmpty
-                                  ? NetworkImage(poi.imageUrl)
+                                  ? CachedNetworkImageProvider(poi.imageUrl)
                                   : null,
                               child: poi.imageUrl.isEmpty
                                   ? const Icon(

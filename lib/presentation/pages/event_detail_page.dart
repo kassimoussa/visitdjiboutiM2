@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:maplibre_gl/maplibre_gl.dart' show LatLng;
 import '../widgets/map_location_preview.dart';
 import '../../core/models/event.dart';
@@ -480,10 +481,10 @@ class _EventDetailPageState extends State<EventDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return Image.network(
-                  imageUrls[index],
+                return CachedNetworkImage(
+                  imageUrl: imageUrls[index],
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
+                  errorWidget: (context, url, error) {
                     return Container(
                       color: const Color(0xFFE8D5A3),
                       child: const Center(
@@ -495,8 +496,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                       ),
                     );
                   },
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
+                  placeholder: (context, url) {
                     return Container(
                       color: const Color(0xFFE8D5A3),
                       child: const Center(
