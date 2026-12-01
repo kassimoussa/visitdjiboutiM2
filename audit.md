@@ -29,7 +29,7 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 4 | Démarrage bloquant (réseau avant `runApp`) | 🟠 Important | ✅ Fait, testé sans réseau sur simulateur iOS |
 | 5 | Aucune remontée des erreurs (Crashlytics) | 🟠 Important | 🟡 Partiel : intégré (Dart, Android, symboles iOS), **reste à vérifier** sur un vrai crash (Android et Mac) |
 | 6 | Permission de localisation en arrière-plan | 🟠 Important | ✅ Fait |
-| 7 | Aucun test automatisé | 🟠 Important | ✅ Fait : 109 tests, tous réussis (dont auth, retry, favoris et écran d'erreur traduit) |
+| 7 | Aucun test automatisé | 🟠 Important | ✅ Fait : 117 tests, tous réussis (dont auth, retry, favoris et écran d'erreur traduit) |
 | 8 | Migration de la carte : MapLibre + OpenFreeMap | Amélioration | ✅ Fait |
 | 9 | Mise à jour de Gradle / AGP / Kotlin | Bloquant build | ✅ Fait, build debug réussi |
 | 10 | Migration vers le Built-in Kotlin (AGP 9) | Maintenance | ✅ Fait, **migration du stockage sécurisé à tester** |
@@ -242,7 +242,9 @@ Le projet ne démarrait plus sur le simulateur iOS 27 : le build échouait, puis
 - [x] **Deux bugs trouvés et corrigés en écrivant les tests** :
   - **Favoris effacés au démarrage hors ligne** : `FavoritesService.syncFromAPI()`, appelé à chaque démarrage, enregistrait des listes vides quand le serveur ne répondait pas, et effaçait tous les favoris locaux. Si seul le repli `/favorites/pois` répondait, les favoris d'événements, de circuits et d'activités étaient effacés. Désormais, seules les catégories reçues remplacent les données locales. Les deux tests de régression échouent bien sur l'ancien code.
   - **Délai entre deux tentatives** (`RetryHelper`) : la formule donnait 0 ms puis 2 s, 4 s ; la première nouvelle tentative partait sans attendre. C'est maintenant 1 s, 2 s, 4 s, 8 s (plafond 10 s), comme documenté.
-- [ ] **Favori modifié hors ligne, puis écrasé par le serveur** : un favori ajouté ou retiré hors ligne n'est enregistré que localement (l'appel à l'API échoue en silence). À la synchronisation suivante en ligne, la liste du serveur le remplace. Il faudrait une file des modifications en attente, envoyée au retour du réseau.
+- [x] **Favoris modifiés hors ligne (01/12/2026)** : un ajout ou un retrait qui n'a pas pu être envoyé (pas de réseau, pas encore de jeton, erreur serveur) est mis en **file d'attente** (SharedPreferences, `favorites_pending_changes`). Seule la dernière intention par élément est gardée (ajouter puis retirer hors ligne = un seul retrait). La file est envoyée au retour du réseau (`FavoritesService.startPendingSync`, lancé au démarrage) et avant chaque synchronisation depuis le serveur ; ce qui n'a toujours pas pu partir est réappliqué sur la liste reçue, pour ne jamais perdre la modification. Un élément supprimé du serveur (404/410) est abandonné.
+- [x] **Ajout de favori qui retirait le favori sur le serveur** : côté backend, `POST /favorites/{pois|events|tours|activities}/{id}` appelle `toggleFavorite()`, c'est-à-dire qu'il **bascule** au lieu d'ajouter. Si le serveur avait déjà le favori (ajouté depuis un autre appareil, ou envoi rejoué), « ajouter » le retirait. L'app lit maintenant `is_favorited` dans la réponse et renvoie l'ajout s'il a basculé dans le mauvais sens. Couvert par 16 tests ([favorites_service_test.dart](test/favorites_service_test.dart)), avec un faux serveur qui reproduit ce comportement.
+- [ ] **Backend à corriger** (`C:/laragon/www/djvi`, `FavoriteController::addPoi/addEvent/addTour/addActivity`) : utiliser un ajout idempotent (`addToFavorites`) au lieu de `toggleFavorite`. Le contournement côté app reste compatible avec le backend corrigé.
 - [ ] Les préférences de l'utilisateur anonyme ne sont jamais relues (`_loadStoredPreferences` parse un objet vide) : elles reviennent aux valeurs par défaut à chaque lancement.
 
 ---
@@ -389,7 +391,7 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 
 1. `flutter pub get` puis `flutter gen-l10n` (les fichiers de traduction générés sont versionnés).
 2. iOS : `cd ios && pod install`. La cible est 15.5 et le cycle de vie UIScene est obligatoire (voir « iOS Build Constraints » dans `CLAUDE.md`).
-3. `flutter test` : 109 tests, tous réussis.
+3. `flutter test` : 117 tests, tous réussis.
 4. `flutter analyze` : 0 erreur, 84 remarques (83 dépréciations `material_ui` + 1 dans un fichier généré).
 
 **Pièges à connaître**

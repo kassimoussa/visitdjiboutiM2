@@ -211,7 +211,8 @@ The app implements a "0% friction" onboarding:
 
 ### Favorites sync
 - `FavoritesService.syncFromAPI()` runs at every startup. It must only overwrite the local categories it actually received from the server: when the server is unreachable, local favorites are kept (regression test in `test/favorites_service_test.dart`).
-- Known limit: a favorite changed offline is local only and is overwritten by the server list at the next online sync (no pending-changes queue yet).
+- Offline changes go to a pending queue (`favorites_pending_changes` in SharedPreferences, last intent per item wins). It is flushed when connectivity returns (`FavoritesService.startPendingSync()`, started by `AppStartup.startAutoSync()`) and before every `syncFromAPI()`; changes still pending are re-applied on top of the server list.
+- **Backend quirk:** `POST /favorites/{type}/{id}` *toggles* (`toggleFavorite`) instead of adding. The app reads `data.is_favorited` and re-sends the POST if it toggled off. `DELETE` is idempotent. Do not "simplify" this away until the backend uses an idempotent add.
 - Tests: `test/auth_service_test.dart` (anonymous user reused without network, token header, login/logout), `test/favorites_service_test.dart`. `AnonymousAuthService.debugResetForTest()` resets the singleton between tests; `FlutterSecureStorage.setMockInitialValues` mocks the keychain.
 
 ### Localization rules

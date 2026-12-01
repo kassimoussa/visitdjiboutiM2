@@ -89,6 +89,8 @@ class AppStartup {
   /// Active la synchronisation automatique du contenu au retour du réseau.
   static Future<void> startAutoSync() async {
     try {
+      // Favoris modifiés hors ligne : renvoyés au serveur au retour du réseau.
+      FavoritesService().startPendingSync();
       await SyncService().initialize();
     } catch (e) {
       logDebug('[STARTUP] Synchronisation automatique : erreur ($e)');

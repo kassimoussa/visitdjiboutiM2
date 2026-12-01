@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/poi.dart';
 import '../models/event.dart';
@@ -10,9 +12,43 @@ import 'event_service.dart';
 import 'tour_service.dart';
 import 'activity_service.dart';
 import 'anonymous_auth_service.dart';
+import 'connectivity_service.dart';
 
 import 'package:vd_gem/core/utils/app_logger.dart';
 enum FavoriteType { poi, event, tour, activity }
+
+extension on FavoriteType {
+  /// Segment d'URL de l'API (`/favorites/{segment}/{id}`).
+  String get apiSegment => switch (this) {
+        FavoriteType.poi => 'pois',
+        FavoriteType.event => 'events',
+        FavoriteType.tour => 'tours',
+        FavoriteType.activity => 'activities',
+      };
+}
+
+enum _SendOutcome { done, dropped, retryLater }
+
+/// Ajout ou retrait pas encore confirmé par le serveur.
+class _PendingFavoriteChange {
+  final FavoriteType type;
+  final int id;
+  final bool isAdding;
+
+  const _PendingFavoriteChange(this.type, this.id, this.isAdding);
+
+  String get key => '${type.name}:$id';
+
+  Map<String, dynamic> toJson() => {'type': type.name, 'id': id, 'add': isAdding};
+
+  static _PendingFavoriteChange? fromJson(Map<String, dynamic> json) {
+    final type = FavoriteType.values.asNameMap()[json['type']];
+    final id = json['id'];
+    final add = json['add'];
+    if (type == null || id is! int || add is! bool) return null;
+    return _PendingFavoriteChange(type, id, add);
+  }
+}
 
 class FavoritesService {
   static final FavoritesService _instance = FavoritesService._internal();
@@ -717,48 +753,150 @@ class FavoritesService {
 
   // NOUVELLES MÉTHODES POUR L'API
 
-  /// Appel API pour toggle un favori sur le backend
+  /// Envoie un ajout ou un retrait au serveur ; en cas d'échec (pas de réseau,
+  /// pas encore de jeton, erreur serveur), la modification est mise en file
+  /// d'attente et renvoyée au retour du réseau ([flushPendingChanges]).
   Future<void> _toggleFavoriteOnAPI(
     FavoriteType type,
     int itemId,
     bool isAdding,
   ) async {
-    try {
-      final token = _authService.authToken;
-      if (token == null) {
-        logDebug('Pas de token d\'authentification pour synchroniser les favoris');
-        return;
-      }
-
-      String endpoint;
-      switch (type) {
-        case FavoriteType.poi:
-          endpoint = '/favorites/pois/$itemId';
-          break;
-        case FavoriteType.event:
-          endpoint = '/favorites/events/$itemId';
-          break;
-        case FavoriteType.tour:
-          endpoint = '/favorites/tours/$itemId';
-          break;
-        case FavoriteType.activity:
-          endpoint = '/favorites/activities/$itemId';
-          break;
-      }
-
-      if (isAdding) {
-        await _apiClient.dio.post(endpoint);
-      } else {
-        await _apiClient.dio.delete(endpoint);
-      }
-
-      logDebug(
-        'Favori ${isAdding ? 'ajouté' : 'supprimé'} sur l\'API: $type $itemId',
-      );
-    } catch (e) {
-      logDebug('Erreur lors de la synchronisation API des favoris: $e');
-      // Ne pas faire échouer l'opération locale si l'API échoue
+    final change = _PendingFavoriteChange(type, itemId, isAdding);
+    final outcome = await _sendChange(change);
+    if (outcome == _SendOutcome.retryLater) {
+      await _enqueue(change);
+    } else {
+      // Envoyé (ou définitivement refusé) : une ancienne modification en
+      // attente sur le même élément n'a plus lieu d'être.
+      await _dequeue(change);
     }
+  }
+
+  /// Envoie une modification au serveur.
+  ///
+  /// Attention : côté backend, `POST /favorites/{type}/{id}` **bascule** le
+  /// favori (`toggleFavorite`) au lieu de l'ajouter : si le serveur l'avait
+  /// déjà, il le retire. On lit donc `is_favorited` dans la réponse et, s'il
+  /// est faux après un ajout, on renvoie l'ajout. `DELETE` est idempotent.
+  Future<_SendOutcome> _sendChange(_PendingFavoriteChange change) async {
+    if (_authService.authToken == null) return _SendOutcome.retryLater;
+    final endpoint = '/favorites/${change.type.apiSegment}/${change.id}';
+    try {
+      if (!change.isAdding) {
+        await _apiClient.dio.delete(endpoint);
+        return _SendOutcome.done;
+      }
+      for (var attempt = 0; attempt < 2; attempt++) {
+        final response = await _apiClient.dio.post(endpoint);
+        if (_isFavoritedInResponse(response.data) != false) {
+          return _SendOutcome.done;
+        }
+        logDebug('[FAVORITES] POST a basculé ${change.key} : nouvel ajout');
+      }
+      return _SendOutcome.retryLater;
+    } on DioException catch (e) {
+      final status = e.response?.statusCode;
+      if (status == 404 || status == 410) {
+        // Élément supprimé ou non publié : inutile de réessayer.
+        logDebug('[FAVORITES] ${change.key} introuvable sur le serveur ($status)');
+        return _SendOutcome.dropped;
+      }
+      logDebug('[FAVORITES] Envoi reporté pour ${change.key} : ${e.type}');
+      return _SendOutcome.retryLater;
+    } catch (e) {
+      logDebug('[FAVORITES] Envoi reporté pour ${change.key} : $e');
+      return _SendOutcome.retryLater;
+    }
+  }
+
+  static bool? _isFavoritedInResponse(Object? body) {
+    if (body is Map && body['data'] is Map) {
+      final value = (body['data'] as Map)['is_favorited'];
+      if (value is bool) return value;
+    }
+    return null; // réponse sans l'information : on considère l'ajout fait
+  }
+
+  // ---------------------------------------------------------------------------
+  // File des modifications en attente (ajouts / retraits faits hors ligne)
+  // ---------------------------------------------------------------------------
+
+  static const String _pendingKey = 'favorites_pending_changes';
+  bool _flushing = false;
+  StreamSubscription<bool>? _connectivitySubscription;
+
+  Future<List<_PendingFavoriteChange>> _readPending() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_pendingKey);
+    if (raw == null) return [];
+    try {
+      return (jsonDecode(raw) as List)
+          .map((e) => _PendingFavoriteChange.fromJson(e as Map<String, dynamic>))
+          .whereType<_PendingFavoriteChange>()
+          .toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> _writePending(List<_PendingFavoriteChange> changes) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (changes.isEmpty) {
+      await prefs.remove(_pendingKey);
+    } else {
+      await prefs.setString(
+        _pendingKey,
+        jsonEncode(changes.map((c) => c.toJson()).toList()),
+      );
+    }
+  }
+
+  /// Ajoute une modification ; seule la dernière intention par élément compte
+  /// (ajouter puis retirer hors ligne = un seul retrait).
+  Future<void> _enqueue(_PendingFavoriteChange change) async {
+    final changes = await _readPending()
+      ..removeWhere((c) => c.key == change.key)
+      ..add(change);
+    await _writePending(changes);
+  }
+
+  Future<void> _dequeue(_PendingFavoriteChange change) async {
+    final changes = await _readPending();
+    final before = changes.length;
+    changes.removeWhere((c) => c.key == change.key);
+    if (changes.length != before) await _writePending(changes);
+  }
+
+  /// Nombre de modifications pas encore envoyées au serveur.
+  Future<int> pendingChangesCount() async => (await _readPending()).length;
+
+  /// Envoie les modifications en attente, dans l'ordre. S'arrête à la première
+  /// qui échoue encore (réseau toujours absent) et garde le reste pour plus tard.
+  Future<void> flushPendingChanges() async {
+    if (_flushing) return;
+    _flushing = true;
+    try {
+      final changes = await _readPending();
+      if (changes.isEmpty) return;
+      logDebug('[FAVORITES] Envoi de ${changes.length} modification(s) en attente');
+      final remaining = List.of(changes);
+      for (final change in changes) {
+        final outcome = await _sendChange(change);
+        if (outcome == _SendOutcome.retryLater) break;
+        remaining.remove(change);
+      }
+      await _writePending(remaining);
+    } finally {
+      _flushing = false;
+    }
+  }
+
+  /// Envoie automatiquement la file au retour du réseau (appelé au démarrage).
+  void startPendingSync() {
+    _connectivitySubscription ??= ConnectivityService()
+        .connectivityStream
+        .where((online) => online)
+        .listen((_) => unawaited(flushPendingChanges()));
   }
 
   /// Synchronise les favoris locaux avec l'API
@@ -790,6 +928,10 @@ class FavoritesService {
       }
 
       logDebug('[FAVORITES] Synchronisation depuis l\'API en cours...');
+
+      // 1. Envoyer d'abord les modifications faites hors ligne, sinon la liste
+      //    du serveur les écraserait.
+      await flushPendingChanges();
 
       final List<int> poiFavorites = [];
       final List<int> eventFavorites = [];
@@ -876,6 +1018,19 @@ class FavoritesService {
         } catch (e2) {
           logDebug('[FAVORITES] Erreur fallback POIs: $e2');
         }
+      }
+
+      // 2. Ce qui n'a pas encore pu être envoyé reste la volonté de
+      //    l'utilisateur : on le réapplique sur la liste reçue.
+      for (final change in await _readPending()) {
+        final list = switch (change.type) {
+          FavoriteType.poi => poiFavorites,
+          FavoriteType.event => eventFavorites,
+          FavoriteType.tour => tourFavorites,
+          FavoriteType.activity => activityFavorites,
+        };
+        list.remove(change.id);
+        if (change.isAdding) list.add(change.id);
       }
 
       if (!receivedAll && !receivedPois) {
