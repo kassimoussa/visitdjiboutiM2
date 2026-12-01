@@ -47,4 +47,6 @@ app.*.map.json
 # API Keys and sensitive configuration
 android/local.properties
 android/key.properties
-ios/Flutter/keys.plist
+
+# Rapports de build Android (générés par Gradle)
+android/build/

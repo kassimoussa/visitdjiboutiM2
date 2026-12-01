@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vd_gem/core/api/api_client.dart';
+import 'package:vd_gem/core/models/anonymous_user.dart';
 import 'package:vd_gem/core/services/anonymous_auth_service.dart';
 
 /// Faux serveur : enregistre chaque requête et répond selon la route.
@@ -96,6 +97,38 @@ void main() {
       await ApiClient().dio.get('/pois');
 
       expect(server.requests.single.headers['Authorization'], 'Bearer token-anonyme');
+    });
+  });
+
+  group("Préférences de l'utilisateur anonyme", () {
+    test('sont relues au relancement', () async {
+      await auth.initializeAnonymousUser();
+      final custom = UserPreferences(
+        language: 'en',
+        pushNotifications: false,
+        emailNotifications: true,
+        favoriteCategories: const [3, 5],
+        preferredRegions: const ['Tadjourah'],
+      );
+      await auth.updatePreferences(custom);
+
+      auth.debugResetForTest(); // « relancement » de l'app
+      await auth.initializeAnonymousUser();
+
+      expect(auth.preferences.language, 'en');
+      expect(auth.preferences.pushNotifications, isFalse);
+      expect(auth.preferences.favoriteCategories, [3, 5]);
+      expect(auth.preferences.preferredRegions, ['Tadjourah']);
+    });
+
+    test('ancienne valeur illisible : valeurs par défaut, sans erreur', () async {
+      SharedPreferences.setMockInitialValues({
+        'user_preferences': '{language: en, push_notifications: false}',
+      });
+
+      await auth.initializeAnonymousUser();
+
+      expect(auth.preferences.language, 'fr');
     });
   });
 

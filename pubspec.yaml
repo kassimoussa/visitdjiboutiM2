@@ -1,5 +1,5 @@
 name: vd_gem
-description: "A new Flutter project."
+description: "Visit Djibouti : application mobile de tourisme pour Djibouti."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -47,7 +47,6 @@ dependencies:
   flutter_secure_storage: ^10.3.1
   
   # Image caching
-  #cached_network_image: ^3.3.0
   flutter_cache_manager: ^3.3.1
   
   # Google Maps and URL launcher

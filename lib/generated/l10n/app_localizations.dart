@@ -124,12 +124,6 @@ abstract class AppLocalizations {
   /// **'et'**
   String get authAcceptTermsAnd;
 
-  /// No description provided for @authBackToLogin.
-  ///
-  /// In fr, this message translates to:
-  /// **'Retour à la connexion'**
-  String get authBackToLogin;
-
   /// No description provided for @authAccountCreatedSuccess.
   ///
   /// In fr, this message translates to:
@@ -231,12 +225,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Email envoyé'**
   String get authResetEmailSent;
-
-  /// No description provided for @authResetEmailSentMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Un lien de réinitialisation a été envoyé à votre email'**
-  String get authResetEmailSentMessage;
 
   /// No description provided for @authResetPassword.
   ///
@@ -370,29 +358,11 @@ abstract class AppLocalizations {
   /// **'Bienvenue sur Visit Djibouti'**
   String get authWelcomeToApp;
 
-  /// No description provided for @categoryFilterClear.
-  ///
-  /// In fr, this message translates to:
-  /// **'Effacer les filtres'**
-  String get categoryFilterClear;
-
   /// No description provided for @commonAddress.
   ///
   /// In fr, this message translates to:
   /// **'Adresse'**
   String get commonAddress;
-
-  /// No description provided for @commonAll.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tout'**
-  String get commonAll;
-
-  /// No description provided for @commonAllFeminine.
-  ///
-  /// In fr, this message translates to:
-  /// **'Toute'**
-  String get commonAllFeminine;
 
   /// No description provided for @commonApplyFilters.
   ///
@@ -447,12 +417,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Coordonnées'**
   String get commonCoordinates;
-
-  /// No description provided for @commonCopiedToClipboard.
-  ///
-  /// In fr, this message translates to:
-  /// **'Copié dans le presse-papiers'**
-  String get commonCopiedToClipboard;
 
   /// No description provided for @commonCopy.
   ///
@@ -513,24 +477,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Erreur de chargement'**
   String get commonErrorLoading;
-
-  /// No description provided for @commonErrorUnexpected.
-  ///
-  /// In fr, this message translates to:
-  /// **'Erreur inattendue'**
-  String get commonErrorUnexpected;
-
-  /// No description provided for @commonErrorSending.
-  ///
-  /// In fr, this message translates to:
-  /// **'Erreur lors de l\'envoi: {error}'**
-  String commonErrorSending(String error);
-
-  /// No description provided for @commonEvent.
-  ///
-  /// In fr, this message translates to:
-  /// **'Événement'**
-  String get commonEvent;
 
   /// No description provided for @commonFieldRequired.
   ///
@@ -670,24 +616,6 @@ abstract class AppLocalizations {
   /// **'Erreur inattendue'**
   String get commonUnexpectedError;
 
-  /// No description provided for @commonUnknown.
-  ///
-  /// In fr, this message translates to:
-  /// **'Inconnu'**
-  String get commonUnknown;
-
-  /// No description provided for @commonUnknownEvent.
-  ///
-  /// In fr, this message translates to:
-  /// **'Événement inconnu'**
-  String get commonUnknownEvent;
-
-  /// No description provided for @commonUnknownPlace.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lieu inconnu'**
-  String get commonUnknownPlace;
-
   /// No description provided for @commonVisitorTips.
   ///
   /// In fr, this message translates to:
@@ -742,12 +670,6 @@ abstract class AppLocalizations {
   /// **'Aide'**
   String get drawerHelp;
 
-  /// No description provided for @drawerLanguage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Langue'**
-  String get drawerLanguage;
-
   /// No description provided for @drawerLogoutMessage.
   ///
   /// In fr, this message translates to:
@@ -759,12 +681,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Déconnexion réussie'**
   String get drawerLogoutSuccess;
-
-  /// No description provided for @drawerNotifications.
-  ///
-  /// In fr, this message translates to:
-  /// **'Notifications'**
-  String get drawerNotifications;
 
   /// No description provided for @drawerOfflineMode.
   ///
@@ -886,12 +802,6 @@ abstract class AppLocalizations {
   /// **'Détails non disponibles'**
   String get eventDetailDetailsUnavailable;
 
-  /// No description provided for @eventDetailEndDate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Date de fin'**
-  String get eventDetailEndDate;
-
   /// No description provided for @eventDetailEventEnded.
   ///
   /// In fr, this message translates to:
@@ -915,12 +825,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Email invalide'**
   String get eventDetailInvalidEmail;
-
-  /// No description provided for @eventDetailParticipants.
-  ///
-  /// In fr, this message translates to:
-  /// **'Participants'**
-  String get eventDetailParticipants;
 
   /// No description provided for @eventDetailParticipantsLabel.
   ///
@@ -964,12 +868,6 @@ abstract class AppLocalizations {
   /// **'Erreur d\'inscription'**
   String get eventDetailRegistrationError;
 
-  /// No description provided for @eventDetailRegistrationNumber.
-  ///
-  /// In fr, this message translates to:
-  /// **'Numéro d\'inscription'**
-  String get eventDetailRegistrationNumber;
-
   /// No description provided for @eventDetailReservationsClosed.
   ///
   /// In fr, this message translates to:
@@ -981,12 +879,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'S\'inscrire à l\'événement'**
   String get eventDetailReserveEvent;
-
-  /// No description provided for @eventDetailSpecialRequirements.
-  ///
-  /// In fr, this message translates to:
-  /// **'Demandes spéciales'**
-  String get eventDetailSpecialRequirements;
 
   /// No description provided for @eventDetailSpotsRemaining.
   ///
@@ -1066,12 +958,6 @@ abstract class AppLocalizations {
   /// **'Total à payer'**
   String get eventDetailTotalToPay;
 
-  /// Message when an event is added to favorites
-  ///
-  /// In fr, this message translates to:
-  /// **'{eventName} ajouté aux favoris'**
-  String eventsAddedToFavorites(String eventName);
-
   /// No description provided for @eventsAll.
   ///
   /// In fr, this message translates to:
@@ -1107,18 +993,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Passés'**
   String get eventsPast;
-
-  /// No description provided for @eventsPopular.
-  ///
-  /// In fr, this message translates to:
-  /// **'Événements populaires'**
-  String get eventsPopular;
-
-  /// Message when an event is removed from favorites
-  ///
-  /// In fr, this message translates to:
-  /// **'{eventName} retiré des favoris'**
-  String eventsRemovedFromFavorites(String eventName);
 
   /// No description provided for @eventsSearchHint.
   ///
@@ -1203,12 +1077,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Alphabétique'**
   String get favoritesSortAlphabetical;
-
-  /// No description provided for @favoritesSortRating.
-  ///
-  /// In fr, this message translates to:
-  /// **'Évaluation'**
-  String get favoritesSortRating;
 
   /// No description provided for @favoritesSortRecent.
   ///
@@ -1300,12 +1168,6 @@ abstract class AppLocalizations {
   /// **'Aucun circuit recommandé'**
   String get homeNoFeaturedTours;
 
-  /// No description provided for @homeNoUpcomingEvents.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun événement à venir'**
-  String get homeNoUpcomingEvents;
-
   /// No description provided for @homeShufflePois.
   ///
   /// In fr, this message translates to:
@@ -1360,18 +1222,6 @@ abstract class AppLocalizations {
   /// **'Français'**
   String get languageFrench;
 
-  /// Map error message
-  ///
-  /// In fr, this message translates to:
-  /// **'Erreur de carte: {error}'**
-  String mapError(String error);
-
-  /// Error loading POIs message
-  ///
-  /// In fr, this message translates to:
-  /// **'Erreur de chargement des lieux: {error}'**
-  String mapErrorLoadingPois(String error);
-
   /// No description provided for @mapTitle.
   ///
   /// In fr, this message translates to:
@@ -1383,12 +1233,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Voir détails'**
   String get mapViewDetails;
-
-  /// No description provided for @mapUnknownPlace.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lieu inconnu'**
-  String get mapUnknownPlace;
 
   /// No description provided for @mapLocationPermissionDenied.
   ///
@@ -1414,47 +1258,11 @@ abstract class AppLocalizations {
   /// **'Obtenir un itinéraire'**
   String get mapGetDirections;
 
-  /// No description provided for @mapToDestination.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vers: {name}'**
-  String mapToDestination(Object name);
-
   /// No description provided for @mapErrorOpenMaps.
   ///
   /// In fr, this message translates to:
   /// **'Impossible d\'ouvrir Google Maps'**
   String get mapErrorOpenMaps;
-
-  /// No description provided for @mapErrorLocationUnavailable.
-  ///
-  /// In fr, this message translates to:
-  /// **'Position non disponible. Veuillez activer la géolocalisation.'**
-  String get mapErrorLocationUnavailable;
-
-  /// No description provided for @mapActivate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Activer'**
-  String get mapActivate;
-
-  /// No description provided for @mapCalculatingRoute.
-  ///
-  /// In fr, this message translates to:
-  /// **'Calcul de l\'itinéraire...'**
-  String get mapCalculatingRoute;
-
-  /// No description provided for @mapRouteInfo.
-  ///
-  /// In fr, this message translates to:
-  /// **'Distance: {distance} • Durée: {duration}'**
-  String mapRouteInfo(Object distance, Object duration);
-
-  /// No description provided for @mapErrorCalculatingRoute.
-  ///
-  /// In fr, this message translates to:
-  /// **'Impossible de calculer l\'itinéraire'**
-  String get mapErrorCalculatingRoute;
 
   /// No description provided for @mapLoading.
   ///
@@ -1467,12 +1275,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'POIs à proximité'**
   String get mapNearbyPois;
-
-  /// No description provided for @mapDefaultLocation.
-  ///
-  /// In fr, this message translates to:
-  /// **'Djibouti'**
-  String get mapDefaultLocation;
 
   /// No description provided for @mapOfflineMessage.
   ///
@@ -1491,30 +1293,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Connectez-vous à internet pour télécharger les POIs'**
   String get mapOfflineConnectToDownload;
-
-  /// No description provided for @mapOpenGoogleMaps.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ouvrir dans Google Maps'**
-  String get mapOpenGoogleMaps;
-
-  /// No description provided for @mapNavigationGPS.
-  ///
-  /// In fr, this message translates to:
-  /// **'Navigation GPS en temps réel'**
-  String get mapNavigationGPS;
-
-  /// No description provided for @mapShowOnMap.
-  ///
-  /// In fr, this message translates to:
-  /// **'Afficher sur la carte'**
-  String get mapShowOnMap;
-
-  /// No description provided for @mapRouteInApp.
-  ///
-  /// In fr, this message translates to:
-  /// **'Itinéraire dans l\'application'**
-  String get mapRouteInApp;
 
   /// No description provided for @navigationHome.
   ///
@@ -1618,12 +1396,6 @@ abstract class AppLocalizations {
   /// **'Téléphone'**
   String get operatorPhone;
 
-  /// No description provided for @operatorPlace.
-  ///
-  /// In fr, this message translates to:
-  /// **'lieu'**
-  String get operatorPlace;
-
   /// No description provided for @operatorPoiAddedToFavorites.
   ///
   /// In fr, this message translates to:
@@ -1702,24 +1474,6 @@ abstract class AppLocalizations {
   /// **'Erreur email: {error}'**
   String poiEmailError(String error);
 
-  /// No description provided for @poiNoContact.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucune information de contact disponible'**
-  String get poiNoContact;
-
-  /// No description provided for @poiTourOperatorsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Opérateurs touristiques'**
-  String get poiTourOperatorsTitle;
-
-  /// No description provided for @poiLicensedOperator.
-  ///
-  /// In fr, this message translates to:
-  /// **'Opérateur agréé'**
-  String get poiLicensedOperator;
-
   /// No description provided for @profileAboutApp.
   ///
   /// In fr, this message translates to:
@@ -1755,18 +1509,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Modifier le profil'**
   String get profileEditTooltip;
-
-  /// No description provided for @profileEvents.
-  ///
-  /// In fr, this message translates to:
-  /// **'Événements'**
-  String get profileEvents;
-
-  /// No description provided for @profileFavorites.
-  ///
-  /// In fr, this message translates to:
-  /// **'Favoris'**
-  String get profileFavorites;
 
   /// No description provided for @profileHelp.
   ///
@@ -1870,12 +1612,6 @@ abstract class AppLocalizations {
   /// **'Utilisateur'**
   String get profileUser;
 
-  /// All reservations tab
-  ///
-  /// In fr, this message translates to:
-  /// **'Toutes ({count})'**
-  String reservationsAll(int count);
-
   /// Cancelled reservations tab
   ///
   /// In fr, this message translates to:
@@ -1888,23 +1624,11 @@ abstract class AppLocalizations {
   /// **'Annuler la réservation'**
   String get reservationsCancelTitle;
 
-  /// Confirmed reservations tab
-  ///
-  /// In fr, this message translates to:
-  /// **'Confirmées ({count})'**
-  String reservationsConfirmed(int count);
-
   /// No description provided for @reservationsDeleteTitle.
   ///
   /// In fr, this message translates to:
   /// **'Supprimer la réservation'**
   String get reservationsDeleteTitle;
-
-  /// No description provided for @reservationsNoneAll.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucune réservation'**
-  String get reservationsNoneAll;
 
   /// No description provided for @reservationsNoneCancelled.
   ///
@@ -1924,12 +1648,6 @@ abstract class AppLocalizations {
   /// **'Aucune réservation en attente'**
   String get reservationsNonePending;
 
-  /// No description provided for @reservationsTabAll.
-  ///
-  /// In fr, this message translates to:
-  /// **'Toutes'**
-  String get reservationsTabAll;
-
   /// No description provided for @reservationsTabConfirmed.
   ///
   /// In fr, this message translates to:
@@ -1948,89 +1666,11 @@ abstract class AppLocalizations {
   /// **'Annulées'**
   String get reservationsTabCancelled;
 
-  /// Pending reservations tab
-  ///
-  /// In fr, this message translates to:
-  /// **'En attente ({count})'**
-  String reservationsPending(int count);
-
-  /// No description provided for @settingsActions.
-  ///
-  /// In fr, this message translates to:
-  /// **'Actions'**
-  String get settingsActions;
-
-  /// No description provided for @settingsBackupData.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sauvegarder les données'**
-  String get settingsBackupData;
-
-  /// No description provided for @settingsBackupDataSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sauvegarde automatique'**
-  String get settingsBackupDataSubtitle;
-
-  /// No description provided for @settingsDarkMode.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mode sombre'**
-  String get settingsDarkMode;
-
-  /// No description provided for @settingsDarkModeActivated.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mode sombre activé'**
-  String get settingsDarkModeActivated;
-
-  /// No description provided for @settingsDarkModeDeactivated.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mode sombre désactivé'**
-  String get settingsDarkModeDeactivated;
-
-  /// No description provided for @settingsDarkModeSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Apparence de l\'application'**
-  String get settingsDarkModeSubtitle;
-
   /// No description provided for @settingsDataStorage.
   ///
   /// In fr, this message translates to:
   /// **'Stockage de données'**
   String get settingsDataStorage;
-
-  /// No description provided for @settingsDefaultZoom.
-  ///
-  /// In fr, this message translates to:
-  /// **'Zoom par défaut'**
-  String get settingsDefaultZoom;
-
-  /// No description provided for @settingsDefaultZoomSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Niveau de zoom de la carte'**
-  String get settingsDefaultZoomSubtitle;
-
-  /// No description provided for @settingsEventReminders.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rappels d\'événements'**
-  String get settingsEventReminders;
-
-  /// No description provided for @settingsEventRemindersSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Recevoir des rappels'**
-  String get settingsEventRemindersSubtitle;
-
-  /// No description provided for @settingsGeneral.
-  ///
-  /// In fr, this message translates to:
-  /// **'Général'**
-  String get settingsGeneral;
 
   /// Image cache size
   ///
@@ -2038,65 +1678,17 @@ abstract class AppLocalizations {
   /// **'{size} en cache'**
   String settingsImageCache(String size);
 
-  /// No description provided for @settingsLocation.
-  ///
-  /// In fr, this message translates to:
-  /// **'Localisation'**
-  String get settingsLocation;
-
-  /// No description provided for @settingsLocationServices.
-  ///
-  /// In fr, this message translates to:
-  /// **'Services de localisation'**
-  String get settingsLocationServices;
-
-  /// No description provided for @settingsLocationServicesSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Activer la localisation'**
-  String get settingsLocationServicesSubtitle;
-
   /// No description provided for @settingsManageCache.
   ///
   /// In fr, this message translates to:
   /// **'Gérer le cache'**
   String get settingsManageCache;
 
-  /// No description provided for @settingsNewPois.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nouveaux lieux'**
-  String get settingsNewPois;
-
-  /// No description provided for @settingsNewPoisSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Notifications de nouveaux lieux'**
-  String get settingsNewPoisSubtitle;
-
-  /// No description provided for @settingsOfflineMaps.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cartes hors ligne'**
-  String get settingsOfflineMaps;
-
-  /// No description provided for @settingsOfflineMapsSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Télécharger les cartes'**
-  String get settingsOfflineMapsSubtitle;
-
   /// No description provided for @settingsOfflineModeSubtitle.
   ///
   /// In fr, this message translates to:
   /// **'Gérer les données hors ligne'**
   String get settingsOfflineModeSubtitle;
-
-  /// No description provided for @settingsPreferredRegion.
-  ///
-  /// In fr, this message translates to:
-  /// **'Région préférée'**
-  String get settingsPreferredRegion;
 
   /// No description provided for @settingsPrivacy.
   ///
@@ -2109,30 +1701,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Gérer la confidentialité'**
   String get settingsPrivacySubtitle;
-
-  /// No description provided for @settingsPushNotifications.
-  ///
-  /// In fr, this message translates to:
-  /// **'Notifications push'**
-  String get settingsPushNotifications;
-
-  /// No description provided for @settingsPushNotificationsSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Activer les notifications'**
-  String get settingsPushNotificationsSubtitle;
-
-  /// No description provided for @settingsResetSettings.
-  ///
-  /// In fr, this message translates to:
-  /// **'Réinitialiser les paramètres'**
-  String get settingsResetSettings;
-
-  /// No description provided for @settingsResetSettingsSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Restaurer les paramètres par défaut'**
-  String get settingsResetSettingsSubtitle;
 
   /// No description provided for @settingsSecurityPrivacy.
   ///
@@ -2176,12 +1744,6 @@ abstract class AppLocalizations {
   /// **'Points forts'**
   String get tourHighlights;
 
-  /// No description provided for @tourPhotoGallery.
-  ///
-  /// In fr, this message translates to:
-  /// **'Galerie photos'**
-  String get tourPhotoGallery;
-
   /// No description provided for @tourRetry.
   ///
   /// In fr, this message translates to:
@@ -2200,29 +1762,11 @@ abstract class AppLocalizations {
   /// **'Quoi apporter'**
   String get tourWhatToBring;
 
-  /// No description provided for @tourUnknownOperator.
-  ///
-  /// In fr, this message translates to:
-  /// **'Opérateur inconnu'**
-  String get tourUnknownOperator;
-
-  /// No description provided for @tourWebsite.
-  ///
-  /// In fr, this message translates to:
-  /// **'Site web'**
-  String get tourWebsite;
-
   /// No description provided for @toursSearchHint.
   ///
   /// In fr, this message translates to:
   /// **'Rechercher un tour...'**
   String get toursSearchHint;
-
-  /// No description provided for @toursNotFound.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun tour trouvé pour \"{query}\"'**
-  String toursNotFound(String query);
 
   /// No description provided for @toursTourType.
   ///
@@ -2230,29 +1774,11 @@ abstract class AppLocalizations {
   /// **'Type de tour'**
   String get toursTourType;
 
-  /// No description provided for @toursSelectType.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sélectionner un type'**
-  String get toursSelectType;
-
   /// No description provided for @toursDifficulty.
   ///
   /// In fr, this message translates to:
   /// **'Difficulté'**
   String get toursDifficulty;
-
-  /// No description provided for @toursTourOperator.
-  ///
-  /// In fr, this message translates to:
-  /// **'Opérateur touristique'**
-  String get toursTourOperator;
-
-  /// No description provided for @toursSelectOperator.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sélectionner un opérateur'**
-  String get toursSelectOperator;
 
   /// No description provided for @homeRegionDjibouti.
   ///
@@ -2320,12 +1846,6 @@ abstract class AppLocalizations {
   /// **'Informations pratiques'**
   String get activityDetailPracticalInfo;
 
-  /// No description provided for @activityDetailWhatIsIncluded.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ce qui est inclus'**
-  String get activityDetailWhatIsIncluded;
-
   /// No description provided for @activityDetailWhatToBring.
   ///
   /// In fr, this message translates to:
@@ -2338,35 +1858,11 @@ abstract class AppLocalizations {
   /// **'Équipement'**
   String get activityDetailEquipment;
 
-  /// No description provided for @activityDetailProvided.
-  ///
-  /// In fr, this message translates to:
-  /// **'Fourni'**
-  String get activityDetailProvided;
-
-  /// No description provided for @activityDetailRequired.
-  ///
-  /// In fr, this message translates to:
-  /// **'Requis'**
-  String get activityDetailRequired;
-
   /// No description provided for @activityDetailPrerequisites.
   ///
   /// In fr, this message translates to:
   /// **'Prérequis'**
   String get activityDetailPrerequisites;
-
-  /// No description provided for @activityDetailPhysicalCondition.
-  ///
-  /// In fr, this message translates to:
-  /// **'Condition physique'**
-  String get activityDetailPhysicalCondition;
-
-  /// No description provided for @activityDetailRequiredCertifications.
-  ///
-  /// In fr, this message translates to:
-  /// **'Certifications requises'**
-  String get activityDetailRequiredCertifications;
 
   /// No description provided for @activityDetailPrice.
   ///
@@ -2422,30 +1918,6 @@ abstract class AppLocalizations {
   /// **'Certifications :'**
   String get activityDetailCertificationsWithColon;
 
-  /// No description provided for @activityDetailAgeRestrictions.
-  ///
-  /// In fr, this message translates to:
-  /// **'Restrictions d\'âge'**
-  String get activityDetailAgeRestrictions;
-
-  /// No description provided for @activityDetailWeatherDependent.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cette activité est dépendante des conditions météorologiques'**
-  String get activityDetailWeatherDependent;
-
-  /// No description provided for @activityDetailMeetingPoint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Point de rendez-vous'**
-  String get activityDetailMeetingPoint;
-
-  /// No description provided for @activityDetailAdditionalInfo.
-  ///
-  /// In fr, this message translates to:
-  /// **'Informations supplémentaires'**
-  String get activityDetailAdditionalInfo;
-
   /// No description provided for @activityDetailOrganizedBy.
   ///
   /// In fr, this message translates to:
@@ -2457,18 +1929,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Opérateur agréé'**
   String get activityDetailCertifiedOperator;
-
-  /// No description provided for @activityDetailCancellationPolicy.
-  ///
-  /// In fr, this message translates to:
-  /// **'Politique d\'annulation'**
-  String get activityDetailCancellationPolicy;
-
-  /// No description provided for @activityDetailLinks.
-  ///
-  /// In fr, this message translates to:
-  /// **'Links'**
-  String get activityDetailLinks;
 
   /// No description provided for @activityDetailFrom.
   ///
@@ -2680,12 +2140,6 @@ abstract class AppLocalizations {
   /// **'Opérateur agréé'**
   String get tourOperatorCertified;
 
-  /// No description provided for @tourCannotOpenLink.
-  ///
-  /// In fr, this message translates to:
-  /// **'Impossible d\'ouvrir le lien'**
-  String get tourCannotOpenLink;
-
   /// No description provided for @tourOperatorTour.
   ///
   /// In fr, this message translates to:
@@ -2727,12 +2181,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Places épuisées'**
   String get tourSpotsSoldOut;
-
-  /// No description provided for @tourShareTodo.
-  ///
-  /// In fr, this message translates to:
-  /// **'TODO: Implémenter le partage'**
-  String get tourShareTodo;
 
   /// No description provided for @tourRegistrationTitle.
   ///
@@ -3028,35 +2476,11 @@ abstract class AppLocalizations {
   /// **'Vous ne trouvez pas la réponse ?'**
   String get helpCantFindAnswer;
 
-  /// No description provided for @helpLiveChatTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Chat en direct'**
-  String get helpLiveChatTitle;
-
-  /// No description provided for @helpLiveChatInfo.
-  ///
-  /// In fr, this message translates to:
-  /// **'Notre équipe est disponible de 8h à 18h\npour répondre à vos questions en temps réel.'**
-  String get helpLiveChatInfo;
-
   /// No description provided for @helpLiveChatConnecting.
   ///
   /// In fr, this message translates to:
   /// **'Connexion au chat en cours...'**
   String get helpLiveChatConnecting;
-
-  /// No description provided for @helpStartChat.
-  ///
-  /// In fr, this message translates to:
-  /// **'Démarrer le chat'**
-  String get helpStartChat;
-
-  /// No description provided for @helpContactUsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nous contacter'**
-  String get helpContactUsTitle;
 
   /// No description provided for @helpContactSubject.
   ///
@@ -3076,12 +2500,6 @@ abstract class AppLocalizations {
   /// **'Votre email (optionnel)'**
   String get helpContactEmail;
 
-  /// No description provided for @helpMessageSent.
-  ///
-  /// In fr, this message translates to:
-  /// **'Message envoyé avec succès !'**
-  String get helpMessageSent;
-
   /// No description provided for @helpSend.
   ///
   /// In fr, this message translates to:
@@ -3100,41 +2518,11 @@ abstract class AppLocalizations {
   /// **'Comment utiliser la carte'**
   String get helpTutorialMap;
 
-  /// No description provided for @helpTutorialMapDuration.
-  ///
-  /// In fr, this message translates to:
-  /// **'3 min'**
-  String get helpTutorialMapDuration;
-
-  /// No description provided for @helpTutorialReserve.
-  ///
-  /// In fr, this message translates to:
-  /// **'Réserver un événement'**
-  String get helpTutorialReserve;
-
-  /// No description provided for @helpTutorialReserveDuration.
-  ///
-  /// In fr, this message translates to:
-  /// **'2 min'**
-  String get helpTutorialReserveDuration;
-
   /// No description provided for @helpTutorialFavorites.
   ///
   /// In fr, this message translates to:
   /// **'Gérer ses favoris'**
   String get helpTutorialFavorites;
-
-  /// No description provided for @helpTutorialFavoritesDuration.
-  ///
-  /// In fr, this message translates to:
-  /// **'1 min'**
-  String get helpTutorialFavoritesDuration;
-
-  /// No description provided for @helpReportBugTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Signaler un problème'**
-  String get helpReportBugTitle;
 
   /// No description provided for @helpBugTitle.
   ///
@@ -3147,12 +2535,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Décrivez le problème rencontré...'**
   String get helpBugDescription;
-
-  /// No description provided for @helpBugReported.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rapport de bug envoyé !'**
-  String get helpBugReported;
 
   /// No description provided for @helpReport.
   ///
@@ -3195,12 +2577,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Erreur lors de l\'annulation'**
   String get reservationsCancelError;
-
-  /// No description provided for @reservationsDeleteConfirm.
-  ///
-  /// In fr, this message translates to:
-  /// **'Êtes-vous sûr de vouloir supprimer définitivement la réservation n°{confirmationNumber}?\n\nCette action est irréversible.'**
-  String reservationsDeleteConfirm(String confirmationNumber);
 
   /// No description provided for @reservationsYesDelete.
   ///
@@ -3292,12 +2668,6 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get reservationsEmail;
 
-  /// No description provided for @reservationsNameNotAvailable.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nom non disponible'**
-  String get reservationsNameNotAvailable;
-
   /// No description provided for @reservationsTime.
   ///
   /// In fr, this message translates to:
@@ -3322,23 +2692,11 @@ abstract class AppLocalizations {
   /// **'Total:'**
   String get reservationsTotal;
 
-  /// No description provided for @commonDelete.
-  ///
-  /// In fr, this message translates to:
-  /// **'Supprimer'**
-  String get commonDelete;
-
   /// No description provided for @reservationsTour.
   ///
   /// In fr, this message translates to:
   /// **'Tour'**
   String get reservationsTour;
-
-  /// No description provided for @reservationsNumber.
-  ///
-  /// In fr, this message translates to:
-  /// **'Réservation #'**
-  String get reservationsNumber;
 
   /// No description provided for @reservationsDates.
   ///
@@ -3364,12 +2722,6 @@ abstract class AppLocalizations {
   /// **'Activité'**
   String get reservationsActivity;
 
-  /// No description provided for @reservationsRegistrationNumber.
-  ///
-  /// In fr, this message translates to:
-  /// **'Inscription #'**
-  String get reservationsRegistrationNumber;
-
   /// No description provided for @reservationsPreferredDate.
   ///
   /// In fr, this message translates to:
@@ -3381,30 +2733,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Exigences'**
   String get reservationsRequirements;
-
-  /// No description provided for @reservationsConfirmationNumber.
-  ///
-  /// In fr, this message translates to:
-  /// **'Numéro'**
-  String get reservationsConfirmationNumber;
-
-  /// No description provided for @reservationsPlaceOrEvent.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lieu/Événement'**
-  String get reservationsPlaceOrEvent;
-
-  /// No description provided for @reservationsType.
-  ///
-  /// In fr, this message translates to:
-  /// **'Type'**
-  String get reservationsType;
-
-  /// No description provided for @reservationsStatus.
-  ///
-  /// In fr, this message translates to:
-  /// **'Statut'**
-  String get reservationsStatus;
 
   /// No description provided for @reservationsCancelThisReservation.
   ///
@@ -3484,12 +2812,6 @@ abstract class AppLocalizations {
   /// **'Supprimer l\'inscription'**
   String get reservationsRegistrationDeleteTitle;
 
-  /// No description provided for @reservationsName.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nom'**
-  String get reservationsName;
-
   /// No description provided for @reservationsError.
   ///
   /// In fr, this message translates to:
@@ -3537,18 +2859,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Événement'**
   String get reservationsTypeEvent;
-
-  /// No description provided for @settingsLanguageFrench.
-  ///
-  /// In fr, this message translates to:
-  /// **'Français'**
-  String get settingsLanguageFrench;
-
-  /// No description provided for @settingsRegionAll.
-  ///
-  /// In fr, this message translates to:
-  /// **'Toutes les régions'**
-  String get settingsRegionAll;
 
   /// Titre du modal de commentaire
   ///
@@ -3616,125 +2926,11 @@ abstract class AppLocalizations {
   /// **'Calcul en cours...'**
   String get settingsCacheSizeCalculating;
 
-  /// No description provided for @settingsChooseLanguage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Choisir la langue'**
-  String get settingsChooseLanguage;
-
-  /// No description provided for @settingsLanguageFrenchFlag.
-  ///
-  /// In fr, this message translates to:
-  /// **'🇫🇷'**
-  String get settingsLanguageFrenchFlag;
-
-  /// No description provided for @settingsLanguageEnglishFlag.
-  ///
-  /// In fr, this message translates to:
-  /// **'🇬🇧'**
-  String get settingsLanguageEnglishFlag;
-
-  /// No description provided for @settingsLanguageArabicFlag.
-  ///
-  /// In fr, this message translates to:
-  /// **'🇸🇦'**
-  String get settingsLanguageArabicFlag;
-
-  /// No description provided for @settingsPreferredRegionTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Région préférée'**
-  String get settingsPreferredRegionTitle;
-
-  /// No description provided for @settingsRegionDjibouti.
-  ///
-  /// In fr, this message translates to:
-  /// **'Djibouti'**
-  String get settingsRegionDjibouti;
-
-  /// No description provided for @settingsRegionTadjourah.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tadjourah'**
-  String get settingsRegionTadjourah;
-
-  /// No description provided for @settingsRegionAliSabieh.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ali Sabieh'**
-  String get settingsRegionAliSabieh;
-
-  /// No description provided for @settingsRegionDikhil.
-  ///
-  /// In fr, this message translates to:
-  /// **'Dikhil'**
-  String get settingsRegionDikhil;
-
-  /// No description provided for @settingsRegionObock.
-  ///
-  /// In fr, this message translates to:
-  /// **'Obock'**
-  String get settingsRegionObock;
-
-  /// No description provided for @settingsRegionArta.
-  ///
-  /// In fr, this message translates to:
-  /// **'Arta'**
-  String get settingsRegionArta;
-
-  /// No description provided for @settingsLocationPermissionTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Autoriser la géolocalisation'**
-  String get settingsLocationPermissionTitle;
-
-  /// No description provided for @settingsLocationPermissionMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Visit Djibouti souhaite accéder à votre position pour vous montrer les points d\'intérêt proches de vous.'**
-  String get settingsLocationPermissionMessage;
-
   /// No description provided for @settingsLater.
   ///
   /// In fr, this message translates to:
   /// **'Plus tard'**
   String get settingsLater;
-
-  /// No description provided for @settingsAllow.
-  ///
-  /// In fr, this message translates to:
-  /// **'Autoriser'**
-  String get settingsAllow;
-
-  /// No description provided for @settingsLocationEnabled.
-  ///
-  /// In fr, this message translates to:
-  /// **'Géolocalisation activée'**
-  String get settingsLocationEnabled;
-
-  /// No description provided for @settingsOfflineModeTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mode hors ligne'**
-  String get settingsOfflineModeTitle;
-
-  /// No description provided for @settingsOfflineModeMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le téléchargement des données pour le mode hors ligne consommera environ 50 MB. Voulez-vous continuer ?'**
-  String get settingsOfflineModeMessage;
-
-  /// No description provided for @settingsDownloading.
-  ///
-  /// In fr, this message translates to:
-  /// **'Téléchargement des données en cours...'**
-  String get settingsDownloading;
-
-  /// No description provided for @settingsDownload.
-  ///
-  /// In fr, this message translates to:
-  /// **'Télécharger'**
-  String get settingsDownload;
 
   /// No description provided for @settingsClearCacheTitle.
   ///
@@ -3754,119 +2950,11 @@ abstract class AppLocalizations {
   /// **'Cache vidé avec succès'**
   String get settingsCacheCleared;
 
-  /// No description provided for @settingsClearCacheError.
-  ///
-  /// In fr, this message translates to:
-  /// **'Erreur lors du vidage: {error}'**
-  String settingsClearCacheError(String error);
-
   /// No description provided for @settingsClear.
   ///
   /// In fr, this message translates to:
   /// **'Vider'**
   String get settingsClear;
-
-  /// No description provided for @settingsOfflineMapsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cartes hors ligne'**
-  String get settingsOfflineMapsTitle;
-
-  /// No description provided for @settingsOfflineMapsMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Télécharger les cartes de Djibouti pour les utiliser sans connexion Internet (200 MB).'**
-  String get settingsOfflineMapsMessage;
-
-  /// No description provided for @settingsMapsDownloadStarted.
-  ///
-  /// In fr, this message translates to:
-  /// **'Téléchargement des cartes démarré'**
-  String get settingsMapsDownloadStarted;
-
-  /// No description provided for @settingsPrivacyTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Confidentialité'**
-  String get settingsPrivacyTitle;
-
-  /// No description provided for @settingsPrivacyMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Visit Djibouti respecte votre vie privée. Nous collectons uniquement les données nécessaires au fonctionnement de l\'application : localisation pour les POIs proches, préférences utilisateur, et données de réservation.\n\nVos données ne sont jamais partagées avec des tiers sans votre consentement.'**
-  String get settingsPrivacyMessage;
-
-  /// No description provided for @settingsUnderstood.
-  ///
-  /// In fr, this message translates to:
-  /// **'Compris'**
-  String get settingsUnderstood;
-
-  /// No description provided for @settingsTermsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Conditions d\'utilisation'**
-  String get settingsTermsTitle;
-
-  /// No description provided for @settingsTermsMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'En utilisant Visit Djibouti, vous acceptez nos conditions d\'utilisation. Cette application est fournie par l\'Office du Tourisme de Djibouti pour promouvoir le tourisme local.\n\nL\'utilisation est gratuite et les informations sont mises à jour régulièrement.'**
-  String get settingsTermsMessage;
-
-  /// No description provided for @settingsClose.
-  ///
-  /// In fr, this message translates to:
-  /// **'Fermer'**
-  String get settingsClose;
-
-  /// No description provided for @settingsBackupTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sauvegarder'**
-  String get settingsBackupTitle;
-
-  /// No description provided for @settingsBackupMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sauvegarder vos favoris, réservations et préférences dans le cloud ?'**
-  String get settingsBackupMessage;
-
-  /// No description provided for @settingsBackupSuccess.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sauvegarde réussie'**
-  String get settingsBackupSuccess;
-
-  /// No description provided for @settingsSave.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sauvegarder'**
-  String get settingsSave;
-
-  /// No description provided for @settingsResetTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Restaurer paramètres'**
-  String get settingsResetTitle;
-
-  /// No description provided for @settingsResetMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cette action remettra tous les paramètres par défaut. Vos favoris et réservations seront conservés.'**
-  String get settingsResetMessage;
-
-  /// No description provided for @settingsResetSuccess.
-  ///
-  /// In fr, this message translates to:
-  /// **'Paramètres restaurés'**
-  String get settingsResetSuccess;
-
-  /// No description provided for @settingsRestore.
-  ///
-  /// In fr, this message translates to:
-  /// **'Restaurer'**
-  String get settingsRestore;
 
   /// No description provided for @offlineStatusOnline.
   ///
@@ -3886,77 +2974,17 @@ abstract class AppLocalizations {
   /// **'Données hors ligne'**
   String get offlineDataTitle;
 
-  /// No description provided for @offlineTotalItems.
-  ///
-  /// In fr, this message translates to:
-  /// **'Éléments total'**
-  String get offlineTotalItems;
-
-  /// No description provided for @offlinePois.
-  ///
-  /// In fr, this message translates to:
-  /// **'Points d\'intérêt'**
-  String get offlinePois;
-
-  /// No description provided for @offlineEvents.
-  ///
-  /// In fr, this message translates to:
-  /// **'Événements'**
-  String get offlineEvents;
-
   /// No description provided for @offlineFavorites.
   ///
   /// In fr, this message translates to:
   /// **'Favoris'**
   String get offlineFavorites;
 
-  /// No description provided for @offlineCacheSize.
-  ///
-  /// In fr, this message translates to:
-  /// **'Taille du cache'**
-  String get offlineCacheSize;
-
   /// No description provided for @offlineActionsTitle.
   ///
   /// In fr, this message translates to:
   /// **'Actions'**
   String get offlineActionsTitle;
-
-  /// No description provided for @offlineSyncNow.
-  ///
-  /// In fr, this message translates to:
-  /// **'Synchroniser maintenant'**
-  String get offlineSyncNow;
-
-  /// No description provided for @offlineSyncNowSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mettre à jour les données depuis le serveur'**
-  String get offlineSyncNowSubtitle;
-
-  /// No description provided for @offlineDownloadForOffline.
-  ///
-  /// In fr, this message translates to:
-  /// **'Télécharger pour hors ligne'**
-  String get offlineDownloadForOffline;
-
-  /// No description provided for @offlineDownloadForOfflineSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Télécharger toutes les données importantes'**
-  String get offlineDownloadForOfflineSubtitle;
-
-  /// No description provided for @offlineClearCache.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vider le cache'**
-  String get offlineClearCache;
-
-  /// No description provided for @offlineClearCacheSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Supprimer toutes les données mises en cache'**
-  String get offlineClearCacheSubtitle;
 
   /// No description provided for @reviewFormPleaseRate.
   ///
@@ -4048,18 +3076,6 @@ abstract class AppLocalizations {
   /// **'Aucun avis pour le moment'**
   String get reviewsNoReviewsYet;
 
-  /// No description provided for @reviewsClickToReview.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cliquez pour laisser un avis'**
-  String get reviewsClickToReview;
-
-  /// No description provided for @reviewsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Avis'**
-  String get reviewsTitle;
-
   /// No description provided for @reviewsCount.
   ///
   /// In fr, this message translates to:
@@ -4077,24 +3093,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Réponse de l\'établissement'**
   String get reviewsOperatorResponse;
-
-  /// No description provided for @reviewsHelpful.
-  ///
-  /// In fr, this message translates to:
-  /// **'Utile'**
-  String get reviewsHelpful;
-
-  /// No description provided for @reviewsLoadError.
-  ///
-  /// In fr, this message translates to:
-  /// **'Erreur chargement avis: {error}'**
-  String reviewsLoadError(String error);
-
-  /// No description provided for @reviewsVotedHelpful.
-  ///
-  /// In fr, this message translates to:
-  /// **'Merci pour votre vote !'**
-  String get reviewsVotedHelpful;
 
   /// No description provided for @reviewsVoteError.
   ///
@@ -4125,12 +3123,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Avis supprimé'**
   String get reviewsDeleted;
-
-  /// No description provided for @reviewsDeleteError.
-  ///
-  /// In fr, this message translates to:
-  /// **'Erreur: {error}'**
-  String reviewsDeleteError(String error);
 
   /// No description provided for @reviewsSectionTitle.
   ///
@@ -4252,119 +3244,11 @@ abstract class AppLocalizations {
   /// **'Erreur lors de la réservation'**
   String get reservationFormError;
 
-  /// No description provided for @contactOperatorTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Contacter {name}'**
-  String contactOperatorTitle(String name);
-
-  /// No description provided for @contactOperatorTitleDefault.
-  ///
-  /// In fr, this message translates to:
-  /// **'l\'opérateur'**
-  String get contactOperatorTitleDefault;
-
-  /// No description provided for @contactOperatorMessageType.
-  ///
-  /// In fr, this message translates to:
-  /// **'Type de message'**
-  String get contactOperatorMessageType;
-
-  /// No description provided for @contactOperatorYourMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Votre message'**
-  String get contactOperatorYourMessage;
-
-  /// No description provided for @contactOperatorMessageHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Écrivez votre message ici...'**
-  String get contactOperatorMessageHint;
-
-  /// No description provided for @contactOperatorMessageRequired.
-  ///
-  /// In fr, this message translates to:
-  /// **'Veuillez écrire un message'**
-  String get contactOperatorMessageRequired;
-
   /// No description provided for @contactOperatorMessageTooShort.
   ///
   /// In fr, this message translates to:
   /// **'Le message doit contenir au moins 3 caractères'**
   String get contactOperatorMessageTooShort;
-
-  /// No description provided for @contactOperatorTypeQuestion.
-  ///
-  /// In fr, this message translates to:
-  /// **'Question'**
-  String get contactOperatorTypeQuestion;
-
-  /// No description provided for @contactOperatorTypeReport.
-  ///
-  /// In fr, this message translates to:
-  /// **'Signalement'**
-  String get contactOperatorTypeReport;
-
-  /// No description provided for @contactOperatorTypeSuggestion.
-  ///
-  /// In fr, this message translates to:
-  /// **'Suggestion'**
-  String get contactOperatorTypeSuggestion;
-
-  /// No description provided for @contactOperatorPrefixQuestion.
-  ///
-  /// In fr, this message translates to:
-  /// **'❓ Question: '**
-  String get contactOperatorPrefixQuestion;
-
-  /// No description provided for @contactOperatorPrefixReport.
-  ///
-  /// In fr, this message translates to:
-  /// **'⚠️ Signalement: '**
-  String get contactOperatorPrefixReport;
-
-  /// No description provided for @contactOperatorPrefixSuggestion.
-  ///
-  /// In fr, this message translates to:
-  /// **'💡 Suggestion: '**
-  String get contactOperatorPrefixSuggestion;
-
-  /// No description provided for @contactOperatorMessageSent.
-  ///
-  /// In fr, this message translates to:
-  /// **'Message envoyé avec succès à {name}'**
-  String contactOperatorMessageSent(String name);
-
-  /// No description provided for @contactOperatorMessageSentDefault.
-  ///
-  /// In fr, this message translates to:
-  /// **'l\'opérateur'**
-  String get contactOperatorMessageSentDefault;
-
-  /// No description provided for @contactOperatorSendError.
-  ///
-  /// In fr, this message translates to:
-  /// **'Erreur lors de l\'envoi: {error}'**
-  String contactOperatorSendError(String error);
-
-  /// No description provided for @tourOperatorUnknown.
-  ///
-  /// In fr, this message translates to:
-  /// **'Opérateur inconnu'**
-  String get tourOperatorUnknown;
-
-  /// No description provided for @tourOperatorCallButton.
-  ///
-  /// In fr, this message translates to:
-  /// **'Appeler'**
-  String get tourOperatorCallButton;
-
-  /// No description provided for @tourOperatorWebsiteButton.
-  ///
-  /// In fr, this message translates to:
-  /// **'Site web'**
-  String get tourOperatorWebsiteButton;
 
   /// No description provided for @poiOperatorsServingTitle.
   ///
@@ -4377,12 +3261,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Rechercher une activité...'**
   String get activitiesSearchHint;
-
-  /// No description provided for @toursSelectDifficulty.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sélectionner une difficulté'**
-  String get toursSelectDifficulty;
 
   /// No description provided for @termsLastUpdated.
   ///
@@ -4756,12 +3634,6 @@ abstract class AppLocalizations {
   /// **'Erreur: {error}'**
   String securityError(String error);
 
-  /// No description provided for @aboutAppName.
-  ///
-  /// In fr, this message translates to:
-  /// **'Visit Djibouti'**
-  String get aboutAppName;
-
   /// No description provided for @aboutVersion.
   ///
   /// In fr, this message translates to:
@@ -4774,245 +3646,11 @@ abstract class AppLocalizations {
   /// **'Visit Djibouti est l\'application officielle de l\'Agence Nationale du Tourisme de Djibouti (ANT). Découvrez les merveilles de notre pays : des paysages lunaires du Lac Assal aux récifs coralliens des Îles Moucha, en passant par les marchés animés de Djibouti-ville.'**
   String get aboutDescription;
 
-  /// No description provided for @aboutOrganization.
-  ///
-  /// In fr, this message translates to:
-  /// **'ANT - Agence Nationale du Tourisme'**
-  String get aboutOrganization;
-
-  /// No description provided for @aboutOrganizationFull.
-  ///
-  /// In fr, this message translates to:
-  /// **'Agence Nationale du Tourisme de Djibouti'**
-  String get aboutOrganizationFull;
-
-  /// No description provided for @aboutOrganizationDescription.
-  ///
-  /// In fr, this message translates to:
-  /// **'Organisme officiel de promotion et développement touristique'**
-  String get aboutOrganizationDescription;
-
-  /// No description provided for @aboutStatsPois.
-  ///
-  /// In fr, this message translates to:
-  /// **'Points d\'Intérêt'**
-  String get aboutStatsPois;
-
-  /// No description provided for @aboutStatsEvents.
-  ///
-  /// In fr, this message translates to:
-  /// **'Événements'**
-  String get aboutStatsEvents;
-
-  /// No description provided for @aboutStatsRegions.
-  ///
-  /// In fr, this message translates to:
-  /// **'Régions'**
-  String get aboutStatsRegions;
-
-  /// No description provided for @aboutFeaturesTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Fonctionnalités'**
-  String get aboutFeaturesTitle;
-
-  /// No description provided for @aboutFeatureDiscoverTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Découvrir'**
-  String get aboutFeatureDiscoverTitle;
-
-  /// No description provided for @aboutFeatureDiscoverDesc.
-  ///
-  /// In fr, this message translates to:
-  /// **'Plus de 50 points d\'intérêt avec photos et descriptions détaillées'**
-  String get aboutFeatureDiscoverDesc;
-
-  /// No description provided for @aboutFeatureEventsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Événements'**
-  String get aboutFeatureEventsTitle;
-
-  /// No description provided for @aboutFeatureEventsDesc.
-  ///
-  /// In fr, this message translates to:
-  /// **'Calendrier complet des événements culturels et touristiques'**
-  String get aboutFeatureEventsDesc;
-
-  /// No description provided for @aboutFeatureMapsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cartes interactives'**
-  String get aboutFeatureMapsTitle;
-
-  /// No description provided for @aboutFeatureMapsDesc.
-  ///
-  /// In fr, this message translates to:
-  /// **'Navigation GPS et localisation des POIs proches de vous'**
-  String get aboutFeatureMapsDesc;
-
-  /// No description provided for @aboutFeatureFavoritesTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Favoris'**
-  String get aboutFeatureFavoritesTitle;
-
-  /// No description provided for @aboutFeatureFavoritesDesc.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sauvegardez vos lieux préférés et planifiez vos visites'**
-  String get aboutFeatureFavoritesDesc;
-
-  /// No description provided for @aboutFeatureOfflineTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mode hors ligne'**
-  String get aboutFeatureOfflineTitle;
-
-  /// No description provided for @aboutFeatureOfflineDesc.
-  ///
-  /// In fr, this message translates to:
-  /// **'Accédez aux informations même sans connexion Internet'**
-  String get aboutFeatureOfflineDesc;
-
-  /// No description provided for @aboutDevelopedByTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Développé par'**
-  String get aboutDevelopedByTitle;
-
-  /// No description provided for @aboutPartnersTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Partenaires'**
-  String get aboutPartnersTitle;
-
-  /// No description provided for @aboutPartnerMinistry.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ministère du Commerce et du Tourisme'**
-  String get aboutPartnerMinistry;
-
-  /// No description provided for @aboutPartnerMinistryDesc.
-  ///
-  /// In fr, this message translates to:
-  /// **'République de Djibouti'**
-  String get aboutPartnerMinistryDesc;
-
-  /// No description provided for @aboutPartnerHotels.
-  ///
-  /// In fr, this message translates to:
-  /// **'Association des Hôteliers'**
-  String get aboutPartnerHotels;
-
-  /// No description provided for @aboutPartnerHotelsDesc.
-  ///
-  /// In fr, this message translates to:
-  /// **'Secteur privé du tourisme'**
-  String get aboutPartnerHotelsDesc;
-
-  /// No description provided for @aboutTechnologiesTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Technologies'**
-  String get aboutTechnologiesTitle;
-
-  /// No description provided for @aboutTechFlutter.
-  ///
-  /// In fr, this message translates to:
-  /// **'Framework mobile multiplateforme'**
-  String get aboutTechFlutter;
-
-  /// No description provided for @aboutTechDart.
-  ///
-  /// In fr, this message translates to:
-  /// **'Langage de programmation moderne'**
-  String get aboutTechDart;
-
-  /// No description provided for @aboutTechLaravel.
-  ///
-  /// In fr, this message translates to:
-  /// **'API Backend robuste et sécurisée'**
-  String get aboutTechLaravel;
-
-  /// No description provided for @aboutTechMaps.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cartographie et géolocalisation'**
-  String get aboutTechMaps;
-
-  /// No description provided for @aboutContactTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Contact & Liens'**
-  String get aboutContactTitle;
-
-  /// No description provided for @aboutContactWebsite.
-  ///
-  /// In fr, this message translates to:
-  /// **'Site web officiel'**
-  String get aboutContactWebsite;
-
-  /// No description provided for @aboutContactEmail.
-  ///
-  /// In fr, this message translates to:
-  /// **'Email'**
-  String get aboutContactEmail;
-
-  /// No description provided for @aboutContactPhone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Téléphone'**
-  String get aboutContactPhone;
-
-  /// No description provided for @aboutContactAddress.
-  ///
-  /// In fr, this message translates to:
-  /// **'Adresse'**
-  String get aboutContactAddress;
-
-  /// No description provided for @aboutContactAddressValue.
-  ///
-  /// In fr, this message translates to:
-  /// **'Place du 27 Juin, Djibouti-ville'**
-  String get aboutContactAddressValue;
-
   /// No description provided for @aboutCopyright.
   ///
   /// In fr, this message translates to:
   /// **'© {year} Agence Nationale du Tourisme de Djibouti'**
   String aboutCopyright(String year);
-
-  /// No description provided for @aboutCopyrightDescription.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tous droits réservés. Cette application est développée pour promouvoir le tourisme à Djibouti.'**
-  String get aboutCopyrightDescription;
-
-  /// No description provided for @aboutOpeningWebsite.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ouverture du site web...'**
-  String get aboutOpeningWebsite;
-
-  /// No description provided for @aboutOpeningEmail.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ouverture de l\'application email...'**
-  String get aboutOpeningEmail;
-
-  /// No description provided for @aboutOpeningPhone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ouverture de l\'application téléphone...'**
-  String get aboutOpeningPhone;
-
-  /// No description provided for @aboutOpeningMap.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ouverture de la carte...'**
-  String get aboutOpeningMap;
 
   /// No description provided for @tourOperatorsErrorLoading.
   ///
@@ -5146,29 +3784,11 @@ abstract class AppLocalizations {
   /// **'Supprimer'**
   String get reservationsDelete;
 
-  /// No description provided for @reservationsRetry.
-  ///
-  /// In fr, this message translates to:
-  /// **'Réessayer'**
-  String get reservationsRetry;
-
   /// No description provided for @reservationsTourUnavailable.
   ///
   /// In fr, this message translates to:
   /// **'Tour non disponible'**
   String get reservationsTourUnavailable;
-
-  /// No description provided for @reservationsTourNumber.
-  ///
-  /// In fr, this message translates to:
-  /// **'Réservation #{number}'**
-  String reservationsTourNumber(Object number);
-
-  /// No description provided for @reservationsActivityNumber.
-  ///
-  /// In fr, this message translates to:
-  /// **'Inscription #{number}'**
-  String reservationsActivityNumber(Object number);
 
   /// No description provided for @reservationsDetailNumber.
   ///
@@ -5212,12 +3832,6 @@ abstract class AppLocalizations {
   /// **'Téléphone'**
   String get reservationsDetailPhone;
 
-  /// No description provided for @reservationsDetailName.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nom'**
-  String get reservationsDetailName;
-
   /// No description provided for @reservationsDeleteConfirmation.
   ///
   /// In fr, this message translates to:
@@ -5235,12 +3849,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Oui, supprimer'**
   String get reservationsDeleteConfirmButton;
-
-  /// No description provided for @regionListTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Régions de Djibouti'**
-  String get regionListTitle;
 
   /// No description provided for @offlineLoadingSettings.
   ///
@@ -6111,12 +4719,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Erreur de rechargement'**
   String get commonErrorReloading;
-
-  /// No description provided for @mapContentLoadError.
-  ///
-  /// In fr, this message translates to:
-  /// **'Erreur lors du chargement des contenus'**
-  String get mapContentLoadError;
 
   /// No description provided for @poiNoContactAvailable.
   ///

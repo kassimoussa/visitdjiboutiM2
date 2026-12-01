@@ -10,7 +10,6 @@
   },
   "authAcceptTerms": "I accept the",
   "authAcceptTermsAnd": "and",
-  "authBackToLogin": "Back to login",
   "authAccountCreatedSuccess": "Account created successfully! Logging in automatically...",
   "authConfirmPassword": "Confirm password",
   "authConversionProblemTitle": "Conversion problem",
@@ -28,7 +27,6 @@
   "authPrivacyPolicy": "Privacy Policy",
   "authRegister": "Register",
   "authResetEmailSent": "Email sent",
-  "authResetEmailSentMessage": "A reset link has been sent to your email",
   "authResetPassword": "Reset password",
   "authResetPasswordSubtitle": "Enter your email to receive a link",
   "authResetPasswordTitle": "Forgot password",
@@ -58,10 +56,7 @@
     }
   },
   "authWelcomeToApp": "Welcome to Visit Djibouti",
-  "categoryFilterClear": "Clear filters",
   "commonAddress": "Address",
-  "commonAll": "All",
-  "commonAllFeminine": "All",
   "commonApplyFilters": "Apply filters",
   "commonCancel": "Cancel",
   "commonCategories": "Categories",
@@ -71,7 +66,6 @@
   "commonConnectionError": "Connection error",
   "commonContact": "Contact",
   "commonCoordinates": "Coordinates",
-  "commonCopiedToClipboard": "Copied to clipboard",
   "commonCopy": "Copy",
   "commonDate": "Date",
   "commonDescription": "Description",
@@ -81,16 +75,6 @@
   "commonEntryPrice": "Entry price",
   "commonError": "Error",
   "commonErrorFavorites": "Error managing favorites",
-  "commonErrorUnexpected": "Unexpected error",
-  "commonErrorSending": "Error sending: {error}",
-  "@commonErrorSending": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "commonEvent": "Event",
   "commonFieldRequired": "This field is required",
   "commonFilters": "Filters",
   "commonExploreOnSite": "Explore on site",
@@ -114,9 +98,6 @@
   "commonSharedFrom": "Shared from Visit Djibouti",
   "commonSharePlace": "Share this place",
   "commonUnexpectedError": "Unexpected error",
-  "commonUnknown": "Unknown",
-  "commonUnknownEvent": "Unknown event",
-  "commonUnknownPlace": "Unknown place",
   "commonVisitorTips": "Visitor tips",
   "commonWebsite": "Website",
   "discoverSearchHint": "Search places...",
@@ -126,10 +107,8 @@
   "drawerConnected": "Connected",
   "drawerGuest": "Guest",
   "drawerHelp": "Help",
-  "drawerLanguage": "Language",
   "drawerLogoutMessage": "Do you really want to logout?",
   "drawerLogoutSuccess": "Logout successful",
-  "drawerNotifications": "Notifications",
   "drawerOfflineMode": "Offline mode",
   "drawerReservations": "My reservations",
   "drawerReservationsSubtitle": "Manage your reservations",
@@ -150,12 +129,10 @@
   "essentialsTitle": "Essential information",
   "essentialsUnavailableInfo": "Information not available",
   "eventDetailDetailsUnavailable": "Details not available",
-  "eventDetailEndDate": "End date",
   "eventDetailEventEnded": "Event ended",
   "eventDetailEventFull": "Event full",
   "eventDetailFree": "Free",
   "eventDetailInvalidEmail": "Invalid email",
-  "eventDetailParticipants": "Participants",
   "eventDetailParticipantsLabel": "participants",
   "eventDetailParticipantsWithCount": "{count} participants",
   "@eventDetailParticipantsWithCount": {
@@ -171,10 +148,8 @@
   "eventDetailRegistration": "Registration",
   "eventDetailRegistrationConfirmed": "Registration confirmed",
   "eventDetailRegistrationError": "Registration error",
-  "eventDetailRegistrationNumber": "Registration number",
   "eventDetailReservationsClosed": "Registrations closed",
   "eventDetailReserveEvent": "Register for event",
-  "eventDetailSpecialRequirements": "Special requirements",
   "eventDetailSpotsRemaining": "spots remaining",
   "eventDetailVenue": "Venue",
   "eventDetailConfirmRegistration": "Confirm registration",
@@ -188,33 +163,12 @@
   "eventDetailSpecialRequirementsHint": "Allergies, special needs, etc.",
   "eventDetailSpecialRequirementsLabel": "Special requirements (optional)",
   "eventDetailTotalToPay": "Total to pay",
-  "eventsAddedToFavorites": "{eventName} added to favorites",
-  "@eventsAddedToFavorites": {
-    "description": "Message when an event is added to favorites",
-    "placeholders": {
-      "eventName": {
-        "type": "String",
-        "example": "Music Festival"
-      }
-    }
-  },
   "eventsAll": "All",
   "eventsClearFilters": "Clear filters",
   "eventsFree": "Free",
   "eventsNoEventsFound": "No events found",
   "eventsOngoing": "Ongoing",
   "eventsPast": "Past",
-  "eventsPopular": "Popular events",
-  "eventsRemovedFromFavorites": "{eventName} removed from favorites",
-  "@eventsRemovedFromFavorites": {
-    "description": "Message when an event is removed from favorites",
-    "placeholders": {
-      "eventName": {
-        "type": "String",
-        "example": "Music Festival"
-      }
-    }
-  },
   "eventsSearchHint": "Search events...",
   "eventsSoldOut": "Sold out",
   "eventsTitle": "Events",
@@ -229,7 +183,6 @@
   "favoritesActivitiesTab": "Activities",
   "favoritesRemovedFromFavorites": "Removed from favorites",
   "favoritesSortAlphabetical": "Alphabetical",
-  "favoritesSortRating": "Rating",
   "favoritesSortRecent": "Recent",
   "favoritesTitle": "Favorites",
   "featuredBadge": "Featured",
@@ -245,7 +198,6 @@
   "homeFeaturedTours": "Featured tours",
   "homeNoFeaturedPois": "No featured places",
   "homeNoFeaturedTours": "No featured tours",
-  "homeNoUpcomingEvents": "No upcoming events",
   "homeShufflePois": "Shuffle",
   "homeTourOperators": "Tour operators",
   "homeTourOperatorsSubtitle": "Certified operators",
@@ -261,48 +213,18 @@
   "languageArabic": "العربية",
   "languageEnglish": "English",
   "languageFrench": "Français",
-  "mapError": "Map error: {error}",
-  "@mapError": {
-    "description": "Map error message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "mapErrorLoadingPois": "Error loading places: {error}",
-  "@mapErrorLoadingPois": {
-    "description": "Error loading POIs message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "mapTitle": "Map",
   "mapViewDetails": "View details",
-  "mapUnknownPlace": "Unknown place",
   "mapLocationPermissionDenied": "Location permission denied",
   "mapLocationUnavailable": "Location unavailable right now",
   "mapErrorLoading": "Loading error",
   "mapGetDirections": "Get directions",
-  "mapToDestination": "To: {name}",
   "mapErrorOpenMaps": "Unable to open Google Maps",
-  "mapErrorLocationUnavailable": "Position unavailable. Please enable location services.",
-  "mapActivate": "Activate",
-  "mapCalculatingRoute": "Calculating route...",
-  "mapRouteInfo": "Distance: {distance} • Duration: {duration}",
-  "mapErrorCalculatingRoute": "Unable to calculate route",
   "mapLoading": "Loading map...",
   "mapNearbyPois": "Nearby POIs",
-  "mapDefaultLocation": "Djibouti",
   "mapOfflineMessage": "Offline map - Displaying available POIs list",
   "mapOfflineNoData": "No offline map data available",
   "mapOfflineConnectToDownload": "Connect to internet to download POIs",
-  "mapOpenGoogleMaps": "Open in Google Maps",
-  "mapNavigationGPS": "Real-time GPS navigation",
-  "mapShowOnMap": "Show on map",
-  "mapRouteInApp": "Route in app",
   "navigationHome": "Home",
   "navigationDiscover": "Discover",
   "navigationEvents": "Events",
@@ -320,7 +242,6 @@
   "operatorNoTours": "No tours",
   "operatorNoToursMessage": "This operator doesn't have any tours yet",
   "operatorPhone": "Phone",
-  "operatorPlace": "place",
   "operatorPoiAddedToFavorites": "Place added to favorites",
   "operatorPoiRemovedFromFavorites": "Place removed from favorites",
   "operatorPoisServed": "Places served",
@@ -358,17 +279,12 @@
       }
     }
   },
-  "poiNoContact": "No contact information available",
-  "poiTourOperatorsTitle": "Tour operators",
-  "poiLicensedOperator": "Licensed operator",
   "profileAboutApp": "About the app",
   "profileComingSoon": "Coming soon",
   "profileComingSoonMessage": "This feature will be available soon",
   "profileCreateAccountBenefits": "Create an account to enjoy all benefits",
   "profileDiscoverDjibouti": "Discover Djibouti",
   "profileEditTooltip": "Edit profile",
-  "profileEvents": "Events",
-  "profileFavorites": "Favorites",
   "profileHelp": "Help",
   "profileHelpSubtitle": "Need assistance?",
   "profileLanguage": "Language",
@@ -394,15 +310,6 @@
   "profileSettingsSubtitle": "Manage your preferences",
   "profileTitle": "Profile",
   "profileUser": "User",
-  "reservationsAll": "All ({count})",
-  "@reservationsAll": {
-    "description": "All reservations tab",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "reservationsCancelled": "Cancelled ({count})",
   "@reservationsCancelled": {
     "description": "Cancelled reservations tab",
@@ -413,46 +320,14 @@
     }
   },
   "reservationsCancelTitle": "Cancel reservation",
-  "reservationsConfirmed": "Confirmed ({count})",
-  "@reservationsConfirmed": {
-    "description": "Confirmed reservations tab",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "reservationsDeleteTitle": "Delete reservation",
-  "reservationsNoneAll": "No reservations",
   "reservationsNoneCancelled": "No cancelled reservations",
   "reservationsNoneConfirmed": "No confirmed reservations",
   "reservationsNonePending": "No pending reservations",
-  "reservationsTabAll": "All",
   "reservationsTabConfirmed": "Confirmed",
   "reservationsTabPending": "Pending",
   "reservationsTabCancelled": "Cancelled",
-  "reservationsPending": "Pending ({count})",
-  "@reservationsPending": {
-    "description": "Pending reservations tab",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "settingsActions": "Actions",
-  "settingsBackupData": "Backup data",
-  "settingsBackupDataSubtitle": "Automatic backup",
-  "settingsDarkMode": "Dark mode",
-  "settingsDarkModeActivated": "Dark mode activated",
-  "settingsDarkModeDeactivated": "Dark mode deactivated",
-  "settingsDarkModeSubtitle": "App appearance",
   "settingsDataStorage": "Data storage",
-  "settingsDefaultZoom": "Default zoom",
-  "settingsDefaultZoomSubtitle": "Map zoom level",
-  "settingsEventReminders": "Event reminders",
-  "settingsEventRemindersSubtitle": "Receive reminders",
-  "settingsGeneral": "General",
   "settingsImageCache": "{size} cached",
   "@settingsImageCache": {
     "description": "Image cache size",
@@ -462,22 +337,10 @@
       }
     }
   },
-  "settingsLocation": "Location",
-  "settingsLocationServices": "Location services",
-  "settingsLocationServicesSubtitle": "Enable location",
   "settingsManageCache": "Manage cache",
-  "settingsNewPois": "New places",
-  "settingsNewPoisSubtitle": "New places notifications",
-  "settingsOfflineMaps": "Offline maps",
-  "settingsOfflineMapsSubtitle": "Download maps",
   "settingsOfflineModeSubtitle": "Manage offline data",
-  "settingsPreferredRegion": "Preferred region",
   "settingsPrivacy": "Privacy",
   "settingsPrivacySubtitle": "Manage privacy",
-  "settingsPushNotifications": "Push notifications",
-  "settingsPushNotificationsSubtitle": "Enable notifications",
-  "settingsResetSettings": "Reset settings",
-  "settingsResetSettingsSubtitle": "Restore default settings",
   "settingsSecurityPrivacy": "Security and privacy",
   "settingsTermsSubtitle": "Terms of use",
   "tourCall": "Call",
@@ -485,26 +348,12 @@
   "tourEmail": "Email",
   "tourFeatured": "Featured",
   "tourHighlights": "Highlights",
-  "tourPhotoGallery": "Photo gallery",
   "tourRetry": "Retry",
   "tourViewOnMap": "View on map",
   "tourWhatToBring": "What to bring",
-  "tourUnknownOperator": "Unknown operator",
-  "tourWebsite": "Website",
   "toursSearchHint": "Search for a tour...",
-  "toursNotFound": "No tours found for \"{query}\"",
-  "@toursNotFound": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
   "toursTourType": "Tour type",
-  "toursSelectType": "Select a type",
   "toursDifficulty": "Difficulty",
-  "toursTourOperator": "Tour operator",
-  "toursSelectOperator": "Select an operator",
   "homeRegionDjibouti": "Djibouti",
   "homeRegionTadjourah": "Tadjourah",
   "homeRegionAliSabieh": "Ali Sabieh",
@@ -516,14 +365,9 @@
   "activityDetailRetry": "Retry",
   "activityDetailDescription": "Description",
   "activityDetailPracticalInfo": "Practical Information",
-  "activityDetailWhatIsIncluded": "What is included",
   "activityDetailWhatToBring": "What to bring",
   "activityDetailEquipment": "Equipment",
-  "activityDetailProvided": "Provided",
-  "activityDetailRequired": "Required",
   "activityDetailPrerequisites": "Prerequisites",
-  "activityDetailPhysicalCondition": "Physical condition",
-  "activityDetailRequiredCertifications": "Required certifications",
   "activityDetailPrice": "Price",
   "activityDetailDuration": "Duration",
   "activityDetailDifficulty": "Difficulty",
@@ -533,14 +377,8 @@
   "activityDetailRequiredWithColon": "To bring:",
   "activityDetailPhysicalConditionWithColon": "Physical condition:",
   "activityDetailCertificationsWithColon": "Certifications:",
-  "activityDetailAgeRestrictions": "Age restrictions",
-  "activityDetailWeatherDependent": "This activity is weather dependent",
-  "activityDetailMeetingPoint": "Meeting point",
-  "activityDetailAdditionalInfo": "Additional information",
   "activityDetailOrganizedBy": "Organized by",
   "activityDetailCertifiedOperator": "Certified operator",
-  "activityDetailCancellationPolicy": "Cancellation policy",
-  "activityDetailLinks": "Links",
   "activityDetailFrom": "From",
   "activityDetailBookNow": "Book now",
   "activityDetailSoldOut": "Sold out",
@@ -598,7 +436,6 @@
   "tourMeetingPoint": "Meeting point",
   "tourOrganizedBy": "Organized by",
   "tourOperatorCertified": "Certified operator",
-  "tourCannotOpenLink": "Cannot open link",
   "tourOperatorTour": "Tour operator",
   "tourOperatorCertifiedTour": "Certified tour operator",
   "tourFrom": "From",
@@ -606,7 +443,6 @@
   "tourPendingConfirmation": "Pending confirmation",
   "tourRegisterNow": "Register now",
   "tourSpotsSoldOut": "Spots sold out",
-  "tourShareTodo": "TODO: Implement sharing",
   "tourRegistrationTitle": "Tour Registration",
   "tourRegistrationNumberOfParticipants": "Number of participants *",
   "tourRegistrationMinParticipants": "Minimum 1 person",
@@ -670,27 +506,16 @@
   "helpTutorials": "Tutorials",
   "helpReportBug": "Report a bug",
   "helpCantFindAnswer": "Can't find the answer?",
-  "helpLiveChatTitle": "Live chat",
-  "helpLiveChatInfo": "Our team is available from 8am to 6pm\nto answer your questions in real time.",
   "helpLiveChatConnecting": "Connecting to chat...",
-  "helpStartChat": "Start chat",
-  "helpContactUsTitle": "Contact us",
   "helpContactSubject": "Subject",
   "helpContactMessage": "Your message",
   "helpContactEmail": "Your email (optional)",
-  "helpMessageSent": "Message sent successfully!",
   "helpSend": "Send",
   "helpTutorialsTitle": "Video tutorials",
   "helpTutorialMap": "How to use the map",
-  "helpTutorialMapDuration": "3 min",
-  "helpTutorialReserve": "Book an event",
-  "helpTutorialReserveDuration": "2 min",
   "helpTutorialFavorites": "Manage favorites",
-  "helpTutorialFavoritesDuration": "1 min",
-  "helpReportBugTitle": "Report a problem",
   "helpBugTitle": "Problem title",
   "helpBugDescription": "Describe the problem encountered...",
-  "helpBugReported": "Bug report sent!",
   "helpReport": "Report",
   "reservationsEmptyMessage": "Explore our places and events to make your first reservation!",
   "reservationsDetailsTitle": "Reservation details",
@@ -705,14 +530,6 @@
   "reservationsNo": "No",
   "reservationsYesCancel": "Yes, cancel",
   "reservationsCancelError": "Error during cancellation",
-  "reservationsDeleteConfirm": "Are you sure you want to permanently delete reservation #{confirmationNumber}?\n\nThis action is irreversible.",
-  "@reservationsDeleteConfirm": {
-    "placeholders": {
-      "confirmationNumber": {
-        "type": "String"
-      }
-    }
-  },
   "reservationsYesDelete": "Yes, delete",
   "reservationsDeleted": "Reservation deleted",
   "reservationsDeleteError": "Error during deletion",
@@ -749,25 +566,17 @@
   },
   "reservationsPhone": "Phone",
   "reservationsEmail": "Email",
-  "reservationsNameNotAvailable": "Name not available",
   "reservationsTime": "Time",
   "reservationsPeople": "People",
   "reservationsLocation": "Location",
   "reservationsTotal": "Total:",
-  "commonDelete": "Delete",
   "reservationsTour": "Tour",
-  "reservationsNumber": "Reservation #",
   "reservationsDates": "Dates",
   "reservationsParticipants": "Participants",
   "reservationsNotes": "Notes",
   "reservationsActivity": "Activity",
-  "reservationsRegistrationNumber": "Registration #",
   "reservationsPreferredDate": "Preferred date",
   "reservationsRequirements": "Requirements",
-  "reservationsConfirmationNumber": "Number",
-  "reservationsPlaceOrEvent": "Place/Event",
-  "reservationsType": "Type",
-  "reservationsStatus": "Status",
   "reservationsCancelThisReservation": "Cancel this reservation",
   "reservationsDeleteThisReservation": "Delete this reservation",
   "reservationsCreatedAt": "Created on",
@@ -781,7 +590,6 @@
   "reservationsRegistrationCancelButton": "Cancel registration",
   "reservationsRegistrationDeleteButton": "Delete registration",
   "reservationsRegistrationDeleteTitle": "Delete registration",
-  "reservationsName": "Name",
   "reservationsError": "Error: {error}",
   "@reservationsError": {
     "placeholders": {
@@ -797,8 +605,6 @@
   "reservationsStatusPast": "Past",
   "reservationsTypePoi": "Place",
   "reservationsTypeEvent": "Event",
-  "settingsLanguageFrench": "French",
-  "settingsRegionAll": "All regions",
   "settingsCacheSizeCalculating": "Calculating...",
   "commentModalTitle": "Leave a comment",
   "@commentModalTitle": {
@@ -823,26 +629,7 @@
       }
     }
   },
-  "settingsChooseLanguage": "Choose language",
-  "settingsLanguageFrenchFlag": "🇫🇷",
-  "settingsLanguageEnglishFlag": "🇬🇧",
-  "settingsLanguageArabicFlag": "🇸🇦",
-  "settingsPreferredRegionTitle": "Preferred region",
-  "settingsRegionDjibouti": "Djibouti",
-  "settingsRegionTadjourah": "Tadjourah",
-  "settingsRegionAliSabieh": "Ali Sabieh",
-  "settingsRegionDikhil": "Dikhil",
-  "settingsRegionObock": "Obock",
-  "settingsRegionArta": "Arta",
-  "settingsLocationPermissionTitle": "Allow location access",
-  "settingsLocationPermissionMessage": "Visit Djibouti would like to access your location to show you nearby points of interest.",
   "settingsLater": "Later",
-  "settingsAllow": "Allow",
-  "settingsLocationEnabled": "Location enabled",
-  "settingsOfflineModeTitle": "Offline mode",
-  "settingsOfflineModeMessage": "Downloading data for offline mode will use about 50 MB. Do you want to continue?",
-  "settingsDownloading": "Downloading data...",
-  "settingsDownload": "Download",
   "settingsClearCacheTitle": "Clear cache",
   "settingsClearCacheMessage": "This action will remove all cached images ({size}). They will be re-downloaded on next use.",
   "@settingsClearCacheMessage": {
@@ -853,47 +640,12 @@
     }
   },
   "settingsCacheCleared": "Cache cleared successfully",
-  "settingsClearCacheError": "Error during clearing: {error}",
-  "@settingsClearCacheError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsClear": "Clear",
-  "settingsOfflineMapsTitle": "Offline maps",
-  "settingsOfflineMapsMessage": "Download Djibouti maps to use without Internet connection (200 MB).",
-  "settingsMapsDownloadStarted": "Maps download started",
-  "settingsPrivacyTitle": "Privacy",
-  "settingsPrivacyMessage": "Visit Djibouti respects your privacy. We only collect data necessary for the app's operation: location for nearby POIs, user preferences, and reservation data.\n\nYour data is never shared with third parties without your consent.",
-  "settingsUnderstood": "Understood",
-  "settingsTermsTitle": "Terms of use",
-  "settingsTermsMessage": "By using Visit Djibouti, you accept our terms of use. This app is provided by the Djibouti Tourism Office to promote local tourism.\n\nThe app is free and information is regularly updated.",
-  "settingsClose": "Close",
-  "settingsBackupTitle": "Backup",
-  "settingsBackupMessage": "Backup your favorites, reservations and preferences to the cloud?",
-  "settingsBackupSuccess": "Backup successful",
-  "settingsSave": "Save",
-  "settingsResetTitle": "Reset settings",
-  "settingsResetMessage": "This action will restore all settings to defaults. Your favorites and reservations will be kept.",
-  "settingsResetSuccess": "Settings restored",
-  "settingsRestore": "Restore",
   "offlineStatusOnline": "Online - All features available",
   "offlineStatusOffline": "Offline - Cache mode enabled",
   "offlineDataTitle": "Offline data",
-  "offlineTotalItems": "Total items",
-  "offlinePois": "Points of interest",
-  "offlineEvents": "Events",
   "offlineFavorites": "Favorites",
-  "offlineCacheSize": "Cache size",
   "offlineActionsTitle": "Actions",
-  "offlineSyncNow": "Sync now",
-  "offlineSyncNowSubtitle": "Update data from server",
-  "offlineDownloadForOffline": "Download for offline",
-  "offlineDownloadForOfflineSubtitle": "Download all important data",
-  "offlineClearCache": "Clear cache",
-  "offlineClearCacheSubtitle": "Remove all cached data",
   "reviewFormPleaseRate": "Please select a rating",
   "reviewFormUpdated": "Review updated successfully",
   "reviewFormPublished": "Review published successfully",
@@ -916,8 +668,6 @@
   "reviewFormPublish": "Publish",
   "reviewsBeFirst": "Be the first to leave a review",
   "reviewsNoReviewsYet": "No reviews yet",
-  "reviewsClickToReview": "Click to leave a review",
-  "reviewsTitle": "Reviews",
   "reviewsCount": "{count} reviews",
   "@reviewsCount": {
     "placeholders": {
@@ -928,16 +678,6 @@
   },
   "reviewsLoadMore": "Load more reviews",
   "reviewsOperatorResponse": "Response from the establishment",
-  "reviewsHelpful": "Helpful",
-  "reviewsLoadError": "Error loading reviews: {error}",
-  "@reviewsLoadError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "reviewsVotedHelpful": "Thanks for your vote!",
   "reviewsVoteError": "Error: {error}",
   "@reviewsVoteError": {
     "placeholders": {
@@ -950,14 +690,6 @@
   "reviewsDeleteConfirm": "Are you sure you want to delete this review?",
   "reviewsDelete": "Delete",
   "reviewsDeleted": "Review deleted",
-  "reviewsDeleteError": "Error: {error}",
-  "@reviewsDeleteError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "reviewsSectionTitle": "Reviews",
   "reviewsWriteReview": "Write a review",
   "reviewsAll": "All",
@@ -992,49 +724,9 @@
   "reservationFormConfirm": "Confirm reservation",
   "reservationFormSuccess": "Reservation created successfully!",
   "reservationFormError": "Error creating reservation",
-  "contactOperatorTitle": "Contact {name}",
-  "@contactOperatorTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "contactOperatorTitleDefault": "the operator",
-  "contactOperatorMessageType": "Message type",
-  "contactOperatorYourMessage": "Your message",
-  "contactOperatorMessageHint": "Write your message here...",
-  "contactOperatorMessageRequired": "Please write a message",
   "contactOperatorMessageTooShort": "Message must contain at least 3 characters",
-  "contactOperatorTypeQuestion": "Question",
-  "contactOperatorTypeReport": "Report",
-  "contactOperatorTypeSuggestion": "Suggestion",
-  "contactOperatorPrefixQuestion": "❓ Question: ",
-  "contactOperatorPrefixReport": "⚠️ Report: ",
-  "contactOperatorPrefixSuggestion": "💡 Suggestion: ",
-  "contactOperatorMessageSent": "Message sent successfully to {name}",
-  "@contactOperatorMessageSent": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "contactOperatorMessageSentDefault": "the operator",
-  "contactOperatorSendError": "Error sending: {error}",
-  "@contactOperatorSendError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "tourOperatorUnknown": "Unknown operator",
-  "tourOperatorCallButton": "Call",
-  "tourOperatorWebsiteButton": "Website",
   "poiOperatorsServingTitle": "Served by",
   "activitiesSearchHint": "Search for an activity...",
-  "toursSelectDifficulty": "Select difficulty",
   "termsLastUpdated": "Last updated: October 23, 2025",
   "termsSection1Title": "1. Acceptance of the terms",
   "termsSection1Content": "By accessing and using the Visit Djibouti mobile application (\"the Application\"), you agree to be bound by these terms of use. If you do not accept these terms, please do not use the Application.",
@@ -1111,7 +803,6 @@
       }
     }
   },
-  "aboutAppName": "Visit Djibouti",
   "aboutVersion": "Version {version}",
   "@aboutVersion": {
     "placeholders": {
@@ -1121,40 +812,6 @@
     }
   },
   "aboutDescription": "Visit Djibouti is the official app of Djibouti's National Tourism Agency (ANT). Discover the wonders of our country: from the lunar landscapes of Lake Assal to the coral reefs of Moucha Islands, passing through the bustling markets of Djibouti City.",
-  "aboutOrganization": "ANT - National Tourism Agency",
-  "aboutOrganizationFull": "National Tourism Agency of Djibouti",
-  "aboutOrganizationDescription": "Official organization for tourism promotion and development",
-  "aboutStatsPois": "Points of Interest",
-  "aboutStatsEvents": "Events",
-  "aboutStatsRegions": "Regions",
-  "aboutFeaturesTitle": "Features",
-  "aboutFeatureDiscoverTitle": "Discover",
-  "aboutFeatureDiscoverDesc": "Over 50 points of interest with photos and detailed descriptions",
-  "aboutFeatureEventsTitle": "Events",
-  "aboutFeatureEventsDesc": "Complete calendar of cultural and tourism events",
-  "aboutFeatureMapsTitle": "Interactive Maps",
-  "aboutFeatureMapsDesc": "GPS navigation and location of nearby POIs",
-  "aboutFeatureFavoritesTitle": "Favorites",
-  "aboutFeatureFavoritesDesc": "Save your favorite places and plan your visits",
-  "aboutFeatureOfflineTitle": "Offline Mode",
-  "aboutFeatureOfflineDesc": "Access information even without Internet connection",
-  "aboutDevelopedByTitle": "Developed by",
-  "aboutPartnersTitle": "Partners",
-  "aboutPartnerMinistry": "Ministry of Trade and Tourism",
-  "aboutPartnerMinistryDesc": "Republic of Djibouti",
-  "aboutPartnerHotels": "Hotel Association",
-  "aboutPartnerHotelsDesc": "Private tourism sector",
-  "aboutTechnologiesTitle": "Technologies",
-  "aboutTechFlutter": "Multi-platform mobile framework",
-  "aboutTechDart": "Modern programming language",
-  "aboutTechLaravel": "Robust and secure backend API",
-  "aboutTechMaps": "Mapping and geolocation",
-  "aboutContactTitle": "Contact & Links",
-  "aboutContactWebsite": "Official website",
-  "aboutContactEmail": "Email",
-  "aboutContactPhone": "Phone",
-  "aboutContactAddress": "Address",
-  "aboutContactAddressValue": "Place du 27 Juin, Djibouti City",
   "aboutCopyright": "© {year} National Tourism Agency of Djibouti",
   "@aboutCopyright": {
     "placeholders": {
@@ -1163,11 +820,6 @@
       }
     }
   },
-  "aboutCopyrightDescription": "All rights reserved. This application is developed to promote tourism in Djibouti.",
-  "aboutOpeningWebsite": "Opening website...",
-  "aboutOpeningEmail": "Opening email app...",
-  "aboutOpeningPhone": "Opening phone app...",
-  "aboutOpeningMap": "Opening map...",
   "tourOperatorsErrorLoading": "Error loading operators",
   "tourOperatorsErrorUnexpected": "Unexpected error: {error}",
   "tourOperatorsRetry": "Retry",
@@ -1190,10 +842,7 @@
   "reservationsDate": "Date",
   "reservationsCancel": "Cancel",
   "reservationsDelete": "Delete",
-  "reservationsRetry": "Retry",
   "reservationsTourUnavailable": "Tour unavailable",
-  "reservationsTourNumber": "Reservation #{number}",
-  "reservationsActivityNumber": "Registration #{number}",
   "reservationsDetailNumber": "Number",
   "reservationsDetailPlace": "Place/Event",
   "reservationsDetailType": "Type",
@@ -1201,11 +850,9 @@
   "reservationsDetailContact": "Contact",
   "reservationsDetailEmail": "Email",
   "reservationsDetailPhone": "Phone",
-  "reservationsDetailName": "Name",
   "reservationsDeleteConfirmation": "Are you sure you want to permanently delete reservation #{number}?\\n\\nThis action is irreversible.",
   "reservationsTourNumberLabel": "Reservation #",
   "reservationsDeleteConfirmButton": "Yes, delete",
-  "regionListTitle": "Regions of Djibouti",
   "offlineLoadingSettings": "Loading settings...",
   "offlineConnectionStatus": "Connection status",
   "offlineStatsTotal": "Total items",
@@ -1351,7 +998,6 @@
   "homeErrorTours": "Tours error",
   "homeErrorActivities": "Activities error",
   "commonErrorReloading": "Reload error",
-  "mapContentLoadError": "Failed to load content",
   "poiNoContactAvailable": "No contact available",
   "regionContentLoadError": "Failed to load content",
   "regionTabPois": "Places ({count})",

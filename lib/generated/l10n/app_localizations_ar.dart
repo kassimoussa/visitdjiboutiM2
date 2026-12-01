@@ -21,9 +21,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authAcceptTermsAnd => 'و';
 
   @override
-  String get authBackToLogin => 'العودة إلى تسجيل الدخول';
-
-  @override
   String get authAccountCreatedSuccess =>
       'تم إنشاء الحساب بنجاح! جاري تسجيل الدخول تلقائيًا...';
 
@@ -74,10 +71,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authResetEmailSent => 'تم إرسال البريد الإلكتروني';
-
-  @override
-  String get authResetEmailSentMessage =>
-      'تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني';
 
   @override
   String get authResetPassword => 'إعادة تعيين كلمة المرور';
@@ -152,16 +145,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authWelcomeToApp => 'مرحبا بك في زيارة جيبوتي';
 
   @override
-  String get categoryFilterClear => 'مسح الفلاتر';
-
-  @override
   String get commonAddress => 'العنوان';
-
-  @override
-  String get commonAll => 'الكل';
-
-  @override
-  String get commonAllFeminine => 'كل';
 
   @override
   String get commonApplyFilters => 'تطبيق الفلاتر';
@@ -189,9 +173,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commonCoordinates => 'الإحداثيات';
-
-  @override
-  String get commonCopiedToClipboard => 'تم النسخ إلى الحافظة';
 
   @override
   String get commonCopy => 'نسخ';
@@ -222,17 +203,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commonErrorLoading => 'خطأ في التحميل';
-
-  @override
-  String get commonErrorUnexpected => 'خطأ غير متوقع';
-
-  @override
-  String commonErrorSending(String error) {
-    return 'خطأ في الإرسال: $error';
-  }
-
-  @override
-  String get commonEvent => 'حدث';
 
   @override
   String get commonFieldRequired => 'هذا الحقل مطلوب';
@@ -304,15 +274,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commonUnexpectedError => 'خطأ غير متوقع';
 
   @override
-  String get commonUnknown => 'غير معروف';
-
-  @override
-  String get commonUnknownEvent => 'حدث غير معروف';
-
-  @override
-  String get commonUnknownPlace => 'مكان غير معروف';
-
-  @override
   String get commonVisitorTips => 'نصائح للزوار';
 
   @override
@@ -340,16 +301,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drawerHelp => 'مساعدة';
 
   @override
-  String get drawerLanguage => 'اللغة';
-
-  @override
   String get drawerLogoutMessage => 'هل تريد حقا تسجيل الخروج؟';
 
   @override
   String get drawerLogoutSuccess => 'تم تسجيل الخروج بنجاح';
-
-  @override
-  String get drawerNotifications => 'الإشعارات';
 
   @override
   String get drawerOfflineMode => 'الوضع دون اتصال';
@@ -412,9 +367,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eventDetailDetailsUnavailable => 'التفاصيل غير متوفرة';
 
   @override
-  String get eventDetailEndDate => 'تاريخ الانتهاء';
-
-  @override
   String get eventDetailEventEnded => 'انتهى الحدث';
 
   @override
@@ -425,9 +377,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get eventDetailInvalidEmail => 'بريد إلكتروني غير صالح';
-
-  @override
-  String get eventDetailParticipants => 'المشاركون';
 
   @override
   String get eventDetailParticipantsLabel => 'مشاركون';
@@ -453,16 +402,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eventDetailRegistrationError => 'خطأ في التسجيل';
 
   @override
-  String get eventDetailRegistrationNumber => 'رقم التسجيل';
-
-  @override
   String get eventDetailReservationsClosed => 'التسجيل مغلق';
 
   @override
   String get eventDetailReserveEvent => 'التسجيل في الحدث';
-
-  @override
-  String get eventDetailSpecialRequirements => 'متطلبات خاصة';
 
   @override
   String get eventDetailSpotsRemaining => 'أماكن متبقية';
@@ -505,11 +448,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eventDetailTotalToPay => 'المجموع المستحق';
 
   @override
-  String eventsAddedToFavorites(String eventName) {
-    return 'تمت إضافة $eventName إلى المفضلة';
-  }
-
-  @override
   String get eventsAll => 'الكل';
 
   @override
@@ -526,14 +464,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get eventsPast => 'السابقة';
-
-  @override
-  String get eventsPopular => 'أحداث شائعة';
-
-  @override
-  String eventsRemovedFromFavorites(String eventName) {
-    return 'تمت إزالة $eventName من المفضلة';
-  }
 
   @override
   String get eventsSearchHint => 'ابحث عن الأحداث...';
@@ -577,9 +507,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get favoritesSortAlphabetical => 'أبجدي';
-
-  @override
-  String get favoritesSortRating => 'التقييم';
 
   @override
   String get favoritesSortRecent => 'الأحدث';
@@ -627,9 +554,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeNoFeaturedTours => 'لا توجد جولات موصى بها';
 
   @override
-  String get homeNoUpcomingEvents => 'لا توجد أحداث قادمة';
-
-  @override
   String get homeShufflePois => 'خلط';
 
   @override
@@ -657,23 +581,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageFrench => 'Français';
 
   @override
-  String mapError(String error) {
-    return 'خطأ في الخريطة: $error';
-  }
-
-  @override
-  String mapErrorLoadingPois(String error) {
-    return 'خطأ في تحميل الأماكن: $error';
-  }
-
-  @override
   String get mapTitle => 'الخريطة';
 
   @override
   String get mapViewDetails => 'عرض التفاصيل';
-
-  @override
-  String get mapUnknownPlace => 'مكان غير معروف';
 
   @override
   String get mapLocationPermissionDenied => 'تم رفض إذن الموقع';
@@ -688,39 +599,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapGetDirections => 'الحصول على الاتجاهات';
 
   @override
-  String mapToDestination(Object name) {
-    return 'إلى: $name';
-  }
-
-  @override
   String get mapErrorOpenMaps => 'تعذر فتح خرائط جوجل';
-
-  @override
-  String get mapErrorLocationUnavailable =>
-      'الموقع غير متاح. يرجى تفعيل خدمات الموقع.';
-
-  @override
-  String get mapActivate => 'تفعيل';
-
-  @override
-  String get mapCalculatingRoute => 'حساب المسار...';
-
-  @override
-  String mapRouteInfo(Object distance, Object duration) {
-    return 'المسافة: $distance • المدة: $duration';
-  }
-
-  @override
-  String get mapErrorCalculatingRoute => 'تعذر حساب المسار';
 
   @override
   String get mapLoading => 'تحميل الخريطة...';
 
   @override
   String get mapNearbyPois => 'الأماكن القريبة';
-
-  @override
-  String get mapDefaultLocation => 'جيبوتي';
 
   @override
   String get mapOfflineMessage => 'خريطة غير متصلة - عرض قائمة الأماكن المتاحة';
@@ -730,18 +615,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapOfflineConnectToDownload => 'اتصل بالإنترنت لتنزيل الأماكن';
-
-  @override
-  String get mapOpenGoogleMaps => 'فتح في خرائط جوجل';
-
-  @override
-  String get mapNavigationGPS => 'ملاحة GPS في الوقت الفعلي';
-
-  @override
-  String get mapShowOnMap => 'عرض على الخريطة';
-
-  @override
-  String get mapRouteInApp => 'المسار في التطبيق';
 
   @override
   String get navigationHome => 'الرئيسية';
@@ -795,9 +668,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get operatorPhone => 'الهاتف';
 
   @override
-  String get operatorPlace => 'مكان';
-
-  @override
   String get operatorPoiAddedToFavorites => 'تمت إضافة المكان إلى المفضلة';
 
   @override
@@ -843,15 +713,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get poiNoContact => 'لا توجد معلومات اتصال متاحة';
-
-  @override
-  String get poiTourOperatorsTitle => 'منظمو الرحلات السياحية';
-
-  @override
-  String get poiLicensedOperator => 'مشغل مرخص';
-
-  @override
   String get profileAboutApp => 'حول التطبيق';
 
   @override
@@ -869,12 +730,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileEditTooltip => 'تعديل الملف الشخصي';
-
-  @override
-  String get profileEvents => 'الأحداث';
-
-  @override
-  String get profileFavorites => 'المفضلة';
 
   @override
   String get profileHelp => 'مساعدة';
@@ -930,11 +785,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileUser => 'المستخدم';
 
   @override
-  String reservationsAll(int count) {
-    return 'الكل ($count)';
-  }
-
-  @override
   String reservationsCancelled(int count) {
     return 'تم إلغاء الحجز';
   }
@@ -943,15 +793,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationsCancelTitle => 'إلغاء الحجز';
 
   @override
-  String reservationsConfirmed(int count) {
-    return 'مؤكدة ($count)';
-  }
-
-  @override
   String get reservationsDeleteTitle => 'حذف الحجز';
-
-  @override
-  String get reservationsNoneAll => 'لا توجد حجوزات';
 
   @override
   String get reservationsNoneCancelled => 'لا توجد حجوزات ملغاة';
@@ -963,9 +805,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationsNonePending => 'لا توجد حجوزات معلقة';
 
   @override
-  String get reservationsTabAll => 'الكل';
-
-  @override
   String get reservationsTabConfirmed => 'مؤكدة';
 
   @override
@@ -975,48 +814,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationsTabCancelled => 'ملغاة';
 
   @override
-  String reservationsPending(int count) {
-    return 'قيد الانتظار ($count)';
-  }
-
-  @override
-  String get settingsActions => 'الإجراءات';
-
-  @override
-  String get settingsBackupData => 'نسخ احتياطي للبيانات';
-
-  @override
-  String get settingsBackupDataSubtitle => 'نسخ احتياطي تلقائي';
-
-  @override
-  String get settingsDarkMode => 'الوضع الداكن';
-
-  @override
-  String get settingsDarkModeActivated => 'تم تفعيل الوضع الداكن';
-
-  @override
-  String get settingsDarkModeDeactivated => 'تم إلغاء الوضع الداكن';
-
-  @override
-  String get settingsDarkModeSubtitle => 'مظهر التطبيق';
-
-  @override
   String get settingsDataStorage => 'تخزين البيانات';
-
-  @override
-  String get settingsDefaultZoom => 'التكبير الافتراضي';
-
-  @override
-  String get settingsDefaultZoomSubtitle => 'مستوى تكبير الخريطة';
-
-  @override
-  String get settingsEventReminders => 'تذكيرات الأحداث';
-
-  @override
-  String get settingsEventRemindersSubtitle => 'استقبال التذكيرات';
-
-  @override
-  String get settingsGeneral => 'عام';
 
   @override
   String settingsImageCache(String size) {
@@ -1024,52 +822,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get settingsLocation => 'الموقع';
-
-  @override
-  String get settingsLocationServices => 'خدمات الموقع';
-
-  @override
-  String get settingsLocationServicesSubtitle => 'تفعيل الموقع';
-
-  @override
   String get settingsManageCache => 'إدارة ذاكرة التخزين المؤقت';
 
   @override
-  String get settingsNewPois => 'أماكن جديدة';
-
-  @override
-  String get settingsNewPoisSubtitle => 'إشعارات الأماكن الجديدة';
-
-  @override
-  String get settingsOfflineMaps => 'الخرائط دون اتصال';
-
-  @override
-  String get settingsOfflineMapsSubtitle => 'تحميل الخرائط';
-
-  @override
   String get settingsOfflineModeSubtitle => 'إدارة البيانات دون اتصال';
-
-  @override
-  String get settingsPreferredRegion => 'المنطقة المفضلة';
 
   @override
   String get settingsPrivacy => 'الخصوصية';
 
   @override
   String get settingsPrivacySubtitle => 'إدارة الخصوصية';
-
-  @override
-  String get settingsPushNotifications => 'الإشعارات الفورية';
-
-  @override
-  String get settingsPushNotificationsSubtitle => 'تفعيل الإشعارات';
-
-  @override
-  String get settingsResetSettings => 'إعادة تعيين الإعدادات';
-
-  @override
-  String get settingsResetSettingsSubtitle => 'استعادة الإعدادات الافتراضية';
 
   @override
   String get settingsSecurityPrivacy => 'الأمان والخصوصية';
@@ -1093,9 +855,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tourHighlights => 'النقاط البارزة';
 
   @override
-  String get tourPhotoGallery => 'معرض الصور';
-
-  @override
   String get tourRetry => 'إعادة المحاولة';
 
   @override
@@ -1105,33 +864,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tourWhatToBring => 'ماذا تحضر';
 
   @override
-  String get tourUnknownOperator => 'مشغل غير معروف';
-
-  @override
-  String get tourWebsite => 'الموقع الإلكتروني';
-
-  @override
   String get toursSearchHint => 'البحث عن جولة...';
-
-  @override
-  String toursNotFound(String query) {
-    return 'لم يتم العثور على جولات لـ \"$query\"';
-  }
 
   @override
   String get toursTourType => 'نوع الجولة';
 
   @override
-  String get toursSelectType => 'حدد نوعًا';
-
-  @override
   String get toursDifficulty => 'الصعوبة';
-
-  @override
-  String get toursTourOperator => 'منظم الجولات';
-
-  @override
-  String get toursSelectOperator => 'حدد منظمًا';
 
   @override
   String get homeRegionDjibouti => 'جيبوتي';
@@ -1169,28 +908,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityDetailPracticalInfo => 'معلومات عملية';
 
   @override
-  String get activityDetailWhatIsIncluded => 'ما هو متضمن';
-
-  @override
   String get activityDetailWhatToBring => 'ما يجب إحضاره';
 
   @override
   String get activityDetailEquipment => 'المعدات';
 
   @override
-  String get activityDetailProvided => 'مقدمة';
-
-  @override
-  String get activityDetailRequired => 'مطلوبة';
-
-  @override
   String get activityDetailPrerequisites => 'المتطلبات';
-
-  @override
-  String get activityDetailPhysicalCondition => 'الحالة البدنية';
-
-  @override
-  String get activityDetailRequiredCertifications => 'الشهادات المطلوبة';
 
   @override
   String get activityDetailPrice => 'السعر';
@@ -1220,28 +944,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityDetailCertificationsWithColon => 'الشهادات:';
 
   @override
-  String get activityDetailAgeRestrictions => 'قيود العمر';
-
-  @override
-  String get activityDetailWeatherDependent => 'هذا النشاط يعتمد على الطقس';
-
-  @override
-  String get activityDetailMeetingPoint => 'نقطة الالتقاء';
-
-  @override
-  String get activityDetailAdditionalInfo => 'معلومات إضافية';
-
-  @override
   String get activityDetailOrganizedBy => 'منظم بواسطة';
 
   @override
   String get activityDetailCertifiedOperator => 'مشغل معتمد';
-
-  @override
-  String get activityDetailCancellationPolicy => 'سياسة الإلغاء';
-
-  @override
-  String get activityDetailLinks => 'روابط';
 
   @override
   String get activityDetailFrom => 'ابتداءً من';
@@ -1361,9 +1067,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tourOperatorCertified => 'مشغل معتمد';
 
   @override
-  String get tourCannotOpenLink => 'لا يمكن فتح الرابط';
-
-  @override
   String get tourOperatorTour => 'منظم جولات';
 
   @override
@@ -1383,9 +1086,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tourSpotsSoldOut => 'نفدت الأماكن';
-
-  @override
-  String get tourShareTodo => 'TODO: تنفيذ المشاركة';
 
   @override
   String get tourRegistrationTitle => 'تسجيل الجولة';
@@ -1547,20 +1247,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get helpCantFindAnswer => 'لا تجد الإجابة؟';
 
   @override
-  String get helpLiveChatTitle => 'دردشة مباشرة';
-
-  @override
-  String get helpLiveChatInfo =>
-      'فريقنا متاح من الساعة 8 صباحًا إلى 6 مساءً\nللإجابة على أسئلتك في الوقت الفعلي.';
-
-  @override
   String get helpLiveChatConnecting => 'الاتصال بالدردشة جارٍ...';
-
-  @override
-  String get helpStartChat => 'بدء الدردشة';
-
-  @override
-  String get helpContactUsTitle => 'اتصل بنا';
 
   @override
   String get helpContactSubject => 'الموضوع';
@@ -1572,9 +1259,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get helpContactEmail => 'بريدك الإلكتروني (اختياري)';
 
   @override
-  String get helpMessageSent => 'تم إرسال الرسالة بنجاح!';
-
-  @override
   String get helpSend => 'إرسال';
 
   @override
@@ -1584,31 +1268,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get helpTutorialMap => 'كيفية استخدام الخريطة';
 
   @override
-  String get helpTutorialMapDuration => '3 دقائق';
-
-  @override
-  String get helpTutorialReserve => 'حجز حدث';
-
-  @override
-  String get helpTutorialReserveDuration => '2 دقيقة';
-
-  @override
   String get helpTutorialFavorites => 'إدارة المفضلة';
-
-  @override
-  String get helpTutorialFavoritesDuration => 'دقيقة واحدة';
-
-  @override
-  String get helpReportBugTitle => 'الإبلاغ عن مشكلة';
 
   @override
   String get helpBugTitle => 'عنوان المشكلة';
 
   @override
   String get helpBugDescription => 'صف المشكلة التي واجهتها...';
-
-  @override
-  String get helpBugReported => 'تم إرسال تقرير الخطأ!';
 
   @override
   String get helpReport => 'إبلاغ';
@@ -1633,11 +1299,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reservationsCancelError => 'خطأ أثناء الإلغاء';
-
-  @override
-  String reservationsDeleteConfirm(String confirmationNumber) {
-    return 'هل أنت متأكد من أنك تريد حذف الحجز رقم $confirmationNumber نهائيًا؟\n\nهذا الإجراء لا رجعة فيه.';
-  }
 
   @override
   String get reservationsYesDelete => 'نعم، حذف';
@@ -1692,9 +1353,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationsEmail => 'البريد الإلكتروني';
 
   @override
-  String get reservationsNameNotAvailable => 'الاسم غير متاح';
-
-  @override
   String get reservationsTime => 'الوقت';
 
   @override
@@ -1707,13 +1365,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationsTotal => 'الإجمالي:';
 
   @override
-  String get commonDelete => 'حذف';
-
-  @override
   String get reservationsTour => 'جولة';
-
-  @override
-  String get reservationsNumber => 'الحجز #';
 
   @override
   String get reservationsDates => 'التواريخ';
@@ -1728,25 +1380,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationsActivity => 'نشاط';
 
   @override
-  String get reservationsRegistrationNumber => 'التسجيل #';
-
-  @override
   String get reservationsPreferredDate => 'التاريخ المفضل';
 
   @override
   String get reservationsRequirements => 'المتطلبات';
-
-  @override
-  String get reservationsConfirmationNumber => 'الرقم';
-
-  @override
-  String get reservationsPlaceOrEvent => 'المكان/الحدث';
-
-  @override
-  String get reservationsType => 'النوع';
-
-  @override
-  String get reservationsStatus => 'الحالة';
 
   @override
   String get reservationsCancelThisReservation => 'إلغاء هذا الحجز';
@@ -1788,9 +1425,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationsRegistrationDeleteTitle => 'حذف التسجيل';
 
   @override
-  String get reservationsName => 'الاسم';
-
-  @override
   String reservationsError(String error) {
     return 'خطأ: $error';
   }
@@ -1815,12 +1449,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reservationsTypeEvent => 'حدث';
-
-  @override
-  String get settingsLanguageFrench => 'الفرنسية';
-
-  @override
-  String get settingsRegionAll => 'جميع المناطق';
 
   @override
   String get commentModalTitle => 'اترك تعليقًا';
@@ -1858,66 +1486,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsCacheSizeCalculating => 'جاري الحساب...';
 
   @override
-  String get settingsChooseLanguage => 'اختر اللغة';
-
-  @override
-  String get settingsLanguageFrenchFlag => '🇫🇷';
-
-  @override
-  String get settingsLanguageEnglishFlag => '🇬🇧';
-
-  @override
-  String get settingsLanguageArabicFlag => '🇸🇦';
-
-  @override
-  String get settingsPreferredRegionTitle => 'المنطقة المفضلة';
-
-  @override
-  String get settingsRegionDjibouti => 'جيبوتي';
-
-  @override
-  String get settingsRegionTadjourah => 'تاجورة';
-
-  @override
-  String get settingsRegionAliSabieh => 'علي صبيح';
-
-  @override
-  String get settingsRegionDikhil => 'دخيل';
-
-  @override
-  String get settingsRegionObock => 'أوبوك';
-
-  @override
-  String get settingsRegionArta => 'عرتا';
-
-  @override
-  String get settingsLocationPermissionTitle => 'السماح بالوصول إلى الموقع';
-
-  @override
-  String get settingsLocationPermissionMessage =>
-      'تطبيق زيارة جيبوتي يرغب في الوصول إلى موقعك لعرض نقاط الاهتمام القريبة منك.';
-
-  @override
   String get settingsLater => 'لاحقًا';
-
-  @override
-  String get settingsAllow => 'سماح';
-
-  @override
-  String get settingsLocationEnabled => 'تم تفعيل الموقع';
-
-  @override
-  String get settingsOfflineModeTitle => 'الوضع دون اتصال';
-
-  @override
-  String get settingsOfflineModeMessage =>
-      'سيستخدم تنزيل البيانات للوضع غير المتصل حوالي 50 ميجابايت. هل تريد المتابعة؟';
-
-  @override
-  String get settingsDownloading => 'جاري تنزيل البيانات...';
-
-  @override
-  String get settingsDownload => 'تنزيل';
 
   @override
   String get settingsClearCacheTitle => 'مسح ذاكرة التخزين المؤقت';
@@ -1931,68 +1500,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsCacheCleared => 'تم مسح ذاكرة التخزين المؤقت بنجاح';
 
   @override
-  String settingsClearCacheError(String error) {
-    return 'خطأ أثناء المسح: $error';
-  }
-
-  @override
   String get settingsClear => 'مسح';
-
-  @override
-  String get settingsOfflineMapsTitle => 'الخرائط دون اتصال';
-
-  @override
-  String get settingsOfflineMapsMessage =>
-      'تنزيل خرائط جيبوتي للاستخدام بدون اتصال بالإنترنت (200 ميجابايت).';
-
-  @override
-  String get settingsMapsDownloadStarted => 'بدأ تنزيل الخرائط';
-
-  @override
-  String get settingsPrivacyTitle => 'الخصوصية';
-
-  @override
-  String get settingsPrivacyMessage =>
-      'زيارة جيبوتي تحترم خصوصيتك. نحن نجمع فقط البيانات اللازمة لتشغيل التطبيق: الموقع للأماكن القريبة، وتفضيلات المستخدم، وبيانات الحجز.\n\nلا يتم مشاركة بياناتك مع أطراف ثالثة بدون موافقتك.';
-
-  @override
-  String get settingsUnderstood => 'مفهوم';
-
-  @override
-  String get settingsTermsTitle => 'شروط الاستخدام';
-
-  @override
-  String get settingsTermsMessage =>
-      'باستخدام زيارة جيبوتي، فإنك تقبل شروط الاستخدام الخاصة بنا. يتم توفير هذا التطبيق من قبل مكتب السياحة في جيبوتي لتعزيز السياحة المحلية.\n\nالتطبيق مجاني ويتم تحديث المعلومات بانتظام.';
-
-  @override
-  String get settingsClose => 'إغلاق';
-
-  @override
-  String get settingsBackupTitle => 'نسخ احتياطي';
-
-  @override
-  String get settingsBackupMessage =>
-      'نسخ احتياطي لمفضلاتك وحجوزاتك وتفضيلاتك إلى السحابة؟';
-
-  @override
-  String get settingsBackupSuccess => 'تم النسخ الاحتياطي بنجاح';
-
-  @override
-  String get settingsSave => 'حفظ';
-
-  @override
-  String get settingsResetTitle => 'استعادة الإعدادات';
-
-  @override
-  String get settingsResetMessage =>
-      'سيؤدي هذا الإجراء إلى استعادة جميع الإعدادات إلى الافتراضية. سيتم الاحتفاظ بمفضلاتك وحجوزاتك.';
-
-  @override
-  String get settingsResetSuccess => 'تمت استعادة الإعدادات';
-
-  @override
-  String get settingsRestore => 'استعادة';
 
   @override
   String get offlineStatusOnline => 'متصل - جميع الميزات متاحة';
@@ -2004,40 +1512,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get offlineDataTitle => 'البيانات دون اتصال';
 
   @override
-  String get offlineTotalItems => 'إجمالي العناصر';
-
-  @override
-  String get offlinePois => 'نقاط الاهتمام';
-
-  @override
-  String get offlineEvents => 'الأحداث';
-
-  @override
   String get offlineFavorites => 'المفضلة';
 
   @override
-  String get offlineCacheSize => 'حجم ذاكرة التخزين المؤقت';
-
-  @override
   String get offlineActionsTitle => 'الإجراءات';
-
-  @override
-  String get offlineSyncNow => 'مزامنة الآن';
-
-  @override
-  String get offlineSyncNowSubtitle => 'تحديث البيانات من الخادم';
-
-  @override
-  String get offlineDownloadForOffline => 'تنزيل للاستخدام دون اتصال';
-
-  @override
-  String get offlineDownloadForOfflineSubtitle => 'تنزيل جميع البيانات المهمة';
-
-  @override
-  String get offlineClearCache => 'مسح ذاكرة التخزين المؤقت';
-
-  @override
-  String get offlineClearCacheSubtitle => 'إزالة جميع البيانات المخزنة مؤقتًا';
 
   @override
   String get reviewFormPleaseRate => 'يرجى تحديد تقييم';
@@ -2087,12 +1565,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reviewsNoReviewsYet => 'لا توجد تقييمات حتى الآن';
 
   @override
-  String get reviewsClickToReview => 'انقر لترك تقييم';
-
-  @override
-  String get reviewsTitle => 'التقييمات';
-
-  @override
   String reviewsCount(int count) {
     return '$count تقييمات';
   }
@@ -2102,17 +1574,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reviewsOperatorResponse => 'رد من المنشأة';
-
-  @override
-  String get reviewsHelpful => 'مفيد';
-
-  @override
-  String reviewsLoadError(String error) {
-    return 'خطأ في تحميل التقييمات: $error';
-  }
-
-  @override
-  String get reviewsVotedHelpful => 'شكرًا لتصويتك!';
 
   @override
   String reviewsVoteError(String error) {
@@ -2131,11 +1592,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reviewsDeleted => 'تم حذف التقييم';
-
-  @override
-  String reviewsDeleteError(String error) {
-    return 'خطأ: $error';
-  }
 
   @override
   String get reviewsSectionTitle => 'التقييمات';
@@ -2202,77 +1658,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationFormError => 'خطأ في إنشاء الحجز';
 
   @override
-  String contactOperatorTitle(String name) {
-    return 'الاتصال بـ $name';
-  }
-
-  @override
-  String get contactOperatorTitleDefault => 'المشغل';
-
-  @override
-  String get contactOperatorMessageType => 'نوع الرسالة';
-
-  @override
-  String get contactOperatorYourMessage => 'رسالتك';
-
-  @override
-  String get contactOperatorMessageHint => 'اكتب رسالتك هنا...';
-
-  @override
-  String get contactOperatorMessageRequired => 'يرجى كتابة رسالة';
-
-  @override
   String get contactOperatorMessageTooShort =>
       'يجب أن تحتوي الرسالة على 3 أحرف على الأقل';
-
-  @override
-  String get contactOperatorTypeQuestion => 'سؤال';
-
-  @override
-  String get contactOperatorTypeReport => 'تقرير';
-
-  @override
-  String get contactOperatorTypeSuggestion => 'اقتراح';
-
-  @override
-  String get contactOperatorPrefixQuestion => '❓ سؤال: ';
-
-  @override
-  String get contactOperatorPrefixReport => '⚠️ تقرير: ';
-
-  @override
-  String get contactOperatorPrefixSuggestion => '💡 اقتراح: ';
-
-  @override
-  String contactOperatorMessageSent(String name) {
-    return 'تم إرسال الرسالة بنجاح إلى $name';
-  }
-
-  @override
-  String get contactOperatorMessageSentDefault => 'المشغل';
-
-  @override
-  String contactOperatorSendError(String error) {
-    return 'خطأ في الإرسال: $error';
-  }
-
-  @override
-  String get tourOperatorUnknown => 'مشغل غير معروف';
-
-  @override
-  String get tourOperatorCallButton => 'اتصال';
-
-  @override
-  String get tourOperatorWebsiteButton => 'الموقع الإلكتروني';
 
   @override
   String get poiOperatorsServingTitle => 'يخدمها';
 
   @override
   String get activitiesSearchHint => 'ابحث عن نشاط...';
-
-  @override
-  String get toursSelectDifficulty => 'اختر الصعوبة';
 
   @override
   String get termsLastUpdated => 'آخر تحديث: 23 أكتوبر 2025';
@@ -2481,9 +1874,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get aboutAppName => 'زيارة جيبوتي';
-
-  @override
   String aboutVersion(String version) {
     return 'الإصدار $version';
   }
@@ -2493,132 +1883,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'زيارة جيبوتي هو التطبيق الرسمي للوكالة الوطنية للسياحة في جيبوتي (ANT). اكتشف عجائب بلدنا: من المناظر القمرية لبحيرة عسل إلى الشعاب المرجانية في جزر موشا، مروراً بأسواق مدينة جيبوتي النابضة بالحياة.';
 
   @override
-  String get aboutOrganization => 'ANT - الوكالة الوطنية للسياحة';
-
-  @override
-  String get aboutOrganizationFull => 'الوكالة الوطنية للسياحة في جيبوتي';
-
-  @override
-  String get aboutOrganizationDescription =>
-      'المنظمة الرسمية لتعزيز وتطوير السياحة';
-
-  @override
-  String get aboutStatsPois => 'نقاط الاهتمام';
-
-  @override
-  String get aboutStatsEvents => 'الفعاليات';
-
-  @override
-  String get aboutStatsRegions => 'المناطق';
-
-  @override
-  String get aboutFeaturesTitle => 'الميزات';
-
-  @override
-  String get aboutFeatureDiscoverTitle => 'اكتشف';
-
-  @override
-  String get aboutFeatureDiscoverDesc =>
-      'أكثر من 50 نقطة اهتمام مع صور وأوصاف تفصيلية';
-
-  @override
-  String get aboutFeatureEventsTitle => 'الفعاليات';
-
-  @override
-  String get aboutFeatureEventsDesc =>
-      'تقويم كامل للفعاليات الثقافية والسياحية';
-
-  @override
-  String get aboutFeatureMapsTitle => 'خرائط تفاعلية';
-
-  @override
-  String get aboutFeatureMapsDesc =>
-      'الملاحة عبر GPS وتحديد موقع نقاط الاهتمام القريبة';
-
-  @override
-  String get aboutFeatureFavoritesTitle => 'المفضلة';
-
-  @override
-  String get aboutFeatureFavoritesDesc => 'احفظ أماكنك المفضلة وخطط لزياراتك';
-
-  @override
-  String get aboutFeatureOfflineTitle => 'وضع عدم الاتصال';
-
-  @override
-  String get aboutFeatureOfflineDesc =>
-      'الوصول إلى المعلومات حتى بدون اتصال بالإنترنت';
-
-  @override
-  String get aboutDevelopedByTitle => 'تطوير بواسطة';
-
-  @override
-  String get aboutPartnersTitle => 'الشركاء';
-
-  @override
-  String get aboutPartnerMinistry => 'وزارة التجارة والسياحة';
-
-  @override
-  String get aboutPartnerMinistryDesc => 'جمهورية جيبوتي';
-
-  @override
-  String get aboutPartnerHotels => 'جمعية الفنادق';
-
-  @override
-  String get aboutPartnerHotelsDesc => 'قطاع السياحة الخاص';
-
-  @override
-  String get aboutTechnologiesTitle => 'التقنيات';
-
-  @override
-  String get aboutTechFlutter => 'إطار عمل الهاتف المحمول متعدد المنصات';
-
-  @override
-  String get aboutTechDart => 'لغة برمجة حديثة';
-
-  @override
-  String get aboutTechLaravel => 'واجهة برمجة تطبيقات خلفية قوية وآمنة';
-
-  @override
-  String get aboutTechMaps => 'رسم الخرائط وتحديد الموقع الجغرافي';
-
-  @override
-  String get aboutContactTitle => 'الاتصال والروابط';
-
-  @override
-  String get aboutContactWebsite => 'الموقع الرسمي';
-
-  @override
-  String get aboutContactEmail => 'البريد الإلكتروني';
-
-  @override
-  String get aboutContactPhone => 'الهاتف';
-
-  @override
-  String get aboutContactAddress => 'العنوان';
-
-  @override
-  String get aboutContactAddressValue => 'ساحة 27 يونيو، مدينة جيبوتي';
-
-  @override
   String aboutCopyright(String year) {
     return '© $year الوكالة الوطنية للسياحة في جيبوتي';
   }
-
-  @override
-  String get aboutCopyrightDescription =>
-      'جميع الحقوق محفوظة. تم تطوير هذا التطبيق للترويج للسياحة في جيبوتي.';
-
-  @override
-  String get aboutOpeningWebsite => 'فتح الموقع الإلكتروني...';
-
-  @override
-  String get aboutOpeningEmail => 'فتح تطبيق البريد الإلكتروني...';
-
-  @override
-  String get aboutOpeningPhone => 'فتح تطبيق الهاتف...';
-
-  @override
-  String get aboutOpeningMap => 'فتح الخريطة...';
 
   @override
   String get tourOperatorsErrorLoading => 'خطأ في تحميل المشغلين';
@@ -2694,20 +1961,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationsDelete => 'حذف';
 
   @override
-  String get reservationsRetry => 'إعادة المحاولة';
-
-  @override
   String get reservationsTourUnavailable => 'الجولة غير متاحة';
-
-  @override
-  String reservationsTourNumber(Object number) {
-    return 'الحجز #$number';
-  }
-
-  @override
-  String reservationsActivityNumber(Object number) {
-    return 'التسجيل #$number';
-  }
 
   @override
   String get reservationsDetailNumber => 'الرقم';
@@ -2731,9 +1985,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reservationsDetailPhone => 'الهاتف';
 
   @override
-  String get reservationsDetailName => 'الاسم';
-
-  @override
   String reservationsDeleteConfirmation(Object number) {
     return 'هل أنت متأكد من رغبتك في حذف الحجز رقم $number نهائيًا؟\\n\\nهذا الإجراء لا رجعة فيه.';
   }
@@ -2743,9 +1994,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reservationsDeleteConfirmButton => 'نعم، احذف';
-
-  @override
-  String get regionListTitle => 'مناطق جيبوتي';
 
   @override
   String get offlineLoadingSettings => 'تحميل الإعدادات...';
@@ -3224,9 +2472,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commonErrorReloading => 'خطأ في إعادة التحميل';
-
-  @override
-  String get mapContentLoadError => 'تعذر تحميل المحتوى';
 
   @override
   String get poiNoContactAvailable => 'لا توجد جهة اتصال متاحة';

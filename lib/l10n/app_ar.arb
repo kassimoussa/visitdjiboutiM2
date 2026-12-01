@@ -10,7 +10,6 @@
   },
   "authAcceptTerms": "أوافق على",
   "authAcceptTermsAnd": "و",
-  "authBackToLogin": "العودة إلى تسجيل الدخول",
   "authAccountCreatedSuccess": "تم إنشاء الحساب بنجاح! جاري تسجيل الدخول تلقائيًا...",
   "authConfirmPassword": "تأكيد كلمة المرور",
   "authConversionProblemTitle": "مشكلة في التحويل",
@@ -28,7 +27,6 @@
   "authPrivacyPolicy": "سياسة الخصوصية",
   "authRegister": "التسجيل",
   "authResetEmailSent": "تم إرسال البريد الإلكتروني",
-  "authResetEmailSentMessage": "تم إرسال رابط إعادة التعيين إلى بريدك الإلكتروني",
   "authResetPassword": "إعادة تعيين كلمة المرور",
   "authResetPasswordSubtitle": "أدخل بريدك الإلكتروني لتلقي الرابط",
   "authResetPasswordTitle": "نسيت كلمة المرور",
@@ -56,10 +54,7 @@
     }
   },
   "authWelcomeToApp": "مرحبا بك في زيارة جيبوتي",
-  "categoryFilterClear": "مسح الفلاتر",
   "commonAddress": "العنوان",
-  "commonAll": "الكل",
-  "commonAllFeminine": "كل",
   "commonApplyFilters": "تطبيق الفلاتر",
   "commonCancel": "إلغاء",
   "commonCategories": "الفئات",
@@ -69,7 +64,6 @@
   "commonConnectionError": "خطأ في الاتصال",
   "commonContact": "اتصل",
   "commonCoordinates": "الإحداثيات",
-  "commonCopiedToClipboard": "تم النسخ إلى الحافظة",
   "commonCopy": "نسخ",
   "commonDate": "التاريخ",
   "commonDescription": "الوصف",
@@ -80,16 +74,6 @@
   "commonError": "خطأ",
   "commonErrorFavorites": "خطأ في إدارة المفضلة",
   "commonErrorLoading": "خطأ في التحميل",
-  "commonErrorUnexpected": "خطأ غير متوقع",
-  "commonErrorSending": "خطأ في الإرسال: {error}",
-  "@commonErrorSending": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "commonEvent": "حدث",
   "commonFieldRequired": "هذا الحقل مطلوب",
   "commonFilters": "الفلاتر",
   "commonExploreOnSite": "استكشف في الموقع",
@@ -113,9 +97,6 @@
   "commonSharedFrom": "مشارك من زيارة جيبوتي",
   "commonSharePlace": "شارك هذا المكان",
   "commonUnexpectedError": "خطأ غير متوقع",
-  "commonUnknown": "غير معروف",
-  "commonUnknownEvent": "حدث غير معروف",
-  "commonUnknownPlace": "مكان غير معروف",
   "commonVisitorTips": "نصائح للزوار",
   "commonWebsite": "الموقع الإلكتروني",
   "discoverSearchHint": "ابحث عن الأماكن...",
@@ -125,10 +106,8 @@
   "drawerConnected": "متصل",
   "drawerGuest": "ضيف",
   "drawerHelp": "مساعدة",
-  "drawerLanguage": "اللغة",
   "drawerLogoutMessage": "هل تريد حقا تسجيل الخروج؟",
   "drawerLogoutSuccess": "تم تسجيل الخروج بنجاح",
-  "drawerNotifications": "الإشعارات",
   "drawerOfflineMode": "الوضع دون اتصال",
   "drawerReservations": "حجوزاتي",
   "drawerReservationsSubtitle": "إدارة حجوزاتك",
@@ -149,12 +128,10 @@
   "essentialsTitle": "معلومات أساسية",
   "essentialsUnavailableInfo": "المعلومات غير متوفرة",
   "eventDetailDetailsUnavailable": "التفاصيل غير متوفرة",
-  "eventDetailEndDate": "تاريخ الانتهاء",
   "eventDetailEventEnded": "انتهى الحدث",
   "eventDetailEventFull": "الحدث ممتلئ",
   "eventDetailFree": "مجاني",
   "eventDetailInvalidEmail": "بريد إلكتروني غير صالح",
-  "eventDetailParticipants": "المشاركون",
   "eventDetailParticipantsLabel": "مشاركون",
   "eventDetailParticipantsWithCount": "{count} مشاركون",
   "@eventDetailParticipantsWithCount": {
@@ -170,10 +147,8 @@
   "eventDetailRegistration": "التسجيل",
   "eventDetailRegistrationConfirmed": "تم تأكيد التسجيل",
   "eventDetailRegistrationError": "خطأ في التسجيل",
-  "eventDetailRegistrationNumber": "رقم التسجيل",
   "eventDetailReservationsClosed": "التسجيل مغلق",
   "eventDetailReserveEvent": "التسجيل في الحدث",
-  "eventDetailSpecialRequirements": "متطلبات خاصة",
   "eventDetailSpotsRemaining": "أماكن متبقية",
   "eventDetailVenue": "المكان",
   "eventDetailConfirmRegistration": "تأكيد التسجيل",
@@ -187,33 +162,12 @@
   "eventDetailSpecialRequirementsHint": "الحساسية، الاحتياجات الخاصة، إلخ.",
   "eventDetailSpecialRequirementsLabel": "متطلبات خاصة (اختياري)",
   "eventDetailTotalToPay": "المجموع المستحق",
-  "eventsAddedToFavorites": "تمت إضافة {eventName} إلى المفضلة",
-  "@eventsAddedToFavorites": {
-    "description": "رسالة عند إضافة حدث إلى المفضلة",
-    "placeholders": {
-      "eventName": {
-        "type": "String",
-        "example": "مهرجان الموسيقى"
-      }
-    }
-  },
   "eventsAll": "الكل",
   "eventsClearFilters": "مسح الفلاتر",
   "eventsFree": "مجاني",
   "eventsNoEventsFound": "لم يتم العثور على أحداث",
   "eventsOngoing": "جاري",
   "eventsPast": "السابقة",
-  "eventsPopular": "أحداث شائعة",
-  "eventsRemovedFromFavorites": "تمت إزالة {eventName} من المفضلة",
-  "@eventsRemovedFromFavorites": {
-    "description": "رسالة عند إزالة حدث من المفضلة",
-    "placeholders": {
-      "eventName": {
-        "type": "String",
-        "example": "مهرجان الموسيقى"
-      }
-    }
-  },
   "eventsSearchHint": "ابحث عن الأحداث...",
   "eventsSoldOut": "مباع بالكامل",
   "eventsTitle": "الأحداث",
@@ -228,7 +182,6 @@
   "favoritesActivitiesTab": "الأنشطة",
   "favoritesRemovedFromFavorites": "تمت الإزالة من المفضلة",
   "favoritesSortAlphabetical": "أبجدي",
-  "favoritesSortRating": "التقييم",
   "favoritesSortRecent": "الأحدث",
   "favoritesTitle": "المفضلة",
   "featuredBadge": "موصى به",
@@ -244,7 +197,6 @@
   "homeFeaturedTours": "جولات موصى بها",
   "homeNoFeaturedPois": "لا توجد أماكن موصى بها",
   "homeNoFeaturedTours": "لا توجد جولات موصى بها",
-  "homeNoUpcomingEvents": "لا توجد أحداث قادمة",
   "homeShufflePois": "خلط",
   "homeTourOperators": "منظمو الرحلات",
   "homeTourOperatorsSubtitle": "مشغلون معتمدون",
@@ -260,48 +212,18 @@
   "languageArabic": "العربية",
   "languageEnglish": "English",
   "languageFrench": "Français",
-  "mapError": "خطأ في الخريطة: {error}",
-  "@mapError": {
-    "description": "Map error message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "mapErrorLoadingPois": "خطأ في تحميل الأماكن: {error}",
-  "@mapErrorLoadingPois": {
-    "description": "Error loading POIs message",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "mapTitle": "الخريطة",
   "mapViewDetails": "عرض التفاصيل",
-  "mapUnknownPlace": "مكان غير معروف",
   "mapLocationPermissionDenied": "تم رفض إذن الموقع",
   "mapLocationUnavailable": "الموقع غير متاح حالياً",
   "mapErrorLoading": "خطأ في التحميل",
   "mapGetDirections": "الحصول على الاتجاهات",
-  "mapToDestination": "إلى: {name}",
   "mapErrorOpenMaps": "تعذر فتح خرائط جوجل",
-  "mapErrorLocationUnavailable": "الموقع غير متاح. يرجى تفعيل خدمات الموقع.",
-  "mapActivate": "تفعيل",
-  "mapCalculatingRoute": "حساب المسار...",
-  "mapRouteInfo": "المسافة: {distance} • المدة: {duration}",
-  "mapErrorCalculatingRoute": "تعذر حساب المسار",
   "mapLoading": "تحميل الخريطة...",
   "mapNearbyPois": "الأماكن القريبة",
-  "mapDefaultLocation": "جيبوتي",
   "mapOfflineMessage": "خريطة غير متصلة - عرض قائمة الأماكن المتاحة",
   "mapOfflineNoData": "لا توجد بيانات خريطة متاحة دون اتصال",
   "mapOfflineConnectToDownload": "اتصل بالإنترنت لتنزيل الأماكن",
-  "mapOpenGoogleMaps": "فتح في خرائط جوجل",
-  "mapNavigationGPS": "ملاحة GPS في الوقت الفعلي",
-  "mapShowOnMap": "عرض على الخريطة",
-  "mapRouteInApp": "المسار في التطبيق",
   "navigationHome": "الرئيسية",
   "navigationDiscover": "اكتشف",
   "navigationEvents": "الأحداث",
@@ -319,7 +241,6 @@
   "operatorNoTours": "لا توجد جولات",
   "operatorNoToursMessage": "ليس لدى هذا المشغل أي جولات حتى الآن",
   "operatorPhone": "الهاتف",
-  "operatorPlace": "مكان",
   "operatorPoiAddedToFavorites": "تمت إضافة المكان إلى المفضلة",
   "operatorPoiRemovedFromFavorites": "تمت إزالة المكان من المفضلة",
   "operatorPoisServed": "الأماكن المخدومة",
@@ -357,17 +278,12 @@
       }
     }
   },
-  "poiNoContact": "لا توجد معلومات اتصال متاحة",
-  "poiTourOperatorsTitle": "منظمو الرحلات السياحية",
-  "poiLicensedOperator": "مشغل مرخص",
   "profileAboutApp": "حول التطبيق",
   "profileComingSoon": "قريبا",
   "profileComingSoonMessage": "ستتوفر هذه الميزة قريبا",
   "profileCreateAccountBenefits": "أنشئ حسابا للاستمتاع بجميع المزايا",
   "profileDiscoverDjibouti": "اكتشف جيبوتي",
   "profileEditTooltip": "تعديل الملف الشخصي",
-  "profileEvents": "الأحداث",
-  "profileFavorites": "المفضلة",
   "profileHelp": "مساعدة",
   "profileHelpSubtitle": "تحتاج إلى مساعدة؟",
   "profileLanguage": "اللغة",
@@ -393,15 +309,6 @@
   "profileSettingsSubtitle": "إدارة تفضيلاتك",
   "profileTitle": "الملف الشخصي",
   "profileUser": "المستخدم",
-  "reservationsAll": "الكل ({count})",
-  "@reservationsAll": {
-    "description": "All reservations tab",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "reservationsCancelled": "تم إلغاء الحجز",
   "@reservationsCancelled": {
     "description": "Cancelled reservations tab",
@@ -412,46 +319,14 @@
     }
   },
   "reservationsCancelTitle": "إلغاء الحجز",
-  "reservationsConfirmed": "مؤكدة ({count})",
-  "@reservationsConfirmed": {
-    "description": "Confirmed reservations tab",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "reservationsDeleteTitle": "حذف الحجز",
-  "reservationsNoneAll": "لا توجد حجوزات",
   "reservationsNoneCancelled": "لا توجد حجوزات ملغاة",
   "reservationsNoneConfirmed": "لا توجد حجوزات مؤكدة",
   "reservationsNonePending": "لا توجد حجوزات معلقة",
-  "reservationsTabAll": "الكل",
   "reservationsTabConfirmed": "مؤكدة",
   "reservationsTabPending": "قيد الانتظار",
   "reservationsTabCancelled": "ملغاة",
-  "reservationsPending": "قيد الانتظار ({count})",
-  "@reservationsPending": {
-    "description": "Pending reservations tab",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "settingsActions": "الإجراءات",
-  "settingsBackupData": "نسخ احتياطي للبيانات",
-  "settingsBackupDataSubtitle": "نسخ احتياطي تلقائي",
-  "settingsDarkMode": "الوضع الداكن",
-  "settingsDarkModeActivated": "تم تفعيل الوضع الداكن",
-  "settingsDarkModeDeactivated": "تم إلغاء الوضع الداكن",
-  "settingsDarkModeSubtitle": "مظهر التطبيق",
   "settingsDataStorage": "تخزين البيانات",
-  "settingsDefaultZoom": "التكبير الافتراضي",
-  "settingsDefaultZoomSubtitle": "مستوى تكبير الخريطة",
-  "settingsEventReminders": "تذكيرات الأحداث",
-  "settingsEventRemindersSubtitle": "استقبال التذكيرات",
-  "settingsGeneral": "عام",
   "settingsImageCache": "{size} في ذاكرة التخزين المؤقت",
   "@settingsImageCache": {
     "description": "Image cache size",
@@ -461,22 +336,10 @@
       }
     }
   },
-  "settingsLocation": "الموقع",
-  "settingsLocationServices": "خدمات الموقع",
-  "settingsLocationServicesSubtitle": "تفعيل الموقع",
   "settingsManageCache": "إدارة ذاكرة التخزين المؤقت",
-  "settingsNewPois": "أماكن جديدة",
-  "settingsNewPoisSubtitle": "إشعارات الأماكن الجديدة",
-  "settingsOfflineMaps": "الخرائط دون اتصال",
-  "settingsOfflineMapsSubtitle": "تحميل الخرائط",
   "settingsOfflineModeSubtitle": "إدارة البيانات دون اتصال",
-  "settingsPreferredRegion": "المنطقة المفضلة",
   "settingsPrivacy": "الخصوصية",
   "settingsPrivacySubtitle": "إدارة الخصوصية",
-  "settingsPushNotifications": "الإشعارات الفورية",
-  "settingsPushNotificationsSubtitle": "تفعيل الإشعارات",
-  "settingsResetSettings": "إعادة تعيين الإعدادات",
-  "settingsResetSettingsSubtitle": "استعادة الإعدادات الافتراضية",
   "settingsSecurityPrivacy": "الأمان والخصوصية",
   "settingsTermsSubtitle": "شروط الاستخدام",
   "tourCall": "اتصل",
@@ -484,26 +347,12 @@
   "tourEmail": "البريد الإلكتروني",
   "tourFeatured": "موصى به",
   "tourHighlights": "النقاط البارزة",
-  "tourPhotoGallery": "معرض الصور",
   "tourRetry": "إعادة المحاولة",
   "tourViewOnMap": "عرض على الخريطة",
   "tourWhatToBring": "ماذا تحضر",
-  "tourUnknownOperator": "مشغل غير معروف",
-  "tourWebsite": "الموقع الإلكتروني",
   "toursSearchHint": "البحث عن جولة...",
-  "toursNotFound": "لم يتم العثور على جولات لـ \"{query}\"",
-  "@toursNotFound": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
   "toursTourType": "نوع الجولة",
-  "toursSelectType": "حدد نوعًا",
   "toursDifficulty": "الصعوبة",
-  "toursTourOperator": "منظم الجولات",
-  "toursSelectOperator": "حدد منظمًا",
   "homeRegionDjibouti": "جيبوتي",
   "homeRegionTadjourah": "تاجورة",
   "homeRegionAliSabieh": "علي صبيح",
@@ -515,14 +364,9 @@
   "activityDetailRetry": "إعادة المحاولة",
   "activityDetailDescription": "الوصف",
   "activityDetailPracticalInfo": "معلومات عملية",
-  "activityDetailWhatIsIncluded": "ما هو متضمن",
   "activityDetailWhatToBring": "ما يجب إحضاره",
   "activityDetailEquipment": "المعدات",
-  "activityDetailProvided": "مقدمة",
-  "activityDetailRequired": "مطلوبة",
   "activityDetailPrerequisites": "المتطلبات",
-  "activityDetailPhysicalCondition": "الحالة البدنية",
-  "activityDetailRequiredCertifications": "الشهادات المطلوبة",
   "activityDetailPrice": "السعر",
   "activityDetailDuration": "المدة",
   "activityDetailDifficulty": "الصعوبة",
@@ -532,14 +376,8 @@
   "activityDetailRequiredWithColon": "لإحضار:",
   "activityDetailPhysicalConditionWithColon": "الحالة البدنية:",
   "activityDetailCertificationsWithColon": "الشهادات:",
-  "activityDetailAgeRestrictions": "قيود العمر",
-  "activityDetailWeatherDependent": "هذا النشاط يعتمد على الطقس",
-  "activityDetailMeetingPoint": "نقطة الالتقاء",
-  "activityDetailAdditionalInfo": "معلومات إضافية",
   "activityDetailOrganizedBy": "منظم بواسطة",
   "activityDetailCertifiedOperator": "مشغل معتمد",
-  "activityDetailCancellationPolicy": "سياسة الإلغاء",
-  "activityDetailLinks": "روابط",
   "activityDetailFrom": "ابتداءً من",
   "activityDetailBookNow": "احجز الآن",
   "activityDetailSoldOut": "نفدت الأماكن",
@@ -597,7 +435,6 @@
   "tourMeetingPoint": "نقطة الالتقاء",
   "tourOrganizedBy": "منظم بواسطة",
   "tourOperatorCertified": "مشغل معتمد",
-  "tourCannotOpenLink": "لا يمكن فتح الرابط",
   "tourOperatorTour": "منظم جولات",
   "tourOperatorCertifiedTour": "منظم جولات معتمد",
   "tourFrom": "ابتداءً من",
@@ -605,7 +442,6 @@
   "tourPendingConfirmation": "بانتظار التأكيد",
   "tourRegisterNow": "سجل الآن",
   "tourSpotsSoldOut": "نفدت الأماكن",
-  "tourShareTodo": "TODO: تنفيذ المشاركة",
   "tourRegistrationTitle": "تسجيل الجولة",
   "tourRegistrationNumberOfParticipants": "عدد المشاركين *",
   "tourRegistrationMinParticipants": "الحد الأدنى شخص واحد",
@@ -669,27 +505,16 @@
   "helpTutorials": "دروس تعليمية",
   "helpReportBug": "الإبلاغ عن خطأ",
   "helpCantFindAnswer": "لا تجد الإجابة؟",
-  "helpLiveChatTitle": "دردشة مباشرة",
-  "helpLiveChatInfo": "فريقنا متاح من الساعة 8 صباحًا إلى 6 مساءً\nللإجابة على أسئلتك في الوقت الفعلي.",
   "helpLiveChatConnecting": "الاتصال بالدردشة جارٍ...",
-  "helpStartChat": "بدء الدردشة",
-  "helpContactUsTitle": "اتصل بنا",
   "helpContactSubject": "الموضوع",
   "helpContactMessage": "رسالتك",
   "helpContactEmail": "بريدك الإلكتروني (اختياري)",
-  "helpMessageSent": "تم إرسال الرسالة بنجاح!",
   "helpSend": "إرسال",
   "helpTutorialsTitle": "دروس فيديو",
   "helpTutorialMap": "كيفية استخدام الخريطة",
-  "helpTutorialMapDuration": "3 دقائق",
-  "helpTutorialReserve": "حجز حدث",
-  "helpTutorialReserveDuration": "2 دقيقة",
   "helpTutorialFavorites": "إدارة المفضلة",
-  "helpTutorialFavoritesDuration": "دقيقة واحدة",
-  "helpReportBugTitle": "الإبلاغ عن مشكلة",
   "helpBugTitle": "عنوان المشكلة",
   "helpBugDescription": "صف المشكلة التي واجهتها...",
-  "helpBugReported": "تم إرسال تقرير الخطأ!",
   "helpReport": "إبلاغ",
   "reservationsEmptyMessage": "استكشف أماكننا وأحداثنا لإجراء حجزك الأول!",
   "reservationsDetailsTitle": "تفاصيل الحجز",
@@ -704,14 +529,6 @@
   "reservationsNo": "لا",
   "reservationsYesCancel": "نعم، إلغاء",
   "reservationsCancelError": "خطأ أثناء الإلغاء",
-  "reservationsDeleteConfirm": "هل أنت متأكد من أنك تريد حذف الحجز رقم {confirmationNumber} نهائيًا؟\n\nهذا الإجراء لا رجعة فيه.",
-  "@reservationsDeleteConfirm": {
-    "placeholders": {
-      "confirmationNumber": {
-        "type": "String"
-      }
-    }
-  },
   "reservationsYesDelete": "نعم، حذف",
   "reservationsDeleted": "تم حذف الحجز",
   "reservationsDeleteError": "خطأ أثناء الحذف",
@@ -748,25 +565,17 @@
   },
   "reservationsPhone": "الهاتف",
   "reservationsEmail": "البريد الإلكتروني",
-  "reservationsNameNotAvailable": "الاسم غير متاح",
   "reservationsTime": "الوقت",
   "reservationsPeople": "الأشخاص",
   "reservationsLocation": "الموقع",
   "reservationsTotal": "الإجمالي:",
-  "commonDelete": "حذف",
   "reservationsTour": "جولة",
-  "reservationsNumber": "الحجز #",
   "reservationsDates": "التواريخ",
   "reservationsParticipants": "المشاركون",
   "reservationsNotes": "ملاحظات",
   "reservationsActivity": "نشاط",
-  "reservationsRegistrationNumber": "التسجيل #",
   "reservationsPreferredDate": "التاريخ المفضل",
   "reservationsRequirements": "المتطلبات",
-  "reservationsConfirmationNumber": "الرقم",
-  "reservationsPlaceOrEvent": "المكان/الحدث",
-  "reservationsType": "النوع",
-  "reservationsStatus": "الحالة",
   "reservationsCancelThisReservation": "إلغاء هذا الحجز",
   "reservationsDeleteThisReservation": "حذف هذا الحجز",
   "reservationsCreatedAt": "تم الإنشاء في",
@@ -780,7 +589,6 @@
   "reservationsRegistrationCancelButton": "إلغاء التسجيل",
   "reservationsRegistrationDeleteButton": "حذف التسجيل",
   "reservationsRegistrationDeleteTitle": "حذف التسجيل",
-  "reservationsName": "الاسم",
   "reservationsError": "خطأ: {error}",
   "@reservationsError": {
     "placeholders": {
@@ -796,10 +604,7 @@
   "reservationsStatusPast": "منتهية",
   "reservationsTypePoi": "مكان",
   "reservationsTypeEvent": "حدث",
-  "settingsLanguageFrench": "الفرنسية",
-  "settingsRegionAll": "جميع المناطق",
   "settingsCacheSizeCalculating": "جاري الحساب...",
-  "settingsChooseLanguage": "اختر اللغة",
   "commentModalTitle": "اترك تعليقًا",
   "@commentModalTitle": {
     "description": "عنوان نافذة التعليق"
@@ -823,25 +628,7 @@
       }
     }
   },
-  "settingsLanguageFrenchFlag": "🇫🇷",
-  "settingsLanguageEnglishFlag": "🇬🇧",
-  "settingsLanguageArabicFlag": "🇸🇦",
-  "settingsPreferredRegionTitle": "المنطقة المفضلة",
-  "settingsRegionDjibouti": "جيبوتي",
-  "settingsRegionTadjourah": "تاجورة",
-  "settingsRegionAliSabieh": "علي صبيح",
-  "settingsRegionDikhil": "دخيل",
-  "settingsRegionObock": "أوبوك",
-  "settingsRegionArta": "عرتا",
-  "settingsLocationPermissionTitle": "السماح بالوصول إلى الموقع",
-  "settingsLocationPermissionMessage": "تطبيق زيارة جيبوتي يرغب في الوصول إلى موقعك لعرض نقاط الاهتمام القريبة منك.",
   "settingsLater": "لاحقًا",
-  "settingsAllow": "سماح",
-  "settingsLocationEnabled": "تم تفعيل الموقع",
-  "settingsOfflineModeTitle": "الوضع دون اتصال",
-  "settingsOfflineModeMessage": "سيستخدم تنزيل البيانات للوضع غير المتصل حوالي 50 ميجابايت. هل تريد المتابعة؟",
-  "settingsDownloading": "جاري تنزيل البيانات...",
-  "settingsDownload": "تنزيل",
   "settingsClearCacheTitle": "مسح ذاكرة التخزين المؤقت",
   "settingsClearCacheMessage": "سيؤدي هذا الإجراء إلى إزالة جميع الصور المخزنة مؤقتًا ({size}). سيتم إعادة تنزيلها عند الاستخدام التالي.",
   "@settingsClearCacheMessage": {
@@ -852,47 +639,12 @@
     }
   },
   "settingsCacheCleared": "تم مسح ذاكرة التخزين المؤقت بنجاح",
-  "settingsClearCacheError": "خطأ أثناء المسح: {error}",
-  "@settingsClearCacheError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsClear": "مسح",
-  "settingsOfflineMapsTitle": "الخرائط دون اتصال",
-  "settingsOfflineMapsMessage": "تنزيل خرائط جيبوتي للاستخدام بدون اتصال بالإنترنت (200 ميجابايت).",
-  "settingsMapsDownloadStarted": "بدأ تنزيل الخرائط",
-  "settingsPrivacyTitle": "الخصوصية",
-  "settingsPrivacyMessage": "زيارة جيبوتي تحترم خصوصيتك. نحن نجمع فقط البيانات اللازمة لتشغيل التطبيق: الموقع للأماكن القريبة، وتفضيلات المستخدم، وبيانات الحجز.\n\nلا يتم مشاركة بياناتك مع أطراف ثالثة بدون موافقتك.",
-  "settingsUnderstood": "مفهوم",
-  "settingsTermsTitle": "شروط الاستخدام",
-  "settingsTermsMessage": "باستخدام زيارة جيبوتي، فإنك تقبل شروط الاستخدام الخاصة بنا. يتم توفير هذا التطبيق من قبل مكتب السياحة في جيبوتي لتعزيز السياحة المحلية.\n\nالتطبيق مجاني ويتم تحديث المعلومات بانتظام.",
-  "settingsClose": "إغلاق",
-  "settingsBackupTitle": "نسخ احتياطي",
-  "settingsBackupMessage": "نسخ احتياطي لمفضلاتك وحجوزاتك وتفضيلاتك إلى السحابة؟",
-  "settingsBackupSuccess": "تم النسخ الاحتياطي بنجاح",
-  "settingsSave": "حفظ",
-  "settingsResetTitle": "استعادة الإعدادات",
-  "settingsResetMessage": "سيؤدي هذا الإجراء إلى استعادة جميع الإعدادات إلى الافتراضية. سيتم الاحتفاظ بمفضلاتك وحجوزاتك.",
-  "settingsResetSuccess": "تمت استعادة الإعدادات",
-  "settingsRestore": "استعادة",
   "offlineStatusOnline": "متصل - جميع الميزات متاحة",
   "offlineStatusOffline": "غير متصل - تم تفعيل وضع التخزين المؤقت",
   "offlineDataTitle": "البيانات دون اتصال",
-  "offlineTotalItems": "إجمالي العناصر",
-  "offlinePois": "نقاط الاهتمام",
-  "offlineEvents": "الأحداث",
   "offlineFavorites": "المفضلة",
-  "offlineCacheSize": "حجم ذاكرة التخزين المؤقت",
   "offlineActionsTitle": "الإجراءات",
-  "offlineSyncNow": "مزامنة الآن",
-  "offlineSyncNowSubtitle": "تحديث البيانات من الخادم",
-  "offlineDownloadForOffline": "تنزيل للاستخدام دون اتصال",
-  "offlineDownloadForOfflineSubtitle": "تنزيل جميع البيانات المهمة",
-  "offlineClearCache": "مسح ذاكرة التخزين المؤقت",
-  "offlineClearCacheSubtitle": "إزالة جميع البيانات المخزنة مؤقتًا",
   "reviewFormPleaseRate": "يرجى تحديد تقييم",
   "reviewFormUpdated": "تم تحديث التقييم بنجاح",
   "reviewFormPublished": "تم نشر التقييم بنجاح",
@@ -915,8 +667,6 @@
   "reviewFormPublish": "نشر",
   "reviewsBeFirst": "كن أول من يترك تقييمًا",
   "reviewsNoReviewsYet": "لا توجد تقييمات حتى الآن",
-  "reviewsClickToReview": "انقر لترك تقييم",
-  "reviewsTitle": "التقييمات",
   "reviewsCount": "{count} تقييمات",
   "@reviewsCount": {
     "placeholders": {
@@ -927,16 +677,6 @@
   },
   "reviewsLoadMore": "تحميل المزيد من التقييمات",
   "reviewsOperatorResponse": "رد من المنشأة",
-  "reviewsHelpful": "مفيد",
-  "reviewsLoadError": "خطأ في تحميل التقييمات: {error}",
-  "@reviewsLoadError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "reviewsVotedHelpful": "شكرًا لتصويتك!",
   "reviewsVoteError": "خطأ: {error}",
   "@reviewsVoteError": {
     "placeholders": {
@@ -949,14 +689,6 @@
   "reviewsDeleteConfirm": "هل أنت متأكد من أنك تريد حذف هذا التقييم؟",
   "reviewsDelete": "حذف",
   "reviewsDeleted": "تم حذف التقييم",
-  "reviewsDeleteError": "خطأ: {error}",
-  "@reviewsDeleteError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "reviewsSectionTitle": "التقييمات",
   "reviewsWriteReview": "كتابة تقييم",
   "reviewsAll": "الكل",
@@ -991,49 +723,9 @@
   "reservationFormConfirm": "تأكيد الحجز",
   "reservationFormSuccess": "تم إنشاء الحجز بنجاح!",
   "reservationFormError": "خطأ في إنشاء الحجز",
-  "contactOperatorTitle": "الاتصال بـ {name}",
-  "@contactOperatorTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "contactOperatorTitleDefault": "المشغل",
-  "contactOperatorMessageType": "نوع الرسالة",
-  "contactOperatorYourMessage": "رسالتك",
-  "contactOperatorMessageHint": "اكتب رسالتك هنا...",
-  "contactOperatorMessageRequired": "يرجى كتابة رسالة",
   "contactOperatorMessageTooShort": "يجب أن تحتوي الرسالة على 3 أحرف على الأقل",
-  "contactOperatorTypeQuestion": "سؤال",
-  "contactOperatorTypeReport": "تقرير",
-  "contactOperatorTypeSuggestion": "اقتراح",
-  "contactOperatorPrefixQuestion": "❓ سؤال: ",
-  "contactOperatorPrefixReport": "⚠️ تقرير: ",
-  "contactOperatorPrefixSuggestion": "💡 اقتراح: ",
-  "contactOperatorMessageSent": "تم إرسال الرسالة بنجاح إلى {name}",
-  "@contactOperatorMessageSent": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "contactOperatorMessageSentDefault": "المشغل",
-  "contactOperatorSendError": "خطأ في الإرسال: {error}",
-  "@contactOperatorSendError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "tourOperatorUnknown": "مشغل غير معروف",
-  "tourOperatorCallButton": "اتصال",
-  "tourOperatorWebsiteButton": "الموقع الإلكتروني",
   "poiOperatorsServingTitle": "يخدمها",
   "activitiesSearchHint": "ابحث عن نشاط...",
-  "toursSelectDifficulty": "اختر الصعوبة",
   "termsLastUpdated": "آخر تحديث: 23 أكتوبر 2025",
   "termsSection1Title": "1. قبول الشروط",
   "termsSection1Content": "بالوصول إلى تطبيق الهاتف المحمول Visit Djibouti (\"التطبيق\") واستخدامه، فإنك توافق على الالتزام بشروط الاستخدام هذه. إذا كنت لا تقبل هذه الشروط، يرجى عدم استخدام التطبيق.",
@@ -1110,7 +802,6 @@
       }
     }
   },
-  "aboutAppName": "زيارة جيبوتي",
   "aboutVersion": "الإصدار {version}",
   "@aboutVersion": {
     "placeholders": {
@@ -1120,40 +811,6 @@
     }
   },
   "aboutDescription": "زيارة جيبوتي هو التطبيق الرسمي للوكالة الوطنية للسياحة في جيبوتي (ANT). اكتشف عجائب بلدنا: من المناظر القمرية لبحيرة عسل إلى الشعاب المرجانية في جزر موشا، مروراً بأسواق مدينة جيبوتي النابضة بالحياة.",
-  "aboutOrganization": "ANT - الوكالة الوطنية للسياحة",
-  "aboutOrganizationFull": "الوكالة الوطنية للسياحة في جيبوتي",
-  "aboutOrganizationDescription": "المنظمة الرسمية لتعزيز وتطوير السياحة",
-  "aboutStatsPois": "نقاط الاهتمام",
-  "aboutStatsEvents": "الفعاليات",
-  "aboutStatsRegions": "المناطق",
-  "aboutFeaturesTitle": "الميزات",
-  "aboutFeatureDiscoverTitle": "اكتشف",
-  "aboutFeatureDiscoverDesc": "أكثر من 50 نقطة اهتمام مع صور وأوصاف تفصيلية",
-  "aboutFeatureEventsTitle": "الفعاليات",
-  "aboutFeatureEventsDesc": "تقويم كامل للفعاليات الثقافية والسياحية",
-  "aboutFeatureMapsTitle": "خرائط تفاعلية",
-  "aboutFeatureMapsDesc": "الملاحة عبر GPS وتحديد موقع نقاط الاهتمام القريبة",
-  "aboutFeatureFavoritesTitle": "المفضلة",
-  "aboutFeatureFavoritesDesc": "احفظ أماكنك المفضلة وخطط لزياراتك",
-  "aboutFeatureOfflineTitle": "وضع عدم الاتصال",
-  "aboutFeatureOfflineDesc": "الوصول إلى المعلومات حتى بدون اتصال بالإنترنت",
-  "aboutDevelopedByTitle": "تطوير بواسطة",
-  "aboutPartnersTitle": "الشركاء",
-  "aboutPartnerMinistry": "وزارة التجارة والسياحة",
-  "aboutPartnerMinistryDesc": "جمهورية جيبوتي",
-  "aboutPartnerHotels": "جمعية الفنادق",
-  "aboutPartnerHotelsDesc": "قطاع السياحة الخاص",
-  "aboutTechnologiesTitle": "التقنيات",
-  "aboutTechFlutter": "إطار عمل الهاتف المحمول متعدد المنصات",
-  "aboutTechDart": "لغة برمجة حديثة",
-  "aboutTechLaravel": "واجهة برمجة تطبيقات خلفية قوية وآمنة",
-  "aboutTechMaps": "رسم الخرائط وتحديد الموقع الجغرافي",
-  "aboutContactTitle": "الاتصال والروابط",
-  "aboutContactWebsite": "الموقع الرسمي",
-  "aboutContactEmail": "البريد الإلكتروني",
-  "aboutContactPhone": "الهاتف",
-  "aboutContactAddress": "العنوان",
-  "aboutContactAddressValue": "ساحة 27 يونيو، مدينة جيبوتي",
   "aboutCopyright": "© {year} الوكالة الوطنية للسياحة في جيبوتي",
   "@aboutCopyright": {
     "placeholders": {
@@ -1162,11 +819,6 @@
       }
     }
   },
-  "aboutCopyrightDescription": "جميع الحقوق محفوظة. تم تطوير هذا التطبيق للترويج للسياحة في جيبوتي.",
-  "aboutOpeningWebsite": "فتح الموقع الإلكتروني...",
-  "aboutOpeningEmail": "فتح تطبيق البريد الإلكتروني...",
-  "aboutOpeningPhone": "فتح تطبيق الهاتف...",
-  "aboutOpeningMap": "فتح الخريطة...",
   "tourOperatorsErrorLoading": "خطأ في تحميل المشغلين",
   "tourOperatorsErrorUnexpected": "خطأ غير متوقع: {error}",
   "tourOperatorsRetry": "إعادة المحاولة",
@@ -1189,10 +841,7 @@
   "reservationsDate": "التاريخ",
   "reservationsCancel": "إلغاء",
   "reservationsDelete": "حذف",
-  "reservationsRetry": "إعادة المحاولة",
   "reservationsTourUnavailable": "الجولة غير متاحة",
-  "reservationsTourNumber": "الحجز #{number}",
-  "reservationsActivityNumber": "التسجيل #{number}",
   "reservationsDetailNumber": "الرقم",
   "reservationsDetailPlace": "المكان/الحدث",
   "reservationsDetailType": "النوع",
@@ -1200,11 +849,9 @@
   "reservationsDetailContact": "جهة الاتصال",
   "reservationsDetailEmail": "البريد الإلكتروني",
   "reservationsDetailPhone": "الهاتف",
-  "reservationsDetailName": "الاسم",
   "reservationsDeleteConfirmation": "هل أنت متأكد من رغبتك في حذف الحجز رقم {number} نهائيًا؟\\n\\nهذا الإجراء لا رجعة فيه.",
   "reservationsTourNumberLabel": "الحجز #",
   "reservationsDeleteConfirmButton": "نعم، احذف",
-  "regionListTitle": "مناطق جيبوتي",
   "offlineLoadingSettings": "تحميل الإعدادات...",
   "offlineConnectionStatus": "حالة الاتصال",
   "offlineStatsTotal": "إجمالي العناصر",
@@ -1350,7 +997,6 @@
   "homeErrorTours": "خطأ في الجولات",
   "homeErrorActivities": "خطأ في الأنشطة",
   "commonErrorReloading": "خطأ في إعادة التحميل",
-  "mapContentLoadError": "تعذر تحميل المحتوى",
   "poiNoContactAvailable": "لا توجد جهة اتصال متاحة",
   "regionContentLoadError": "تعذر تحميل المحتوى",
   "regionTabPois": "الأماكن ({count})",

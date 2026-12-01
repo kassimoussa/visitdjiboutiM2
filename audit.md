@@ -29,7 +29,7 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 4 | Démarrage bloquant (réseau avant `runApp`) | 🟠 Important | ✅ Fait, testé sans réseau sur simulateur iOS |
 | 5 | Aucune remontée des erreurs (Crashlytics) | 🟠 Important | 🟡 Partiel : intégré (Dart, Android, symboles iOS), **reste à vérifier** sur un vrai crash (Android et Mac) |
 | 6 | Permission de localisation en arrière-plan | 🟠 Important | ✅ Fait |
-| 7 | Aucun test automatisé | 🟠 Important | ✅ Fait : 117 tests, tous réussis (dont auth, retry, favoris et écran d'erreur traduit) |
+| 7 | Aucun test automatisé | 🟠 Important | ✅ Fait : 119 tests, tous réussis (dont auth, retry, favoris et écran d'erreur traduit) |
 | 8 | Migration de la carte : MapLibre + OpenFreeMap | Amélioration | ✅ Fait |
 | 9 | Mise à jour de Gradle / AGP / Kotlin | Bloquant build | ✅ Fait, build debug réussi |
 | 10 | Migration vers le Built-in Kotlin (AGP 9) | Maintenance | ✅ Fait, **migration du stockage sécurisé à tester** |
@@ -38,7 +38,7 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 13 | Mode hors ligne inutilisable après relance | 🟠 Important | ✅ Fait, vérifié sur simulateur (reste : carte, appareil réel) |
 | 14 | Carte : points sans réaction, bouton de localisation qui tourne sans fin | 🟠 Important | ✅ Fait, vérifié sur simulateur |
 | — | Qualité du code (voir la section dédiée) | 🟡 Moyen | 🟡 Partiel : analyse nettoyée (202 → 84 remarques), restent les gros chantiers |
-| — | Hygiène du projet (voir la section dédiée) | 🔵 Faible | 🟡 Partiel |
+| — | Hygiène du projet (voir la section dédiée) | 🔵 Faible | 🟡 Presque terminé (paquets à mettre à jour) |
 
 **Légende :** ✅ fait · 🟡 partiel ou en cours · ⬜ à faire
 
@@ -244,8 +244,9 @@ Le projet ne démarrait plus sur le simulateur iOS 27 : le build échouait, puis
   - **Délai entre deux tentatives** (`RetryHelper`) : la formule donnait 0 ms puis 2 s, 4 s ; la première nouvelle tentative partait sans attendre. C'est maintenant 1 s, 2 s, 4 s, 8 s (plafond 10 s), comme documenté.
 - [x] **Favoris modifiés hors ligne (01/12/2026)** : un ajout ou un retrait qui n'a pas pu être envoyé (pas de réseau, pas encore de jeton, erreur serveur) est mis en **file d'attente** (SharedPreferences, `favorites_pending_changes`). Seule la dernière intention par élément est gardée (ajouter puis retirer hors ligne = un seul retrait). La file est envoyée au retour du réseau (`FavoritesService.startPendingSync`, lancé au démarrage) et avant chaque synchronisation depuis le serveur ; ce qui n'a toujours pas pu partir est réappliqué sur la liste reçue, pour ne jamais perdre la modification. Un élément supprimé du serveur (404/410) est abandonné.
 - [x] **Ajout de favori qui retirait le favori sur le serveur** : côté backend, `POST /favorites/{pois|events|tours|activities}/{id}` appelle `toggleFavorite()`, c'est-à-dire qu'il **bascule** au lieu d'ajouter. Si le serveur avait déjà le favori (ajouté depuis un autre appareil, ou envoi rejoué), « ajouter » le retirait. L'app lit maintenant `is_favorited` dans la réponse et renvoie l'ajout s'il a basculé dans le mauvais sens. Couvert par 16 tests ([favorites_service_test.dart](test/favorites_service_test.dart)), avec un faux serveur qui reproduit ce comportement.
-- [ ] **Backend à corriger** (`C:/laragon/www/djvi`, `FavoriteController::addPoi/addEvent/addTour/addActivity`) : utiliser un ajout idempotent (`addToFavorites`) au lieu de `toggleFavorite`. Le contournement côté app reste compatible avec le backend corrigé.
-- [ ] Les préférences de l'utilisateur anonyme ne sont jamais relues (`_loadStoredPreferences` parse un objet vide) : elles reviennent aux valeurs par défaut à chaque lancement.
+- [x] **Backend corrigé et vérifié en production** (01/12/2026) : `FavoriteController::addPoi/addEvent/addTour/addActivity` font un ajout idempotent. Test sur `91.134.241.240` : deux POST successifs répondent `added` puis `already_favorited`, avec `is_favorited: true`, et le favori reste présent (lieux, circuits, activités ; événements non testés faute d'événement publié). Deux utilisateurs anonymes de test (`claude-favorites-test-…`) restent en base, sans favoris. Le contournement côté app reste en place et compatible.
+- [ ] **Backend : les tests effacent la base locale.** `phpunit.xml` a la base SQLite en mémoire commentée, et les tests utilisent `RefreshDatabase` : `php artisan test` vide la base MySQL `djvi`. Décommenter `DB_CONNECTION=sqlite` / `DB_DATABASE=:memory:` (si les migrations le supportent) ou utiliser une base de test dédiée.
+- [x] **Préférences de l'utilisateur anonyme (01/12/2026)** : elles étaient enregistrées au format `Map.toString()` (pas du JSON) et jamais relues. Elles sont maintenant enregistrées en JSON et relues au relancement ; une ancienne valeur illisible donne les valeurs par défaut. 2 tests ajoutés. Rien dans l'app ne lit encore ces préférences : aucun effet visible aujourd'hui.
 
 ---
 
@@ -338,15 +339,16 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 
 ---
 
-## 🔵 Hygiène du projet — 🟡 partiel
+## 🔵 Hygiène du projet — 🟡 presque terminé
 
-- [ ] `pubspec.yaml` : `name: vd_gem`, description « A new Flutter project. », version `1.0.0+1`.
-- [ ] `cached_network_image` est commenté puis redéclaré plus bas dans `pubspec.yaml`.
+- [x] `pubspec.yaml` : description corrigée (01/12/2026). Le nom de paquet `vd_gem` est **gardé volontairement** : il n'est pas visible par l'utilisateur, et le changer modifierait les imports `package:vd_gem/…` de plus de 100 fichiers. La version `1.0.0+1` sera à monter à la première publication.
+- [x] Doublon commenté de `cached_network_image` retiré de `pubspec.yaml`.
 - [ ] Plus de 120 paquets ont des versions majeures plus récentes (`flutter pub outdated`).
 - [ ] Commits non descriptifs (« jan2026 update », « last fix »…) : l'historique ne permet pas de comprendre les changements.
-- [ ] `CLAUDE.md` : la mauvaise URL d'API reste à corriger, Riverpod, les tours et FCM ne sont pas documentés, et plusieurs sections sont en double. *Les sections Maps sont à jour.*
+- [x] `CLAUDE.md` (01/12/2026) : les sections en double ou en triple sont retirées (1 045 → environ 435 lignes, aucun contenu perdu). URL d'API, prochaines étapes (renvoi vers `audit.md`), stratégie de test et gestion d'état (Riverpod plutôt que BLoC) corrigées ; référence à `ERROR_HANDLING_GUIDE.md`, qui n'existe pas, retirée.
 - [x] `SurfaceMode=texture` retiré de `AndroidManifest.xml` (30/11/2026) : c'était probablement un contournement pour Google Maps, inutile avec MapLibre, et il ralentissait l'affichage de toute l'app.
-- [ ] Clés de traduction devenues inutiles après la migration de la carte : `mapCalculatingRoute`, `mapRouteInApp`, `mapShowOnMap`, etc.
+- [x] **233 clés de traduction inutilisées** supprimées des trois fichiers ARB (dont 63 des anciens Réglages factices et celles de l'ancien calcul d'itinéraire).
+- [x] Fichiers traînants supprimés du dépôt : `app_*.arb.bak` / `.backup`, `ios/*/keys.plist.example` (modèles de clé Google Maps). `android/build/` est ignoré par git et `problems-report.html` n'est plus suivi.
 
 ---
 
@@ -391,7 +393,7 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 
 1. `flutter pub get` puis `flutter gen-l10n` (les fichiers de traduction générés sont versionnés).
 2. iOS : `cd ios && pod install`. La cible est 15.5 et le cycle de vie UIScene est obligatoire (voir « iOS Build Constraints » dans `CLAUDE.md`).
-3. `flutter test` : 117 tests, tous réussis.
+3. `flutter test` : 119 tests, tous réussis.
 4. `flutter analyze` : 0 erreur, 84 remarques (83 dépréciations `material_ui` + 1 dans un fichier généré).
 
 **Pièges à connaître**

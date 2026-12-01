@@ -784,11 +784,11 @@ class AnonymousAuthService {
       final preferencesJson = prefs.getString(_preferencesKey);
 
       if (preferencesJson != null) {
-        final preferencesMap = Map<String, dynamic>.from(
-          // Parsing simple du JSON stocké
-          {},
+        // Les valeurs écrites avant le 01/12/2026 (Map.toString, pas du JSON)
+        // ne se décodent pas : on retombe alors sur les valeurs par défaut.
+        _currentPreferences = UserPreferences.fromJson(
+          Map<String, dynamic>.from(jsonDecode(preferencesJson) as Map),
         );
-        _currentPreferences = UserPreferences.fromJson(preferencesMap);
       } else {
         _currentPreferences = UserPreferences.defaultPreferences();
       }
@@ -801,7 +801,7 @@ class AnonymousAuthService {
   Future<void> _storePreferences(UserPreferences preferences) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final preferencesJson = preferences.toJson().toString();
+      final preferencesJson = jsonEncode(preferences.toJson());
       await prefs.setString(_preferencesKey, preferencesJson);
     } catch (e) {
       // print('Erreur lors de la sauvegarde des préférences: $e');
