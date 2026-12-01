@@ -152,7 +152,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
           validator: (value) {
             if (value?.isEmpty ?? true) {
-              return 'L\'email est requis';
+              return AppLocalizations.of(context)!.authEmailRequired;
             }
             if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value!)) {
               return AppLocalizations.of(context)!.eventDetailInvalidEmail;
@@ -183,7 +183,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
           validator: (value) {
             if (value?.isEmpty ?? true) {
-              return 'Le mot de passe est requis';
+              return AppLocalizations.of(context)!.authPasswordRequired;
             }
             return null;
           },
@@ -267,12 +267,14 @@ class _LoginPageState extends State<LoginPage> {
         await FavoritesService().syncFromAPI();
         _showSuccessDialog();
       } else {
-        _showErrorDialog(response.message ?? 'Erreur lors de la connexion');
+        if (!mounted) return;
+        _showErrorDialog(response.message ?? AppLocalizations.of(context)!.authLoginError);
       }
     } catch (e) {
-      _showErrorDialog('Une erreur inattendue s\'est produite: $e');
+      if (!mounted) return;
+      _showErrorDialog(AppLocalizations.of(context)!.authUnexpectedError);
     } finally {
-      setState(() => _isLoading = false);
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 

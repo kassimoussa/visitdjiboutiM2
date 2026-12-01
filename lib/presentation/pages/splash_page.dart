@@ -9,6 +9,8 @@ import 'auth/auth_decision_page.dart';
 import '../../../core/utils/responsive.dart';
 
 import 'package:vd_gem/core/utils/app_logger.dart';
+import '../../core/utils/l10n_helper.dart';
+import '../../generated/l10n/app_localizations.dart';
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -25,7 +27,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   final AnonymousAuthService _authService = AnonymousAuthService();
   final ImagePreloaderService _imagePreloader = ImagePreloaderService();
   bool _isInitialized = false;
-  String _currentStatus = 'Initialisation...';
+  // Texte d'étape, traduit à l'affichage (langue courante).
+  String Function(AppLocalizations) _currentStatus = (l) => l.splashInitializing;
 
   @override
   void initState() {
@@ -67,7 +70,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
     try {
       // Phase 1: Initialisation de l'utilisateur anonyme
       setState(() {
-        _currentStatus = 'Initialisation de l\'utilisateur...';
+        _currentStatus = (l) => l.splashInitializingUser;
       });
 
       // Borné dans le temps (AppStartup.userTimeout) : réseau lent ou absent
@@ -99,7 +102,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
       // Phase 2: Préchargement des images
       if (!mounted) return;
       setState(() {
-        _currentStatus = 'Préchargement des images...';
+        _currentStatus = (l) => l.splashPreloadingImages;
       });
 
       // Démarrer le préchargement des images en arrière-plan
@@ -125,7 +128,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
 
       setState(() {
         _isInitialized = true;
-        _currentStatus = 'Prêt !';
+        _currentStatus = (l) => l.splashReady;
       });
 
       // Naviguer vers la page principale
@@ -259,7 +262,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                           child: Column(
                             children: [
                               Text(
-                                'Visit Djibouti',
+                                currentL10n(context).appTitle,
                                 style: TextStyle(
                                   fontSize: isSmallScreen ? 26 : 32,
                                   fontWeight: FontWeight.bold,
@@ -273,7 +276,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                                   horizontal: isSmallScreen ? 24 : 48,
                                 ),
                                 child: Text(
-                                  'Découvrez les merveilles de Djibouti',
+                                  currentL10n(context).splashTagline,
                                   style: TextStyle(
                                     fontSize: isSmallScreen ? 14 : 16,
                                     color: const Color(0xFF6B7280),
@@ -313,7 +316,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                           FadeTransition(
                             opacity: _fadeAnimation,
                             child: Text(
-                              _currentStatus,
+                              _currentStatus(currentL10n(context)),
                               style: TextStyle(
                                 color: Color(0xFF6B7280),
                                 fontSize: 14.sp,
@@ -339,7 +342,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                           ),
                           SizedBox(height: 12.h),
                           Text(
-                            'Prêt !',
+                            currentL10n(context).splashReady,
                             style: TextStyle(
                               color: Color(0xFF009639),
                               fontSize: 15.sp,
@@ -385,7 +388,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                               ),
                               SizedBox(width: 12.w),
                               Text(
-                                'République de Djibouti',
+                                currentL10n(context).countryHeroTitle,
                                 style: TextStyle(
                                   color: Color(0xFF6B7280),
                                   fontSize: 13.sp,

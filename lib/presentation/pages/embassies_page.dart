@@ -64,7 +64,7 @@ class _EmbassiesPageState extends State<EmbassiesPage>
           setState(() {
             _isLoadingForeign = false;
             _errorMessage =
-                response.message ?? 'Erreur lors du chargement des ambassades';
+                response.message ?? AppLocalizations.of(context)!.embassiesLoadError;
           });
         }
       }
@@ -119,11 +119,11 @@ class _EmbassiesPageState extends State<EmbassiesPage>
           tabs: [
             Tab(
               icon: const Icon(Icons.flag),
-              text: 'À Djibouti (${_foreignEmbassies.length})',
+              text: AppLocalizations.of(context)!.embassiesTabInDjibouti(_foreignEmbassies.length),
             ),
             Tab(
               icon: const Icon(Icons.public),
-              text: 'À l\'étranger (${_djiboutianEmbassies.length})',
+              text: AppLocalizations.of(context)!.embassiesTabAbroad(_djiboutianEmbassies.length),
             ),
           ],
         ),
@@ -194,7 +194,7 @@ class _EmbassiesPageState extends State<EmbassiesPage>
                   ),
                   SizedBox(height: 16.h),
                   Text(
-                    'Tirez vers le bas pour réessayer',
+                    AppLocalizations.of(context)!.commonPullToRetry,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: const Color(0xFF3860F8),
@@ -236,7 +236,7 @@ class _EmbassiesPageState extends State<EmbassiesPage>
                   ),
                   SizedBox(height: 16.h),
                   Text(
-                    'Tirez vers le bas pour rafraîchir',
+                    AppLocalizations.of(context)!.commonPullToRefresh,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: const Color(0xFF3860F8),
@@ -414,7 +414,7 @@ class _EmbassiesPageState extends State<EmbassiesPage>
         if (embassy.address != null) ...[
           _buildDetailRow(
             Icons.location_on,
-            'Adresse complète',
+            AppLocalizations.of(context)!.embassiesFullAddress,
             embassy.address!,
           ),
           SizedBox(height: 12.h),
@@ -423,7 +423,7 @@ class _EmbassiesPageState extends State<EmbassiesPage>
         if (embassy.postalBox != null) ...[
           _buildDetailRow(
             Icons.markunread_mailbox,
-            'Boîte Postale',
+            AppLocalizations.of(context)!.embassiesPoBox,
             embassy.postalBox!,
           ),
           SizedBox(height: 12.h),
@@ -437,7 +437,7 @@ class _EmbassiesPageState extends State<EmbassiesPage>
         if (embassy.phones.length > 1) ...[
           _buildDetailRow(
             Icons.phone_in_talk,
-            'Autres téléphones',
+            AppLocalizations.of(context)!.embassiesOtherPhones,
             embassy.phones.skip(1).join(', '),
           ),
           SizedBox(height: 12.h),

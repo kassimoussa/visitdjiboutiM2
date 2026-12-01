@@ -3,6 +3,7 @@ import 'media.dart';
 import 'category.dart';
 import 'contact.dart';
 import 'tour_operator.dart';
+import '../utils/l10n_helper.dart';
 
 part 'poi.g.dart';
 
@@ -110,7 +111,7 @@ class Poi {
   Map<String, dynamic> toJson() => _$PoiToJson(this);
 
   String get primaryCategory {
-    if (categories.isEmpty) return 'Général';
+    if (categories.isEmpty) return currentL10n().commonCategoryGeneral;
 
     // Chercher la première catégorie parente (level == 0)
     final parentCategory = categories.firstWhere(
@@ -122,7 +123,8 @@ class Poi {
   }
 
   String get imageUrl => featuredImage?.imageUrl ?? '';
-  String get displayAddress => fullAddress ?? address ?? 'Adresse non spécifiée';
+  String get displayAddress =>
+      fullAddress ?? address ?? currentL10n().commonAddressNotSpecified;
   bool get hasMedia => media != null && media!.isNotEmpty;
   String get distanceText => distance != null ? '${distance!.toStringAsFixed(1)} km' : '';
 

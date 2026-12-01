@@ -304,7 +304,7 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                                 ),
                               ),
                               child: const Text(
-                                'S\'inscrire maintenant',
+                                AppLocalizations.of(context)!.activityDetailBookNow,
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   fontWeight: FontWeight.w600,
@@ -396,8 +396,8 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                               SnackBar(
                                 content: Text(
                                   _isFavorite
-                                      ? 'Ajouté aux favoris'
-                                      : 'Retiré des favoris'
+                                      ? AppLocalizations.of(context)!.favoritesAddedToFavorites
+                                      : AppLocalizations.of(context)!.favoritesRemovedFromFavorites
                                 ),
                                 duration: const Duration(seconds: 2),
                               ),
@@ -477,8 +477,8 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                     SnackBar(
                       content: Text(
                         _isFavorite
-                            ? 'Ajouté aux favoris'
-                            : 'Retiré des favoris'
+                            ? AppLocalizations.of(context)!.favoritesAddedToFavorites
+                            : AppLocalizations.of(context)!.favoritesRemovedFromFavorites
                       ),
                       duration: const Duration(seconds: 2),
                     ),

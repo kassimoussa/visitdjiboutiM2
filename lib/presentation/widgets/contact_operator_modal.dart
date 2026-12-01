@@ -119,7 +119,7 @@ class _ContactOperatorModalState extends State<ContactOperatorModal> {
                   return AppLocalizations.of(context)!.commonFieldRequired;
                 }
                 if (value.trim().length < 3) {
-                  return 'Le message doit contenir au moins 3 caractères'; // TODO: Add to localization if needed, or reuse generic error
+                  return AppLocalizations.of(context)!.contactOperatorMessageTooShort;
                 }
                 return null;
               },

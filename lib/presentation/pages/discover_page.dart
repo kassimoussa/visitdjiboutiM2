@@ -137,7 +137,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
         if (!loadMore) {
           ErrorSnackBar.show(
             context,
-            title: 'Erreur de chargement',
+            title: AppLocalizations.of(context)!.commonErrorLoading,
             message: RetryHelper.getErrorMessage(e),
             onRetry: _loadAllPois,
           );
@@ -207,7 +207,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
 
         ErrorSnackBar.show(
           context,
-          title: 'Erreur rechargement',
+          title: AppLocalizations.of(context)!.commonErrorReloading,
           message: RetryHelper.getErrorMessage(e),
           onRetry: _loadAllPoisForced,
         );
@@ -399,7 +399,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
           IconButton(
             icon: const Icon(Icons.tune, color: Colors.white),
             onPressed: _showFiltersBottomSheet,
-            tooltip: 'Filtres',
+            tooltip: AppLocalizations.of(context)!.commonFilters,
           ),
         ],
       ),
@@ -481,7 +481,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Filtres',
+                        AppLocalizations.of(context)!.commonFilters,
                         style: TextStyle(
                           fontSize: 20.sp,
                           fontWeight: FontWeight.bold,
@@ -506,7 +506,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
 
                   // Région
                   Text(
-                    'Région',
+                    AppLocalizations.of(context)!.activitiesRegion,
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
@@ -539,7 +539,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
                   // Catégories
                   if (_categories.isNotEmpty) ...[
                     Text(
-                      'Catégorie',
+                      AppLocalizations.of(context)!.commonCategory,
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
@@ -623,7 +623,6 @@ class _DiscoverPageState extends State<DiscoverPage> {
 
     if (_errorMessage != null) {
       return ErrorStateWidget.loading(
-        resourceName: "points d'intérêt",
         errorDetails: _errorMessage,
         onRetry: _loadAllPois,
       );

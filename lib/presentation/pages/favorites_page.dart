@@ -311,7 +311,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
       if (_searchQuery.isNotEmpty) {
         return Center(
           child: Text(
-            'Aucun résultat pour "$_searchQuery"',
+            AppLocalizations.of(context)!.favoritesNoResultsFor(_searchQuery),
             style: TextStyle(
               fontSize: ResponsiveConstants.body1,
               color: Colors.grey[600],
@@ -451,13 +451,13 @@ class _FavoritesPageState extends State<FavoritesPage> {
     String message = '';
     switch (_selectedTab) {
       case 'pois':
-        message = 'Aucun lieu favori';
+        message = AppLocalizations.of(context)!.favoritesNoPlaces;
         break;
       case 'events':
-        message = 'Aucun événement favori';
+        message = AppLocalizations.of(context)!.favoritesNoEvents;
         break;
       default:
-        message = 'Aucun favori dans cette catégorie';
+        message = AppLocalizations.of(context)!.favoritesNoneInCategory;
     }
 
     return Center(

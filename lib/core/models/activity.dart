@@ -1,6 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'tour_operator.dart';
 import 'media.dart';
+import '../utils/l10n_helper.dart';
 
 part 'activity.g.dart';
 
@@ -338,7 +339,7 @@ class ActivityLocation {
   Map<String, dynamic> toJson() => _$ActivityLocationToJson(this);
 
   bool get hasCoordinates => latitude != null && longitude != null;
-  String get displayText => address ?? 'Adresse non spécifiée';
+  String get displayText => address ?? currentL10n().commonAddressNotSpecified;
 }
 
 // ActivityParticipants - Informations sur les participants
@@ -401,13 +402,13 @@ extension ActivityDifficultyExtension on ActivityDifficulty {
   String get label {
     switch (this) {
       case ActivityDifficulty.easy:
-        return 'Facile';
+        return currentL10n().difficultyEasy;
       case ActivityDifficulty.moderate:
-        return 'Modéré';
+        return currentL10n().difficultyModerate;
       case ActivityDifficulty.difficult:
-        return 'Difficile';
+        return currentL10n().difficultyDifficult;
       case ActivityDifficulty.expert:
-        return 'Expert';
+        return currentL10n().difficultyExpert;
     }
   }
 

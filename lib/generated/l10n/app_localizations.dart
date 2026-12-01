@@ -4399,7 +4399,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection1Content.
   ///
   /// In fr, this message translates to:
-  /// **'En utilisant l\'application Visit Djibouti (ci-après \"l\'Application\"), vous acceptez d\'être lié par les présentes conditions d\'utilisation. Si vous n\'acceptez pas ces conditions, veuillez ne pas utiliser l\'Application.'**
+  /// **'En accédant et en utilisant l\'application mobile Visit Djibouti (\"l\'Application\"), vous acceptez d\'être lié par ces conditions générales d\'utilisation. Si vous n\'acceptez pas ces conditions, veuillez ne pas utiliser l\'Application.'**
   String get termsSection1Content;
 
   /// No description provided for @termsSection2Title.
@@ -4411,7 +4411,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection2Content.
   ///
   /// In fr, this message translates to:
-  /// **'Visit Djibouti est une application mobile dédiée à la promotion du tourisme à Djibouti. L\'Application fournit:\n\n• Des informations sur les points d\'intérêt touristiques\n• Un calendrier d\'événements culturels et touristiques\n• Un système de réservation pour certains services\n• Des fonctionnalités de favoris et de planification de voyage\n• Des cartes interactives et des outils de navigation\n• Des informations pratiques sur le pays'**
+  /// **'Visit Djibouti est une application mobile qui fournit des informations sur :\n\n• Les points d\'intérêt touristiques à Djibouti\n• Les événements culturels et touristiques\n• Les services d\'opérateurs touristiques\n• Les informations pratiques pour les voyageurs\n• Les fonctionnalités de réservation et de favoris'**
   String get termsSection2Content;
 
   /// No description provided for @termsSection3Title.
@@ -4423,7 +4423,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection3Content.
   ///
   /// In fr, this message translates to:
-  /// **'L\'utilisation de certaines fonctionnalités nécessite la création d\'un compte. Vous êtes responsable:\n\n• De la confidentialité de vos identifiants\n• De toutes les activités effectuées via votre compte\n• De l\'exactitude des informations fournies\n• De nous informer immédiatement en cas d\'utilisation non autorisée'**
+  /// **'Pour accéder à certaines fonctionnalités, vous devez créer un compte. Vous vous engagez à :\n\n• Fournir des informations exactes et à jour\n• Maintenir la confidentialité de votre mot de passe\n• Être responsable de toutes les activités sur votre compte\n• Nous informer immédiatement de toute utilisation non autorisée\n• Ne pas partager votre compte avec des tiers'**
   String get termsSection3Content;
 
   /// No description provided for @termsSection4Title.
@@ -4435,7 +4435,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection4Content.
   ///
   /// In fr, this message translates to:
-  /// **'Vous vous engagez à:\n\n• Utiliser l\'Application uniquement à des fins légales\n• Ne pas publier de contenu offensant ou illégal\n• Respecter les droits d\'autrui\n• Ne pas tenter de perturber le fonctionnement de l\'Application\n• Ne pas utiliser de robots ou de scripts automatisés\n• Ne pas collecter les données d\'autres utilisateurs'**
+  /// **'Vous vous engagez à ne pas :\n\n• Utiliser l\'Application à des fins illégales\n• Publier du contenu offensant ou inapproprié\n• Tenter d\'accéder à des zones restreintes\n• Perturber le fonctionnement de l\'Application\n• Utiliser des robots ou des scripts automatisés\n• Usurper l\'identité d\'une autre personne\n• Copier ou redistribuer le contenu sans autorisation'**
   String get termsSection4Content;
 
   /// No description provided for @termsSection5Title.
@@ -4447,7 +4447,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection5Content.
   ///
   /// In fr, this message translates to:
-  /// **'Tous les contenus de l\'Application (textes, images, logos, graphiques) sont protégés par les lois sur la propriété intellectuelle et appartiennent à l\'Office du Tourisme de Djibouti ou à ses partenaires.'**
+  /// **'Tous les contenus de l\'Application (textes, images, logos, designs, code source) sont la propriété de Visit Djibouti ou de ses partenaires et sont protégés par les lois sur la propriété intellectuelle. Toute reproduction, distribution ou modification non autorisée est strictement interdite.'**
   String get termsSection5Content;
 
   /// No description provided for @termsSection6Title.
@@ -4459,7 +4459,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection6Content.
   ///
   /// In fr, this message translates to:
-  /// **'L\'Application permet de réserver certains services touristiques:\n\n• Les réservations sont soumises à disponibilité\n• Les prix affichés sont indicatifs et peuvent varier\n• Les conditions d\'annulation varient selon le prestataire\n• L\'Office du Tourisme agit comme intermédiaire\n• Nous ne sommes pas responsables des services fournis par des tiers'**
+  /// **'Lorsque vous effectuez une réservation via l\'Application :\n\n• Les prix affichés sont indicatifs et peuvent varier\n• Les confirmations sont envoyées par email\n• Les annulations sont soumises aux politiques des prestataires\n• Nous agissons comme intermédiaire entre vous et les prestataires\n• Les paiements sont sécurisés et conformes aux normes PCI-DSS'**
   String get termsSection6Content;
 
   /// No description provided for @termsSection7Title.
@@ -4471,7 +4471,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection7Content.
   ///
   /// In fr, this message translates to:
-  /// **'L\'Office du Tourisme de Djibouti:\n\n• S\'efforce de fournir des informations exactes mais ne garantit pas leur exhaustivité\n• N\'est pas responsable des services fournis par des tiers\n• Ne peut être tenu responsable des dommages indirects\n• Se réserve le droit de modifier ou interrompre les services sans préavis\n• N\'est pas responsable des problèmes techniques ou de connexion'**
+  /// **'Visit Djibouti fournit l\'Application \"en l\'état\" sans garanties. Nous ne sommes pas responsables de :\n\n• L\'exactitude des informations fournies par des tiers\n• Les dommages résultant de l\'utilisation de l\'Application\n• Les interruptions de service ou les erreurs techniques\n• Les pertes de données ou de contenu\n• Les actions des prestataires de services touristiques'**
   String get termsSection7Content;
 
   /// No description provided for @termsSection8Title.
@@ -4483,7 +4483,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection8Content.
   ///
   /// In fr, this message translates to:
-  /// **'En publiant du contenu (avis, commentaires, photos):\n\n• Vous conservez vos droits de propriété intellectuelle\n• Vous nous accordez une licence d\'utilisation gratuite et mondiale\n• Vous garantissez que le contenu ne viole aucun droit\n• Nous nous réservons le droit de modérer ou supprimer tout contenu inapproprié'**
+  /// **'Si vous publiez du contenu (avis, commentaires, photos) :\n\n• Vous conservez vos droits de propriété\n• Vous accordez à Visit Djibouti une licence d\'utilisation\n• Vous garantissez posséder les droits sur ce contenu\n• Nous pouvons supprimer du contenu inapproprié\n• Vous êtes responsable du contenu que vous publiez'**
   String get termsSection8Content;
 
   /// No description provided for @termsSection9Title.
@@ -4495,7 +4495,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection9Content.
   ///
   /// In fr, this message translates to:
-  /// **'L\'Application peut contenir des liens vers des sites web tiers. Ces liens sont fournis pour votre commodité, mais nous n\'avons aucun contrôle sur ces sites et n\'assumons aucune responsabilité quant à leur contenu.'**
+  /// **'L\'Application peut contenir des liens vers des sites web ou services tiers. Nous ne sommes pas responsables du contenu ou des pratiques de ces sites. L\'accès à ces sites se fait à vos propres risques.'**
   String get termsSection9Content;
 
   /// No description provided for @termsSection10Title.
@@ -4507,7 +4507,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection10Content.
   ///
   /// In fr, this message translates to:
-  /// **'Nous nous réservons le droit de:\n\n• Modifier ou interrompre tout ou partie de l\'Application\n• Ajouter ou retirer des fonctionnalités\n• Changer les prix ou conditions d\'accès'**
+  /// **'Nous nous réservons le droit de modifier, suspendre ou interrompre tout ou partie de l\'Application à tout moment, avec ou sans préavis. Nous ne serons pas responsables envers vous ou tout tiers pour toute modification ou interruption.'**
   String get termsSection10Content;
 
   /// No description provided for @termsSection11Title.
@@ -4519,7 +4519,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection11Content.
   ///
   /// In fr, this message translates to:
-  /// **'Nous pouvons suspendre ou résilier votre accès à l\'Application en cas de:\n\n• Violation des présentes conditions\n• Comportement frauduleux ou abusif\n• Demande des autorités compétentes\n• Inactivité prolongée'**
+  /// **'Nous pouvons suspendre ou résilier votre accès à l\'Application en cas de violation de ces conditions. Vous pouvez également supprimer votre compte à tout moment depuis les paramètres de l\'Application. Les dispositions qui, par nature, doivent survivre à la résiliation resteront en vigueur.'**
   String get termsSection11Content;
 
   /// No description provided for @termsSection12Title.
@@ -4531,7 +4531,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection12Content.
   ///
   /// In fr, this message translates to:
-  /// **'Ces conditions sont régies par le droit djiboutien. Tout litige sera soumis à la compétence exclusive des tribunaux de Djibouti.'**
+  /// **'Ces conditions sont régies par les lois de la République de Djibouti. Tout litige sera soumis à la compétence exclusive des tribunaux de Djibouti.'**
   String get termsSection12Content;
 
   /// No description provided for @termsSection13Title.
@@ -4543,7 +4543,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection13Content.
   ///
   /// In fr, this message translates to:
-  /// **'Nous pouvons modifier ces conditions à tout moment. Les modifications seront publiées dans l\'Application et prendront effet immédiatement. Votre utilisation continue de l\'Application constitue votre acceptation des conditions modifiées.'**
+  /// **'Nous pouvons modifier ces conditions à tout moment. Les modifications entreront en vigueur dès leur publication dans l\'Application. Votre utilisation continue de l\'Application après les modifications constitue votre acceptation des nouvelles conditions.'**
   String get termsSection13Content;
 
   /// No description provided for @termsSection14Title.
@@ -4555,7 +4555,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSection14Content.
   ///
   /// In fr, this message translates to:
-  /// **'Pour toute question concernant ces conditions d\'utilisation, contactez-nous:\n\nOffice du Tourisme de Djibouti\nEmail: info@visitdjibouti.dj\nTéléphone: +253 XXX XXX'**
+  /// **'Pour toute question concernant ces conditions d\'utilisation :\n\n📧 Email : legal@visitdjibouti.dj\n📱 Téléphone : +253 21 35 28 00\n📍 Adresse : Office National du Tourisme de Djibouti\n   Place du 27 Juin, Djibouti'**
   String get termsSection14Content;
 
   /// No description provided for @activitiesTitle.
@@ -5685,6 +5685,1050 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible de charger les infos pratiques. Vérifiez votre connexion internet et réessayez.'**
   String get practicalLoadErrorMessage;
+
+  /// No description provided for @privacyLastUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière mise à jour : 23 octobre 2025'**
+  String get privacyLastUpdated;
+
+  /// No description provided for @privacySection1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'1. Introduction'**
+  String get privacySection1Title;
+
+  /// No description provided for @privacySection1Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visit Djibouti (\"nous\", \"notre\" ou \"nos\") s\'engage à protéger votre vie privée. Cette politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations personnelles lorsque vous utilisez notre application mobile Visit Djibouti.'**
+  String get privacySection1Content;
+
+  /// No description provided for @privacySection2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'2. Informations que nous collectons'**
+  String get privacySection2Title;
+
+  /// No description provided for @privacySection2Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous collectons les types d\'informations suivants :\n\n• Informations d\'inscription : nom, adresse e-mail, mot de passe\n• Informations de profil : préférences de voyage, langues\n• Données d\'utilisation : pages visitées, fonctionnalités utilisées\n• Données de localisation : lorsque vous activez les services de localisation\n• Informations techniques : type d\'appareil, système d\'exploitation, identifiant unique'**
+  String get privacySection2Content;
+
+  /// No description provided for @privacySection3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'3. Comment nous utilisons vos informations'**
+  String get privacySection3Title;
+
+  /// No description provided for @privacySection3Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous utilisons vos informations pour :\n\n• Fournir et améliorer nos services\n• Personnaliser votre expérience utilisateur\n• Vous envoyer des notifications importantes\n• Analyser l\'utilisation de l\'application\n• Assurer la sécurité et prévenir la fraude\n• Respecter nos obligations légales'**
+  String get privacySection3Content;
+
+  /// No description provided for @privacySection4Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'4. Partage de vos informations'**
+  String get privacySection4Title;
+
+  /// No description provided for @privacySection4Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous ne vendons jamais vos informations personnelles. Nous pouvons partager vos informations uniquement dans les cas suivants :\n\n• Avec votre consentement explicite\n• Avec nos prestataires de services (hébergement, analytique)\n• Pour respecter des obligations légales\n• Pour protéger nos droits et notre sécurité'**
+  String get privacySection4Content;
+
+  /// No description provided for @privacySection5Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'5. Sécurité de vos données'**
+  String get privacySection5Title;
+
+  /// No description provided for @privacySection5Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour protéger vos informations personnelles contre tout accès non autorisé, modification, divulgation ou destruction. Cela inclut le chiffrement des données sensibles et l\'utilisation de connexions sécurisées.'**
+  String get privacySection5Content;
+
+  /// No description provided for @privacySection6Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'6. Vos droits'**
+  String get privacySection6Title;
+
+  /// No description provided for @privacySection6Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez le droit de :\n\n• Accéder à vos informations personnelles\n• Corriger des informations inexactes\n• Supprimer votre compte et vos données\n• Vous opposer au traitement de vos données\n• Retirer votre consentement à tout moment\n• Exporter vos données dans un format lisible'**
+  String get privacySection6Content;
+
+  /// No description provided for @privacySection7Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'7. Cookies et technologies similaires'**
+  String get privacySection7Title;
+
+  /// No description provided for @privacySection7Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous utilisons des cookies et des technologies similaires pour améliorer votre expérience, analyser l\'utilisation de l\'application et personnaliser le contenu. Vous pouvez gérer vos préférences concernant les cookies dans les paramètres de l\'application.'**
+  String get privacySection7Content;
+
+  /// No description provided for @privacySection8Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'8. Conservation des données'**
+  String get privacySection8Title;
+
+  /// No description provided for @privacySection8Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous conservons vos informations personnelles aussi longtemps que nécessaire pour fournir nos services ou pour respecter nos obligations légales. Lorsque vous supprimez votre compte, vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours.'**
+  String get privacySection8Content;
+
+  /// No description provided for @privacySection9Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'9. Modifications de cette politique'**
+  String get privacySection9Title;
+
+  /// No description provided for @privacySection9Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous pouvons mettre à jour cette politique de confidentialité de temps à autre. Nous vous informerons de tout changement important en publiant la nouvelle politique sur cette page et en mettant à jour la date de \"Dernière mise à jour\".'**
+  String get privacySection9Content;
+
+  /// No description provided for @privacySection10Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'10. Nous contacter'**
+  String get privacySection10Title;
+
+  /// No description provided for @privacySection10Content.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour toute question concernant cette politique de confidentialité, veuillez nous contacter :\n\n📧 Email : privacy@visitdjibouti.dj\n📱 Téléphone : +253 21 35 28 00\n📍 Adresse : Office National du Tourisme de Djibouti\n   Place du 27 Juin, Djibouti'**
+  String get privacySection10Content;
+
+  /// No description provided for @errorGenericTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur est survenue'**
+  String get errorGenericTitle;
+
+  /// No description provided for @errorGenericMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur inattendue s\'est produite. Veuillez réessayer.'**
+  String get errorGenericMessage;
+
+  /// No description provided for @errorCrashMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'application a rencontré un problème inattendu. Veuillez redémarrer.'**
+  String get errorCrashMessage;
+
+  /// No description provided for @errorConnectionMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de se connecter au serveur. Vérifiez votre connexion internet.'**
+  String get errorConnectionMessage;
+
+  /// No description provided for @errorLoadingMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger le contenu. Veuillez réessayer.'**
+  String get errorLoadingMessage;
+
+  /// No description provided for @errorPermissionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permission requise'**
+  String get errorPermissionTitle;
+
+  /// No description provided for @errorPermissionMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'application a besoin de la permission {permission} pour fonctionner.'**
+  String errorPermissionMessage(String permission);
+
+  /// No description provided for @errorOpenSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les paramètres'**
+  String get errorOpenSettings;
+
+  /// No description provided for @errorTimeoutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai d\'attente dépassé'**
+  String get errorTimeoutTitle;
+
+  /// No description provided for @errorTimeoutMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'La requête a pris trop de temps. Veuillez réessayer.'**
+  String get errorTimeoutMessage;
+
+  /// No description provided for @retryConnectionTimeout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai de connexion dépassé. Vérifiez votre connexion internet.'**
+  String get retryConnectionTimeout;
+
+  /// No description provided for @retrySendTimeout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai d\'envoi dépassé. Vérifiez votre connexion internet.'**
+  String get retrySendTimeout;
+
+  /// No description provided for @retryReceiveTimeout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai de réception dépassé. Le serveur met trop de temps à répondre.'**
+  String get retryReceiveTimeout;
+
+  /// No description provided for @retryConnectionError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur de connexion. Vérifiez votre connexion internet.'**
+  String get retryConnectionError;
+
+  /// No description provided for @retryServerError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur serveur. Veuillez réessayer plus tard.'**
+  String get retryServerError;
+
+  /// No description provided for @retrySessionExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Session expirée. Veuillez vous reconnecter.'**
+  String get retrySessionExpired;
+
+  /// No description provided for @retryNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu introuvable.'**
+  String get retryNotFound;
+
+  /// No description provided for @retryBadRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Requête invalide. Veuillez vérifier vos données.'**
+  String get retryBadRequest;
+
+  /// No description provided for @retryBadResponse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur de réponse du serveur.'**
+  String get retryBadResponse;
+
+  /// No description provided for @retryCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Requête annulée.'**
+  String get retryCancelled;
+
+  /// No description provided for @retryBadCertificate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur de certificat SSL. Connexion non sécurisée.'**
+  String get retryBadCertificate;
+
+  /// No description provided for @retryNetworkError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur réseau. Vérifiez votre connexion internet.'**
+  String get retryNetworkError;
+
+  /// No description provided for @retryUnknownError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur inconnue. Veuillez réessayer.'**
+  String get retryUnknownError;
+
+  /// No description provided for @retryGenericError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur est survenue. Veuillez réessayer.'**
+  String get retryGenericError;
+
+  /// No description provided for @authEmailRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'email est requis'**
+  String get authEmailRequired;
+
+  /// No description provided for @authPasswordRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mot de passe est requis'**
+  String get authPasswordRequired;
+
+  /// No description provided for @authLoginError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur lors de la connexion'**
+  String get authLoginError;
+
+  /// No description provided for @authUnexpectedError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur inattendue s\'est produite. Veuillez réessayer.'**
+  String get authUnexpectedError;
+
+  /// No description provided for @authNameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le nom est requis'**
+  String get authNameRequired;
+
+  /// No description provided for @authPasswordMinLength6.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mot de passe doit contenir au moins 6 caractères'**
+  String get authPasswordMinLength6;
+
+  /// No description provided for @authConfirmationRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'La confirmation est requise'**
+  String get authConfirmationRequired;
+
+  /// No description provided for @authConversionError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur lors de la conversion'**
+  String get authConversionError;
+
+  /// No description provided for @authSignupError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur lors de l\'inscription'**
+  String get authSignupError;
+
+  /// No description provided for @authAccountCreatedDataKept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte créé avec succès ! Données préservées. Connexion automatique...'**
+  String get authAccountCreatedDataKept;
+
+  /// No description provided for @authTryNormalSignup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voulez-vous essayer une inscription normale ? Vous devrez rajouter vos favoris manuellement.'**
+  String get authTryNormalSignup;
+
+  /// No description provided for @embassiesLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur lors du chargement des ambassades'**
+  String get embassiesLoadError;
+
+  /// No description provided for @commonPullToRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tirez vers le bas pour réessayer'**
+  String get commonPullToRetry;
+
+  /// No description provided for @commonPullToRefresh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tirez vers le bas pour rafraîchir'**
+  String get commonPullToRefresh;
+
+  /// No description provided for @embassiesFullAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse complète'**
+  String get embassiesFullAddress;
+
+  /// No description provided for @embassiesPoBox.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boîte Postale'**
+  String get embassiesPoBox;
+
+  /// No description provided for @embassiesOtherPhones.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres téléphones'**
+  String get embassiesOtherPhones;
+
+  /// No description provided for @favoritesNoResultsFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat pour \"{query}\"'**
+  String favoritesNoResultsFor(String query);
+
+  /// No description provided for @favoritesNoPlaces.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun lieu favori'**
+  String get favoritesNoPlaces;
+
+  /// No description provided for @favoritesNoEvents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun événement favori'**
+  String get favoritesNoEvents;
+
+  /// No description provided for @favoritesNoneInCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun favori dans cette catégorie'**
+  String get favoritesNoneInCategory;
+
+  /// No description provided for @homeErrorPois.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur POIs'**
+  String get homeErrorPois;
+
+  /// No description provided for @homeErrorEvents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur événements'**
+  String get homeErrorEvents;
+
+  /// No description provided for @homeErrorTours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur tours'**
+  String get homeErrorTours;
+
+  /// No description provided for @homeErrorActivities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur activités'**
+  String get homeErrorActivities;
+
+  /// No description provided for @commonErrorReloading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur de rechargement'**
+  String get commonErrorReloading;
+
+  /// No description provided for @mapContentLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur lors du chargement des contenus'**
+  String get mapContentLoadError;
+
+  /// No description provided for @poiNoContactAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun contact disponible'**
+  String get poiNoContactAvailable;
+
+  /// No description provided for @regionContentLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur lors du chargement du contenu'**
+  String get regionContentLoadError;
+
+  /// No description provided for @regionTabPois.
+  ///
+  /// In fr, this message translates to:
+  /// **'POIs ({count})'**
+  String regionTabPois(int count);
+
+  /// No description provided for @regionTabEvents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Événements ({count})'**
+  String regionTabEvents(int count);
+
+  /// No description provided for @regionTabActivities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activités ({count})'**
+  String regionTabActivities(int count);
+
+  /// No description provided for @regionNoContentFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun contenu disponible pour {region}'**
+  String regionNoContentFor(String region);
+
+  /// No description provided for @regionNoPois.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun POI dans cette région'**
+  String get regionNoPois;
+
+  /// No description provided for @regionNoEvents.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun événement dans cette région'**
+  String get regionNoEvents;
+
+  /// No description provided for @regionNoActivities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune activité dans cette région'**
+  String get regionNoActivities;
+
+  /// No description provided for @regionPoisLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur lors du chargement des POIs'**
+  String get regionPoisLoadError;
+
+  /// No description provided for @regionPlacesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{0 lieu} =1{1 lieu} other{{count} lieux}}'**
+  String regionPlacesCount(int count);
+
+  /// No description provided for @regionLoadingPlaces.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement des lieux de {region}...'**
+  String regionLoadingPlaces(String region);
+
+  /// No description provided for @regionNoPlacesFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun lieu trouvé'**
+  String get regionNoPlacesFound;
+
+  /// No description provided for @regionNoPlacesYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il n\'y a pas encore de lieux d\'intérêt répertoriés dans la région {region}.'**
+  String regionNoPlacesYet(String region);
+
+  /// No description provided for @splashInitializing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Initialisation...'**
+  String get splashInitializing;
+
+  /// No description provided for @splashInitializingUser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Initialisation de l\'utilisateur...'**
+  String get splashInitializingUser;
+
+  /// No description provided for @splashPreloadingImages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préchargement des images...'**
+  String get splashPreloadingImages;
+
+  /// No description provided for @splashReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt !'**
+  String get splashReady;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrez les merveilles de Djibouti'**
+  String get splashTagline;
+
+  /// No description provided for @toursNoneFoundFor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun tour trouvé pour \"{query}\"'**
+  String toursNoneFoundFor(String query);
+
+  /// No description provided for @offlineBannerCachedData.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode hors ligne - Données en cache disponibles'**
+  String get offlineBannerCachedData;
+
+  /// No description provided for @offlineDialogMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes actuellement hors ligne. Les données mises en cache sont disponibles, mais certaines fonctionnalités peuvent être limitées.'**
+  String get offlineDialogMessage;
+
+  /// No description provided for @offlineStillOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toujours hors ligne'**
+  String get offlineStillOffline;
+
+  /// No description provided for @conversionWithAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec un compte, vous pourrez :'**
+  String get conversionWithAccount;
+
+  /// No description provided for @conversionBenefitSyncFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchroniser vos favoris sur tous vos appareils'**
+  String get conversionBenefitSyncFavorites;
+
+  /// No description provided for @conversionBenefitNotifyPlaces.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir des notifications pour vos lieux préférés'**
+  String get conversionBenefitNotifyPlaces;
+
+  /// No description provided for @conversionBenefitCustomItineraries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer des itinéraires personnalisés'**
+  String get conversionBenefitCustomItineraries;
+
+  /// No description provided for @conversionBenefitManageBookings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer toutes vos réservations en un endroit'**
+  String get conversionBenefitManageBookings;
+
+  /// No description provided for @conversionBenefitEventReminders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir des rappels pour vos événements'**
+  String get conversionBenefitEventReminders;
+
+  /// No description provided for @conversionBenefitBookingHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accéder à votre historique de réservations'**
+  String get conversionBenefitBookingHistory;
+
+  /// No description provided for @conversionBenefitItinerariesByEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir vos itinéraires par email'**
+  String get conversionBenefitItinerariesByEmail;
+
+  /// No description provided for @conversionBenefitShareDiscoveries.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager vos découvertes avec vos amis'**
+  String get conversionBenefitShareDiscoveries;
+
+  /// No description provided for @conversionBenefitSaveTrips.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarder vos voyages préférés'**
+  String get conversionBenefitSaveTrips;
+
+  /// No description provided for @conversionBenefitRecommendations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Obtenir des recommandations personnalisées'**
+  String get conversionBenefitRecommendations;
+
+  /// No description provided for @conversionBenefitExclusiveOffers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accéder à des offres exclusives'**
+  String get conversionBenefitExclusiveOffers;
+
+  /// No description provided for @conversionBenefitCommunity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Participer à la communauté de voyageurs'**
+  String get conversionBenefitCommunity;
+
+  /// No description provided for @conversionBenefitAllFeatures.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profiter de toutes les fonctionnalités'**
+  String get conversionBenefitAllFeatures;
+
+  /// No description provided for @conversionBenefitSyncData.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchroniser vos données sur tous vos appareils'**
+  String get conversionBenefitSyncData;
+
+  /// No description provided for @conversionBenefitReceiveRecommendations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir des recommandations personnalisées'**
+  String get conversionBenefitReceiveRecommendations;
+
+  /// No description provided for @conversionContinueWithoutAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer sans compte'**
+  String get conversionContinueWithoutAccount;
+
+  /// No description provided for @conversionNotNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas maintenant'**
+  String get conversionNotNow;
+
+  /// No description provided for @conversionMaybeLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Peut-être plus tard'**
+  String get conversionMaybeLater;
+
+  /// No description provided for @conversionCreateIn2Minutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre compte en 2 minutes'**
+  String get conversionCreateIn2Minutes;
+
+  /// No description provided for @conversionTriggerFavoritesMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegardez vos découvertes !'**
+  String get conversionTriggerFavoritesMessage;
+
+  /// No description provided for @conversionTriggerReservationMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finalisez votre inscription'**
+  String get conversionTriggerReservationMessage;
+
+  /// No description provided for @conversionTriggerExportMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevez votre itinéraire par email'**
+  String get conversionTriggerExportMessage;
+
+  /// No description provided for @conversionTriggerWeekMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre profil voyageur'**
+  String get conversionTriggerWeekMessage;
+
+  /// No description provided for @conversionTriggerManualMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte complet'**
+  String get conversionTriggerManualMessage;
+
+  /// No description provided for @conversionTriggerFavoritesDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre compte pour synchroniser vos favoris sur tous vos appareils'**
+  String get conversionTriggerFavoritesDescription;
+
+  /// No description provided for @conversionTriggerReservationDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte est requis pour finaliser votre réservation d\'événement'**
+  String get conversionTriggerReservationDescription;
+
+  /// No description provided for @conversionTriggerExportDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre compte pour recevoir votre itinéraire personnalisé par email'**
+  String get conversionTriggerExportDescription;
+
+  /// No description provided for @conversionTriggerWeekDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après une semaine d\'exploration, créez votre profil pour une expérience personnalisée'**
+  String get conversionTriggerWeekDescription;
+
+  /// No description provided for @conversionTriggerManualDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accédez à toutes les fonctionnalités avec un compte complet'**
+  String get conversionTriggerManualDescription;
+
+  /// No description provided for @conversionTriggerFavoritesButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarder mes favoris'**
+  String get conversionTriggerFavoritesButton;
+
+  /// No description provided for @conversionTriggerExportButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir par email'**
+  String get conversionTriggerExportButton;
+
+  /// No description provided for @conversionTriggerWeekButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer mon profil'**
+  String get conversionTriggerWeekButton;
+
+  /// No description provided for @commonLoginRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion requise'**
+  String get commonLoginRequired;
+
+  /// No description provided for @reviewsLoginToComment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour laisser un commentaire, vous devez être connecté.'**
+  String get reviewsLoginToComment;
+
+  /// No description provided for @reviewsCreateAccountToShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez un compte ou connectez-vous pour partager votre expérience.'**
+  String get reviewsCreateAccountToShare;
+
+  /// No description provided for @reviewsBeFirstExclaim.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soyez le premier à donner votre avis !'**
+  String get reviewsBeFirstExclaim;
+
+  /// No description provided for @commonToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get commonToday;
+
+  /// No description provided for @commonYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hier'**
+  String get commonYesterday;
+
+  /// No description provided for @commonDaysAgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il y a {count} jours'**
+  String commonDaysAgo(int count);
+
+  /// No description provided for @commonWeeksAgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Il y a 1 semaine} other{Il y a {count} semaines}}'**
+  String commonWeeksAgo(int count);
+
+  /// No description provided for @commonMonthsAgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il y a {count} mois'**
+  String commonMonthsAgo(int count);
+
+  /// No description provided for @commonYearsAgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Il y a 1 an} other{Il y a {count} ans}}'**
+  String commonYearsAgo(int count);
+
+  /// No description provided for @contactOperatorTooltip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contacter {name}'**
+  String contactOperatorTooltip(String name);
+
+  /// No description provided for @contactOperatorTheOperator.
+  ///
+  /// In fr, this message translates to:
+  /// **'l\'opérateur'**
+  String get contactOperatorTheOperator;
+
+  /// No description provided for @contactOperatorLoginToContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour contacter l\'opérateur, vous devez être connecté.'**
+  String get contactOperatorLoginToContact;
+
+  /// No description provided for @contactOperatorCreateAccountToContact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez un compte ou connectez-vous pour contacter l\'opérateur.'**
+  String get contactOperatorCreateAccountToContact;
+
+  /// No description provided for @commonImageUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Image non disponible'**
+  String get commonImageUnavailable;
+
+  /// No description provided for @commonFeatured.
+  ///
+  /// In fr, this message translates to:
+  /// **'À la une'**
+  String get commonFeatured;
+
+  /// No description provided for @commonPlacesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 place} other{{count} places}}'**
+  String commonPlacesCount(int count);
+
+  /// No description provided for @commonPlacesMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} places max'**
+  String commonPlacesMax(int count);
+
+  /// No description provided for @drawerToursSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvrez nos circuits guidés'**
+  String get drawerToursSubtitle;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facile'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyModerate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modéré'**
+  String get difficultyModerate;
+
+  /// No description provided for @difficultyDifficult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Difficile'**
+  String get difficultyDifficult;
+
+  /// No description provided for @difficultyExpert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expert'**
+  String get difficultyExpert;
+
+  /// No description provided for @tourTypeSiteVisit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visite de site'**
+  String get tourTypeSiteVisit;
+
+  /// No description provided for @tourTypeEventCompanion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accompagnement événement'**
+  String get tourTypeEventCompanion;
+
+  /// No description provided for @tourTypeMixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Circuit mixte'**
+  String get tourTypeMixed;
+
+  /// No description provided for @tourTypeCultural.
+  ///
+  /// In fr, this message translates to:
+  /// **'Culturel'**
+  String get tourTypeCultural;
+
+  /// No description provided for @tourTypeAdventure.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aventure'**
+  String get tourTypeAdventure;
+
+  /// No description provided for @tourTypeNature.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nature'**
+  String get tourTypeNature;
+
+  /// No description provided for @tourTypeGastronomic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gastronomique'**
+  String get tourTypeGastronomic;
+
+  /// No description provided for @registrationStatusConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmé'**
+  String get registrationStatusConfirmed;
+
+  /// No description provided for @registrationStatusCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminé'**
+  String get registrationStatusCompleted;
+
+  /// No description provided for @registrationStatusCancelledByUser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé par vous'**
+  String get registrationStatusCancelledByUser;
+
+  /// No description provided for @registrationStatusCancelledByOperator.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulé par l\'opérateur'**
+  String get registrationStatusCancelledByOperator;
+
+  /// No description provided for @paymentStatusPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payé'**
+  String get paymentStatusPaid;
+
+  /// No description provided for @paymentStatusRefunded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remboursé'**
+  String get paymentStatusRefunded;
+
+  /// No description provided for @commonCategoryGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Général'**
+  String get commonCategoryGeneral;
+
+  /// No description provided for @commonDateUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date non disponible'**
+  String get commonDateUnavailable;
+
+  /// No description provided for @commonStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut'**
+  String get commonStatus;
+
+  /// No description provided for @commonCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer'**
+  String get commonCreate;
+
+  /// No description provided for @embassiesTabInDjibouti.
+  ///
+  /// In fr, this message translates to:
+  /// **'À Djibouti ({count})'**
+  String embassiesTabInDjibouti(int count);
+
+  /// No description provided for @embassiesTabAbroad.
+  ///
+  /// In fr, this message translates to:
+  /// **'À l\'étranger ({count})'**
+  String embassiesTabAbroad(int count);
+
+  /// No description provided for @commonAddressNotSpecified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse non spécifiée'**
+  String get commonAddressNotSpecified;
+
+  /// No description provided for @commonAuthenticatedUser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur authentifié'**
+  String get commonAuthenticatedUser;
+
+  /// No description provided for @tourMeetingPointNotSpecified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de rendez-vous non spécifié'**
+  String get tourMeetingPointNotSpecified;
+
+  /// No description provided for @reservationsBookingNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation #{id}'**
+  String reservationsBookingNumber(String id);
 }
 
 class _AppLocalizationsDelegate

@@ -198,6 +198,7 @@ class _OfflineSettingsPageState extends State<OfflineSettingsPage> {
               subtitle: AppLocalizations.of(context)!.offlineActionSyncDesc,
               onTap: _syncData,
               enabled: _connectivityService.isOnline && !_syncService.isSyncing,
+              busy: _syncService.isSyncing,
             ),
             SizedBox(height: 12.h),
             _buildActionButton(
@@ -206,6 +207,7 @@ class _OfflineSettingsPageState extends State<OfflineSettingsPage> {
               subtitle: AppLocalizations.of(context)!.offlineActionDownloadDesc,
               onTap: _downloadForOffline,
               enabled: _connectivityService.isOnline && !_isDownloading,
+              busy: _isDownloading,
             ),
             SizedBox(height: 12.h),
             _buildActionButton(
@@ -229,6 +231,8 @@ class _OfflineSettingsPageState extends State<OfflineSettingsPage> {
     required VoidCallback onTap,
     required bool enabled,
     bool isDestructive = false,
+    // Opération en cours : affiche l'indicateur de chargement.
+    bool busy = false,
   }) {
     return InkWell(
       onTap: enabled ? onTap : null,
@@ -279,7 +283,7 @@ class _OfflineSettingsPageState extends State<OfflineSettingsPage> {
                 ],
               ),
             ),
-            if (!enabled && (title.contains('Synchroniser') || title.contains('Télécharger')))
+            if (busy)
                SizedBox(
                 width: 16.w,
                 height: 16.h,

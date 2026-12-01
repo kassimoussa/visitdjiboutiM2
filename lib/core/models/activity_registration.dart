@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'activity.dart';
+import '../utils/l10n_helper.dart';
 
 part 'activity_registration.g.dart';
 
@@ -122,7 +123,7 @@ class ActivityRegistration {
       status == RegistrationStatus.confirmed;
   String get displayStatus => statusLabel ?? status.label;
   String get displayPaymentStatus => paymentStatusLabel ?? paymentStatus?.label ?? 'Inconnu';
-  String get displayName => guestName ?? 'Utilisateur authentifié';
+  String get displayName => guestName ?? currentL10n().commonAuthenticatedUser;
   String get displayEmail => guestEmail ?? '';
   String get displayPrice => '${totalPrice.toInt()} DJF';
 }
@@ -145,15 +146,15 @@ extension RegistrationStatusExtension on RegistrationStatus {
   String get label {
     switch (this) {
       case RegistrationStatus.pending:
-        return 'En attente';
+        return currentL10n().reservationsStatusPending;
       case RegistrationStatus.confirmed:
-        return 'Confirmé';
+        return currentL10n().registrationStatusConfirmed;
       case RegistrationStatus.completed:
-        return 'Terminé';
+        return currentL10n().registrationStatusCompleted;
       case RegistrationStatus.cancelledByUser:
-        return 'Annulé par vous';
+        return currentL10n().registrationStatusCancelledByUser;
       case RegistrationStatus.cancelledByOperator:
-        return 'Annulé par l\'opérateur';
+        return currentL10n().registrationStatusCancelledByOperator;
     }
   }
 
@@ -186,11 +187,11 @@ extension PaymentStatusExtension on PaymentStatus {
   String get label {
     switch (this) {
       case PaymentStatus.pending:
-        return 'En attente';
+        return currentL10n().reservationsStatusPending;
       case PaymentStatus.paid:
-        return 'Payé';
+        return currentL10n().paymentStatusPaid;
       case PaymentStatus.refunded:
-        return 'Remboursé';
+        return currentL10n().paymentStatusRefunded;
     }
   }
 

@@ -140,7 +140,7 @@ class _TourCardState extends State<TourCard> {
                   borderRadius: BorderRadius.circular(ResponsiveConstants.mediumRadius),
                 ),
                 child: Text(
-                  'À la une',
+                  AppLocalizations.of(context)!.commonFeatured,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: ResponsiveConstants.caption,
@@ -308,7 +308,7 @@ class _TourCardState extends State<TourCard> {
                 Icon(Icons.people_outline, size: ResponsiveConstants.smallIcon * 0.875, color: Colors.orange),
                 SizedBox(width: ResponsiveConstants.tinySpace),
                 Text(
-                  '${tour.maxParticipants} places max',
+                  AppLocalizations.of(context)!.commonPlacesMax(tour.maxParticipants!),
                   style: TextStyle(fontSize: ResponsiveConstants.caption, color: Colors.orange, fontWeight: FontWeight.w500),
                 ),
               ],

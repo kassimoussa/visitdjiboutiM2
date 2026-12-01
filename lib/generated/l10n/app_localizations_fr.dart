@@ -2313,98 +2313,98 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get termsSection1Content =>
-      'En utilisant l\'application Visit Djibouti (ci-après \"l\'Application\"), vous acceptez d\'être lié par les présentes conditions d\'utilisation. Si vous n\'acceptez pas ces conditions, veuillez ne pas utiliser l\'Application.';
+      'En accédant et en utilisant l\'application mobile Visit Djibouti (\"l\'Application\"), vous acceptez d\'être lié par ces conditions générales d\'utilisation. Si vous n\'acceptez pas ces conditions, veuillez ne pas utiliser l\'Application.';
 
   @override
   String get termsSection2Title => '2. Description des services';
 
   @override
   String get termsSection2Content =>
-      'Visit Djibouti est une application mobile dédiée à la promotion du tourisme à Djibouti. L\'Application fournit:\n\n• Des informations sur les points d\'intérêt touristiques\n• Un calendrier d\'événements culturels et touristiques\n• Un système de réservation pour certains services\n• Des fonctionnalités de favoris et de planification de voyage\n• Des cartes interactives et des outils de navigation\n• Des informations pratiques sur le pays';
+      'Visit Djibouti est une application mobile qui fournit des informations sur :\n\n• Les points d\'intérêt touristiques à Djibouti\n• Les événements culturels et touristiques\n• Les services d\'opérateurs touristiques\n• Les informations pratiques pour les voyageurs\n• Les fonctionnalités de réservation et de favoris';
 
   @override
   String get termsSection3Title => '3. Compte utilisateur';
 
   @override
   String get termsSection3Content =>
-      'L\'utilisation de certaines fonctionnalités nécessite la création d\'un compte. Vous êtes responsable:\n\n• De la confidentialité de vos identifiants\n• De toutes les activités effectuées via votre compte\n• De l\'exactitude des informations fournies\n• De nous informer immédiatement en cas d\'utilisation non autorisée';
+      'Pour accéder à certaines fonctionnalités, vous devez créer un compte. Vous vous engagez à :\n\n• Fournir des informations exactes et à jour\n• Maintenir la confidentialité de votre mot de passe\n• Être responsable de toutes les activités sur votre compte\n• Nous informer immédiatement de toute utilisation non autorisée\n• Ne pas partager votre compte avec des tiers';
 
   @override
   String get termsSection4Title => '4. Utilisation acceptable';
 
   @override
   String get termsSection4Content =>
-      'Vous vous engagez à:\n\n• Utiliser l\'Application uniquement à des fins légales\n• Ne pas publier de contenu offensant ou illégal\n• Respecter les droits d\'autrui\n• Ne pas tenter de perturber le fonctionnement de l\'Application\n• Ne pas utiliser de robots ou de scripts automatisés\n• Ne pas collecter les données d\'autres utilisateurs';
+      'Vous vous engagez à ne pas :\n\n• Utiliser l\'Application à des fins illégales\n• Publier du contenu offensant ou inapproprié\n• Tenter d\'accéder à des zones restreintes\n• Perturber le fonctionnement de l\'Application\n• Utiliser des robots ou des scripts automatisés\n• Usurper l\'identité d\'une autre personne\n• Copier ou redistribuer le contenu sans autorisation';
 
   @override
   String get termsSection5Title => '5. Propriété intellectuelle';
 
   @override
   String get termsSection5Content =>
-      'Tous les contenus de l\'Application (textes, images, logos, graphiques) sont protégés par les lois sur la propriété intellectuelle et appartiennent à l\'Office du Tourisme de Djibouti ou à ses partenaires.';
+      'Tous les contenus de l\'Application (textes, images, logos, designs, code source) sont la propriété de Visit Djibouti ou de ses partenaires et sont protégés par les lois sur la propriété intellectuelle. Toute reproduction, distribution ou modification non autorisée est strictement interdite.';
 
   @override
   String get termsSection6Title => '6. Réservations et paiements';
 
   @override
   String get termsSection6Content =>
-      'L\'Application permet de réserver certains services touristiques:\n\n• Les réservations sont soumises à disponibilité\n• Les prix affichés sont indicatifs et peuvent varier\n• Les conditions d\'annulation varient selon le prestataire\n• L\'Office du Tourisme agit comme intermédiaire\n• Nous ne sommes pas responsables des services fournis par des tiers';
+      'Lorsque vous effectuez une réservation via l\'Application :\n\n• Les prix affichés sont indicatifs et peuvent varier\n• Les confirmations sont envoyées par email\n• Les annulations sont soumises aux politiques des prestataires\n• Nous agissons comme intermédiaire entre vous et les prestataires\n• Les paiements sont sécurisés et conformes aux normes PCI-DSS';
 
   @override
   String get termsSection7Title => '7. Limitation de responsabilité';
 
   @override
   String get termsSection7Content =>
-      'L\'Office du Tourisme de Djibouti:\n\n• S\'efforce de fournir des informations exactes mais ne garantit pas leur exhaustivité\n• N\'est pas responsable des services fournis par des tiers\n• Ne peut être tenu responsable des dommages indirects\n• Se réserve le droit de modifier ou interrompre les services sans préavis\n• N\'est pas responsable des problèmes techniques ou de connexion';
+      'Visit Djibouti fournit l\'Application \"en l\'état\" sans garanties. Nous ne sommes pas responsables de :\n\n• L\'exactitude des informations fournies par des tiers\n• Les dommages résultant de l\'utilisation de l\'Application\n• Les interruptions de service ou les erreurs techniques\n• Les pertes de données ou de contenu\n• Les actions des prestataires de services touristiques';
 
   @override
   String get termsSection8Title => '8. Contenu utilisateur';
 
   @override
   String get termsSection8Content =>
-      'En publiant du contenu (avis, commentaires, photos):\n\n• Vous conservez vos droits de propriété intellectuelle\n• Vous nous accordez une licence d\'utilisation gratuite et mondiale\n• Vous garantissez que le contenu ne viole aucun droit\n• Nous nous réservons le droit de modérer ou supprimer tout contenu inapproprié';
+      'Si vous publiez du contenu (avis, commentaires, photos) :\n\n• Vous conservez vos droits de propriété\n• Vous accordez à Visit Djibouti une licence d\'utilisation\n• Vous garantissez posséder les droits sur ce contenu\n• Nous pouvons supprimer du contenu inapproprié\n• Vous êtes responsable du contenu que vous publiez';
 
   @override
   String get termsSection9Title => '9. Liens vers des sites tiers';
 
   @override
   String get termsSection9Content =>
-      'L\'Application peut contenir des liens vers des sites web tiers. Ces liens sont fournis pour votre commodité, mais nous n\'avons aucun contrôle sur ces sites et n\'assumons aucune responsabilité quant à leur contenu.';
+      'L\'Application peut contenir des liens vers des sites web ou services tiers. Nous ne sommes pas responsables du contenu ou des pratiques de ces sites. L\'accès à ces sites se fait à vos propres risques.';
 
   @override
   String get termsSection10Title => '10. Modifications du service';
 
   @override
   String get termsSection10Content =>
-      'Nous nous réservons le droit de:\n\n• Modifier ou interrompre tout ou partie de l\'Application\n• Ajouter ou retirer des fonctionnalités\n• Changer les prix ou conditions d\'accès';
+      'Nous nous réservons le droit de modifier, suspendre ou interrompre tout ou partie de l\'Application à tout moment, avec ou sans préavis. Nous ne serons pas responsables envers vous ou tout tiers pour toute modification ou interruption.';
 
   @override
   String get termsSection11Title => '11. Résiliation';
 
   @override
   String get termsSection11Content =>
-      'Nous pouvons suspendre ou résilier votre accès à l\'Application en cas de:\n\n• Violation des présentes conditions\n• Comportement frauduleux ou abusif\n• Demande des autorités compétentes\n• Inactivité prolongée';
+      'Nous pouvons suspendre ou résilier votre accès à l\'Application en cas de violation de ces conditions. Vous pouvez également supprimer votre compte à tout moment depuis les paramètres de l\'Application. Les dispositions qui, par nature, doivent survivre à la résiliation resteront en vigueur.';
 
   @override
   String get termsSection12Title => '12. Droit applicable';
 
   @override
   String get termsSection12Content =>
-      'Ces conditions sont régies par le droit djiboutien. Tout litige sera soumis à la compétence exclusive des tribunaux de Djibouti.';
+      'Ces conditions sont régies par les lois de la République de Djibouti. Tout litige sera soumis à la compétence exclusive des tribunaux de Djibouti.';
 
   @override
   String get termsSection13Title => '13. Modifications des conditions';
 
   @override
   String get termsSection13Content =>
-      'Nous pouvons modifier ces conditions à tout moment. Les modifications seront publiées dans l\'Application et prendront effet immédiatement. Votre utilisation continue de l\'Application constitue votre acceptation des conditions modifiées.';
+      'Nous pouvons modifier ces conditions à tout moment. Les modifications entreront en vigueur dès leur publication dans l\'Application. Votre utilisation continue de l\'Application après les modifications constitue votre acceptation des nouvelles conditions.';
 
   @override
   String get termsSection14Title => '14. Contact';
 
   @override
   String get termsSection14Content =>
-      'Pour toute question concernant ces conditions d\'utilisation, contactez-nous:\n\nOffice du Tourisme de Djibouti\nEmail: info@visitdjibouti.dj\nTéléphone: +253 XXX XXX';
+      'Pour toute question concernant ces conditions d\'utilisation :\n\n📧 Email : legal@visitdjibouti.dj\n📱 Téléphone : +253 21 35 28 00\n📍 Adresse : Office National du Tourisme de Djibouti\n   Place du 27 Juin, Djibouti';
 
   @override
   String get activitiesTitle => 'Activités';
@@ -3026,4 +3026,650 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get practicalLoadErrorMessage =>
       'Impossible de charger les infos pratiques. Vérifiez votre connexion internet et réessayez.';
+
+  @override
+  String get privacyLastUpdated => 'Dernière mise à jour : 23 octobre 2025';
+
+  @override
+  String get privacySection1Title => '1. Introduction';
+
+  @override
+  String get privacySection1Content =>
+      'Visit Djibouti (\"nous\", \"notre\" ou \"nos\") s\'engage à protéger votre vie privée. Cette politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations personnelles lorsque vous utilisez notre application mobile Visit Djibouti.';
+
+  @override
+  String get privacySection2Title => '2. Informations que nous collectons';
+
+  @override
+  String get privacySection2Content =>
+      'Nous collectons les types d\'informations suivants :\n\n• Informations d\'inscription : nom, adresse e-mail, mot de passe\n• Informations de profil : préférences de voyage, langues\n• Données d\'utilisation : pages visitées, fonctionnalités utilisées\n• Données de localisation : lorsque vous activez les services de localisation\n• Informations techniques : type d\'appareil, système d\'exploitation, identifiant unique';
+
+  @override
+  String get privacySection3Title =>
+      '3. Comment nous utilisons vos informations';
+
+  @override
+  String get privacySection3Content =>
+      'Nous utilisons vos informations pour :\n\n• Fournir et améliorer nos services\n• Personnaliser votre expérience utilisateur\n• Vous envoyer des notifications importantes\n• Analyser l\'utilisation de l\'application\n• Assurer la sécurité et prévenir la fraude\n• Respecter nos obligations légales';
+
+  @override
+  String get privacySection4Title => '4. Partage de vos informations';
+
+  @override
+  String get privacySection4Content =>
+      'Nous ne vendons jamais vos informations personnelles. Nous pouvons partager vos informations uniquement dans les cas suivants :\n\n• Avec votre consentement explicite\n• Avec nos prestataires de services (hébergement, analytique)\n• Pour respecter des obligations légales\n• Pour protéger nos droits et notre sécurité';
+
+  @override
+  String get privacySection5Title => '5. Sécurité de vos données';
+
+  @override
+  String get privacySection5Content =>
+      'Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour protéger vos informations personnelles contre tout accès non autorisé, modification, divulgation ou destruction. Cela inclut le chiffrement des données sensibles et l\'utilisation de connexions sécurisées.';
+
+  @override
+  String get privacySection6Title => '6. Vos droits';
+
+  @override
+  String get privacySection6Content =>
+      'Vous avez le droit de :\n\n• Accéder à vos informations personnelles\n• Corriger des informations inexactes\n• Supprimer votre compte et vos données\n• Vous opposer au traitement de vos données\n• Retirer votre consentement à tout moment\n• Exporter vos données dans un format lisible';
+
+  @override
+  String get privacySection7Title => '7. Cookies et technologies similaires';
+
+  @override
+  String get privacySection7Content =>
+      'Nous utilisons des cookies et des technologies similaires pour améliorer votre expérience, analyser l\'utilisation de l\'application et personnaliser le contenu. Vous pouvez gérer vos préférences concernant les cookies dans les paramètres de l\'application.';
+
+  @override
+  String get privacySection8Title => '8. Conservation des données';
+
+  @override
+  String get privacySection8Content =>
+      'Nous conservons vos informations personnelles aussi longtemps que nécessaire pour fournir nos services ou pour respecter nos obligations légales. Lorsque vous supprimez votre compte, vos données personnelles sont supprimées de nos systèmes dans un délai de 30 jours.';
+
+  @override
+  String get privacySection9Title => '9. Modifications de cette politique';
+
+  @override
+  String get privacySection9Content =>
+      'Nous pouvons mettre à jour cette politique de confidentialité de temps à autre. Nous vous informerons de tout changement important en publiant la nouvelle politique sur cette page et en mettant à jour la date de \"Dernière mise à jour\".';
+
+  @override
+  String get privacySection10Title => '10. Nous contacter';
+
+  @override
+  String get privacySection10Content =>
+      'Pour toute question concernant cette politique de confidentialité, veuillez nous contacter :\n\n📧 Email : privacy@visitdjibouti.dj\n📱 Téléphone : +253 21 35 28 00\n📍 Adresse : Office National du Tourisme de Djibouti\n   Place du 27 Juin, Djibouti';
+
+  @override
+  String get errorGenericTitle => 'Une erreur est survenue';
+
+  @override
+  String get errorGenericMessage =>
+      'Une erreur inattendue s\'est produite. Veuillez réessayer.';
+
+  @override
+  String get errorCrashMessage =>
+      'L\'application a rencontré un problème inattendu. Veuillez redémarrer.';
+
+  @override
+  String get errorConnectionMessage =>
+      'Impossible de se connecter au serveur. Vérifiez votre connexion internet.';
+
+  @override
+  String get errorLoadingMessage =>
+      'Impossible de charger le contenu. Veuillez réessayer.';
+
+  @override
+  String get errorPermissionTitle => 'Permission requise';
+
+  @override
+  String errorPermissionMessage(String permission) {
+    return 'L\'application a besoin de la permission $permission pour fonctionner.';
+  }
+
+  @override
+  String get errorOpenSettings => 'Ouvrir les paramètres';
+
+  @override
+  String get errorTimeoutTitle => 'Délai d\'attente dépassé';
+
+  @override
+  String get errorTimeoutMessage =>
+      'La requête a pris trop de temps. Veuillez réessayer.';
+
+  @override
+  String get retryConnectionTimeout =>
+      'Délai de connexion dépassé. Vérifiez votre connexion internet.';
+
+  @override
+  String get retrySendTimeout =>
+      'Délai d\'envoi dépassé. Vérifiez votre connexion internet.';
+
+  @override
+  String get retryReceiveTimeout =>
+      'Délai de réception dépassé. Le serveur met trop de temps à répondre.';
+
+  @override
+  String get retryConnectionError =>
+      'Erreur de connexion. Vérifiez votre connexion internet.';
+
+  @override
+  String get retryServerError =>
+      'Erreur serveur. Veuillez réessayer plus tard.';
+
+  @override
+  String get retrySessionExpired =>
+      'Session expirée. Veuillez vous reconnecter.';
+
+  @override
+  String get retryNotFound => 'Contenu introuvable.';
+
+  @override
+  String get retryBadRequest =>
+      'Requête invalide. Veuillez vérifier vos données.';
+
+  @override
+  String get retryBadResponse => 'Erreur de réponse du serveur.';
+
+  @override
+  String get retryCancelled => 'Requête annulée.';
+
+  @override
+  String get retryBadCertificate =>
+      'Erreur de certificat SSL. Connexion non sécurisée.';
+
+  @override
+  String get retryNetworkError =>
+      'Erreur réseau. Vérifiez votre connexion internet.';
+
+  @override
+  String get retryUnknownError => 'Erreur inconnue. Veuillez réessayer.';
+
+  @override
+  String get retryGenericError =>
+      'Une erreur est survenue. Veuillez réessayer.';
+
+  @override
+  String get authEmailRequired => 'L\'email est requis';
+
+  @override
+  String get authPasswordRequired => 'Le mot de passe est requis';
+
+  @override
+  String get authLoginError => 'Erreur lors de la connexion';
+
+  @override
+  String get authUnexpectedError =>
+      'Une erreur inattendue s\'est produite. Veuillez réessayer.';
+
+  @override
+  String get authNameRequired => 'Le nom est requis';
+
+  @override
+  String get authPasswordMinLength6 =>
+      'Le mot de passe doit contenir au moins 6 caractères';
+
+  @override
+  String get authConfirmationRequired => 'La confirmation est requise';
+
+  @override
+  String get authConversionError => 'Erreur lors de la conversion';
+
+  @override
+  String get authSignupError => 'Erreur lors de l\'inscription';
+
+  @override
+  String get authAccountCreatedDataKept =>
+      'Compte créé avec succès ! Données préservées. Connexion automatique...';
+
+  @override
+  String get authTryNormalSignup =>
+      'Voulez-vous essayer une inscription normale ? Vous devrez rajouter vos favoris manuellement.';
+
+  @override
+  String get embassiesLoadError => 'Erreur lors du chargement des ambassades';
+
+  @override
+  String get commonPullToRetry => 'Tirez vers le bas pour réessayer';
+
+  @override
+  String get commonPullToRefresh => 'Tirez vers le bas pour rafraîchir';
+
+  @override
+  String get embassiesFullAddress => 'Adresse complète';
+
+  @override
+  String get embassiesPoBox => 'Boîte Postale';
+
+  @override
+  String get embassiesOtherPhones => 'Autres téléphones';
+
+  @override
+  String favoritesNoResultsFor(String query) {
+    return 'Aucun résultat pour \"$query\"';
+  }
+
+  @override
+  String get favoritesNoPlaces => 'Aucun lieu favori';
+
+  @override
+  String get favoritesNoEvents => 'Aucun événement favori';
+
+  @override
+  String get favoritesNoneInCategory => 'Aucun favori dans cette catégorie';
+
+  @override
+  String get homeErrorPois => 'Erreur POIs';
+
+  @override
+  String get homeErrorEvents => 'Erreur événements';
+
+  @override
+  String get homeErrorTours => 'Erreur tours';
+
+  @override
+  String get homeErrorActivities => 'Erreur activités';
+
+  @override
+  String get commonErrorReloading => 'Erreur de rechargement';
+
+  @override
+  String get mapContentLoadError => 'Erreur lors du chargement des contenus';
+
+  @override
+  String get poiNoContactAvailable => 'Aucun contact disponible';
+
+  @override
+  String get regionContentLoadError => 'Erreur lors du chargement du contenu';
+
+  @override
+  String regionTabPois(int count) {
+    return 'POIs ($count)';
+  }
+
+  @override
+  String regionTabEvents(int count) {
+    return 'Événements ($count)';
+  }
+
+  @override
+  String regionTabActivities(int count) {
+    return 'Activités ($count)';
+  }
+
+  @override
+  String regionNoContentFor(String region) {
+    return 'Aucun contenu disponible pour $region';
+  }
+
+  @override
+  String get regionNoPois => 'Aucun POI dans cette région';
+
+  @override
+  String get regionNoEvents => 'Aucun événement dans cette région';
+
+  @override
+  String get regionNoActivities => 'Aucune activité dans cette région';
+
+  @override
+  String get regionPoisLoadError => 'Erreur lors du chargement des POIs';
+
+  @override
+  String regionPlacesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lieux',
+      one: '1 lieu',
+      zero: '0 lieu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String regionLoadingPlaces(String region) {
+    return 'Chargement des lieux de $region...';
+  }
+
+  @override
+  String get regionNoPlacesFound => 'Aucun lieu trouvé';
+
+  @override
+  String regionNoPlacesYet(String region) {
+    return 'Il n\'y a pas encore de lieux d\'intérêt répertoriés dans la région $region.';
+  }
+
+  @override
+  String get splashInitializing => 'Initialisation...';
+
+  @override
+  String get splashInitializingUser => 'Initialisation de l\'utilisateur...';
+
+  @override
+  String get splashPreloadingImages => 'Préchargement des images...';
+
+  @override
+  String get splashReady => 'Prêt !';
+
+  @override
+  String get splashTagline => 'Découvrez les merveilles de Djibouti';
+
+  @override
+  String toursNoneFoundFor(String query) {
+    return 'Aucun tour trouvé pour \"$query\"';
+  }
+
+  @override
+  String get offlineBannerCachedData =>
+      'Mode hors ligne - Données en cache disponibles';
+
+  @override
+  String get offlineDialogMessage =>
+      'Vous êtes actuellement hors ligne. Les données mises en cache sont disponibles, mais certaines fonctionnalités peuvent être limitées.';
+
+  @override
+  String get offlineStillOffline => 'Toujours hors ligne';
+
+  @override
+  String get conversionWithAccount => 'Avec un compte, vous pourrez :';
+
+  @override
+  String get conversionBenefitSyncFavorites =>
+      'Synchroniser vos favoris sur tous vos appareils';
+
+  @override
+  String get conversionBenefitNotifyPlaces =>
+      'Recevoir des notifications pour vos lieux préférés';
+
+  @override
+  String get conversionBenefitCustomItineraries =>
+      'Créer des itinéraires personnalisés';
+
+  @override
+  String get conversionBenefitManageBookings =>
+      'Gérer toutes vos réservations en un endroit';
+
+  @override
+  String get conversionBenefitEventReminders =>
+      'Recevoir des rappels pour vos événements';
+
+  @override
+  String get conversionBenefitBookingHistory =>
+      'Accéder à votre historique de réservations';
+
+  @override
+  String get conversionBenefitItinerariesByEmail =>
+      'Recevoir vos itinéraires par email';
+
+  @override
+  String get conversionBenefitShareDiscoveries =>
+      'Partager vos découvertes avec vos amis';
+
+  @override
+  String get conversionBenefitSaveTrips => 'Sauvegarder vos voyages préférés';
+
+  @override
+  String get conversionBenefitRecommendations =>
+      'Obtenir des recommandations personnalisées';
+
+  @override
+  String get conversionBenefitExclusiveOffers =>
+      'Accéder à des offres exclusives';
+
+  @override
+  String get conversionBenefitCommunity =>
+      'Participer à la communauté de voyageurs';
+
+  @override
+  String get conversionBenefitAllFeatures =>
+      'Profiter de toutes les fonctionnalités';
+
+  @override
+  String get conversionBenefitSyncData =>
+      'Synchroniser vos données sur tous vos appareils';
+
+  @override
+  String get conversionBenefitReceiveRecommendations =>
+      'Recevoir des recommandations personnalisées';
+
+  @override
+  String get conversionContinueWithoutAccount => 'Continuer sans compte';
+
+  @override
+  String get conversionNotNow => 'Pas maintenant';
+
+  @override
+  String get conversionMaybeLater => 'Peut-être plus tard';
+
+  @override
+  String get conversionCreateIn2Minutes => 'Créez votre compte en 2 minutes';
+
+  @override
+  String get conversionTriggerFavoritesMessage =>
+      'Sauvegardez vos découvertes !';
+
+  @override
+  String get conversionTriggerReservationMessage =>
+      'Finalisez votre inscription';
+
+  @override
+  String get conversionTriggerExportMessage =>
+      'Recevez votre itinéraire par email';
+
+  @override
+  String get conversionTriggerWeekMessage => 'Créez votre profil voyageur';
+
+  @override
+  String get conversionTriggerManualMessage => 'Créer un compte complet';
+
+  @override
+  String get conversionTriggerFavoritesDescription =>
+      'Créez votre compte pour synchroniser vos favoris sur tous vos appareils';
+
+  @override
+  String get conversionTriggerReservationDescription =>
+      'Un compte est requis pour finaliser votre réservation d\'événement';
+
+  @override
+  String get conversionTriggerExportDescription =>
+      'Créez votre compte pour recevoir votre itinéraire personnalisé par email';
+
+  @override
+  String get conversionTriggerWeekDescription =>
+      'Après une semaine d\'exploration, créez votre profil pour une expérience personnalisée';
+
+  @override
+  String get conversionTriggerManualDescription =>
+      'Accédez à toutes les fonctionnalités avec un compte complet';
+
+  @override
+  String get conversionTriggerFavoritesButton => 'Sauvegarder mes favoris';
+
+  @override
+  String get conversionTriggerExportButton => 'Recevoir par email';
+
+  @override
+  String get conversionTriggerWeekButton => 'Créer mon profil';
+
+  @override
+  String get commonLoginRequired => 'Connexion requise';
+
+  @override
+  String get reviewsLoginToComment =>
+      'Pour laisser un commentaire, vous devez être connecté.';
+
+  @override
+  String get reviewsCreateAccountToShare =>
+      'Créez un compte ou connectez-vous pour partager votre expérience.';
+
+  @override
+  String get reviewsBeFirstExclaim => 'Soyez le premier à donner votre avis !';
+
+  @override
+  String get commonToday => 'Aujourd\'hui';
+
+  @override
+  String get commonYesterday => 'Hier';
+
+  @override
+  String commonDaysAgo(int count) {
+    return 'Il y a $count jours';
+  }
+
+  @override
+  String commonWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Il y a $count semaines',
+      one: 'Il y a 1 semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commonMonthsAgo(int count) {
+    return 'Il y a $count mois';
+  }
+
+  @override
+  String commonYearsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Il y a $count ans',
+      one: 'Il y a 1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactOperatorTooltip(String name) {
+    return 'Contacter $name';
+  }
+
+  @override
+  String get contactOperatorTheOperator => 'l\'opérateur';
+
+  @override
+  String get contactOperatorLoginToContact =>
+      'Pour contacter l\'opérateur, vous devez être connecté.';
+
+  @override
+  String get contactOperatorCreateAccountToContact =>
+      'Créez un compte ou connectez-vous pour contacter l\'opérateur.';
+
+  @override
+  String get commonImageUnavailable => 'Image non disponible';
+
+  @override
+  String get commonFeatured => 'À la une';
+
+  @override
+  String commonPlacesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commonPlacesMax(int count) {
+    return '$count places max';
+  }
+
+  @override
+  String get drawerToursSubtitle => 'Découvrez nos circuits guidés';
+
+  @override
+  String get difficultyEasy => 'Facile';
+
+  @override
+  String get difficultyModerate => 'Modéré';
+
+  @override
+  String get difficultyDifficult => 'Difficile';
+
+  @override
+  String get difficultyExpert => 'Expert';
+
+  @override
+  String get tourTypeSiteVisit => 'Visite de site';
+
+  @override
+  String get tourTypeEventCompanion => 'Accompagnement événement';
+
+  @override
+  String get tourTypeMixed => 'Circuit mixte';
+
+  @override
+  String get tourTypeCultural => 'Culturel';
+
+  @override
+  String get tourTypeAdventure => 'Aventure';
+
+  @override
+  String get tourTypeNature => 'Nature';
+
+  @override
+  String get tourTypeGastronomic => 'Gastronomique';
+
+  @override
+  String get registrationStatusConfirmed => 'Confirmé';
+
+  @override
+  String get registrationStatusCompleted => 'Terminé';
+
+  @override
+  String get registrationStatusCancelledByUser => 'Annulé par vous';
+
+  @override
+  String get registrationStatusCancelledByOperator => 'Annulé par l\'opérateur';
+
+  @override
+  String get paymentStatusPaid => 'Payé';
+
+  @override
+  String get paymentStatusRefunded => 'Remboursé';
+
+  @override
+  String get commonCategoryGeneral => 'Général';
+
+  @override
+  String get commonDateUnavailable => 'Date non disponible';
+
+  @override
+  String get commonStatus => 'Statut';
+
+  @override
+  String get commonCreate => 'Créer';
+
+  @override
+  String embassiesTabInDjibouti(int count) {
+    return 'À Djibouti ($count)';
+  }
+
+  @override
+  String embassiesTabAbroad(int count) {
+    return 'À l\'étranger ($count)';
+  }
+
+  @override
+  String get commonAddressNotSpecified => 'Adresse non spécifiée';
+
+  @override
+  String get commonAuthenticatedUser => 'Utilisateur authentifié';
+
+  @override
+  String get tourMeetingPointNotSpecified =>
+      'Point de rendez-vous non spécifié';
+
+  @override
+  String reservationsBookingNumber(String id) {
+    return 'Réservation #$id';
+  }
 }

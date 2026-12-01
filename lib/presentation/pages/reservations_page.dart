@@ -739,7 +739,7 @@ class _ReservationsPageState extends State<ReservationsPage> {
                         ),
                         SizedBox(height: 4.h),
                         Text(
-                          'Réservation #${reservation.id}',
+                          AppLocalizations.of(context)!.reservationsBookingNumber('${reservation.id}'),
                           style: TextStyle(
                             color: Colors.grey[600],
                             fontSize: ResponsiveConstants.caption,

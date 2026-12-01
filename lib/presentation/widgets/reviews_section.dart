@@ -130,7 +130,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
             SizedBox(width: 12.w),
             Expanded(
               child: Text(
-                'Connexion requise',
+                AppLocalizations.of(context)!.commonLoginRequired,
                 style: TextStyle(
                   fontSize: 18.sp,
                   fontWeight: FontWeight.bold,
@@ -144,7 +144,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Pour laisser un commentaire, vous devez être connecté.',
+              AppLocalizations.of(context)!.reviewsLoginToComment,
               style: TextStyle(
                 fontSize: 15.sp,
                 color: Colors.grey[800],
@@ -168,7 +168,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
                   SizedBox(width: 8.w),
                   Expanded(
                     child: Text(
-                      'Créez un compte ou connectez-vous pour partager votre expérience.',
+                      AppLocalizations.of(context)!.reviewsCreateAccountToShare,
                       style: TextStyle(
                         fontSize: 13.sp,
                         color: Color(0xFF3860F8),
@@ -184,7 +184,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
-              'Annuler',
+              AppLocalizations.of(context)!.commonCancel,
               style: TextStyle(
                 color: Colors.grey[600],
                 fontSize: 15.sp,
@@ -206,7 +206,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
               ),
             ),
             child: Text(
-              'Se connecter',
+              AppLocalizations.of(context)!.authLogin,
               style: TextStyle(
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w600,
@@ -657,7 +657,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
                       ),
                       SizedBox(width: 6.w),
                       Text(
-                        'Réponse de l\'établissement',
+                        AppLocalizations.of(context)!.reviewsOperatorResponse,
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 13.sp,
@@ -694,12 +694,12 @@ class _ReviewsSectionState extends State<ReviewsSection> {
             Icon(Icons.rate_review_outlined, size: 64, color: Colors.grey[400]),
             SizedBox(height: 16.h),
             Text(
-              'Aucun avis pour le moment',
+              AppLocalizations.of(context)!.reviewsNoReviewsYet,
               style: TextStyle(fontSize: 16.sp, color: Colors.grey[600]),
             ),
             SizedBox(height: 8.h),
             Text(
-              'Soyez le premier à donner votre avis !',
+              AppLocalizations.of(context)!.reviewsBeFirstExclaim,
               style: TextStyle(fontSize: 14.sp, color: Colors.grey[500]),
             ),
           ],
@@ -717,7 +717,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
             Icon(Icons.error_outline, size: 64, color: Colors.red[300]),
             SizedBox(height: 16.h),
             Text(
-              'Erreur de chargement',
+              AppLocalizations.of(context)!.commonErrorLoading,
               style: TextStyle(fontSize: 16.sp, color: Colors.grey[600]),
             ),
             SizedBox(height: 8.h),
@@ -744,20 +744,20 @@ class _ReviewsSectionState extends State<ReviewsSection> {
       final diff = now.difference(date);
 
       if (diff.inDays == 0) {
-        return 'Aujourd\'hui';
+        return AppLocalizations.of(context)!.commonToday;
       } else if (diff.inDays == 1) {
-        return 'Hier';
+        return AppLocalizations.of(context)!.commonYesterday;
       } else if (diff.inDays < 7) {
-        return 'Il y a ${diff.inDays} jours';
+        return AppLocalizations.of(context)!.commonDaysAgo(diff.inDays);
       } else if (diff.inDays < 30) {
         final weeks = (diff.inDays / 7).floor();
-        return 'Il y a $weeks semaine${weeks > 1 ? 's' : ''}';
+        return AppLocalizations.of(context)!.commonWeeksAgo(weeks);
       } else if (diff.inDays < 365) {
         final months = (diff.inDays / 30).floor();
-        return 'Il y a $months mois';
+        return AppLocalizations.of(context)!.commonMonthsAgo(months);
       } else {
         final years = (diff.inDays / 365).floor();
-        return 'Il y a $years an${years > 1 ? 's' : ''}';
+        return AppLocalizations.of(context)!.commonYearsAgo(years);
       }
     } catch (e) {
       return dateStr;

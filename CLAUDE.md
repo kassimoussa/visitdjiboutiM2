@@ -209,6 +209,13 @@ The app implements a "0% friction" onboarding:
 - Configurable timeout settings (30s)
 - Language header management for localization
 
+### Localization rules
+- Never hardcode user-facing text: add a key to `lib/l10n/app_fr.arb` (template), `app_en.arb` and `app_ar.arb`, then run `flutter gen-l10n`. `untranslated_ar.json` must stay empty.
+- In widgets use `AppLocalizations.of(context)!`. Outside the widget tree (models, `RetryHelper`, services) or in screens built without the localization delegates (crash screen), use `currentL10n()` from `lib/core/utils/l10n_helper.dart`.
+- Never branch on a translated string (e.g. `title.contains('Synchroniser')`): use a flag or a stable key. `Event.statusText` stays French on purpose: it is an internal key for status colors; display `getStatusText(context)`.
+- Use ICU plurals for counts (`{count, plural, ...}`), not `'s'` suffixes.
+- Legal pages (terms, privacy) are ARB keys `termsSection*` / `privacySection*`; the translations need a legal review before release.
+
 ### Logging
 - Never use `print()`/`debugPrint()`: use `logDebug()` from `lib/core/utils/app_logger.dart`, which is a no-op in release/profile.
 - Never log headers, tokens, passwords, OTPs, or request/response bodies outside `kDebugMode`.

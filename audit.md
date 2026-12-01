@@ -311,6 +311,12 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 
 > ℹ️ **Dépréciations `material_ui` (83) non traitées volontairement :** Flutter 3.47+ demande de remplacer `package:flutter/material.dart` par le paquet `material_ui`. Le Mac est en Flutter 3.44.8, où ce paquet n'existe pas : migrer casserait le build iOS. À faire quand les deux machines seront sur la même version de Flutter.
 
+- [x] **Textes en dur traduits (01/12/2026)** : environ 300 chaînes françaises écrites en dur passent par les fichiers ARB, en français, anglais et arabe (environ 180 nouvelles clés, et de nombreuses clés existantes enfin utilisées). Couvre les pages, les widgets, les messages d'erreur (`RetryHelper`, `ErrorStateWidget`, écran de crash), les libellés des modèles (statuts, difficultés, types de circuit, invitations à créer un compte) et les pluriels (« il y a 3 jours », « 2 lieux »). Hors widgets, `currentL10n()` ([l10n_helper.dart](lib/core/utils/l10n_helper.dart)) donne les traductions de la langue courante. Plus aucune traduction manquante en anglais ni en arabe (`untranslated_ar.json` vide). Restent volontairement en français : les logs, les messages internes d'exceptions (jamais affichés) et l'outil de test Crashlytics caché.
+- [x] **Pages légales traduites** : Conditions d'utilisation et Politique de confidentialité en FR/EN/AR. ⚠️ *Traduction faite par Claude, à faire relire par un juriste avant publication.*
+- [x] **Réglages (menu latéral) nettoyés** : la page affichait surtout des options factices, rien n'était enregistré ni appliqué (langue, mode sombre, notifications, rappels, géolocalisation, zoom, région préférée, « Cartes hors ligne 200 MB », « Sauvegarde cloud » qui affichait « Sauvegarde réussie » sans rien faire, « Restaurer »). Ne restent que les options qui marchent : mode hors ligne, cache des images, liens vers les vraies pages légales, et la vraie version de l'app.
+- [x] **Fichiers inutilisés supprimés** : `LanguageRestartPage`, `RegionListPage`, `CategoryFilterWidget`. `ConversionTriggerService` / `ConversionPrompt` sont gardés (fonction prévue, jamais branchée) et traduits.
+- [x] **Bugs trouvés en traduisant** : l'indicateur de chargement des boutons « Synchroniser » / « Télécharger » (mode hors ligne) dépendait du texte français du titre ; il ne s'affichait jamais en anglais ou en arabe. Il suit maintenant l'état réel. Les messages d'erreur de connexion et d'inscription n'affichent plus le détail technique de l'exception (`$e`).
+
 ### Reste à faire
 
 | Problème | Détail |
@@ -318,7 +324,6 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 | **Fichiers trop gros** | `reservations_page.dart` fait 2033 lignes ; `event_detail` et `poi_detail` font environ 1500 lignes, `tour_detail`, `tour_operator_detail` et `activity_detail` de 1100 à 1300 (après le retrait du code mort). Il faut les découper en widgets. |
 | **Duplication** | Les pages détail des POI, événements, activités et tours ont la même structure, de même que 4 formulaires de réservation. Un composant générique réduirait beaucoup de code. |
 | **Gestion d'état hybride** | `flutter_riverpod` est installé, mais il n'est utilisé que dans 4 fichiers. Le reste repose sur 29 singletons et `setState`. Il vaut mieux généraliser Riverpod, déjà présent, plutôt que migrer vers BLoC. |
-| **Traductions incomplètes** | Environ 32 `Text('…')` en dur, plus des chaînes en français dans les modèles et dans l'`ErrorWidget`. |
 | **Cache** | `cache_service.dart` stocke de gros JSON dans `SharedPreferences`. Hive, Isar ou sqflite conviendraient mieux. |
 
 ---
@@ -336,6 +341,11 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 ---
 
 ## Nouveaux points apparus pendant les travaux
+
+- [ ] **Pages légales à faire valider** (trouvé le 01/12/2026) :
+  - Deux versions des Conditions existaient : celle affichée par l'app (gardée et traduite) et une autre, plus ancienne ou plus récente, dans les fichiers ARB, avec d'autres coordonnées (`info@…` au lieu de `legal@visitdjibouti.dj`). Elle a été remplacée par la version affichée.
+  - La section 6 des Conditions affirme que « les paiements sont sécurisés et conformes aux normes PCI-DSS », alors que l'app ne traite aucun paiement. La Politique de confidentialité parle de cookies et d'un réglage pour les gérer, qui n'existe pas, et ne mentionne ni Firebase (Crashlytics, notifications) ni le stockage local.
+  - À faire relire et corriger par un juriste ; à terme, servir ces textes depuis le backend (comme les infos pratiques).
 
 - [ ] **Identifiants d'app incohérents** (trouvé le 30/11/2026) :
   - Android : `com.visitdjibouti.app` ; mais `firebase_options.dart` donne l'identifiant Firebase de l'app `com.example.visitdjibouti`. Côté natif (Crashlytics, notifications), Android utilise l'app Firebase `com.visitdjibouti.app` de `google-services.json`.

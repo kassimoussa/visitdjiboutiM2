@@ -114,10 +114,10 @@ class _SignUpPageState extends State<SignUpPage> {
           ),
           validator: (value) {
             if (value?.isEmpty ?? true) {
-              return 'Le nom est requis';
+              return AppLocalizations.of(context)!.authNameRequired;
             }
             if (value!.length < 2) {
-              return 'Le nom doit contenir au moins 2 caractères';
+              return AppLocalizations.of(context)!.personalInfoNameMinLength;
             }
             return null;
           },
@@ -138,7 +138,7 @@ class _SignUpPageState extends State<SignUpPage> {
           ),
           validator: (value) {
             if (value?.isEmpty ?? true) {
-              return 'L\'email est requis';
+              return AppLocalizations.of(context)!.authEmailRequired;
             }
             if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value!)) {
               return AppLocalizations.of(context)!.eventDetailInvalidEmail;
@@ -166,10 +166,10 @@ class _SignUpPageState extends State<SignUpPage> {
           ),
           validator: (value) {
             if (value?.isEmpty ?? true) {
-              return 'Le mot de passe est requis';
+              return AppLocalizations.of(context)!.authPasswordRequired;
             }
             if (value!.length < 6) {
-              return 'Le mot de passe doit contenir au moins 6 caractères';
+              return AppLocalizations.of(context)!.authPasswordMinLength6;
             }
             return null;
           },
@@ -194,10 +194,10 @@ class _SignUpPageState extends State<SignUpPage> {
           ),
           validator: (value) {
             if (value?.isEmpty ?? true) {
-              return 'La confirmation est requise';
+              return AppLocalizations.of(context)!.authConfirmationRequired;
             }
             if (value != _passwordController.text) {
-              return 'Les mots de passe ne correspondent pas';
+              return AppLocalizations.of(context)!.authErrorPasswordMismatch;
             }
             return null;
           },
@@ -319,9 +319,11 @@ class _SignUpPageState extends State<SignUpPage> {
           // Si la conversion échoue à cause d'une erreur serveur,
           // proposer une inscription normale comme fallback
           if (response.message?.contains('500') == true) {
-            _showConversionErrorDialog(response.message ?? 'Erreur lors de la conversion');
+            if (!mounted) return;
+            _showConversionErrorDialog(response.message ?? AppLocalizations.of(context)!.authConversionError);
           } else {
-            _showErrorDialog(response.message ?? 'Erreur lors de la conversion');
+            if (!mounted) return;
+            _showErrorDialog(response.message ?? AppLocalizations.of(context)!.authConversionError);
           }
         }
       } else {
@@ -337,13 +339,15 @@ class _SignUpPageState extends State<SignUpPage> {
         if (response.isSuccess) {
           _showSimpleSuccessDialog();
         } else {
-          _showErrorDialog(response.message ?? 'Erreur lors de l\'inscription');
+          if (!mounted) return;
+          _showErrorDialog(response.message ?? AppLocalizations.of(context)!.authSignupError);
         }
       }
     } catch (e) {
-      _showErrorDialog('Une erreur inattendue s\'est produite: $e');
+      if (!mounted) return;
+      _showErrorDialog(AppLocalizations.of(context)!.authUnexpectedError);
     } finally {
-      setState(() => _isLoading = false);
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
@@ -371,8 +375,8 @@ class _SignUpPageState extends State<SignUpPage> {
       SnackBar(
         content: Text(
           isConversion
-              ? 'Compte créé avec succès ! Données préservées. Connexion automatique...'
-              : 'Compte créé avec succès ! Connexion automatique...',
+              ? AppLocalizations.of(context)!.authAccountCreatedDataKept
+              : AppLocalizations.of(context)!.authAccountCreatedSuccess,
         ),
         backgroundColor: Colors.green,
         duration: const Duration(seconds: 2),
@@ -403,9 +407,9 @@ class _SignUpPageState extends State<SignUpPage> {
           children: [
             Text(message),
             SizedBox(height: ResponsiveConstants.mediumSpace),
-            const Text(
-              'Voulez-vous essayer une inscription normale ? Vous devrez rajouter vos favoris manuellement.',
-              style: TextStyle(fontWeight: FontWeight.w500),
+            Text(
+              AppLocalizations.of(context)!.authTryNormalSignup,
+              style: const TextStyle(fontWeight: FontWeight.w500),
             ),
           ],
         ),
@@ -444,12 +448,14 @@ class _SignUpPageState extends State<SignUpPage> {
       if (response.isSuccess) {
         _showSuccessDialog(isConversion: false);
       } else {
-        _showErrorDialog(response.message ?? 'Erreur lors de l\'inscription');
+        if (!mounted) return;
+        _showErrorDialog(response.message ?? AppLocalizations.of(context)!.authSignupError);
       }
     } catch (e) {
-      _showErrorDialog('Une erreur inattendue s\'est produite: $e');
+      if (!mounted) return;
+      _showErrorDialog(AppLocalizations.of(context)!.authUnexpectedError);
     } finally {
-      setState(() => _isLoading = false);
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 

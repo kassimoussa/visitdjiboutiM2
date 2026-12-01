@@ -3,6 +3,7 @@ import 'tour_operator.dart';
 import 'media.dart';
 import 'category.dart';
 import 'simple_tour.dart';
+import '../utils/l10n_helper.dart';
 
 part 'tour.g.dart';
 
@@ -512,7 +513,7 @@ class MeetingPoint {
 
   bool get hasCoordinates => latitude != null && longitude != null;
   String get displayText =>
-      description ?? address ?? 'Point de rendez-vous non spécifié';
+      description ?? address ?? currentL10n().tourMeetingPointNotSpecified;
 }
 
 @JsonSerializable()
@@ -552,19 +553,19 @@ extension TourTypeExtension on TourType {
   String get label {
     switch (this) {
       case TourType.poi:
-        return 'Visite de site';
+        return currentL10n().tourTypeSiteVisit;
       case TourType.event:
-        return 'Accompagnement événement';
+        return currentL10n().tourTypeEventCompanion;
       case TourType.mixed:
-        return 'Circuit mixte';
+        return currentL10n().tourTypeMixed;
       case TourType.cultural:
-        return 'Culturel';
+        return currentL10n().tourTypeCultural;
       case TourType.adventure:
-        return 'Aventure';
+        return currentL10n().tourTypeAdventure;
       case TourType.nature:
-        return 'Nature';
+        return currentL10n().tourTypeNature;
       case TourType.gastronomic:
-        return 'Gastronomique';
+        return currentL10n().tourTypeGastronomic;
     }
   }
 
@@ -603,13 +604,13 @@ extension TourDifficultyExtension on TourDifficulty {
   String get label {
     switch (this) {
       case TourDifficulty.easy:
-        return 'Facile';
+        return currentL10n().difficultyEasy;
       case TourDifficulty.moderate:
-        return 'Modéré';
+        return currentL10n().difficultyModerate;
       case TourDifficulty.difficult:
-        return 'Difficile';
+        return currentL10n().difficultyDifficult;
       case TourDifficulty.expert:
-        return 'Expert';
+        return currentL10n().difficultyExpert;
     }
   }
 

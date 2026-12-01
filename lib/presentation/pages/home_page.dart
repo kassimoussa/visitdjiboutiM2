@@ -161,7 +161,7 @@ class _HomePageState extends State<HomePage> {
 
         ErrorSnackBar.show(
           context,
-          title: 'Erreur POIs',
+          title: AppLocalizations.of(context)!.homeErrorPois,
           message: RetryHelper.getErrorMessage(e),
           onRetry: _loadFeaturedPois,
         );
@@ -227,7 +227,7 @@ class _HomePageState extends State<HomePage> {
 
         ErrorSnackBar.show(
           context,
-          title: 'Erreur événements',
+          title: AppLocalizations.of(context)!.homeErrorEvents,
           message: RetryHelper.getErrorMessage(e),
           onRetry: _loadUpcomingEvents,
         );
@@ -257,7 +257,7 @@ class _HomePageState extends State<HomePage> {
 
         ErrorSnackBar.show(
           context,
-          title: 'Erreur tours',
+          title: AppLocalizations.of(context)!.homeErrorTours,
           message: RetryHelper.getErrorMessage(e),
           onRetry: _loadFeaturedTours,
         );
@@ -290,7 +290,7 @@ class _HomePageState extends State<HomePage> {
 
         ErrorSnackBar.show(
           context,
-          title: 'Erreur activités',
+          title: AppLocalizations.of(context)!.homeErrorActivities,
           message: RetryHelper.getErrorMessage(e),
           onRetry: () => _loadFeaturedActivities(),
         );
@@ -337,7 +337,7 @@ class _HomePageState extends State<HomePage> {
 
         ErrorSnackBar.show(
           context,
-          title: 'Erreur rechargement POIs',
+          title: AppLocalizations.of(context)!.homeErrorPois,
           message: RetryHelper.getErrorMessage(e),
           onRetry: _loadFeaturedPoisForced,
         );
@@ -380,7 +380,7 @@ class _HomePageState extends State<HomePage> {
 
         ErrorSnackBar.show(
           context,
-          title: 'Erreur rechargement événements',
+          title: AppLocalizations.of(context)!.homeErrorEvents,
           message: RetryHelper.getErrorMessage(e),
           onRetry: _loadUpcomingEventsForced,
         );
@@ -413,7 +413,7 @@ class _HomePageState extends State<HomePage> {
 
         ErrorSnackBar.show(
           context,
-          title: 'Erreur rechargement tours',
+          title: AppLocalizations.of(context)!.homeErrorTours,
           message: RetryHelper.getErrorMessage(e),
           onRetry: _loadFeaturedToursForced,
         );

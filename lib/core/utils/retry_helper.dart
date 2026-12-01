@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
+import 'l10n_helper.dart';
 
 /// Helper pour gérer les retries avec exponential backoff
 class RetryHelper {
@@ -141,44 +142,45 @@ class RetryHelper {
 
   /// Crée un message d'erreur lisible depuis une DioException
   static String getErrorMessage(Object error) {
+    final l10n = currentL10n();
     if (error is DioException) {
       switch (error.type) {
         case DioExceptionType.connectionTimeout:
-          return 'Délai de connexion dépassé. Vérifiez votre connexion internet.';
+          return l10n.retryConnectionTimeout;
         case DioExceptionType.sendTimeout:
-          return 'Délai d\'envoi dépassé. Vérifiez votre connexion internet.';
+          return l10n.retrySendTimeout;
         case DioExceptionType.receiveTimeout:
-          return 'Délai de réception dépassé. Le serveur met trop de temps à répondre.';
+          return l10n.retryReceiveTimeout;
         case DioExceptionType.connectionError:
-          return 'Erreur de connexion. Vérifiez votre connexion internet.';
+          return l10n.retryConnectionError;
         case DioExceptionType.badResponse:
           final statusCode = error.response?.statusCode;
           if (statusCode != null) {
             if (statusCode >= 500) {
-              return 'Erreur serveur. Veuillez réessayer plus tard.';
+              return l10n.retryServerError;
             } else if (statusCode == 401 || statusCode == 403) {
-              return 'Session expirée. Veuillez vous reconnecter.';
+              return l10n.retrySessionExpired;
             } else if (statusCode == 404) {
-              return 'Contenu introuvable.';
+              return l10n.retryNotFound;
             } else if (statusCode >= 400) {
-              return 'Requête invalide. Veuillez vérifier vos données.';
+              return l10n.retryBadRequest;
             }
           }
-          return 'Erreur de réponse du serveur.';
+          return l10n.retryBadResponse;
         case DioExceptionType.cancel:
-          return 'Requête annulée.';
+          return l10n.retryCancelled;
         case DioExceptionType.badCertificate:
-          return 'Erreur de certificat SSL. Connexion non sécurisée.';
+          return l10n.retryBadCertificate;
         case DioExceptionType.unknown:
           if (error.message?.contains('Network') ?? false) {
-            return 'Erreur réseau. Vérifiez votre connexion internet.';
+            return l10n.retryNetworkError;
           }
-          return 'Erreur inconnue. Veuillez réessayer.';
+          return l10n.retryUnknownError;
       }
     }
 
     // Fallback générique - ne jamais exposer les détails techniques
-    return 'Une erreur est survenue. Veuillez réessayer.';
+    return l10n.retryGenericError;
   }
 
   /// Vérifie si une erreur est une erreur réseau

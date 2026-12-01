@@ -187,7 +187,7 @@ class _ToursPageState extends State<ToursPage> {
                 cursorColor: Colors.white,
                 onChanged: _onSearchChanged,
                 decoration: InputDecoration(
-                  hintText: 'Rechercher un tour...',
+                  hintText: AppLocalizations.of(context)!.toursSearchHint,
                   hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
@@ -356,7 +356,7 @@ class _ToursPageState extends State<ToursPage> {
             Text(
               _searchController.text.isEmpty
                   ? AppLocalizations.of(context)!.homeNoFeaturedTours
-                  : 'Aucun tour trouvé pour "${_searchController.text}"',
+                  : AppLocalizations.of(context)!.toursNoneFoundFor(_searchController.text),
               style: TextStyle(color: Colors.grey[600], fontSize: 16.sp),
               textAlign: TextAlign.center,
             ),
@@ -416,7 +416,7 @@ class _ToursPageState extends State<ToursPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Filtres',
+                          AppLocalizations.of(context)!.commonFilters,
                           style: TextStyle(
                             fontSize: 20.sp,
                             fontWeight: FontWeight.bold,
@@ -449,7 +449,7 @@ class _ToursPageState extends State<ToursPage> {
 
                     // Type de tour
                     Text(
-                      'Type de tour',
+                      AppLocalizations.of(context)!.toursTourType,
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
@@ -483,7 +483,7 @@ class _ToursPageState extends State<ToursPage> {
 
                     // Difficulté
                     Text(
-                      'Difficulté',
+                      AppLocalizations.of(context)!.toursDifficulty,
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
@@ -522,7 +522,7 @@ class _ToursPageState extends State<ToursPage> {
                     // Opérateur (seulement si pas de opérateur pré-sélectionné)
                     if (widget.operatorId == null && _operators.isNotEmpty) ...[
                       Text(
-                        'Opérateur de tour',
+                        AppLocalizations.of(context)!.tourOperatorTour,
                         style: TextStyle(
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w600,

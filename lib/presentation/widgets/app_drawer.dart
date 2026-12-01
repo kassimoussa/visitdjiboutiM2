@@ -65,8 +65,8 @@ class _AppDrawerState extends State<AppDrawer> {
 
                   /* _buildMenuItem(
                     icon: Icons.tour,
-                    title: 'Tours',
-                    subtitle: 'Découvrez nos circuits guidés',
+                    title: AppLocalizations.of(context)!.favoritesToursTab,
+                    subtitle: AppLocalizations.of(context)!.drawerToursSubtitle,
                     onTap: () => _navigateTo(context, const ToursPage()),
                   ), */
                   _buildMenuItem(

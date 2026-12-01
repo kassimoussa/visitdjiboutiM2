@@ -128,7 +128,7 @@ class _EventsPageState extends State<EventsPage> {
         if (!loadMore) {
           ErrorSnackBar.show(
             context,
-            title: 'Erreur de chargement',
+            title: AppLocalizations.of(context)!.commonErrorLoading,
             message: RetryHelper.getErrorMessage(e),
             onRetry: _loadEvents,
           );
@@ -224,7 +224,7 @@ class _EventsPageState extends State<EventsPage> {
           IconButton(
             icon: const Icon(Icons.tune, color: Colors.white),
             onPressed: _showFiltersBottomSheet,
-            tooltip: 'Filtres',
+            tooltip: AppLocalizations.of(context)!.commonFilters,
           ),
         ],
       ),
@@ -323,7 +323,7 @@ class _EventsPageState extends State<EventsPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Filtres',
+                        AppLocalizations.of(context)!.commonFilters,
                         style: TextStyle(
                           fontSize: 20.sp,
                           fontWeight: FontWeight.bold,
@@ -348,7 +348,7 @@ class _EventsPageState extends State<EventsPage> {
 
                   // Statut
                   Text(
-                    'Statut',
+                    AppLocalizations.of(context)!.commonStatus,
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
@@ -412,7 +412,7 @@ class _EventsPageState extends State<EventsPage> {
                   // Catégories
                   if (_categories.isNotEmpty) ...[
                     Text(
-                      'Catégorie',
+                      AppLocalizations.of(context)!.commonCategory,
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w600,
@@ -425,7 +425,12 @@ class _EventsPageState extends State<EventsPage> {
                       children: _categories.map((category) {
                         final isSelected = _selectedCategory == category.name;
                         return FilterChip(
-                          label: Text(category.name),
+                          // id -1 : catégorie « Tous » (valeur interne 'Tous')
+                          label: Text(
+                            category.id == -1
+                                ? AppLocalizations.of(context)!.eventsAll
+                                : category.name,
+                          ),
                           selected: isSelected,
                           onSelected: (selected) {
                             setModalState(() {
@@ -500,7 +505,6 @@ class _EventsPageState extends State<EventsPage> {
 
     if (_errorMessage != null) {
       return ErrorStateWidget.loading(
-        resourceName: "événements",
         errorDetails: _errorMessage,
         onRetry: _loadEvents,
       );

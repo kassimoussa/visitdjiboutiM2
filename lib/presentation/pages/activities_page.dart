@@ -129,7 +129,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Filtres',
+                        AppLocalizations.of(context)!.commonFilters,
                         style: TextStyle(
                           fontSize: 20.sp,
                           fontWeight: FontWeight.bold,
@@ -160,7 +160,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
 
                   // Région
                   Text(
-                    'Région',
+                    AppLocalizations.of(context)!.activitiesRegion,
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
@@ -192,7 +192,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
 
                   // Difficulté
                   Text(
-                    'Difficulté',
+                    AppLocalizations.of(context)!.activitiesDifficulty,
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w600,
@@ -224,7 +224,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
 
                   // Places disponibles
                   CheckboxListTile(
-                    title: const Text('Seulement avec places disponibles'),
+                    title: Text(AppLocalizations.of(context)!.activitiesAvailableSpotsOnly),
                     value: _hasSpots ?? false,
                     onChanged: (value) {
                       setModalState(() {
@@ -255,7 +255,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
                         ),
                       ),
                       child: Text(
-                        'Appliquer les filtres',
+                        AppLocalizations.of(context)!.commonApplyFilters,
                         style: TextStyle(
                           fontSize: 16.sp,
                           fontWeight: FontWeight.w600,
@@ -286,7 +286,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
                 cursorColor: Colors.white,
                 onChanged: _onSearchChanged,
                 decoration: InputDecoration(
-                  hintText: 'Rechercher une activité...',
+                  hintText: AppLocalizations.of(context)!.activitiesSearchHint,
                   hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.7)),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
@@ -294,7 +294,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
                 ),
               )
             : Text(
-                widget.showFeaturedOnly ? 'Activités populaires' : 'Activités',
+                widget.showFeaturedOnly ? AppLocalizations.of(context)!.activitiesPopular : AppLocalizations.of(context)!.activitiesTitle,
                 style: const TextStyle(color: Colors.white),
               ),
         backgroundColor: const Color(0xFF3860F8),
@@ -327,7 +327,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
           IconButton(
             onPressed: _showFiltersBottomSheet,
             icon: const Icon(Icons.tune, color: Colors.white),
-            tooltip: 'Filtres',
+            tooltip: AppLocalizations.of(context)!.commonFilters,
           ),
         ],
       ),
@@ -393,7 +393,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
             ),
           if (_hasSpots ?? false)
             Chip(
-              label: const Text('Places disponibles'),
+              label: Text(AppLocalizations.of(context)!.activitiesAvailableSpots),
               deleteIcon: const Icon(Icons.close, size: 18),
               onDeleted: () {
                 setState(() {
@@ -458,7 +458,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
           Icon(Icons.kayaking, size: 80, color: Colors.grey[400]),
           SizedBox(height: 16.h),
           Text(
-            'Aucune activité trouvée',
+            AppLocalizations.of(context)!.activitiesNoActivitiesFound,
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.w600,
@@ -467,7 +467,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
           ),
           SizedBox(height: 8.h),
           Text(
-            'Essayez de modifier vos filtres',
+            AppLocalizations.of(context)!.activitiesTryModifyingFilters,
             style: TextStyle(fontSize: 14.sp, color: Colors.grey[500]),
           ),
         ],
@@ -483,7 +483,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
           Icon(Icons.error_outline, size: 80, color: Colors.red[300]),
           SizedBox(height: 16.h),
           Text(
-            'Erreur de chargement',
+            AppLocalizations.of(context)!.commonErrorLoading,
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.w600,
@@ -494,7 +494,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
           Padding(
             padding: Responsive.symmetric(horizontal: 40),
             child: Text(
-              _errorMessage ?? 'Une erreur est survenue',
+              _errorMessage ?? AppLocalizations.of(context)!.errorGenericTitle,
               style: TextStyle(fontSize: 14.sp, color: Colors.grey[600]),
               textAlign: TextAlign.center,
             ),
@@ -503,9 +503,9 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
           ElevatedButton.icon(
             onPressed: _loadActivities,
             icon: const Icon(Icons.refresh, color: Colors.white),
-            label: const Text(
-              'Réessayer',
-              style: TextStyle(color: Colors.white),
+            label: Text(
+              AppLocalizations.of(context)!.commonRetry,
+              style: const TextStyle(color: Colors.white),
             ),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF3860F8),

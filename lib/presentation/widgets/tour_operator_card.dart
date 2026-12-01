@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/models/tour_operator.dart';
 import '../pages/tour_operator_detail_page.dart';
+import '../../core/utils/l10n_helper.dart';
 
 class TourOperatorCard extends StatelessWidget {
   final TourOperator operator;
@@ -102,7 +103,7 @@ class TourOperatorCard extends StatelessWidget {
                       child: ElevatedButton.icon(
                         onPressed: () => _launchPhone(operator.displayPhone),
                         icon: const Icon(Icons.phone, size: 16),
-                        label: const Text('Appeler'),
+                        label: Text(currentL10n(context).operatorCall),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF3860F8),
                           foregroundColor: Colors.white,
@@ -116,7 +117,7 @@ class TourOperatorCard extends StatelessWidget {
                       child: OutlinedButton.icon(
                         onPressed: () => _launchWebsite(operator.website!),
                         icon: const Icon(Icons.language, size: 16),
-                        label: const Text('Site web'),
+                        label: Text(currentL10n(context).operatorWebsite),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: const Color(0xFF3860F8),
                         ),

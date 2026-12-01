@@ -3,6 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'media.dart';
 import 'category.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../utils/l10n_helper.dart';
 
 part 'event.g.dart';
 
@@ -140,7 +141,7 @@ class Event {
   Map<String, dynamic> toJson() => _$EventToJson(this);
 
   String get primaryCategory {
-    if (categories.isEmpty) return 'Général';
+    if (categories.isEmpty) return currentL10n().commonCategoryGeneral;
 
     // Chercher la première catégorie parente (level == 0)
     final parentCategory = categories.firstWhere(
@@ -187,7 +188,8 @@ class Event {
   // Note: Use getPriceText(context) instead for localized text
   String get priceText =>
       isActuallyFree ? 'Gratuit' : '${price.toStringAsFixed(0)} DJF';
-  // Note: Use getStatusText(context) instead for localized text
+  // Clé interne en français, utilisée seulement pour choisir une couleur
+  // (_getStatusColor). Pour l'affichage : getStatusText(context).
   String get statusText {
     if (isActuallyEnded) return 'Terminé';
     if (isActuallyOngoing) return 'En cours';

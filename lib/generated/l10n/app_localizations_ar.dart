@@ -107,11 +107,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authWelcomeBack => 'مرحبا بعودتك';
 
   @override
-  String get authContinueGuest => 'Continuer en tant qu\'invité';
+  String get authContinueGuest => 'المتابعة كضيف';
 
   @override
   String get authWelcomeSubtitle =>
-      'Connectez-vous pour une expérience personnalisée ou explorez librement.';
+      'سجّل الدخول للحصول على تجربة مخصصة أو استكشف بحرية.';
 
   @override
   String get authErrorEmailNotFound =>
@@ -2282,98 +2282,98 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get termsSection1Content =>
-      'باستخدام تطبيق زيارة جيبوتي (المشار إليه فيما يلي \"التطبيق\")، فإنك توافق على الالتزام بشروط الاستخدام هذه. إذا كنت لا توافق على هذه الشروط، يرجى عدم استخدام التطبيق.';
+      'بالوصول إلى تطبيق الهاتف المحمول Visit Djibouti (\"التطبيق\") واستخدامه، فإنك توافق على الالتزام بشروط الاستخدام هذه. إذا كنت لا تقبل هذه الشروط، يرجى عدم استخدام التطبيق.';
 
   @override
   String get termsSection2Title => '2. وصف الخدمات';
 
   @override
   String get termsSection2Content =>
-      'زيارة جيبوتي هو تطبيق محمول مخصص لتعزيز السياحة في جيبوتي. يوفر التطبيق:\n\n• معلومات حول نقاط الاهتمام السياحية\n• تقويم للفعاليات الثقافية والسياحية\n• نظام حجز لبعض الخدمات\n• ميزات المفضلة وتخطيط الرحلات\n• خرائط تفاعلية وأدوات الملاحة\n• معلومات عملية عن البلد';
+      'Visit Djibouti تطبيق للهاتف المحمول يقدم معلومات حول:\n\n• المعالم السياحية في جيبوتي\n• الفعاليات الثقافية والسياحية\n• خدمات منظمي الرحلات السياحية\n• المعلومات العملية للمسافرين\n• ميزات الحجز والمفضلة';
 
   @override
   String get termsSection3Title => '3. حساب المستخدم';
 
   @override
   String get termsSection3Content =>
-      'يتطلب استخدام بعض الميزات إنشاء حساب. أنت مسؤول عن:\n\n• سرية بيانات اعتمادك\n• جميع الأنشطة التي يتم إجراؤها من خلال حسابك\n• دقة المعلومات المقدمة\n• إخطارنا فورًا في حالة الاستخدام غير المصرح به';
+      'للوصول إلى بعض الميزات، يجب عليك إنشاء حساب. وتتعهد بما يلي:\n\n• تقديم معلومات صحيحة ومحدّثة\n• الحفاظ على سرية كلمة المرور الخاصة بك\n• تحمّل المسؤولية عن جميع الأنشطة التي تتم عبر حسابك\n• إبلاغنا فورًا بأي استخدام غير مصرح به\n• عدم مشاركة حسابك مع أطراف أخرى';
 
   @override
   String get termsSection4Title => '4. الاستخدام المقبول';
 
   @override
   String get termsSection4Content =>
-      'أنت توافق على:\n\n• استخدام التطبيق فقط لأغراض قانونية\n• عدم نشر محتوى مسيء أو غير قانوني\n• احترام حقوق الآخرين\n• عدم محاولة تعطيل تشغيل التطبيق\n• عدم استخدام الروبوتات أو النصوص التلقائية\n• عدم جمع بيانات من مستخدمين آخرين';
+      'تتعهد بعدم القيام بما يلي:\n\n• استخدام التطبيق لأغراض غير قانونية\n• نشر محتوى مسيء أو غير لائق\n• محاولة الوصول إلى مناطق مقيدة\n• تعطيل عمل التطبيق\n• استخدام الروبوتات أو البرامج النصية الآلية\n• انتحال شخصية شخص آخر\n• نسخ المحتوى أو إعادة توزيعه دون إذن';
 
   @override
   String get termsSection5Title => '5. الملكية الفكرية';
 
   @override
   String get termsSection5Content =>
-      'جميع محتويات التطبيق (النصوص والصور والشعارات والرسومات) محمية بموجب قوانين الملكية الفكرية وتنتمي إلى مكتب السياحة في جيبوتي أو شركائه.';
+      'جميع محتويات التطبيق (النصوص والصور والشعارات والتصاميم والشيفرة المصدرية) ملك لـ Visit Djibouti أو لشركائها، وهي محمية بموجب قوانين الملكية الفكرية. يُمنع منعًا باتًا أي نسخ أو توزيع أو تعديل غير مصرح به.';
 
   @override
   String get termsSection6Title => '6. الحجوزات والمدفوعات';
 
   @override
   String get termsSection6Content =>
-      'يسمح التطبيق بحجز بعض الخدمات السياحية:\n\n• الحجوزات مرهونة بالتوافر\n• الأسعار المعروضة إرشادية وقد تختلف\n• شروط الإلغاء تختلف حسب مقدم الخدمة\n• يعمل مكتب السياحة كوسيط\n• نحن لسنا مسؤولين عن الخدمات المقدمة من أطراف ثالثة';
+      'عند إجراء حجز عبر التطبيق:\n\n• الأسعار المعروضة استرشادية وقد تتغير\n• تُرسل التأكيدات عبر البريد الإلكتروني\n• تخضع الإلغاءات لسياسات مقدمي الخدمات\n• نعمل كوسيط بينك وبين مقدمي الخدمات\n• المدفوعات آمنة ومتوافقة مع معايير PCI-DSS';
 
   @override
-  String get termsSection7Title => '7. تحديد المسؤولية';
+  String get termsSection7Title => '7. حدود المسؤولية';
 
   @override
   String get termsSection7Content =>
-      'مكتب السياحة في جيبوتي:\n\n• يسعى لتقديم معلومات دقيقة لكنه لا يضمن اكتمالها\n• غير مسؤول عن الخدمات المقدمة من أطراف ثالثة\n• لا يمكن تحميله المسؤولية عن الأضرار غير المباشرة\n• يحتفظ بالحق في تعديل أو مقاطعة الخدمات دون إشعار\n• غير مسؤول عن المشاكل الفنية أو مشاكل الاتصال';
+      'تقدّم Visit Djibouti التطبيق \"كما هو\" دون أي ضمانات. ولسنا مسؤولين عن:\n\n• دقة المعلومات المقدمة من أطراف ثالثة\n• الأضرار الناتجة عن استخدام التطبيق\n• انقطاع الخدمة أو الأخطاء التقنية\n• فقدان البيانات أو المحتوى\n• تصرفات مقدمي الخدمات السياحية';
 
   @override
   String get termsSection8Title => '8. محتوى المستخدم';
 
   @override
   String get termsSection8Content =>
-      'من خلال نشر المحتوى (التقييمات والتعليقات والصور):\n\n• تحتفظ بحقوق الملكية الفكرية الخاصة بك\n• تمنحنا ترخيصًا مجانيًا عالميًا للاستخدام\n• تضمن أن المحتوى لا ينتهك أي حقوق\n• نحتفظ بالحق في الإشراف على أو إزالة أي محتوى غير لائق';
+      'إذا نشرت محتوى (تقييمات أو تعليقات أو صورًا):\n\n• تحتفظ بحقوق ملكيتك\n• تمنح Visit Djibouti ترخيصًا باستخدامه\n• تضمن امتلاكك للحقوق المتعلقة بهذا المحتوى\n• يجوز لنا حذف المحتوى غير اللائق\n• تتحمل المسؤولية عن المحتوى الذي تنشره';
 
   @override
-  String get termsSection9Title => '9. روابط لمواقع الأطراف الثالثة';
+  String get termsSection9Title => '9. روابط لمواقع خارجية';
 
   @override
   String get termsSection9Content =>
-      'قد يحتوي التطبيق على روابط لمواقع ويب تابعة لأطراف ثالثة. يتم توفير هذه الروابط لراحتك، ولكن ليس لدينا سيطرة على هذه المواقع ولا نتحمل أي مسؤولية عن محتواها.';
+      'قد يحتوي التطبيق على روابط لمواقع أو خدمات تابعة لأطراف ثالثة. ولسنا مسؤولين عن محتوى هذه المواقع أو ممارساتها. ويكون الوصول إليها على مسؤوليتك الخاصة.';
 
   @override
-  String get termsSection10Title => '10. تعديلات الخدمة';
+  String get termsSection10Title => '10. التغييرات على الخدمة';
 
   @override
   String get termsSection10Content =>
-      'نحتفظ بالحق في:\n\n• تعديل أو مقاطعة كل أو جزء من التطبيق\n• إضافة أو إزالة الميزات\n• تغيير الأسعار أو شروط الوصول';
+      'نحتفظ بالحق في تعديل التطبيق أو تعليقه أو إيقافه كليًا أو جزئيًا في أي وقت، مع إشعار مسبق أو بدونه. ولن نكون مسؤولين تجاهك أو تجاه أي طرف ثالث عن أي تعديل أو انقطاع.';
 
   @override
-  String get termsSection11Title => '11. الإنهاء';
+  String get termsSection11Title => '11. إنهاء الاستخدام';
 
   @override
   String get termsSection11Content =>
-      'يمكننا تعليق أو إنهاء وصولك إلى التطبيق في حالة:\n\n• انتهاك هذه الشروط\n• سلوك احتيالي أو تعسفي\n• طلب من السلطات المختصة\n• عدم النشاط لفترة طويلة';
+      'يجوز لنا تعليق وصولك إلى التطبيق أو إنهاؤه في حال مخالفة هذه الشروط. ويمكنك أيضًا حذف حسابك في أي وقت من إعدادات التطبيق. وتظل الأحكام التي يجب بطبيعتها أن تستمر بعد الإنهاء سارية المفعول.';
 
   @override
-  String get termsSection12Title => '12. القانون المطبق';
+  String get termsSection12Title => '12. القانون الواجب التطبيق';
 
   @override
   String get termsSection12Content =>
-      'تخضع هذه الشروط للقانون الجيبوتي. أي نزاع سيخضع للاختصاص الحصري لمحاكم جيبوتي.';
+      'تخضع هذه الشروط لقوانين جمهورية جيبوتي. ويخضع أي نزاع للاختصاص الحصري لمحاكم جيبوتي.';
 
   @override
-  String get termsSection13Title => '13. تعديلات الشروط';
+  String get termsSection13Title => '13. التغييرات على الشروط';
 
   @override
   String get termsSection13Content =>
-      'يمكننا تعديل هذه الشروط في أي وقت. سيتم نشر التعديلات في التطبيق وتدخل حيز التنفيذ فورًا. استمرارك في استخدام التطبيق يشكل قبولك للشروط المعدلة.';
+      'يجوز لنا تعديل هذه الشروط في أي وقت. وتسري التعديلات فور نشرها في التطبيق. ويُعد استمرارك في استخدام التطبيق بعد التعديلات قبولًا منك للشروط الجديدة.';
 
   @override
-  String get termsSection14Title => '14. الاتصال';
+  String get termsSection14Title => '14. التواصل';
 
   @override
   String get termsSection14Content =>
-      'لأي أسئلة بخصوص شروط الاستخدام هذه، اتصل بنا:\n\nمكتب السياحة في جيبوتي\nالبريد الإلكتروني: info@visitdjibouti.dj\nالهاتف: +253 XXX XXX';
+      'لأي استفسار يتعلق بشروط الاستخدام هذه:\n\n📧 البريد الإلكتروني: legal@visitdjibouti.dj\n📱 الهاتف: ‎+253 21 35 28 00\n📍 العنوان: المكتب الوطني للسياحة في جيبوتي\n   Place du 27 Juin، جيبوتي';
 
   @override
   String get activitiesTitle => 'الأنشطة';
@@ -2983,4 +2983,658 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get practicalLoadErrorMessage =>
       'تعذر تحميل المعلومات العملية. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get privacyLastUpdated => 'آخر تحديث: 23 أكتوبر 2025';
+
+  @override
+  String get privacySection1Title => '1. مقدمة';
+
+  @override
+  String get privacySection1Content =>
+      'تلتزم Visit Djibouti (\"نحن\" أو \"لنا\") بحماية خصوصيتك. توضح سياسة الخصوصية هذه كيف نجمع معلوماتك الشخصية ونستخدمها ونفصح عنها ونحميها عند استخدامك لتطبيق Visit Djibouti للهاتف المحمول.';
+
+  @override
+  String get privacySection2Title => '2. المعلومات التي نجمعها';
+
+  @override
+  String get privacySection2Content =>
+      'نجمع الأنواع التالية من المعلومات:\n\n• معلومات التسجيل: الاسم، عنوان البريد الإلكتروني، كلمة المرور\n• معلومات الملف الشخصي: تفضيلات السفر، اللغات\n• بيانات الاستخدام: الصفحات التي تمت زيارتها، الميزات المستخدمة\n• بيانات الموقع: عند تفعيل خدمات تحديد الموقع\n• المعلومات التقنية: نوع الجهاز، نظام التشغيل، المعرّف الفريد';
+
+  @override
+  String get privacySection3Title => '3. كيف نستخدم معلوماتك';
+
+  @override
+  String get privacySection3Content =>
+      'نستخدم معلوماتك من أجل:\n\n• تقديم خدماتنا وتحسينها\n• تخصيص تجربتك كمستخدم\n• إرسال إشعارات مهمة إليك\n• تحليل استخدام التطبيق\n• ضمان الأمان ومنع الاحتيال\n• الوفاء بالتزاماتنا القانونية';
+
+  @override
+  String get privacySection4Title => '4. مشاركة معلوماتك';
+
+  @override
+  String get privacySection4Content =>
+      'لا نبيع معلوماتك الشخصية أبدًا. ولا يجوز لنا مشاركتها إلا في الحالات التالية:\n\n• بموافقتك الصريحة\n• مع مقدمي الخدمات المتعاملين معنا (الاستضافة، التحليلات)\n• للوفاء بالالتزامات القانونية\n• لحماية حقوقنا وأمننا';
+
+  @override
+  String get privacySection5Title => '5. أمان بياناتك';
+
+  @override
+  String get privacySection5Content =>
+      'نطبّق تدابير أمنية تقنية وتنظيمية مناسبة لحماية معلوماتك الشخصية من أي وصول أو تعديل أو إفصاح أو إتلاف غير مصرح به. ويشمل ذلك تشفير البيانات الحساسة واستخدام اتصالات آمنة.';
+
+  @override
+  String get privacySection6Title => '6. حقوقك';
+
+  @override
+  String get privacySection6Content =>
+      'يحق لك:\n\n• الوصول إلى معلوماتك الشخصية\n• تصحيح المعلومات غير الدقيقة\n• حذف حسابك وبياناتك\n• الاعتراض على معالجة بياناتك\n• سحب موافقتك في أي وقت\n• تصدير بياناتك بصيغة مقروءة';
+
+  @override
+  String get privacySection7Title =>
+      '7. ملفات تعريف الارتباط والتقنيات المشابهة';
+
+  @override
+  String get privacySection7Content =>
+      'نستخدم ملفات تعريف الارتباط والتقنيات المشابهة لتحسين تجربتك وتحليل استخدام التطبيق وتخصيص المحتوى. ويمكنك إدارة تفضيلاتك المتعلقة بملفات تعريف الارتباط من إعدادات التطبيق.';
+
+  @override
+  String get privacySection8Title => '8. الاحتفاظ بالبيانات';
+
+  @override
+  String get privacySection8Content =>
+      'نحتفظ بمعلوماتك الشخصية طالما كان ذلك ضروريًا لتقديم خدماتنا أو للوفاء بالتزاماتنا القانونية. وعند حذف حسابك، تُحذف بياناتك الشخصية من أنظمتنا في غضون 30 يومًا.';
+
+  @override
+  String get privacySection9Title => '9. التغييرات على هذه السياسة';
+
+  @override
+  String get privacySection9Content =>
+      'قد نحدّث سياسة الخصوصية هذه من وقت لآخر. وسنُعلمك بأي تغيير مهم عبر نشر السياسة الجديدة في هذه الصفحة وتحديث تاريخ \"آخر تحديث\".';
+
+  @override
+  String get privacySection10Title => '10. اتصل بنا';
+
+  @override
+  String get privacySection10Content =>
+      'لأي استفسار يتعلق بسياسة الخصوصية هذه، يرجى التواصل معنا:\n\n📧 البريد الإلكتروني: privacy@visitdjibouti.dj\n📱 الهاتف: ‎+253 21 35 28 00\n📍 العنوان: المكتب الوطني للسياحة في جيبوتي\n   Place du 27 Juin، جيبوتي';
+
+  @override
+  String get errorGenericTitle => 'حدث خطأ';
+
+  @override
+  String get errorGenericMessage =>
+      'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorCrashMessage =>
+      'واجه التطبيق مشكلة غير متوقعة. يرجى إعادة تشغيله.';
+
+  @override
+  String get errorConnectionMessage =>
+      'تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت.';
+
+  @override
+  String get errorLoadingMessage =>
+      'تعذر تحميل المحتوى. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorPermissionTitle => 'الإذن مطلوب';
+
+  @override
+  String errorPermissionMessage(String permission) {
+    return 'يحتاج التطبيق إلى إذن $permission ليعمل.';
+  }
+
+  @override
+  String get errorOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get errorTimeoutTitle => 'انتهت مهلة الطلب';
+
+  @override
+  String get errorTimeoutMessage =>
+      'استغرق الطلب وقتًا طويلًا. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get retryConnectionTimeout =>
+      'انتهت مهلة الاتصال. تحقق من اتصالك بالإنترنت.';
+
+  @override
+  String get retrySendTimeout =>
+      'انتهت مهلة الإرسال. تحقق من اتصالك بالإنترنت.';
+
+  @override
+  String get retryReceiveTimeout =>
+      'انتهت مهلة الاستلام. يستغرق الخادم وقتًا طويلًا للرد.';
+
+  @override
+  String get retryConnectionError =>
+      'خطأ في الاتصال. تحقق من اتصالك بالإنترنت.';
+
+  @override
+  String get retryServerError => 'خطأ في الخادم. يرجى المحاولة لاحقًا.';
+
+  @override
+  String get retrySessionExpired => 'انتهت الجلسة. يرجى تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get retryNotFound => 'المحتوى غير موجود.';
+
+  @override
+  String get retryBadRequest => 'طلب غير صالح. يرجى التحقق من بياناتك.';
+
+  @override
+  String get retryBadResponse => 'استجابة غير صالحة من الخادم.';
+
+  @override
+  String get retryCancelled => 'تم إلغاء الطلب.';
+
+  @override
+  String get retryBadCertificate => 'خطأ في شهادة SSL. الاتصال غير آمن.';
+
+  @override
+  String get retryNetworkError => 'خطأ في الشبكة. تحقق من اتصالك بالإنترنت.';
+
+  @override
+  String get retryUnknownError => 'خطأ غير معروف. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get retryGenericError => 'حدث خطأ. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get authEmailRequired => 'البريد الإلكتروني مطلوب';
+
+  @override
+  String get authPasswordRequired => 'كلمة المرور مطلوبة';
+
+  @override
+  String get authLoginError => 'فشل تسجيل الدخول';
+
+  @override
+  String get authUnexpectedError =>
+      'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get authNameRequired => 'الاسم مطلوب';
+
+  @override
+  String get authPasswordMinLength6 =>
+      'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل';
+
+  @override
+  String get authConfirmationRequired => 'يرجى تأكيد كلمة المرور';
+
+  @override
+  String get authConversionError => 'فشل تحويل الحساب';
+
+  @override
+  String get authSignupError => 'فشل التسجيل';
+
+  @override
+  String get authAccountCreatedDataKept =>
+      'تم إنشاء الحساب بنجاح! تم الاحتفاظ ببياناتك. جارٍ تسجيل الدخول...';
+
+  @override
+  String get authTryNormalSignup =>
+      'هل تريد تجربة تسجيل عادي؟ ستحتاج إلى إضافة مفضلاتك يدويًا مرة أخرى.';
+
+  @override
+  String get embassiesLoadError => 'تعذر تحميل السفارات';
+
+  @override
+  String get commonPullToRetry => 'اسحب للأسفل لإعادة المحاولة';
+
+  @override
+  String get commonPullToRefresh => 'اسحب للأسفل للتحديث';
+
+  @override
+  String get embassiesFullAddress => 'العنوان الكامل';
+
+  @override
+  String get embassiesPoBox => 'صندوق البريد';
+
+  @override
+  String get embassiesOtherPhones => 'أرقام هواتف أخرى';
+
+  @override
+  String favoritesNoResultsFor(String query) {
+    return 'لا توجد نتائج لـ \"$query\"';
+  }
+
+  @override
+  String get favoritesNoPlaces => 'لا توجد أماكن مفضلة';
+
+  @override
+  String get favoritesNoEvents => 'لا توجد فعاليات مفضلة';
+
+  @override
+  String get favoritesNoneInCategory => 'لا توجد مفضلات في هذه الفئة';
+
+  @override
+  String get homeErrorPois => 'خطأ في الأماكن';
+
+  @override
+  String get homeErrorEvents => 'خطأ في الفعاليات';
+
+  @override
+  String get homeErrorTours => 'خطأ في الجولات';
+
+  @override
+  String get homeErrorActivities => 'خطأ في الأنشطة';
+
+  @override
+  String get commonErrorReloading => 'خطأ في إعادة التحميل';
+
+  @override
+  String get mapContentLoadError => 'تعذر تحميل المحتوى';
+
+  @override
+  String get poiNoContactAvailable => 'لا توجد جهة اتصال متاحة';
+
+  @override
+  String get regionContentLoadError => 'تعذر تحميل المحتوى';
+
+  @override
+  String regionTabPois(int count) {
+    return 'الأماكن ($count)';
+  }
+
+  @override
+  String regionTabEvents(int count) {
+    return 'الفعاليات ($count)';
+  }
+
+  @override
+  String regionTabActivities(int count) {
+    return 'الأنشطة ($count)';
+  }
+
+  @override
+  String regionNoContentFor(String region) {
+    return 'لا يوجد محتوى متاح لـ $region';
+  }
+
+  @override
+  String get regionNoPois => 'لا توجد أماكن في هذه المنطقة';
+
+  @override
+  String get regionNoEvents => 'لا توجد فعاليات في هذه المنطقة';
+
+  @override
+  String get regionNoActivities => 'لا توجد أنشطة في هذه المنطقة';
+
+  @override
+  String get regionPoisLoadError => 'تعذر تحميل الأماكن';
+
+  @override
+  String regionPlacesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مكان',
+      many: '$count مكانًا',
+      few: '$count أماكن',
+      two: 'مكانان',
+      one: 'مكان واحد',
+      zero: 'لا توجد أماكن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String regionLoadingPlaces(String region) {
+    return 'جارٍ تحميل أماكن $region...';
+  }
+
+  @override
+  String get regionNoPlacesFound => 'لم يتم العثور على أماكن';
+
+  @override
+  String regionNoPlacesYet(String region) {
+    return 'لا توجد معالم مسجلة في منطقة $region حتى الآن.';
+  }
+
+  @override
+  String get splashInitializing => 'جارٍ التهيئة...';
+
+  @override
+  String get splashInitializingUser => 'جارٍ إعداد ملفك...';
+
+  @override
+  String get splashPreloadingImages => 'جارٍ تحميل الصور مسبقًا...';
+
+  @override
+  String get splashReady => 'جاهز!';
+
+  @override
+  String get splashTagline => 'اكتشف عجائب جيبوتي';
+
+  @override
+  String toursNoneFoundFor(String query) {
+    return 'لم يتم العثور على جولات لـ \"$query\"';
+  }
+
+  @override
+  String get offlineBannerCachedData =>
+      'وضع عدم الاتصال - البيانات المخزنة متاحة';
+
+  @override
+  String get offlineDialogMessage =>
+      'أنت غير متصل حاليًا. البيانات المخزنة متاحة، لكن بعض الميزات قد تكون محدودة.';
+
+  @override
+  String get offlineStillOffline => 'لا يزال غير متصل';
+
+  @override
+  String get conversionWithAccount => 'مع حساب، يمكنك:';
+
+  @override
+  String get conversionBenefitSyncFavorites => 'مزامنة مفضلاتك على جميع أجهزتك';
+
+  @override
+  String get conversionBenefitNotifyPlaces => 'تلقي إشعارات حول أماكنك المفضلة';
+
+  @override
+  String get conversionBenefitCustomItineraries => 'إنشاء مسارات مخصصة';
+
+  @override
+  String get conversionBenefitManageBookings =>
+      'إدارة جميع حجوزاتك في مكان واحد';
+
+  @override
+  String get conversionBenefitEventReminders => 'تلقي تذكيرات بفعالياتك';
+
+  @override
+  String get conversionBenefitBookingHistory => 'الوصول إلى سجل حجوزاتك';
+
+  @override
+  String get conversionBenefitItinerariesByEmail =>
+      'استلام مساراتك عبر البريد الإلكتروني';
+
+  @override
+  String get conversionBenefitShareDiscoveries => 'مشاركة اكتشافاتك مع أصدقائك';
+
+  @override
+  String get conversionBenefitSaveTrips => 'حفظ رحلاتك المفضلة';
+
+  @override
+  String get conversionBenefitRecommendations => 'الحصول على توصيات مخصصة';
+
+  @override
+  String get conversionBenefitExclusiveOffers => 'الوصول إلى عروض حصرية';
+
+  @override
+  String get conversionBenefitCommunity => 'الانضمام إلى مجتمع المسافرين';
+
+  @override
+  String get conversionBenefitAllFeatures => 'الاستفادة من جميع الميزات';
+
+  @override
+  String get conversionBenefitSyncData => 'مزامنة بياناتك على جميع أجهزتك';
+
+  @override
+  String get conversionBenefitReceiveRecommendations => 'تلقي توصيات مخصصة';
+
+  @override
+  String get conversionContinueWithoutAccount => 'المتابعة بدون حساب';
+
+  @override
+  String get conversionNotNow => 'ليس الآن';
+
+  @override
+  String get conversionMaybeLater => 'ربما لاحقًا';
+
+  @override
+  String get conversionCreateIn2Minutes => 'أنشئ حسابك في دقيقتين';
+
+  @override
+  String get conversionTriggerFavoritesMessage => 'احفظ اكتشافاتك!';
+
+  @override
+  String get conversionTriggerReservationMessage => 'أكمل تسجيلك';
+
+  @override
+  String get conversionTriggerExportMessage =>
+      'استلم مسارك عبر البريد الإلكتروني';
+
+  @override
+  String get conversionTriggerWeekMessage => 'أنشئ ملفك كمسافر';
+
+  @override
+  String get conversionTriggerManualMessage => 'إنشاء حساب كامل';
+
+  @override
+  String get conversionTriggerFavoritesDescription =>
+      'أنشئ حسابك لمزامنة مفضلاتك على جميع أجهزتك';
+
+  @override
+  String get conversionTriggerReservationDescription =>
+      'يلزم وجود حساب لإتمام حجز الفعالية';
+
+  @override
+  String get conversionTriggerExportDescription =>
+      'أنشئ حسابك لتستلم مسارك المخصص عبر البريد الإلكتروني';
+
+  @override
+  String get conversionTriggerWeekDescription =>
+      'بعد أسبوع من الاستكشاف، أنشئ ملفك للحصول على تجربة مخصصة';
+
+  @override
+  String get conversionTriggerManualDescription =>
+      'استفد من جميع الميزات مع حساب كامل';
+
+  @override
+  String get conversionTriggerFavoritesButton => 'احفظ مفضلاتي';
+
+  @override
+  String get conversionTriggerExportButton => 'استلام عبر البريد الإلكتروني';
+
+  @override
+  String get conversionTriggerWeekButton => 'إنشاء ملفي';
+
+  @override
+  String get commonLoginRequired => 'تسجيل الدخول مطلوب';
+
+  @override
+  String get reviewsLoginToComment => 'يجب تسجيل الدخول لترك تقييم.';
+
+  @override
+  String get reviewsCreateAccountToShare =>
+      'أنشئ حسابًا أو سجّل الدخول لمشاركة تجربتك.';
+
+  @override
+  String get reviewsBeFirstExclaim => 'كن أول من يقيّم!';
+
+  @override
+  String get commonToday => 'اليوم';
+
+  @override
+  String get commonYesterday => 'أمس';
+
+  @override
+  String commonDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count يوم',
+      many: 'منذ $count يومًا',
+      few: 'منذ $count أيام',
+      two: 'منذ يومين',
+      one: 'منذ يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commonWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count أسبوع',
+      many: 'منذ $count أسبوعًا',
+      few: 'منذ $count أسابيع',
+      two: 'منذ أسبوعين',
+      one: 'منذ أسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commonMonthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count شهر',
+      many: 'منذ $count شهرًا',
+      few: 'منذ $count أشهر',
+      two: 'منذ شهرين',
+      one: 'منذ شهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commonYearsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count سنة',
+      many: 'منذ $count سنة',
+      few: 'منذ $count سنوات',
+      two: 'منذ سنتين',
+      one: 'منذ سنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String contactOperatorTooltip(String name) {
+    return 'التواصل مع $name';
+  }
+
+  @override
+  String get contactOperatorTheOperator => 'المشغّل';
+
+  @override
+  String get contactOperatorLoginToContact =>
+      'يجب تسجيل الدخول للتواصل مع المشغّل.';
+
+  @override
+  String get contactOperatorCreateAccountToContact =>
+      'أنشئ حسابًا أو سجّل الدخول للتواصل مع المشغّل.';
+
+  @override
+  String get commonImageUnavailable => 'الصورة غير متاحة';
+
+  @override
+  String get commonFeatured => 'مميز';
+
+  @override
+  String commonPlacesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مقعد',
+      many: '$count مقعدًا',
+      few: '$count مقاعد',
+      two: 'مقعدان',
+      one: 'مقعد واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commonPlacesMax(int count) {
+    return '$count مقعد كحد أقصى';
+  }
+
+  @override
+  String get drawerToursSubtitle => 'اكتشف جولاتنا المصحوبة بمرشد';
+
+  @override
+  String get difficultyEasy => 'سهل';
+
+  @override
+  String get difficultyModerate => 'متوسط';
+
+  @override
+  String get difficultyDifficult => 'صعب';
+
+  @override
+  String get difficultyExpert => 'خبير';
+
+  @override
+  String get tourTypeSiteVisit => 'زيارة موقع';
+
+  @override
+  String get tourTypeEventCompanion => 'مرافقة فعالية';
+
+  @override
+  String get tourTypeMixed => 'جولة مختلطة';
+
+  @override
+  String get tourTypeCultural => 'ثقافية';
+
+  @override
+  String get tourTypeAdventure => 'مغامرة';
+
+  @override
+  String get tourTypeNature => 'طبيعة';
+
+  @override
+  String get tourTypeGastronomic => 'تذوق الطعام';
+
+  @override
+  String get registrationStatusConfirmed => 'مؤكد';
+
+  @override
+  String get registrationStatusCompleted => 'مكتمل';
+
+  @override
+  String get registrationStatusCancelledByUser => 'ألغيته أنت';
+
+  @override
+  String get registrationStatusCancelledByOperator => 'ألغاه المشغّل';
+
+  @override
+  String get paymentStatusPaid => 'مدفوع';
+
+  @override
+  String get paymentStatusRefunded => 'مسترد';
+
+  @override
+  String get commonCategoryGeneral => 'عام';
+
+  @override
+  String get commonDateUnavailable => 'التاريخ غير متاح';
+
+  @override
+  String get commonStatus => 'الحالة';
+
+  @override
+  String get commonCreate => 'إنشاء';
+
+  @override
+  String embassiesTabInDjibouti(int count) {
+    return 'في جيبوتي ($count)';
+  }
+
+  @override
+  String embassiesTabAbroad(int count) {
+    return 'في الخارج ($count)';
+  }
+
+  @override
+  String get commonAddressNotSpecified => 'العنوان غير محدد';
+
+  @override
+  String get commonAuthenticatedUser => 'مستخدم مسجّل';
+
+  @override
+  String get tourMeetingPointNotSpecified => 'نقطة الالتقاء غير محددة';
+
+  @override
+  String reservationsBookingNumber(String id) {
+    return 'الحجز رقم $id';
+  }
 }

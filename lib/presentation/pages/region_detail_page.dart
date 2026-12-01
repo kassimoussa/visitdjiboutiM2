@@ -55,7 +55,7 @@ class _RegionDetailPageState extends State<RegionDetailPage>
       });
     } catch (e) {
       setState(() {
-        _errorMessage = 'Erreur lors du chargement du contenu';
+        _errorMessage = AppLocalizations.of(context)!.regionContentLoadError;
         _isLoading = false;
       });
     }
@@ -77,15 +77,15 @@ class _RegionDetailPageState extends State<RegionDetailPage>
                 tabs: [
                   Tab(
                     icon: const Icon(Icons.place),
-                    text: 'POIs (${_regionContent!.pois.length})',
+                    text: AppLocalizations.of(context)!.regionTabPois(_regionContent!.pois.length),
                   ),
                   Tab(
                     icon: const Icon(Icons.event),
-                    text: 'Événements (${_regionContent!.events.length})',
+                    text: AppLocalizations.of(context)!.regionTabEvents(_regionContent!.events.length),
                   ),
                   Tab(
                     icon: const Icon(Icons.local_activity),
-                    text: 'Activités (${_regionContent!.activities.length})',
+                    text: AppLocalizations.of(context)!.regionTabActivities(_regionContent!.activities.length),
                   ),
                 ],
               )
@@ -140,7 +140,7 @@ class _RegionDetailPageState extends State<RegionDetailPage>
             ),
             SizedBox(height: 16.h),
             Text(
-              'Aucun contenu disponible pour ${widget.regionName}',
+              AppLocalizations.of(context)!.regionNoContentFor(widget.regionName),
               style:  TextStyle(fontSize: 16.sp),
               textAlign: TextAlign.center,
             ),
@@ -165,7 +165,7 @@ class _RegionDetailPageState extends State<RegionDetailPage>
     if (pois.isEmpty) {
       return _buildEmptyState(
         icon: Icons.place,
-        message: 'Aucun POI dans cette région',
+        message: AppLocalizations.of(context)!.regionNoPois,
       );
     }
 
@@ -187,7 +187,7 @@ class _RegionDetailPageState extends State<RegionDetailPage>
     if (events.isEmpty) {
       return _buildEmptyState(
         icon: Icons.event,
-        message: 'Aucun événement dans cette région',
+        message: AppLocalizations.of(context)!.regionNoEvents,
       );
     }
 
@@ -209,7 +209,7 @@ class _RegionDetailPageState extends State<RegionDetailPage>
     if (activities.isEmpty) {
       return _buildEmptyState(
         icon: Icons.local_activity,
-        message: 'Aucune activité dans cette région',
+        message: AppLocalizations.of(context)!.regionNoActivities,
       );
     }
 

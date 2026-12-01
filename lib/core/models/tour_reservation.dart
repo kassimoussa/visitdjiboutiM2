@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'tour.dart';
+import '../utils/l10n_helper.dart';
 
 part 'tour_reservation.g.dart';
 
@@ -68,7 +69,7 @@ class TourReservation {
       status == ReservationStatus.pending ||
       status == ReservationStatus.confirmed;
   String get displayStatus => status.label;
-  String get displayName => guestName ?? 'Utilisateur authentifié';
+  String get displayName => guestName ?? currentL10n().commonAuthenticatedUser;
   String get displayEmail => guestEmail ?? '';
 
   // Getter pour obtenir l'ID du tour depuis l'objet tour si tourId est null
@@ -89,11 +90,11 @@ extension ReservationStatusExtension on ReservationStatus {
   String get label {
     switch (this) {
       case ReservationStatus.pending:
-        return 'En attente';
+        return currentL10n().reservationsStatusPending;
       case ReservationStatus.confirmed:
-        return 'Confirmée';
+        return currentL10n().reservationsStatusConfirmed;
       case ReservationStatus.cancelledByUser:
-        return 'Annulée';
+        return currentL10n().reservationsStatusCancelled;
     }
   }
 

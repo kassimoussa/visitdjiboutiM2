@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import '../utils/l10n_helper.dart';
 
 part 'anonymous_user.g.dart';
 
@@ -147,45 +148,45 @@ extension ConversionTriggerExtension on ConversionTrigger {
   String get message {
     switch (this) {
       case ConversionTrigger.afterFavorites:
-        return 'Sauvegardez vos découvertes !';
+        return currentL10n().conversionTriggerFavoritesMessage;
       case ConversionTrigger.beforeReservation:
-        return 'Finalisez votre inscription';
+        return currentL10n().conversionTriggerReservationMessage;
       case ConversionTrigger.beforeExport:
-        return 'Recevez votre itinéraire par email';
+        return currentL10n().conversionTriggerExportMessage;
       case ConversionTrigger.afterWeekUsage:
-        return 'Créez votre profil voyageur';
+        return currentL10n().conversionTriggerWeekMessage;
       case ConversionTrigger.manual:
-        return 'Créer un compte complet';
+        return currentL10n().conversionTriggerManualMessage;
     }
   }
 
   String get description {
     switch (this) {
       case ConversionTrigger.afterFavorites:
-        return 'Créez votre compte pour synchroniser vos favoris sur tous vos appareils';
+        return currentL10n().conversionTriggerFavoritesDescription;
       case ConversionTrigger.beforeReservation:
-        return 'Un compte est requis pour finaliser votre réservation d\'événement';
+        return currentL10n().conversionTriggerReservationDescription;
       case ConversionTrigger.beforeExport:
-        return 'Créez votre compte pour recevoir votre itinéraire personnalisé par email';
+        return currentL10n().conversionTriggerExportDescription;
       case ConversionTrigger.afterWeekUsage:
-        return 'Après une semaine d\'exploration, créez votre profil pour une expérience personnalisée';
+        return currentL10n().conversionTriggerWeekDescription;
       case ConversionTrigger.manual:
-        return 'Accédez à toutes les fonctionnalités avec un compte complet';
+        return currentL10n().conversionTriggerManualDescription;
     }
   }
 
   String get buttonText {
     switch (this) {
       case ConversionTrigger.afterFavorites:
-        return 'Sauvegarder mes favoris';
+        return currentL10n().conversionTriggerFavoritesButton;
       case ConversionTrigger.beforeReservation:
-        return 'Créer un compte';
+        return currentL10n().authCreateAccount;
       case ConversionTrigger.beforeExport:
-        return 'Recevoir par email';
+        return currentL10n().conversionTriggerExportButton;
       case ConversionTrigger.afterWeekUsage:
-        return 'Créer mon profil';
+        return currentL10n().conversionTriggerWeekButton;
       case ConversionTrigger.manual:
-        return 'Créer un compte';
+        return currentL10n().authCreateAccount;
     }
   }
 }

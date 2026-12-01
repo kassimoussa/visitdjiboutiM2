@@ -130,7 +130,7 @@ class _OfflineIndicatorState extends State<OfflineIndicator>
             SizedBox(width: 8.w),
             Expanded(
               child: Text(
-                'Mode hors ligne - Données en cache disponibles',
+                AppLocalizations.of(context)!.offlineBannerCachedData,
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 14.sp,
@@ -225,7 +225,7 @@ class _ConnectivityIconState extends State<ConnectivityIcon> {
       onPressed: () {
         _showOfflineDialog(context);
       },
-      tooltip: 'Mode hors ligne',
+      tooltip: AppLocalizations.of(context)!.drawerOfflineMode,
     );
   }
 
@@ -238,16 +238,12 @@ class _ConnectivityIconState extends State<ConnectivityIcon> {
           color: Colors.orange.shade600,
           size: 48,
         ),
-        title: const Text('Mode hors ligne'),
-        content: const Text(
-          'Vous êtes actuellement hors ligne. '
-          'Les données mises en cache sont disponibles, '
-          'mais certaines fonctionnalités peuvent être limitées.',
-        ),
+        title: Text(AppLocalizations.of(context)!.drawerOfflineMode),
+        content: Text(AppLocalizations.of(context)!.offlineDialogMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('OK'),
+            child: Text(AppLocalizations.of(context)!.commonOk),
           ),
           TextButton(
             onPressed: () async {
@@ -259,7 +255,7 @@ class _ConnectivityIconState extends State<ConnectivityIcon> {
                     content: Text(
                       isOnline 
                         ? AppLocalizations.of(context)!.offlineConnectionRestored 
-                        : 'Toujours hors ligne',
+                        : AppLocalizations.of(context)!.offlineStillOffline,
                     ),
                     backgroundColor: isOnline ? Colors.green : Colors.orange,
                   ),

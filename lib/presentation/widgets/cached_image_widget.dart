@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/l10n_helper.dart';
 
 class CachedImageWidget extends StatelessWidget {
   final String imageUrl;
@@ -85,7 +86,7 @@ class CachedImageWidget extends StatelessWidget {
             ),
             SizedBox(height: 4.h),
             Text(
-              'Chargement...',
+              currentL10n().commonLoading,
               style: TextStyle(
                 fontSize: 11.sp,
                 color: Colors.grey,
@@ -121,7 +122,7 @@ class CachedImageWidget extends StatelessWidget {
             ),
             SizedBox(height: 4.h),
             Text(
-              'Image non disponible',
+              currentL10n().commonImageUnavailable,
               style: TextStyle(
                 fontSize: 10.sp,
                 color: Colors.grey,

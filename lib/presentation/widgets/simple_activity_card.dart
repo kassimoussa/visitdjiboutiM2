@@ -168,7 +168,7 @@ class _SimpleActivityCardState extends State<SimpleActivityCard> {
             ),
             SizedBox(height: 8.h),
             Text(
-              'Activité',
+              AppLocalizations.of(context)!.contentTypeActivity,
               style: TextStyle(
                 fontSize: 12.sp,
                 color: Colors.grey[600],
@@ -298,7 +298,7 @@ class _SimpleActivityCardState extends State<SimpleActivityCard> {
                     color: Colors.orange),
                 SizedBox(width: ResponsiveConstants.tinySpace),
                 Text(
-                  '${widget.activity.availableSpots} places',
+                  AppLocalizations.of(context)!.commonPlacesCount(widget.activity.availableSpots),
                   style: TextStyle(
                     fontSize: ResponsiveConstants.caption,
                     fontWeight: FontWeight.w600,
@@ -331,8 +331,8 @@ class _SimpleActivityCardState extends State<SimpleActivityCard> {
               SnackBar(
                 content: Text(
                   _isFavorite
-                      ? 'Ajouté aux favoris'
-                      : 'Retiré des favoris'
+                      ? AppLocalizations.of(context)!.favoritesAddedToFavorites
+                      : AppLocalizations.of(context)!.favoritesRemovedFromFavorites
                 ),
                 duration: const Duration(seconds: 2),
               ),

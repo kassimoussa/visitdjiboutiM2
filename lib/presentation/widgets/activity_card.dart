@@ -5,6 +5,7 @@ import '../../core/models/activity.dart';
 import '../../core/services/favorites_service.dart';
 import '../pages/activity_detail_page.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/l10n_helper.dart';
 
 class ActivityCard extends StatefulWidget {
   final Activity activity;
@@ -153,7 +154,7 @@ class _ActivityCardState extends State<ActivityCard> {
                       BorderRadius.circular(ResponsiveConstants.mediumRadius),
                 ),
                 child: Text(
-                  'À la une',
+                  currentL10n(context).commonFeatured,
                   style: TextStyle(
                     color: const Color(0xFF1D2233),
                     fontSize: ResponsiveConstants.caption,
@@ -293,8 +294,8 @@ class _ActivityCardState extends State<ActivityCard> {
               SnackBar(
                 content: Text(
                   _isFavorite
-                      ? 'Ajouté aux favoris'
-                      : 'Retiré des favoris'
+                      ? currentL10n(context).favoritesAddedToFavorites
+                      : currentL10n(context).favoritesRemovedFromFavorites
                 ),
                 duration: const Duration(seconds: 2),
               ),

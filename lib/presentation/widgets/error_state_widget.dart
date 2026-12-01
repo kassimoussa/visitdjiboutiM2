@@ -1,34 +1,56 @@
 import 'package:flutter/material.dart';
 import '../../core/utils/responsive.dart';
+import '../../core/utils/l10n_helper.dart';
+import '../../generated/l10n/app_localizations.dart';
 
-/// Widget pour afficher un état d'erreur avec possibilité de réessayer
+/// Type d'erreur : sert à choisir les textes traduits au moment de l'affichage.
+enum _ErrorKind { custom, connection, loading, generic, permission, timeout }
+
+/// Widget pour afficher un état d'erreur avec possibilité de réessayer.
+///
+/// Les textes par défaut sont traduits dans `build` (langue courante) ; un
+/// `title` / `message` fourni par l'appelant est affiché tel quel.
 class ErrorStateWidget extends StatelessWidget {
-  final String title;
+  final String? title;
   final String? message;
   final IconData icon;
   final VoidCallback? onRetry;
   final String? retryButtonText;
   final Color? iconColor;
+  final _ErrorKind _kind;
+  final String? _permissionName;
 
   const ErrorStateWidget({
     super.key,
-    required this.title,
+    required String this.title,
     this.message,
     this.icon = Icons.error_outline,
     this.onRetry,
     this.retryButtonText,
     this.iconColor,
-  });
+  })  : _kind = _ErrorKind.custom,
+        _permissionName = null;
+
+  const ErrorStateWidget._({
+    required _ErrorKind kind,
+    this.title,
+    this.message,
+    required this.icon,
+    this.iconColor,
+    this.onRetry,
+    String? permissionName,
+  })  : _kind = kind,
+        retryButtonText = null,
+        _permissionName = permissionName;
 
   /// Erreur de connexion
   factory ErrorStateWidget.connection({
     VoidCallback? onRetry,
     String? customMessage,
   }) {
-    return ErrorStateWidget(
-      title: 'Erreur de connexion',
-      message: customMessage ??
-          'Impossible de se connecter au serveur. Vérifiez votre connexion internet.',
+    return ErrorStateWidget._(
+      kind: _ErrorKind.connection,
+      message: customMessage,
       icon: Icons.wifi_off,
       iconColor: Colors.orange,
       onRetry: onRetry,
@@ -37,14 +59,12 @@ class ErrorStateWidget extends StatelessWidget {
 
   /// Erreur de chargement de données
   factory ErrorStateWidget.loading({
-    required String resourceName,
     VoidCallback? onRetry,
     String? errorDetails,
   }) {
-    return ErrorStateWidget(
-      title: 'Erreur de chargement',
-      message: errorDetails ??
-          'Impossible de charger $resourceName. Veuillez réessayer.',
+    return ErrorStateWidget._(
+      kind: _ErrorKind.loading,
+      message: errorDetails,
       icon: Icons.cloud_off,
       iconColor: Colors.red,
       onRetry: onRetry,
@@ -57,10 +77,10 @@ class ErrorStateWidget extends StatelessWidget {
     String? message,
     VoidCallback? onRetry,
   }) {
-    return ErrorStateWidget(
-      title: title ?? 'Une erreur est survenue',
-      message: message ??
-          'Une erreur inattendue s\'est produite. Veuillez réessayer.',
+    return ErrorStateWidget._(
+      kind: _ErrorKind.generic,
+      title: title,
+      message: message,
       icon: Icons.error_outline,
       iconColor: Colors.red,
       onRetry: onRetry,
@@ -72,13 +92,12 @@ class ErrorStateWidget extends StatelessWidget {
     required String permissionName,
     VoidCallback? onOpenSettings,
   }) {
-    return ErrorStateWidget(
-      title: 'Permission requise',
-      message: 'L\'application a besoin de la permission $permissionName pour fonctionner.',
+    return ErrorStateWidget._(
+      kind: _ErrorKind.permission,
       icon: Icons.lock_outline,
       iconColor: Colors.orange,
       onRetry: onOpenSettings,
-      retryButtonText: 'Ouvrir les paramètres',
+      permissionName: permissionName,
     );
   }
 
@@ -86,17 +105,61 @@ class ErrorStateWidget extends StatelessWidget {
   factory ErrorStateWidget.timeout({
     VoidCallback? onRetry,
   }) {
-    return ErrorStateWidget(
-      title: 'Délai d\'attente dépassé',
-      message: 'La requête a pris trop de temps. Veuillez réessayer.',
+    return ErrorStateWidget._(
+      kind: _ErrorKind.timeout,
       icon: Icons.timer_off,
       iconColor: Colors.orange,
       onRetry: onRetry,
     );
   }
 
+  String _title(AppLocalizations l10n) {
+    if (title != null) return title!;
+    switch (_kind) {
+      case _ErrorKind.connection:
+        return l10n.commonConnectionError;
+      case _ErrorKind.loading:
+        return l10n.commonErrorLoading;
+      case _ErrorKind.permission:
+        return l10n.errorPermissionTitle;
+      case _ErrorKind.timeout:
+        return l10n.errorTimeoutTitle;
+      case _ErrorKind.generic:
+      case _ErrorKind.custom:
+        return l10n.errorGenericTitle;
+    }
+  }
+
+  String? _message(AppLocalizations l10n) {
+    if (message != null) return message;
+    switch (_kind) {
+      case _ErrorKind.connection:
+        return l10n.errorConnectionMessage;
+      case _ErrorKind.loading:
+        return l10n.errorLoadingMessage;
+      case _ErrorKind.generic:
+        return l10n.errorGenericMessage;
+      case _ErrorKind.permission:
+        return l10n.errorPermissionMessage(_permissionName ?? '');
+      case _ErrorKind.timeout:
+        return l10n.errorTimeoutMessage;
+      case _ErrorKind.custom:
+        return null;
+    }
+  }
+
+  String _retryLabel(AppLocalizations l10n) {
+    if (retryButtonText != null) return retryButtonText!;
+    return _kind == _ErrorKind.permission
+        ? l10n.errorOpenSettings
+        : l10n.commonRetry;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = currentL10n(context);
+    final title = _title(l10n);
+    final message = _message(l10n);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24.0),
@@ -127,7 +190,7 @@ class ErrorStateWidget extends StatelessWidget {
             if (message != null) ...[
               SizedBox(height: 12.h),
               Text(
-                message!,
+                message,
                 style: TextStyle(
                   fontSize: 14.sp,
                   color: Colors.grey.shade600,
@@ -143,9 +206,11 @@ class ErrorStateWidget extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: onRetry,
                 icon: Icon(
-                  retryButtonText != null ? Icons.settings : Icons.refresh,
+                  _kind == _ErrorKind.permission
+                      ? Icons.settings
+                      : Icons.refresh,
                 ),
-                label: Text(retryButtonText ?? 'Réessayer'),
+                label: Text(_retryLabel(l10n)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF3860F8),
                   foregroundColor: Colors.white,
@@ -199,7 +264,7 @@ class ErrorSnackBar {
         behavior: SnackBarBehavior.floating,
         action: onRetry != null
             ? SnackBarAction(
-                label: 'Réessayer',
+                label: currentL10n(context).commonRetry,
                 textColor: Colors.white,
                 onPressed: onRetry,
               )
@@ -335,11 +400,11 @@ class ErrorDialog {
                 Navigator.of(context).pop();
                 onRetry();
               },
-              child: Text(retryButtonText ?? 'Réessayer'),
+              child: Text(retryButtonText ?? currentL10n(context).commonRetry),
             ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Fermer'),
+            child: Text(currentL10n(context).commonClose),
           ),
         ],
       ),

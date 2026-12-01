@@ -1,6 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:flutter/material.dart';
 import '../../generated/l10n/app_localizations.dart';
+import '../utils/l10n_helper.dart';
 
 part 'content.g.dart';
 
@@ -145,7 +146,7 @@ class Content {
 
   /// Retourne la catégorie principale
   String get primaryCategory {
-    if (categories.isEmpty) return 'Général';
+    if (categories.isEmpty) return currentL10n().commonCategoryGeneral;
     return categories.first.name;
   }
 

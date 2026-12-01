@@ -446,7 +446,8 @@ class _MapPageState extends State<MapPage> {
         );
       } else {
         throw Exception(
-          response.message ?? 'Erreur lors du chargement des contenus',
+          // Message interne (jamais affiché : RetryHelper le remplace)
+          response.message ?? 'Map content loading failed',
         );
       }
     } catch (e) {
@@ -459,7 +460,7 @@ class _MapPageState extends State<MapPage> {
       if (mounted) {
         ErrorSnackBar.show(
           context,
-          title: 'Erreur de chargement',
+          title: AppLocalizations.of(context)!.commonErrorLoading,
           message: RetryHelper.getErrorMessage(e),
           onRetry: _loadAllContent,
         );
@@ -552,7 +553,6 @@ class _MapPageState extends State<MapPage> {
     // Si erreur, afficher widget d'erreur avec retry
     if (_hasError && !_isLoading) {
       return ErrorStateWidget.loading(
-        resourceName: "la carte",
         errorDetails: _errorMessage,
         onRetry: _loadPois,
       );
@@ -805,7 +805,7 @@ class _MapPageState extends State<MapPage> {
                       _openDirections(content.latitudeDouble, content.longitudeDouble);
                     },
                     icon: const Icon(Icons.directions),
-                    label: Text('Itinéraire'),
+                    label: Text(AppLocalizations.of(context)!.contentDirections),
                   ),
                 ), */
               ],

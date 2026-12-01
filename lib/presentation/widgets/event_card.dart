@@ -136,7 +136,7 @@ class _EventCardState extends State<EventCard> {
                   borderRadius: BorderRadius.circular(ResponsiveConstants.mediumRadius),
                 ),
                 child: Text(
-                  'À la une',
+                  AppLocalizations.of(context)!.commonFeatured,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: ResponsiveConstants.caption,
@@ -252,7 +252,7 @@ class _EventCardState extends State<EventCard> {
                 Icon(Icons.people_outline, size: ResponsiveConstants.smallIcon * 0.875, color: Colors.orange),
                 SizedBox(width: ResponsiveConstants.tinySpace),
                 Text(
-                  '${event.maxParticipants} places',
+                  AppLocalizations.of(context)!.commonPlacesCount(event.maxParticipants!),
                   style: TextStyle(fontSize: ResponsiveConstants.caption, color: Colors.orange, fontWeight: FontWeight.w500),
                 ),
               ],

@@ -586,7 +586,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                   borderRadius: BorderRadius.circular(16.r),
                 ),
                 child: Text(
-                  event.statusText,
+                  event.getStatusText(context),
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: ResponsiveConstants.caption,
@@ -631,7 +631,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
               ),
               SizedBox(width: ResponsiveConstants.smallSpace),
               Text(
-                event.priceText,
+                event.getPriceText(context),
                 style: TextStyle(
                   color: event.isActuallyFree ? Colors.green : const Color(0xFF3860F8),
                   fontSize: 16.sp,
@@ -826,8 +826,8 @@ class _EventDetailPageState extends State<EventDetailPage> {
                 Text(
                   _hasActiveReservation
                       ? (_userReservation?.status == 'confirmed'
-                          ? 'Inscription confirmée'
-                          : 'En attente de confirmation')
+                          ? AppLocalizations.of(context)!.eventDetailRegistrationConfirmed
+                          : AppLocalizations.of(context)!.tourPendingConfirmation)
                       : (event.canRegister
                           ? AppLocalizations.of(context)!.eventDetailReserveEvent
                           : AppLocalizations.of(context)!.eventDetailReservationsClosed),
@@ -967,7 +967,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Text(
-        event.statusText,
+        event.getStatusText(context),
         style: const TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.bold,
@@ -1063,7 +1063,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
 
           if (!event.isActuallyFree) ...[
             SizedBox(height: ResponsiveConstants.smallSpace),
-            _buildInfoRow(Icons.attach_money, AppLocalizations.of(context)!.eventDetailPrice, event.priceText),
+            _buildInfoRow(Icons.attach_money, AppLocalizations.of(context)!.eventDetailPrice, event.getPriceText(context)),
           ],
 
           if (event.categories.isNotEmpty) ...[
@@ -1191,7 +1191,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Adresse',
+                      AppLocalizations.of(context)!.commonAddress,
                       style: TextStyle(
                         fontSize: ResponsiveConstants.body2,
                         fontWeight: FontWeight.w600,
@@ -1466,7 +1466,7 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                                 ),
                               ),
                               Text(
-                                widget.event.priceText,
+                                widget.event.getPriceText(context),
                                 style: TextStyle(
                                   fontSize: ResponsiveConstants.subtitle2,
                                   fontWeight: FontWeight.bold,

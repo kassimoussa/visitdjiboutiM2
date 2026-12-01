@@ -68,7 +68,7 @@ class _RegionPageState extends State<RegionPage> {
         });
       } else {
         setState(() {
-          _errorMessage = response.message ?? 'Erreur lors du chargement des POIs';
+          _errorMessage = response.message ?? AppLocalizations.of(context)!.regionPoisLoadError;
           _isLoading = false;
         });
       }
@@ -97,7 +97,7 @@ class _RegionPageState extends State<RegionPage> {
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: Text(
-                '${_regionPois.length} ${_regionPois.length <= 1 ? 'lieu' : 'lieux'}',
+                AppLocalizations.of(context)!.regionPlacesCount(_regionPois.length),
                 style:  TextStyle(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w500,
@@ -112,7 +112,7 @@ class _RegionPageState extends State<RegionPage> {
         color: widget.regionColor,
         child: _isLoading
             ? SmartLoadingWidget(
-                message: 'Chargement des lieux de ${widget.regionName}...',
+                message: AppLocalizations.of(context)!.regionLoadingPlaces(widget.regionName),
               )
             : _errorMessage.isNotEmpty
                 ? _buildErrorState()
@@ -191,7 +191,7 @@ class _RegionPageState extends State<RegionPage> {
             ),
             SizedBox(height: ResponsiveConstants.largeSpace),
             Text(
-              'Aucun lieu trouvé',
+              AppLocalizations.of(context)!.regionNoPlacesFound,
               style: TextStyle(
                 fontSize: ResponsiveConstants.headline6,
                 fontWeight: FontWeight.bold,
@@ -200,7 +200,7 @@ class _RegionPageState extends State<RegionPage> {
             ),
             SizedBox(height: ResponsiveConstants.smallSpace),
             Text(
-              'Il n\'y a pas encore de lieux d\'intérêt répertoriés dans la région ${widget.regionName}.',
+              AppLocalizations.of(context)!.regionNoPlacesYet(widget.regionName),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: ResponsiveConstants.body1,

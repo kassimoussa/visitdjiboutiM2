@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/models/anonymous_user.dart';
 import '../pages/auth/signup_page.dart';
+import '../../core/utils/l10n_helper.dart';
 
 class ConversionPrompt extends StatelessWidget {
   final ConversionTrigger trigger;
@@ -185,7 +186,7 @@ class ConversionPrompt extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Avec un compte, vous pourrez :',
+            currentL10n().conversionWithAccount,
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
@@ -221,36 +222,37 @@ class ConversionPrompt extends StatelessWidget {
   }
 
   List<String> _getBenefits() {
+    final l10n = currentL10n();
     switch (trigger) {
       case ConversionTrigger.afterFavorites:
         return [
-          'Synchroniser vos favoris sur tous vos appareils',
-          'Recevoir des notifications pour vos lieux préférés',
-          'Créer des itinéraires personnalisés',
+          l10n.conversionBenefitSyncFavorites,
+          l10n.conversionBenefitNotifyPlaces,
+          l10n.conversionBenefitCustomItineraries,
         ];
       case ConversionTrigger.beforeReservation:
         return [
-          'Gérer toutes vos réservations en un endroit',
-          'Recevoir des rappels pour vos événements',
-          'Accéder à votre historique de réservations',
+          l10n.conversionBenefitManageBookings,
+          l10n.conversionBenefitEventReminders,
+          l10n.conversionBenefitBookingHistory,
         ];
       case ConversionTrigger.beforeExport:
         return [
-          'Recevoir vos itinéraires par email',
-          'Partager vos découvertes avec vos amis',
-          'Sauvegarder vos voyages préférés',
+          l10n.conversionBenefitItinerariesByEmail,
+          l10n.conversionBenefitShareDiscoveries,
+          l10n.conversionBenefitSaveTrips,
         ];
       case ConversionTrigger.afterWeekUsage:
         return [
-          'Obtenir des recommandations personnalisées',
-          'Accéder à des offres exclusives',
-          'Participer à la communauté de voyageurs',
+          l10n.conversionBenefitRecommendations,
+          l10n.conversionBenefitExclusiveOffers,
+          l10n.conversionBenefitCommunity,
         ];
       case ConversionTrigger.manual:
         return [
-          'Profiter de toutes les fonctionnalités',
-          'Synchroniser vos données sur tous vos appareils',
-          'Recevoir des recommandations personnalisées',
+          l10n.conversionBenefitAllFeatures,
+          l10n.conversionBenefitSyncData,
+          l10n.conversionBenefitReceiveRecommendations,
         ];
     }
   }
@@ -271,17 +273,18 @@ class ConversionPrompt extends StatelessWidget {
   }
 
   String _getDismissText() {
+    final l10n = currentL10n();
     switch (trigger) {
       case ConversionTrigger.afterFavorites:
-        return 'Plus tard';
+        return l10n.settingsLater;
       case ConversionTrigger.beforeReservation:
-        return 'Continuer sans compte';
+        return l10n.conversionContinueWithoutAccount;
       case ConversionTrigger.beforeExport:
-        return 'Pas maintenant';
+        return l10n.conversionNotNow;
       case ConversionTrigger.afterWeekUsage:
-        return 'Peut-être plus tard';
+        return l10n.conversionMaybeLater;
       case ConversionTrigger.manual:
-        return 'Annuler';
+        return l10n.commonCancel;
     }
   }
 
@@ -382,7 +385,7 @@ class SubtleConversionBanner extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'Créez votre compte en 2 minutes',
+                  currentL10n(context).conversionCreateIn2Minutes,
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: Colors.grey[600],
@@ -406,7 +409,7 @@ class SubtleConversionBanner extends StatelessWidget {
               ),
             ),
             child: Text(
-              'Créer',
+              currentL10n(context).commonCreate,
               style: TextStyle(fontSize: 12.sp),
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import '../utils/l10n_helper.dart';
 
 part 'reservation.g.dart';
 
@@ -72,20 +73,22 @@ class Reservation {
   String get statusText {
     switch (status) {
       case 'pending':
-        return 'En attente';
+        return currentL10n().reservationsStatusPending;
       case 'confirmed':
-        return 'Confirmée';
+        return currentL10n().reservationsStatusConfirmed;
       case 'cancelled':
-        return 'Annulée';
+        return currentL10n().reservationsStatusCancelled;
       default:
-        return 'Inconnue';
+        return currentL10n().reservationsStatusUnknown;
     }
   }
 
-  String get typeText => isPoi ? 'Lieu' : 'Événement';
+  String get typeText => isPoi
+      ? currentL10n().reservationsTypePoi
+      : currentL10n().reservationsTypeEvent;
   
   String get priceText {
-    if (totalPrice == null || totalPrice == 0) return 'Gratuit';
+    if (totalPrice == null || totalPrice == 0) return currentL10n().eventsFree;
     return '${totalPrice!.toStringAsFixed(0)} DJF';
   }
 }

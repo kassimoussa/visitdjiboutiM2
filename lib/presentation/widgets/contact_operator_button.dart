@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/utils/responsive.dart';
 import '../../core/services/anonymous_auth_service.dart';
 import 'contact_operator_modal.dart';
+import '../../core/utils/l10n_helper.dart';
 
 /// Bouton pour contacter un opérateur/administration
 /// À placer dans l'AppBar à côté du bouton favoris
@@ -28,7 +29,9 @@ class ContactOperatorButton extends StatelessWidget {
         Icons.message_outlined,
         color: iconColor ?? Colors.white,
       ),
-      tooltip: 'Contacter ${operatorName ?? 'l\'opérateur'}',
+      tooltip: currentL10n(context).contactOperatorTooltip(
+        operatorName ?? currentL10n(context).contactOperatorTheOperator,
+      ),
       onPressed: () => _showContactModal(context),
     );
   }
@@ -81,7 +84,7 @@ class ContactOperatorButton extends StatelessWidget {
             SizedBox(width: 12.w),
             Expanded(
               child: Text(
-                'Connexion requise',
+                currentL10n(context).commonLoginRequired,
                 style: TextStyle(
                   fontSize: 18.sp,
                   fontWeight: FontWeight.bold,
@@ -95,7 +98,7 @@ class ContactOperatorButton extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Pour laisser un commentaire, vous devez être connecté.',
+              currentL10n(context).contactOperatorLoginToContact,
               style: TextStyle(
                 fontSize: 15.sp,
                 color: Colors.grey[800],
@@ -119,7 +122,7 @@ class ContactOperatorButton extends StatelessWidget {
                   SizedBox(width: 8.w),
                   Expanded(
                     child: Text(
-                      'Créez un compte ou connectez-vous pour contacter l\'opérateur.',
+                      currentL10n(context).contactOperatorCreateAccountToContact,
                       style: TextStyle(
                         fontSize: 13.sp,
                         color: Color(0xFF3860F8),
@@ -135,7 +138,7 @@ class ContactOperatorButton extends StatelessWidget {
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
-              'Annuler',
+              currentL10n(context).commonCancel,
               style: TextStyle(
                 color: Colors.grey[600],
                 fontSize: 15.sp,
@@ -157,7 +160,7 @@ class ContactOperatorButton extends StatelessWidget {
               ),
             ),
             child: Text(
-              'Se connecter',
+              currentL10n(context).authLogin,
               style: TextStyle(
                 fontSize: 15.sp,
                 fontWeight: FontWeight.w600,

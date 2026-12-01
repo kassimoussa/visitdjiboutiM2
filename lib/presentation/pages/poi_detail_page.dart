@@ -436,8 +436,8 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
                                 SnackBar(
                                   content: Text(
                                     _isFavorite
-                                        ? 'Ajouté aux favoris'
-                                        : 'Retiré des favoris',
+                                        ? AppLocalizations.of(context)!.favoritesAddedToFavorites
+                                        : AppLocalizations.of(context)!.favoritesRemovedFromFavorites,
                                   ),
                                   duration: const Duration(seconds: 2),
                                 ),
@@ -992,7 +992,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
       icon: Icons.contact_phone,
       title: AppLocalizations.of(context)!.commonContact,
       child: _buildFormattedContact(
-        poi.primaryContact?.phone ?? 'Aucun contact disponible',
+        poi.primaryContact?.phone ?? AppLocalizations.of(context)!.poiNoContactAvailable,
       ),
     );
   }
@@ -1088,7 +1088,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
                       ),
                       SizedBox(height: 4.h),
                       Text(
-                        'Opérateur touristique agréé',
+                        AppLocalizations.of(context)!.tourOperatorCertifiedTour,
                         style: TextStyle(
                           fontSize: 14.sp,
                           color: Colors.grey[600],

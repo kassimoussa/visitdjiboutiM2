@@ -26,6 +26,7 @@ import 'package:vd_gem/core/services/fcm_service.dart';
 import 'package:vd_gem/core/utils/responsive.dart';
 import 'package:vd_gem/generated/l10n/app_localizations.dart';
 import 'package:vd_gem/firebase_options.dart';
+import 'package:vd_gem/core/utils/l10n_helper.dart';
 
 // GlobalKey pour pouvoir naviguer depuis les services
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -70,10 +71,11 @@ void main() async {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           home: Scaffold(
+            // Écran construit hors des délégués de localisation :
+            // traductions de la langue courante via currentL10n().
             body: ErrorStateWidget.generic(
-              title: "Une erreur est survenue",
-              message:
-                  "L'application a rencontré un problème inattendu. Veuillez redémarrer.",
+              title: currentL10n().errorGenericTitle,
+              message: currentL10n().errorCrashMessage,
             ),
           ),
         );

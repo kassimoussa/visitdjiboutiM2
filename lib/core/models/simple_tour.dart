@@ -1,4 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
+import '../utils/l10n_helper.dart';
+import 'package:intl/intl.dart';
+import '../services/localization_service.dart';
 
 part 'simple_tour.g.dart';
 
@@ -87,17 +90,16 @@ class SimpleTour {
       return _formatDate(startDate!);
     }
 
-    return 'Date non disponible';
+    return currentL10n().commonDateUnavailable;
   }
 
   String _formatDate(String dateStr) {
     try {
       final date = DateTime.parse(dateStr);
-      final months = [
-        'Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jui',
-        'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'
-      ];
-      return '${date.day} ${months[date.month - 1]} ${date.year}';
+      // Mois abrégé dans la langue courante (ex. « 5 déc. 2026 », « Dec 5, 2026 »)
+      return DateFormat.yMMMd(
+        LocalizationService().currentLocale.languageCode,
+      ).format(date);
     } catch (e) {
       return dateStr;
     }

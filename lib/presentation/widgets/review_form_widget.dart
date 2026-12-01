@@ -183,7 +183,7 @@ class _ReviewFormWidgetState extends State<ReviewFormWidget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _isEditing ? 'Modifier votre avis' : 'Écrire un avis',
+                            _isEditing ? AppLocalizations.of(context)!.reviewFormEditTitle : AppLocalizations.of(context)!.reviewFormWriteTitle,
                             style: TextStyle(
                               fontSize: 20.sp,
                               fontWeight: FontWeight.bold,
@@ -210,7 +210,7 @@ class _ReviewFormWidgetState extends State<ReviewFormWidget> {
 
                 // Sélection de la note
                 Text(
-                  'Votre note *',
+                  AppLocalizations.of(context)!.reviewFormYourRating,
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w600,
@@ -242,7 +242,7 @@ class _ReviewFormWidgetState extends State<ReviewFormWidget> {
 
                 // Titre (optionnel)
                 Text(
-                  'Titre (optionnel)',
+                  AppLocalizations.of(context)!.reviewFormTitle,
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w600,
@@ -252,7 +252,7 @@ class _ReviewFormWidgetState extends State<ReviewFormWidget> {
                 TextFormField(
                   controller: _titleController,
                   decoration: InputDecoration(
-                    hintText: 'Résumez votre expérience',
+                    hintText: AppLocalizations.of(context)!.reviewFormTitleHint,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -270,7 +270,7 @@ class _ReviewFormWidgetState extends State<ReviewFormWidget> {
 
                 // Commentaire (optionnel)
                 Text(
-                  'Votre avis (optionnel)',
+                  AppLocalizations.of(context)!.reviewFormComment,
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w600,
@@ -280,7 +280,7 @@ class _ReviewFormWidgetState extends State<ReviewFormWidget> {
                 TextFormField(
                   controller: _commentController,
                   decoration: InputDecoration(
-                    hintText: 'Partagez votre expérience en détail...',
+                    hintText: AppLocalizations.of(context)!.reviewFormCommentHint,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12.r),
                     ),
@@ -312,7 +312,7 @@ class _ReviewFormWidgetState extends State<ReviewFormWidget> {
                           ),
                         ),
                         child: Text(
-                          'Annuler',
+                          AppLocalizations.of(context)!.commonCancel,
                           style: TextStyle(
                             color: Color(0xFF3860F8),
                             fontSize: 16.sp,
@@ -343,7 +343,7 @@ class _ReviewFormWidgetState extends State<ReviewFormWidget> {
                                 ),
                               )
                             : Text(
-                                _isEditing ? 'Modifier' : 'Publier',
+                                _isEditing ? AppLocalizations.of(context)!.reviewFormUpdate : AppLocalizations.of(context)!.reviewFormPublish,
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   fontWeight: FontWeight.w600,
