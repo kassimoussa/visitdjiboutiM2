@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'l10n_helper.dart';
 
 /// Helper pour gérer les retries avec exponential backoff
@@ -21,13 +23,11 @@ class RetryHelper {
     bool Function(Object error)? shouldRetry,
   }) async {
     int attempt = 0;
-    int delay = initialDelay;
 
     while (true) {
       attempt++;
 
       try {
-        // print('[RETRY] Tentative $attempt/$maxAttempts');
         return await operation();
       } catch (error) {
         final isLastAttempt = attempt >= maxAttempts;
@@ -40,17 +40,39 @@ class RetryHelper {
           rethrow;
         }
 
-        // Calculer le délai avec exponential backoff
-        final currentDelay = (delay * (backoffMultiplier * (attempt - 1))).toInt();
-        final effectiveDelay = currentDelay > maxDelay ? maxDelay : currentDelay;
-
-        // print('[RETRY] Erreur: $error. Nouvelle tentative dans ${effectiveDelay}ms...');
-
-        // Attendre avant de réessayer
-        await Future.delayed(Duration(milliseconds: effectiveDelay));
+        // Attendre avant de réessayer (exponential backoff)
+        await Future.delayed(
+          retryDelay(
+            attempt: attempt,
+            initialDelay: initialDelay,
+            maxDelay: maxDelay,
+            backoffMultiplier: backoffMultiplier,
+          ),
+        );
       }
     }
   }
+
+  /// Délai avant la nouvelle tentative qui suit l'échec n° [attempt] (1, 2…) :
+  /// `initialDelay × multiplier^(attempt-1)`, plafonné à [maxDelay].
+  /// Avec les valeurs par défaut : 1 s, 2 s, 4 s, 8 s, 10 s…
+  ///
+  /// (Avant le 01/12/2026, la formule donnait 0 ms puis 2 s, 4 s : la première
+  /// nouvelle tentative partait sans attendre.)
+  @visibleForTesting
+  static Duration retryDelay({
+    required int attempt,
+    int initialDelay = 1000,
+    int maxDelay = 10000,
+    double backoffMultiplier = 2.0,
+  }) {
+    final ms = initialDelay * math.pow(backoffMultiplier, attempt - 1);
+    return Duration(milliseconds: math.min(ms, maxDelay).toInt());
+  }
+
+  /// Détermine si une erreur mérite une nouvelle tentative (réseau, 5xx…).
+  @visibleForTesting
+  static bool shouldRetryByDefault(Object error) => _defaultShouldRetry(error);
 
   /// Détermine par défaut si une erreur devrait être retried
   static bool _defaultShouldRetry(Object error) {
@@ -119,7 +141,6 @@ class RetryHelper {
     int initialDelay = 1000,
   }) async {
     int attempt = 0;
-    int delay = initialDelay;
 
     while (true) {
       attempt++;
@@ -134,8 +155,9 @@ class RetryHelper {
           rethrow;
         }
 
-        final currentDelay = (delay * attempt).toInt();
-        await Future.delayed(Duration(milliseconds: currentDelay));
+        await Future.delayed(
+          retryDelay(attempt: attempt, initialDelay: initialDelay),
+        );
       }
     }
   }

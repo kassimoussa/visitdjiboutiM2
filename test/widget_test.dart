@@ -1,30 +1,87 @@
-// This is a basic Flutter widget test.
+// Tests d'écran de base : les textes affichés suivent la langue choisie.
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// Remplace le test « compteur » du modèle Flutter, qui échouait (l'app n'a pas
+// de bouton +).
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:vd_gem/core/utils/responsive.dart';
+import 'package:vd_gem/generated/l10n/app_localizations.dart';
+import 'package:vd_gem/presentation/widgets/error_state_widget.dart';
 
-import 'package:vd_gem/main.dart';
+Widget _app(Locale locale, Widget child) => MaterialApp(
+      locale: locale,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Builder(
+        builder: (context) {
+          Responsive.init(context); // comme VdGemApp au démarrage
+          return Scaffold(body: child);
+        },
+      ),
+    );
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const VdGemApp());
+  group('ErrorStateWidget : textes traduits', () {
+    final cases = {
+      const Locale('fr'): ('Erreur de chargement', 'Réessayer'),
+      const Locale('en'): ('Loading error', 'Retry'),
+      const Locale('ar'): ('خطأ في التحميل', null),
+    };
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    for (final entry in cases.entries) {
+      testWidgets('erreur de chargement en ${entry.key.languageCode}', (tester) async {
+        await tester.pumpWidget(
+          _app(entry.key, ErrorStateWidget.loading(onRetry: () {})),
+        );
+        await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+        expect(find.text(entry.value.$1), findsOneWidget);
+        if (entry.value.$2 != null) {
+          expect(find.text(entry.value.$2!), findsOneWidget);
+        }
+        // Aucun texte français ne doit apparaître dans une autre langue.
+        if (entry.key.languageCode != 'fr') {
+          expect(find.textContaining('Erreur'), findsNothing);
+          expect(find.textContaining('Réessayer'), findsNothing);
+        }
+      });
+    }
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    testWidgets('en arabe, l\'écran est de droite à gauche', (tester) async {
+      await tester.pumpWidget(
+        _app(const Locale('ar'), ErrorStateWidget.connection()),
+      );
+      await tester.pumpAndSettle();
+
+      final context = tester.element(find.byType(ErrorStateWidget));
+      expect(Directionality.of(context), TextDirection.rtl);
+    });
+
+    testWidgets('le bouton réessayer appelle onRetry', (tester) async {
+      var retried = 0;
+      await tester.pumpWidget(
+        _app(const Locale('fr'), ErrorStateWidget.loading(onRetry: () => retried++)),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Réessayer'));
+      expect(retried, 1);
+    });
+
+    testWidgets('un titre fourni par l\'appelant est affiché tel quel', (tester) async {
+      await tester.pumpWidget(
+        _app(const Locale('en'), const ErrorStateWidget(title: 'Infos pratiques indisponibles')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Infos pratiques indisponibles'), findsOneWidget);
+    });
   });
 }

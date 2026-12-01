@@ -2,6 +2,7 @@ import 'cache_service.dart';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../api/api_client.dart';
 import '../api/api_constants.dart';
@@ -49,6 +50,15 @@ class AnonymousAuthService {
   UserPreferences get preferences =>
       _currentPreferences ?? UserPreferences.defaultPreferences();
   String? get currentAuthToken => _authToken ?? _currentAnonymousUser?.token;
+
+  /// Tests uniquement : oublie l'état en mémoire, comme au lancement de l'app.
+  @visibleForTesting
+  void debugResetForTest() {
+    _currentAnonymousUser = null;
+    _currentPreferences = null;
+    _currentUser = null;
+    _authToken = null;
+  }
 
   /// Initialise l'utilisateur anonyme au lancement de l'app
   Future<bool> initializeAnonymousUser() async {

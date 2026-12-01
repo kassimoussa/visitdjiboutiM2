@@ -795,6 +795,12 @@ class FavoritesService {
       final List<int> eventFavorites = [];
       final List<int> tourFavorites = [];
       final List<int> activityFavorites = [];
+      // Catégories réellement reçues du serveur. Une catégorie non reçue
+      // (réseau coupé, erreur serveur) garde ses favoris locaux : avant le
+      // 01/12/2026, un démarrage hors ligne enregistrait des listes vides et
+      // effaçait tous les favoris.
+      var receivedAll = false;
+      var receivedPois = false;
 
       // Essayer d'abord l'endpoint principal /favorites
       try {
@@ -844,6 +850,7 @@ class FavoritesService {
               logDebug('[FAVORITES] Trouvé ${eventFavorites.length} Events favoris');
               logDebug('[FAVORITES] Trouvé ${tourFavorites.length} Tours favoris');
               logDebug('[FAVORITES] Trouvé ${activityFavorites.length} Activities favoris');
+              receivedAll = true;
             }
           }
         }
@@ -861,6 +868,7 @@ class FavoritesService {
               if (dataMap.containsKey('pois')) {
                 final pois = dataMap['pois'] as List;
                 poiFavorites.addAll(pois.map((p) => p['id'] as int));
+                receivedPois = true;
                 logDebug('[FAVORITES] Trouvé ${poiFavorites.length} POIs favoris (via fallback)');
               }
             }
@@ -870,31 +878,41 @@ class FavoritesService {
         }
       }
 
-      // Sauvegarder localement (sans rappeler l'API)
+      if (!receivedAll && !receivedPois) {
+        logDebug('[FAVORITES] Serveur injoignable : favoris locaux conservés');
+        return;
+      }
+
+      // Sauvegarder localement (sans rappeler l'API), seulement ce qui a été reçu
       final prefs = await SharedPreferences.getInstance();
 
       await prefs.setStringList(
         _favoritePoisKey,
         poiFavorites.map((id) => id.toString()).toList(),
       );
-      await prefs.setStringList(
-        _favoriteEventsKey,
-        eventFavorites.map((id) => id.toString()).toList(),
-      );
-      await prefs.setStringList(
-        _favoriteToursKey,
-        tourFavorites.map((id) => id.toString()).toList(),
-      );
-      await prefs.setStringList(
-        _favoriteActivitiesKey,
-        activityFavorites.map((id) => id.toString()).toList(),
-      );
-
-      // Mettre à jour le cache
       _cachedPoiIds = poiFavorites;
-      _cachedEventIds = eventFavorites;
-      _cachedTourIds = tourFavorites;
-      _cachedActivityIds = activityFavorites;
+      if (receivedAll) {
+        await prefs.setStringList(
+          _favoriteEventsKey,
+          eventFavorites.map((id) => id.toString()).toList(),
+        );
+        await prefs.setStringList(
+          _favoriteToursKey,
+          tourFavorites.map((id) => id.toString()).toList(),
+        );
+        await prefs.setStringList(
+          _favoriteActivitiesKey,
+          activityFavorites.map((id) => id.toString()).toList(),
+        );
+        _cachedEventIds = eventFavorites;
+        _cachedTourIds = tourFavorites;
+        _cachedActivityIds = activityFavorites;
+      } else {
+        // Seuls les lieux ont été reçus : relire les autres depuis le stockage
+        _cachedEventIds = null;
+        _cachedTourIds = null;
+        _cachedActivityIds = null;
+      }
       _lastCacheUpdate = DateTime.now();
 
       // Notify listeners that the favorites have changed

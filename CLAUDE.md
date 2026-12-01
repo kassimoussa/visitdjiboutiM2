@@ -209,6 +209,11 @@ The app implements a "0% friction" onboarding:
 - Configurable timeout settings (30s)
 - Language header management for localization
 
+### Favorites sync
+- `FavoritesService.syncFromAPI()` runs at every startup. It must only overwrite the local categories it actually received from the server: when the server is unreachable, local favorites are kept (regression test in `test/favorites_service_test.dart`).
+- Known limit: a favorite changed offline is local only and is overwritten by the server list at the next online sync (no pending-changes queue yet).
+- Tests: `test/auth_service_test.dart` (anonymous user reused without network, token header, login/logout), `test/favorites_service_test.dart`. `AnonymousAuthService.debugResetForTest()` resets the singleton between tests; `FlutterSecureStorage.setMockInitialValues` mocks the keychain.
+
 ### Localization rules
 - Never hardcode user-facing text: add a key to `lib/l10n/app_fr.arb` (template), `app_en.arb` and `app_ar.arb`, then run `flutter gen-l10n`. `untranslated_ar.json` must stay empty.
 - In widgets use `AppLocalizations.of(context)!`. Outside the widget tree (models, `RetryHelper`, services) or in screens built without the localization delegates (crash screen), use `currentL10n()` from `lib/core/utils/l10n_helper.dart`.
@@ -1016,7 +1021,7 @@ try {
 ```
 
 **Features**:
-- Exponential backoff: 1s → 2s → 4s → 8s (max 10s)
+- Exponential backoff: 1s → 2s → 4s → 8s (max 10s), computed by `RetryHelper.retryDelay()` (tested in `test/retry_helper_test.dart`)
 - Automatic retry for: timeouts, connection errors, server errors (5xx)
 - Skip retry for: cancelled requests, client errors (4xx), certificate errors
 - Comprehensive logging with `[RETRY]` tags

@@ -29,7 +29,7 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 4 | Démarrage bloquant (réseau avant `runApp`) | 🟠 Important | ✅ Fait, testé sans réseau sur simulateur iOS |
 | 5 | Aucune remontée des erreurs (Crashlytics) | 🟠 Important | 🟡 Partiel : intégré (Dart, Android, symboles iOS), **reste à vérifier** sur un vrai crash (Android et Mac) |
 | 6 | Permission de localisation en arrière-plan | 🟠 Important | ✅ Fait |
-| 7 | Aucun test automatisé | 🟠 Important | 🟡 Partiel : 78 tests ajoutés (infos pratiques, démarrage, cache, contenu hors ligne, localisation), auth / retry / favoris à tester |
+| 7 | Aucun test automatisé | 🟠 Important | ✅ Fait : 109 tests, tous réussis (dont auth, retry, favoris et écran d'erreur traduit) |
 | 8 | Migration de la carte : MapLibre + OpenFreeMap | Amélioration | ✅ Fait |
 | 9 | Mise à jour de Gradle / AGP / Kotlin | Bloquant build | ✅ Fait, build debug réussi |
 | 10 | Migration vers le Built-in Kotlin (AGP 9) | Maintenance | ✅ Fait, **migration du stockage sécurisé à tester** |
@@ -234,8 +234,16 @@ Le projet ne démarrait plus sur le simulateur iOS 27 : le build échouait, puis
 
 - [test/widget_test.dart](test/widget_test.dart) est le test « compteur » du template Flutter. Il échoue, car l'app n'a pas de bouton `+`.
 - [x] **78 vrais tests ajoutés** (30/11/2026) : 9 pour les infos pratiques, 8 pour le démarrage (point 4), 28 pour le cache, 30 pour le contenu hors ligne (point 13) et 3 pour la localisation (point 14). Détail des 9 premiers : [practical_info_test.dart](test/practical_info_test.dart) couvre le modèle (sur une vraie réponse de l'API) et la page « Infos pratiques » (chargement, échec puis nouvelle tentative, sections dépliées).
-- [ ] Remplacer le test « compteur » par de vrais tests (il échoue toujours).
-- [ ] Écrire en priorité des tests unitaires pour les services : cache, auth, retry, favoris.
+- [x] **Test « compteur » remplacé** (01/12/2026) : [widget_test.dart](test/widget_test.dart) vérifie l'écran d'erreur dans les 3 langues, le sens droite-à-gauche en arabe et le bouton « Réessayer » (6 tests).
+- [x] **Services testés** (01/12/2026) :
+  - [retry_helper_test.dart](test/retry_helper_test.dart) (11) : délais entre tentatives, erreurs retentées ou non (réseau, 5xx oui ; 4xx, annulation non), abandon après le nombre maximum, messages traduits sans détail technique ;
+  - [auth_service_test.dart](test/auth_service_test.dart) (6) : utilisateur anonyme retrouvé sans réseau au relancement, jeton envoyé dans `Authorization`, connexion réussie ou refusée, session retrouvée au relancement, déconnexion qui efface le jeton et les réservations en cache ;
+  - [favorites_service_test.dart](test/favorites_service_test.dart) (8) : ajout, retrait, doublons, ajout hors ligne, synchronisation depuis le serveur.
+- [x] **Deux bugs trouvés et corrigés en écrivant les tests** :
+  - **Favoris effacés au démarrage hors ligne** : `FavoritesService.syncFromAPI()`, appelé à chaque démarrage, enregistrait des listes vides quand le serveur ne répondait pas, et effaçait tous les favoris locaux. Si seul le repli `/favorites/pois` répondait, les favoris d'événements, de circuits et d'activités étaient effacés. Désormais, seules les catégories reçues remplacent les données locales. Les deux tests de régression échouent bien sur l'ancien code.
+  - **Délai entre deux tentatives** (`RetryHelper`) : la formule donnait 0 ms puis 2 s, 4 s ; la première nouvelle tentative partait sans attendre. C'est maintenant 1 s, 2 s, 4 s, 8 s (plafond 10 s), comme documenté.
+- [ ] **Favori modifié hors ligne, puis écrasé par le serveur** : un favori ajouté ou retiré hors ligne n'est enregistré que localement (l'appel à l'API échoue en silence). À la synchronisation suivante en ligne, la liste du serveur le remplace. Il faudrait une file des modifications en attente, envoyée au retour du réseau.
+- [ ] Les préférences de l'utilisateur anonyme ne sont jamais relues (`_loadStoredPreferences` parse un objet vide) : elles reviennent aux valeurs par défaut à chaque lancement.
 
 ---
 
@@ -381,7 +389,7 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 
 1. `flutter pub get` puis `flutter gen-l10n` (les fichiers de traduction générés sont versionnés).
 2. iOS : `cd ios && pod install`. La cible est 15.5 et le cycle de vie UIScene est obligatoire (voir « iOS Build Constraints » dans `CLAUDE.md`).
-3. `flutter test` : 78 réussis, 1 échec connu (`widget_test.dart`, le test « compteur » du modèle Flutter).
+3. `flutter test` : 109 tests, tous réussis.
 4. `flutter analyze` : 0 erreur, 84 remarques (83 dépréciations `material_ui` + 1 dans un fichier généré).
 
 **Pièges à connaître**
