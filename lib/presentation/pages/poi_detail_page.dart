@@ -38,7 +38,6 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
   bool _isLoading = true;
   bool _showTitle = false;
   Poi? _detailedPoi;
-  String? _errorMessage;
 
   @override
   void initState() {
@@ -117,30 +116,47 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
     );
   }
 
+  /// Chargement progressif : la page s'affiche tout de suite avec les données
+  /// de la liste ([widget.poi]), puis avec la fiche en cache si ce lieu a déjà
+  /// été ouvert, puis avec la version à jour du serveur. Avant le 01/12/2026,
+  /// un indicateur de chargement plein écran attendait la réponse du réseau.
   Future<void> _loadPoiDetails() async {
-    try {
-      final ApiResponse<Poi> response = await _poiService.getPoiById(
-        widget.poi.id,
-      );
+    final cached = await _poiService.getCachedPoiDetail(widget.poi.id);
+    if (cached != null && mounted && _detailedPoi == null) {
+      setState(() => _detailedPoi = cached);
+    }
 
-      if (response.isSuccess && response.hasData) {
-        setState(() {
-          _detailedPoi = response.data!;
-          _isLoading = false;
-        });
-      } else {
-        setState(() {
-          _errorMessage =
-              response.message ?? AppLocalizations.of(context)!.commonError;
-          _isLoading = false;
-        });
-      }
+    ApiResponse<Poi>? response;
+    try {
+      response = await _poiService.getPoiById(widget.poi.id);
     } catch (e) {
+      response = null;
+    }
+    if (!mounted) return;
+
+    if (response != null && response.isSuccess && response.hasData) {
       setState(() {
-        _errorMessage = AppLocalizations.of(context)!.commonConnectionError;
+        _detailedPoi = response!.data!;
         _isLoading = false;
       });
+      return;
     }
+
+    // Échec : on garde ce qui est déjà affiché et on le signale discrètement.
+    setState(() => _isLoading = false);
+    final l10n = AppLocalizations.of(context)!;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(response?.message ?? l10n.commonConnectionError),
+        action: SnackBarAction(
+          label: l10n.commonRetry,
+          onPressed: () {
+            setState(() => _isLoading = true);
+            _loadPoiDetails();
+          },
+        ),
+      ),
+    );
   }
 
   @override
@@ -209,87 +225,6 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
   @override
   Widget build(BuildContext context) {
     Responsive.init(context);
-    if (_isLoading) {
-      return Scaffold(
-        body: Stack(
-          children: [
-            const Center(
-              child: CircularProgressIndicator(color: Color(0xFF3860F8)),
-            ),
-            Positioned(
-              top: MediaQuery.of(context).padding.top + 10,
-              left: 16,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.4),
-                  shape: BoxShape.circle,
-                ),
-                child: IconButton(
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.arrow_back, color: Colors.white),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    if (_errorMessage != null) {
-      return Scaffold(
-        body: Stack(
-          children: [
-            Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.error_outline, size: 64, color: Colors.grey[400]),
-                  SizedBox(height: 16.h),
-                  Text(
-                    _errorMessage!,
-                    style: TextStyle(
-                      fontSize: ResponsiveConstants.body1,
-                      color: Colors.grey[600],
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(height: 16.h),
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        _isLoading = true;
-                        _errorMessage = null;
-                      });
-                      _loadPoiDetails();
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF3860F8),
-                      foregroundColor: Colors.white,
-                    ),
-                    child: Text(AppLocalizations.of(context)!.commonRetry),
-                  ),
-                ],
-              ),
-            ),
-            Positioned(
-              top: MediaQuery.of(context).padding.top + 10,
-              left: 16,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.4),
-                  shape: BoxShape.circle,
-                ),
-                child: IconButton(
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.arrow_back, color: Colors.white),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
     final poi = _detailedPoi ?? widget.poi;
 
     return Scaffold(
@@ -347,6 +282,22 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
               ),
             ],
           ),
+
+          // Mise à jour de la fiche en cours : fine barre, sans bloquer l'écran
+          if (_isLoading)
+            const Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: SafeArea(
+                bottom: false,
+                child: LinearProgressIndicator(
+                  minHeight: 3,
+                  color: Color(0xFF3860F8),
+                  backgroundColor: Colors.transparent,
+                ),
+              ),
+            ),
 
           AnimatedPositioned(
             duration: const Duration(milliseconds: 200),

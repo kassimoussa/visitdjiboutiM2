@@ -73,14 +73,18 @@ class _EventDetailPageState extends State<EventDetailPage> {
   }
 
   Future<void> _loadEventDetails() async {
+    // Affichage immédiat avec les données de la liste ; la fiche complète
+    // remplace ensuite ces données (avant, un écran de chargement attendait le réseau).
     setState(() {
+      _eventDetails ??= widget.event;
       _isLoading = true;
       _errorMessage = null;
     });
 
     try {
       final ApiResponse<Event> response = await _eventService.getEventById(widget.event.id);
-      
+      if (!mounted) return;
+
       if (response.isSuccess && response.hasData) {
         setState(() {
           _eventDetails = response.data!;
@@ -94,6 +98,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
         });
       }
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _eventDetails = widget.event;
         _isLoading = false;

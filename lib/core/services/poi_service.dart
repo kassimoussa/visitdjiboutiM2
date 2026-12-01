@@ -225,6 +225,20 @@ class PoiService {
     }
   }
 
+  /// Fiche détaillée déjà en cache (même périmée), sans appel réseau, pour un
+  /// affichage immédiat pendant que [getPoiById] récupère la version à jour.
+  Future<Poi?> getCachedPoiDetail(dynamic id) async {
+    try {
+      final cacheKey =
+          'poi_detail_${id}_${_localizationService.currentLanguageCode}';
+      final cached =
+          await _cacheService.getStaleData<Map<String, dynamic>>(cacheKey);
+      return cached == null ? null : Poi.fromJson(cached);
+    } catch (e) {
+      return null;
+    }
+  }
+
   Future<ApiResponse<Poi>> getPoiById(dynamic id) async {
     final currentLang = _localizationService.currentLanguageCode;
     final cacheKey = 'poi_detail_${id}_$currentLang';

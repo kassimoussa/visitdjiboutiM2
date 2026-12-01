@@ -9,7 +9,6 @@ import '../../core/services/tour_service.dart';
 import '../../core/services/favorites_service.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../../core/utils/retry_helper.dart';
-import '../widgets/shimmer_loading.dart';
 import '../widgets/tour_reservation_form_widget.dart';
 import '../widgets/contact_operator_button.dart';
 import 'tour_gallery_page.dart';
@@ -73,11 +72,13 @@ class _TourDetailPageState extends State<TourDetailPage> {
 
     try {
       final tour = await _tourService.getTourDetails(widget.tour.id);
+      if (!mounted) return;
       setState(() {
         _detailedTour = tour;
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _errorMessage = AppLocalizations.of(context)!.tourErrorLoading(RetryHelper.getErrorMessage(e));
         _isLoading = false;
@@ -172,25 +173,35 @@ class _TourDetailPageState extends State<TourDetailPage> {
   Widget build(BuildContext context) {
     final tour = _detailedTour ?? widget.tour;
 
+    // Affichage immédiat avec les données de la liste (widget.tour) ; l'écran
+    // d'erreur n'apparaît que si rien d'autre n'est disponible. La réservation
+    // attend la fiche complète.
+    final showError = _errorMessage != null && _detailedTour == null && !_isLoading;
     return Scaffold(
-      body: _isLoading
-          ? _buildLoadingState()
-          : _errorMessage != null
-              ? _buildErrorState()
-              : _buildTourDetail(tour),
-      bottomNavigationBar: !_isLoading && _errorMessage == null
+      body: showError
+          ? _buildErrorState()
+          : Stack(
+              children: [
+                _buildTourDetail(tour),
+                if (_isLoading)
+                  const Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: SafeArea(
+                      bottom: false,
+                      child: LinearProgressIndicator(
+                        minHeight: 3,
+                        color: Color(0xFF3860F8),
+                        backgroundColor: Colors.transparent,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+      bottomNavigationBar: _detailedTour != null
           ? _buildBookingSection(tour)
           : null,
-    );
-  }
-
-  Widget _buildLoadingState() {
-    return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: ShimmerLoading(child: AppBar()),
-      ),
-      body: const Center(child: CircularProgressIndicator()),
     );
   }
 

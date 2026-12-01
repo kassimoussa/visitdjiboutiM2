@@ -29,7 +29,7 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 4 | Démarrage bloquant (réseau avant `runApp`) | 🟠 Important | ✅ Fait, testé sans réseau sur simulateur iOS |
 | 5 | Aucune remontée des erreurs (Crashlytics) | 🟠 Important | 🟡 Partiel : intégré (Dart, Android, symboles iOS), **reste à vérifier** sur un vrai crash (Android et Mac) |
 | 6 | Permission de localisation en arrière-plan | 🟠 Important | ✅ Fait |
-| 7 | Aucun test automatisé | 🟠 Important | ✅ Fait : 119 tests, tous réussis (dont auth, retry, favoris et écran d'erreur traduit) |
+| 7 | Aucun test automatisé | 🟠 Important | ✅ Fait : 128 tests, tous réussis (dont auth, retry, favoris et écran d'erreur traduit) |
 | 8 | Migration de la carte : MapLibre + OpenFreeMap | Amélioration | ✅ Fait |
 | 9 | Mise à jour de Gradle / AGP / Kotlin | Bloquant build | ✅ Fait, build debug réussi |
 | 10 | Migration vers le Built-in Kotlin (AGP 9) | Maintenance | ✅ Fait, **migration du stockage sécurisé à tester** |
@@ -328,11 +328,16 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 - [x] **Fichiers inutilisés supprimés** : `LanguageRestartPage`, `RegionListPage`, `CategoryFilterWidget`. `ConversionTriggerService` / `ConversionPrompt` sont gardés (fonction prévue, jamais branchée) et traduits.
 - [x] **Bugs trouvés en traduisant** : l'indicateur de chargement des boutons « Synchroniser » / « Télécharger » (mode hors ligne) dépendait du texte français du titre ; il ne s'affichait jamais en anglais ou en arabe. Il suit maintenant l'état réel. Les messages d'erreur de connexion et d'inscription n'affichent plus le détail technique de l'exception (`$e`).
 
+- [x] **`reservations_page.dart` découpé (01/12/2026)** : 2 033 → 766 lignes. La page garde le chargement, la liste et les actions (annuler, supprimer) ; le reste est dans [widgets/reservations/](lib/presentation/widgets/reservations/) : `reservation_cards.dart` (3 cartes avec callbacks), `reservation_details_sheets.dart` (3 fiches de détail), `reservation_formatting.dart` (dates, couleurs, lignes) et `reservation_buckets.dart` (rangement par section, logique pure). Comportement inchangé, sauf deux corrections :
+  - **dernière réservation qui ne disparaissait pas** : une réponse vide du serveur (circuits, activités) était ignorée ; après l'annulation ou la suppression de la dernière réservation, elle restait affichée. Une réponse réussie remplace maintenant toujours la liste ;
+  - le message d'erreur n'affiche plus le détail technique de l'exception.
+  - 9 tests ([reservations_test.dart](test/reservations_test.dart)) : dates passées, formatage, rangement par section, boutons des cartes. Non vérifié à l'écran.
+
 ### Reste à faire
 
 | Problème | Détail |
 | --- | --- |
-| **Fichiers trop gros** | `reservations_page.dart` fait 2033 lignes ; `event_detail` et `poi_detail` font environ 1500 lignes, `tour_detail`, `tour_operator_detail` et `activity_detail` de 1100 à 1300 (après le retrait du code mort). Il faut les découper en widgets. |
+| **Fichiers trop gros** | ~~`reservations_page.dart` fait 2033 lignes~~ (découpé le 01/12/2026, voir plus haut) ; `event_detail` et `poi_detail` font environ 1500 lignes, `tour_detail`, `tour_operator_detail` et `activity_detail` de 1100 à 1300 (après le retrait du code mort). Il faut les découper en widgets. |
 | **Duplication** | Les pages détail des POI, événements, activités et tours ont la même structure, de même que 4 formulaires de réservation. Un composant générique réduirait beaucoup de code. |
 | **Gestion d'état hybride** | `flutter_riverpod` est installé, mais il n'est utilisé que dans 4 fichiers. Le reste repose sur 29 singletons et `setState`. Il vaut mieux généraliser Riverpod, déjà présent, plutôt que migrer vers BLoC. |
 | **Cache** | `cache_service.dart` stocke de gros JSON dans `SharedPreferences`. Hive, Isar ou sqflite conviendraient mieux. |
@@ -353,6 +358,10 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 ---
 
 ## Nouveaux points apparus pendant les travaux
+
+- [x] **Pages de détail lentes à s'ouvrir (01/12/2026)** : les fiches lieu, événement et circuit affichaient un écran de chargement plein écran jusqu'à la réponse du réseau, alors qu'elles avaient déjà les données de la liste. Elles s'affichent maintenant **immédiatement** avec ces données (puis, pour les lieux, avec la fiche en cache si elle a déjà été ouverte) et se complètent quand la fiche arrive, avec une fine barre de progression en haut. En cas d'échec, le contenu reste affiché (message discret avec « Réessayer » pour les lieux). La réservation d'un circuit attend la fiche complète. La page d'activité ne reçoit qu'un identifiant : non concernée.
+- [ ] **Images trop lourdes (mesuré le 01/12/2026)** : les 23 photos à la une des lieux pèsent **6,7 Mo** (moyenne 300 Ko, jusqu'à 875 Ko) et mettent 0,6 à 1,7 s chacune à arriver. L'API ne fournit pas de miniature (`thumbnail_url` = image originale). À faire côté backend : générer des miniatures (environ 400 px de large, WebP ou JPEG qualité 75) pour les listes et une version moyenne (environ 1 200 px) pour les fiches ; l'app pourra ensuite utiliser la miniature dans les listes.
+- [ ] **Listes lentes et lourdes côté API** : `GET /pois?per_page=15` répond en 0,7 à 0,9 s (premier octet) pour 70 Ko, contre 0,3 s pour la fiche d'un lieu. Chaque lieu de la liste embarque ses opérateurs avec leur description complète, et chaque page renvoie la liste des filtres et des catégories. À vérifier côté backend : requêtes N+1 (eager loading), champs inutiles dans les listes.
 
 - [ ] **Pages légales à faire valider** (trouvé le 01/12/2026) :
   - Deux versions des Conditions existaient : celle affichée par l'app (gardée et traduite) et une autre, plus ancienne ou plus récente, dans les fichiers ARB, avec d'autres coordonnées (`info@…` au lieu de `legal@visitdjibouti.dj`). Elle a été remplacée par la version affichée.
@@ -393,7 +402,7 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 
 1. `flutter pub get` puis `flutter gen-l10n` (les fichiers de traduction générés sont versionnés).
 2. iOS : `cd ios && pod install`. La cible est 15.5 et le cycle de vie UIScene est obligatoire (voir « iOS Build Constraints » dans `CLAUDE.md`).
-3. `flutter test` : 119 tests, tous réussis.
+3. `flutter test` : 128 tests, tous réussis.
 4. `flutter analyze` : 0 erreur, 84 remarques (83 dépréciations `material_ui` + 1 dans un fichier généré).
 
 **Pièges à connaître**
