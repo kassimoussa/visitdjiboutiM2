@@ -1346,8 +1346,9 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                         validator: (value) {
                           if (value?.isEmpty ?? true) return fieldRequiredText;
                           final count = int.tryParse(value!);
-                          if (count == null || count < 1)
+                          if (count == null || count < 1) {
                             return invalidNumberText;
+                          }
                           // Valider contre availableSpots (places restantes) seulement si défini
                           // Si null, cela signifie qu'il n'y a pas de limite
                           if (widget.event.availableSpots != null &&
@@ -1380,8 +1381,9 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                             prefixIcon: const Icon(Icons.person),
                           ),
                           validator: (value) {
-                            if (value?.isEmpty ?? true)
+                            if (value?.isEmpty ?? true) {
                               return fieldRequiredText;
+                            }
                             return null;
                           },
                         ),
@@ -1397,8 +1399,9 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                             prefixIcon: const Icon(Icons.email),
                           ),
                           validator: (value) {
-                            if (value?.isEmpty ?? true)
+                            if (value?.isEmpty ?? true) {
                               return fieldRequiredText;
+                            }
                             if (!RegExp(
                               r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
                             ).hasMatch(value!)) {
@@ -1419,8 +1422,9 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                             prefixIcon: const Icon(Icons.phone),
                           ),
                           validator: (value) {
-                            if (value?.isEmpty ?? true)
+                            if (value?.isEmpty ?? true) {
                               return fieldRequiredText;
+                            }
                             return null;
                           },
                         ),
