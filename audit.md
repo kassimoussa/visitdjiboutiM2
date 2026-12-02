@@ -29,7 +29,7 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 4 | Démarrage bloquant (réseau avant `runApp`) | 🟠 Important | ✅ Fait, testé sans réseau sur simulateur iOS |
 | 5 | Aucune remontée des erreurs (Crashlytics) | 🟠 Important | 🟡 Partiel : intégré (Dart, Android, symboles iOS), **reste à vérifier** sur un vrai crash (Android et Mac) |
 | 6 | Permission de localisation en arrière-plan | 🟠 Important | ✅ Fait |
-| 7 | Aucun test automatisé | 🟠 Important | ✅ Fait : 128 tests, tous réussis (dont auth, retry, favoris et écran d'erreur traduit) |
+| 7 | Aucun test automatisé | 🟠 Important | ✅ Fait : 175 tests, tous réussis (dont auth, retry, favoris, écran d'erreur traduit, présentation du pays et tour-opérateurs) |
 | 8 | Migration de la carte : MapLibre + OpenFreeMap | Amélioration | ✅ Fait |
 | 9 | Mise à jour de Gradle / AGP / Kotlin | Bloquant build | ✅ Fait, build debug réussi |
 | 10 | Migration vers le Built-in Kotlin (AGP 9) | Maintenance | ✅ Fait, **migration du stockage sécurisé à tester** |
@@ -37,6 +37,8 @@ L'application est riche en fonctionnalités : POI, événements, activités, tou
 | 12 | iOS : GoogleMaps retiré, MapLibre installé | Maintenance | ✅ Fait, build simulateur réussi, carte vérifiée sur simulateur (affichage, regroupements, fiche d'un lieu) |
 | 13 | Mode hors ligne inutilisable après relance | 🟠 Important | ✅ Fait, vérifié sur simulateur (reste : carte, appareil réel) |
 | 14 | Carte : points sans réaction, bouton de localisation qui tourne sans fin | 🟠 Important | ✅ Fait, vérifié sur simulateur |
+| 15 | Écran « Présentation du pays » en dur dans l'app | Amélioration | ✅ Fait : contenu et photos viennent maintenant de l'API (`/country-presentation`), vérifié sur simulateur |
+| 16 | Liste des tour-opérateurs tronquée à 15 sur 94 | 🟠 Important | ✅ Fait, vérifié sur le vrai serveur (94 chargés) |
 | — | Qualité du code (voir la section dédiée) | 🟡 Moyen | 🟡 Partiel : analyse nettoyée (202 → 84 remarques), restent les gros chantiers |
 | — | Hygiène du projet (voir la section dédiée) | 🔵 Faible | 🟡 Presque terminé (paquets à mettre à jour) |
 
@@ -303,6 +305,29 @@ L'app affichait « Mode hors ligne – Données en cache disponibles », mais **
 - [x] **3 tests** : [location_service_test.dart](test/location_service_test.dart) (faux plugin sans signal GPS).
 
 **Vérification** (simulateur) : le bouton cesse de tourner après 10 s, et le toucher sur un lieu ouvre sa fiche (confirmé à la main).
+
+### 15. Présentation du pays pilotée par l'API — ✅ fait
+
+**Avant :** les textes (33 clés de traduction) et 7 photos chargées directement depuis Wikimedia Commons (risque d'erreur 429) étaient écrits en dur dans l'app.
+
+**Maintenant (02/12/2026) :** le back-end fournit `GET /api/country-presentation` (administrable, traduit côté serveur, photos hébergées chez nous avec leurs variantes WebP).
+
+- [x] [country_presentation.dart](lib/core/models/country_presentation.dart) : modèle tolérant (un élément incomplet est ignoré, une clé d'icône inconnue prend l'icône `info`).
+- [x] [country_presentation_service.dart](lib/core/services/country_presentation_service.dart) : cache par langue (1 h), repli sur la dernière version connue hors ligne ou si le serveur tombe, jamais masqué si le contenu a été supprimé (404).
+- [x] L'accueil affiche la carte depuis le cache puis la remplace par la version à jour ; elle est préchargée pendant le splash (avec sa photo) et incluse dans le téléchargement hors ligne (photos comprises). Si rien n'est disponible, la carte est simplement absente.
+- [x] La page dédiée reçoit le contenu de l'accueil (ouverture immédiate), sinon le charge (erreur avec nouvel essai, actualisation par glissement). Grand format pour la carte, l'en-tête et les sections, vignettes pour les crédits.
+- [x] Supprimés : `country_photos.dart` et les 32 clés de traduction de contenu (reste `countryPageTitle`, et `splashCountryName` pour le pied du splash).
+- [x] **21 tests** : [country_presentation_test.dart](test/country_presentation_test.dart), sur la vraie réponse de l'API (`test/fixtures/country_presentation_fr.json`).
+- [ ] À vérifier : les textes en anglais et en arabe (seule la réponse française est dans les tests) et l'affichage de droite à gauche de la page.
+
+### 16. Liste des tour-opérateurs tronquée — ✅ fait
+
+**Constat :** l'app n'affichait que 15 opérateurs alors que le serveur en a 94. L'API pagine (15 par page par défaut, `per_page` plafonné à 50 : au-delà, erreur 422) et l'app ne lisait que la première page.
+
+- [x] `TourOperatorService.getTourOperators()` lit **toutes les pages** (50 par page, soit 2 requêtes pour 94 opérateurs ; les pages suivantes en parallèle), sans doublon, avec un garde-fou de 20 pages. Les pages sont mises en cache une par une : tout reste disponible hors ligne.
+- [x] Si une page suivante échoue, les autres opérateurs s'affichent quand même et la page manquante est redemandée à l'ouverture suivante. Si la première page échoue, c'est une erreur, comme avant.
+- [x] **10 tests** : [tour_operator_service_test.dart](test/tour_operator_service_test.dart), avec un faux serveur qui pagine comme le vrai.
+- [ ] Un écran qui afficherait 94 opérateurs d'un coup est long à faire défiler : une recherche ou un filtre par région serait utile.
 
 ---
 
