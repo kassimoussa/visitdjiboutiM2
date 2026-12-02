@@ -2546,7 +2546,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get splashInitializingUser => 'جارٍ إعداد ملفك...';
 
   @override
-  String get splashPreloadingImages => 'جارٍ تحميل الصور مسبقًا...';
+  String get splashLoadingContent => 'جارٍ تحميل المحتوى...';
 
   @override
   String get splashReady => 'جاهز!';

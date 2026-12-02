@@ -33,6 +33,7 @@ class TourService {
     int perPage = 15,
     int page = 1,
     bool useCache = true,
+    bool cacheOnly = false,
   }) async {
     // print('[TOUR SERVICE] Requête API vers: ${ApiConstants.tours}');
 
@@ -95,6 +96,7 @@ class TourService {
     // mises en cache, avec une clé par requête et par langue.
     final cacheable = page == 1 && (search == null || search.isEmpty) && latitude == null;
     if (!cacheable) {
+      if (cacheOnly) throw StateError('Requête non mise en cache');
       return TourListResponse.fromJson(await fetch());
     }
 
@@ -108,6 +110,7 @@ class TourService {
       fetch: fetch,
       parse: TourListResponse.fromJson,
       useCache: useCache,
+      cacheOnly: cacheOnly,
       ttl: const Duration(minutes: 30),
     );
   }
@@ -160,6 +163,7 @@ class TourService {
     int limit = 10,
     int page = 1,
     bool useCache = true,
+    bool cacheOnly = false,
   }) async {
     var response = await getTours(
       featured: true,
@@ -168,6 +172,7 @@ class TourService {
       sortBy: 'created_at',
       sortOrder: 'desc',
       useCache: useCache,
+      cacheOnly: cacheOnly,
     );
 
     // Fallback : si aucun tour featured, charger tous les tours
@@ -178,6 +183,7 @@ class TourService {
         sortBy: 'created_at',
         sortOrder: 'desc',
         useCache: useCache,
+        cacheOnly: cacheOnly,
       );
     }
 

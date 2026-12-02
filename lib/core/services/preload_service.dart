@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'poi_service.dart';
-import 'event_service.dart';
 import 'cache_service.dart';
 import 'localization_service.dart';
 
@@ -10,48 +9,31 @@ class PreloadService {
   PreloadService._internal();
 
   final PoiService _poiService = PoiService();
-  final EventService _eventService = EventService();
   final CacheService _cacheService = CacheService();
   final LocalizationService _localizationService = LocalizationService();
 
   bool _isPreloading = false;
   final List<String> _criticalRegions = ['Djibouti', 'Tadjourah', 'Ali Sabieh'];
 
-  /// Précharge les données critiques au démarrage de l'app
+  /// Précharge les pages des régions principales.
+  ///
+  /// Le contenu de l'accueil est préchargé par le splash
+  /// (`HomeContentService.warmUp`) et rechargé par l'accueil lui-même au
+  /// changement de langue. Avant le 02/12/2026, ce service le rechargeait
+  /// aussi, en double, au même moment que l'accueil.
   Future<void> preloadCriticalData({bool forceRefresh = false}) async {
     if (_isPreloading) return;
     
     _isPreloading = true;
-    // print('[PRELOAD] Démarrage du préchargement des données critiques...');
 
     try {
-      // Précharger en parallèle pour optimiser les performances
-      await Future.wait([
-        _preloadMainPageData(forceRefresh: forceRefresh),
-        _preloadCriticalRegions(forceRefresh: forceRefresh),
-        _preloadUpcomingEvents(forceRefresh: forceRefresh),
-      ], eagerError: false); // Continue même si une requête échoue
+      await _preloadCriticalRegions(forceRefresh: forceRefresh);
 
       // print('[PRELOAD] Préchargement terminé avec succès');
     } catch (e) {
       // print('[PRELOAD] Erreur lors du préchargement: $e');
     } finally {
       _isPreloading = false;
-    }
-  }
-
-  /// Précharge les données de la page d'accueil
-  Future<void> _preloadMainPageData({bool forceRefresh = false}) async {
-    try {
-      // Mêmes paramètres que l'écran d'accueil : chaque requête a sa propre
-      // entrée de cache, donc le préchargement ne sert que s'ils sont identiques.
-      await _poiService.getPois(
-        perPage: 15,
-        useCache: !forceRefresh,
-      );
-      // print('[PRELOAD] POIs populaires préchargés');
-    } catch (e) {
-      // print('[PRELOAD] Échec préchargement POIs populaires: $e');
     }
   }
 
@@ -74,23 +56,6 @@ class PreloadService {
     });
 
     await Future.wait(futures, eagerError: false);
-  }
-
-  /// Précharge les événements à venir
-  Future<void> _preloadUpcomingEvents({bool forceRefresh = false}) async {
-    try {
-      // Mêmes paramètres que l'écran d'accueil
-      await _eventService.getEvents(
-        status: 'upcoming',
-        perPage: 5,
-        sortBy: 'start_date',
-        sortOrder: 'asc',
-        useCache: !forceRefresh,
-      );
-      // print('[PRELOAD] Événements à venir préchargés');
-    } catch (e) {
-      // print('[PRELOAD] Échec préchargement événements: $e');
-    }
   }
 
   /// Précharge une région spécifique (appelée quand l'utilisateur navigue)
@@ -158,8 +123,9 @@ class PreloadService {
     // Écouter les changements de langue pour recharger automatiquement
     _localizationService.addListener(_onLanguageChanged);
     
-    // Précharger les données critiques après un court délai
-    Future.delayed(const Duration(seconds: 2), () {
+    // Régions préchargées après le démarrage, pour ne pas concurrencer le
+    // contenu de l'accueil (splash puis HomePage).
+    Future.delayed(const Duration(seconds: 8), () {
       preloadCriticalData();
     });
   }

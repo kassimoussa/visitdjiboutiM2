@@ -4816,11 +4816,11 @@ abstract class AppLocalizations {
   /// **'Initialisation de l\'utilisateur...'**
   String get splashInitializingUser;
 
-  /// No description provided for @splashPreloadingImages.
+  /// No description provided for @splashLoadingContent.
   ///
   /// In fr, this message translates to:
-  /// **'Préchargement des images...'**
-  String get splashPreloadingImages;
+  /// **'Chargement du contenu...'**
+  String get splashLoadingContent;
 
   /// No description provided for @splashReady.
   ///

@@ -1013,7 +1013,7 @@
   "regionNoPlacesYet": "لا توجد معالم مسجلة في منطقة {region} حتى الآن.",
   "splashInitializing": "جارٍ التهيئة...",
   "splashInitializingUser": "جارٍ إعداد ملفك...",
-  "splashPreloadingImages": "جارٍ تحميل الصور مسبقًا...",
+  "splashLoadingContent": "جارٍ تحميل المحتوى...",
   "splashReady": "جاهز!",
   "splashTagline": "اكتشف عجائب جيبوتي",
   "toursNoneFoundFor": "لم يتم العثور على جولات لـ \"{query}\"",

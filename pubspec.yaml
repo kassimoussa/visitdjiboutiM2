@@ -71,6 +71,7 @@ dependencies:
   share_plus: ^13.3.1
   country_flags: ^4.1.1
   maplibre_gl: ^0.28.1
+  lottie: ^3.8.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -104,8 +105,8 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/images/logo_visitdjibouti.png
     - assets/images/
+    - assets/animations/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -133,16 +134,25 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
+# Icône générée depuis le logo texte par tool/branding/make_logo.py (assets/icon/).
+# Le premier plan adaptatif est plus petit (60 %) : Android peut le découper en cercle.
+# Après modification : dart run flutter_launcher_icons
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/images/logo_visitdjibouti.png"
+  remove_alpha_ios: true
+  image_path: "assets/icon/app_icon.png"
   adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "assets/images/logo_visitdjibouti.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
 
+# Splash natif : écran blanc sans logo, car SplashPage anime l'apparition du
+# logo (assets/animations/splash_logo.json). Android 12+ affiche l'icône de
+# l'app si aucune image n'est donnée : d'où une image transparente.
+# Pour revenir à un logo fixe : image "assets/images/logo_texte.png" (1040 px lu
+# en 4x = 260 dp) et android_12 "assets/images/splash_android12.png".
+# Après modification : dart run flutter_native_splash:create
 flutter_native_splash:
   color: "#FFFFFF"
-  image: "assets/images/logo_visitdjibouti.png"
   android_12:
-    image: "assets/images/logo_visitdjibouti.png"
+    image: "assets/images/splash_blank_android12.png"
     color: "#FFFFFF"

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import '../widgets/progressive_image.dart';
 import '../../../core/utils/responsive.dart';
 import '../../core/models/activity.dart';
 import '../../core/models/tour_operator.dart';
@@ -65,8 +66,12 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
     });
 
     try {
-      final activity = await _activityService.getActivityDetails(widget.activityId);
-      final isFav = await _favoritesService.isActivityFavorite(widget.activityId);
+      final activity = await _activityService.getActivityDetails(
+        widget.activityId,
+      );
+      final isFav = await _favoritesService.isActivityFavorite(
+        widget.activityId,
+      );
       setState(() {
         _activity = activity;
         _isFavorite = isFav;
@@ -74,7 +79,9 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
       });
     } catch (e) {
       setState(() {
-        _errorMessage = AppLocalizations.of(context)!.activityDetailErrorLoading(RetryHelper.getErrorMessage(e));
+        _errorMessage = AppLocalizations.of(
+          context,
+        )!.activityDetailErrorLoading(RetryHelper.getErrorMessage(e));
         _isLoading = false;
       });
     }
@@ -84,10 +91,12 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF3860F8)))
+          ? const Center(
+              child: CircularProgressIndicator(color: Color(0xFF3860F8)),
+            )
           : _errorMessage != null
-              ? _buildErrorState()
-              : _buildActivityDetail(),
+          ? _buildErrorState()
+          : _buildActivityDetail(),
       bottomNavigationBar: !_isLoading && _errorMessage == null
           ? _buildRegistrationButton()
           : null,
@@ -180,17 +189,19 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                           ),
 
                           // Description
-                          if ((_activity!.description != null && _activity!.description!.trim().isNotEmpty) ||
-                              (_activity!.shortDescription != null && _activity!.shortDescription!.trim().isNotEmpty))
+                          if ((_activity!.description != null &&
+                                  _activity!.description!.trim().isNotEmpty) ||
+                              (_activity!.shortDescription != null &&
+                                  _activity!.shortDescription!
+                                      .trim()
+                                      .isNotEmpty))
                             Container(
                               margin: Responsive.symmetric(horizontal: 24),
                               padding: Responsive.all(20),
                               decoration: BoxDecoration(
                                 color: Colors.grey[50],
                                 borderRadius: BorderRadius.circular(16.r),
-                                border: Border.all(
-                                  color: Colors.grey[200]!,
-                                ),
+                                border: Border.all(color: Colors.grey[200]!),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -200,8 +211,12 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                                       Container(
                                         padding: Responsive.all(8),
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFF3860F8).withValues(alpha: 0.1),
-                                          borderRadius: BorderRadius.circular(8.r),
+                                          color: const Color(
+                                            0xFF3860F8,
+                                          ).withValues(alpha: 0.1),
+                                          borderRadius: BorderRadius.circular(
+                                            8.r,
+                                          ),
                                         ),
                                         child: const Icon(
                                           Icons.info_outline,
@@ -211,7 +226,9 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                                       ),
                                       SizedBox(width: 12.w),
                                       Text(
-                                        AppLocalizations.of(context)!.activityDetailDescription,
+                                        AppLocalizations.of(
+                                          context,
+                                        )!.activityDetailDescription,
                                         style: TextStyle(
                                           fontSize: 18.sp,
                                           fontWeight: FontWeight.bold,
@@ -221,7 +238,8 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                                   ),
                                   SizedBox(height: 16.h),
                                   Text(
-                                    _activity!.description?.trim().isNotEmpty == true
+                                    _activity!.description?.trim().isNotEmpty ==
+                                            true
                                         ? _activity!.description!
                                         : _activity!.shortDescription!,
                                     style: TextStyle(
@@ -257,8 +275,12 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                                     Container(
                                       padding: Responsive.all(8),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFF3860F8).withValues(alpha: 0.1),
-                                        borderRadius: BorderRadius.circular(8.r),
+                                        color: const Color(
+                                          0xFF3860F8,
+                                        ).withValues(alpha: 0.1),
+                                        borderRadius: BorderRadius.circular(
+                                          8.r,
+                                        ),
                                       ),
                                       child: const Icon(
                                         Icons.calendar_today,
@@ -268,7 +290,9 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                                     ),
                                     SizedBox(width: 12.w),
                                     Text(
-                                      AppLocalizations.of(context)!.activityDetailPracticalInfo,
+                                      AppLocalizations.of(
+                                        context,
+                                      )!.activityDetailPracticalInfo,
                                       style: TextStyle(
                                         fontSize: 18.sp,
                                         fontWeight: FontWeight.bold,
@@ -387,7 +411,9 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                         ),
                         child: IconButton(
                           onPressed: () async {
-                            await _favoritesService.toggleActivityFavorite(_activity!.id);
+                            await _favoritesService.toggleActivityFavorite(
+                              _activity!.id,
+                            );
                             if (!mounted) return;
                             setState(() {
                               _isFavorite = !_isFavorite;
@@ -396,15 +422,21 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                               SnackBar(
                                 content: Text(
                                   _isFavorite
-                                      ? AppLocalizations.of(context)!.favoritesAddedToFavorites
-                                      : AppLocalizations.of(context)!.favoritesRemovedFromFavorites
+                                      ? AppLocalizations.of(
+                                          context,
+                                        )!.favoritesAddedToFavorites
+                                      : AppLocalizations.of(
+                                          context,
+                                        )!.favoritesRemovedFromFavorites,
                                 ),
                                 duration: const Duration(seconds: 2),
                               ),
                             );
                           },
                           icon: Icon(
-                            _isFavorite ? Icons.favorite : Icons.favorite_border,
+                            _isFavorite
+                                ? Icons.favorite
+                                : Icons.favorite_border,
                             color: _isFavorite ? Colors.red : Colors.black87,
                           ),
                         ),
@@ -448,10 +480,7 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
               ),
               child: IconButton(
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(
-                  Icons.arrow_back,
-                  color: Colors.white,
-                ),
+                icon: const Icon(Icons.arrow_back, color: Colors.white),
               ),
             ),
           ),
@@ -477,8 +506,12 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                     SnackBar(
                       content: Text(
                         _isFavorite
-                            ? AppLocalizations.of(context)!.favoritesAddedToFavorites
-                            : AppLocalizations.of(context)!.favoritesRemovedFromFavorites
+                            ? AppLocalizations.of(
+                                context,
+                              )!.favoritesAddedToFavorites
+                            : AppLocalizations.of(
+                                context,
+                              )!.favoritesRemovedFromFavorites,
                       ),
                       duration: const Duration(seconds: 2),
                     ),
@@ -506,17 +539,17 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
   Widget _buildImageGallery() {
     final imageUrls = _getImageUrls();
     final hasImages = imageUrls.isNotEmpty;
+    final previews = ProgressiveImage.previewsOf([
+      _activity?.featuredImage,
+      ...?_activity?.gallery,
+    ]);
 
     if (!hasImages) {
       return Container(
         height: 350.h,
         color: const Color(0xFFE8D5A3),
         child: const Center(
-          child: Icon(
-            Icons.kayaking,
-            size: 80,
-            color: Color(0xFF3860F8),
-          ),
+          child: Icon(Icons.kayaking, size: 80, color: Color(0xFF3860F8)),
         ),
       );
     }
@@ -539,6 +572,7 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
         child: Stack(
           children: [
             PageView.builder(
+              allowImplicitScrolling: true,
               controller: _imagePageController,
               physics: const BouncingScrollPhysics(),
               onPageChanged: (index) {
@@ -548,31 +582,10 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return CachedNetworkImage(
-                  imageUrl: imageUrls[index],
-                  fit: BoxFit.cover,
-                  errorWidget: (context, url, error) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: Icon(
-                          Icons.kayaking,
-                          size: 80,
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
-                  placeholder: (context, url) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
+                return ProgressiveImage(
+                  url: imageUrls[index],
+                  previewUrl: previews[imageUrls[index]],
+                  fallbackIcon: Icons.kayaking,
                 );
               },
             ),
@@ -599,8 +612,15 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                         margin: Responsive.symmetric(horizontal: 4),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: isActive ? Colors.white : Colors.white.withValues(alpha: 0.6),
-                          border: isActive ? Border.all(color: const Color(0xFF3860F8), width: 2.w) : null,
+                          color: isActive
+                              ? Colors.white
+                              : Colors.white.withValues(alpha: 0.6),
+                          border: isActive
+                              ? Border.all(
+                                  color: const Color(0xFF3860F8),
+                                  width: 2.w,
+                                )
+                              : null,
                         ),
                       ),
                     );
@@ -612,7 +632,6 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
       ),
     );
   }
-
 
   Widget _buildPracticalInfoGrid() {
     return Column(
@@ -631,21 +650,26 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
         ],
 
         // What to Bring
-        if (_activity!.whatToBring != null && _activity!.whatToBring!.trim().isNotEmpty) ...[
+        if (_activity!.whatToBring != null &&
+            _activity!.whatToBring!.trim().isNotEmpty) ...[
           SizedBox(height: 20.h),
           _buildWhatToBringSection(),
         ],
 
         // Equipment
-        if ((_activity!.equipmentProvided != null && _activity!.equipmentProvided!.isNotEmpty) ||
-            (_activity!.equipmentRequired != null && _activity!.equipmentRequired!.isNotEmpty)) ...[
+        if ((_activity!.equipmentProvided != null &&
+                _activity!.equipmentProvided!.isNotEmpty) ||
+            (_activity!.equipmentRequired != null &&
+                _activity!.equipmentRequired!.isNotEmpty)) ...[
           SizedBox(height: 20.h),
           _buildEquipmentSection(),
         ],
 
         // Requirements
-        if ((_activity!.physicalRequirements != null && _activity!.physicalRequirements!.isNotEmpty) ||
-            (_activity!.certificationsRequired != null && _activity!.certificationsRequired!.isNotEmpty)) ...[
+        if ((_activity!.physicalRequirements != null &&
+                _activity!.physicalRequirements!.isNotEmpty) ||
+            (_activity!.certificationsRequired != null &&
+                _activity!.certificationsRequired!.isNotEmpty)) ...[
           SizedBox(height: 20.h),
           _buildRequirementsSection(),
         ],
@@ -684,11 +708,7 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            size: 18,
-            color: Colors.grey[600],
-          ),
+          Icon(icon, size: 18, color: Colors.grey[600]),
           SizedBox(width: 12.w),
           Expanded(
             child: Column(
@@ -740,22 +760,28 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
           ),
         ),
         SizedBox(height: 8.h),
-        ..._activity!.includes!.map((item) => Padding(
-          padding: Responsive.only(bottom: 6),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.check_circle, color: Color(0xFF009639), size: 18),
-              SizedBox(width: 8.w),
-              Expanded(
-                child: Text(
-                  item,
-                  style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]),
+        ..._activity!.includes!.map(
+          (item) => Padding(
+            padding: Responsive.only(bottom: 6),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(
+                  Icons.check_circle,
+                  color: Color(0xFF009639),
+                  size: 18,
                 ),
-              ),
-            ],
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: Text(
+                    item,
+                    style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]),
+                  ),
+                ),
+              ],
+            ),
           ),
-        )),
+        ),
       ],
     );
   }
@@ -781,37 +807,74 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
           ),
         ),
         SizedBox(height: 8.h),
-        if (_activity!.equipmentProvided != null && _activity!.equipmentProvided!.isNotEmpty) ...[
-          Text(AppLocalizations.of(context)!.activityDetailProvidedWithColon, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600, color: Colors.grey[700])),
-          SizedBox(height: 6.h),
-          ..._activity!.equipmentProvided!.map((item) => Padding(
-            padding: Responsive.only(bottom: 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.check, color: Color(0xFF009639), size: 16),
-                SizedBox(width: 8.w),
-                Expanded(child: Text(item, style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]))),
-              ],
+        if (_activity!.equipmentProvided != null &&
+            _activity!.equipmentProvided!.isNotEmpty) ...[
+          Text(
+            AppLocalizations.of(context)!.activityDetailProvidedWithColon,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
+              color: Colors.grey[700],
             ),
-          )),
-          if (_activity!.equipmentRequired != null && _activity!.equipmentRequired!.isNotEmpty)
+          ),
+          SizedBox(height: 6.h),
+          ..._activity!.equipmentProvided!.map(
+            (item) => Padding(
+              padding: Responsive.only(bottom: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.check, color: Color(0xFF009639), size: 16),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (_activity!.equipmentRequired != null &&
+              _activity!.equipmentRequired!.isNotEmpty)
             SizedBox(height: 10.h),
         ],
-        if (_activity!.equipmentRequired != null && _activity!.equipmentRequired!.isNotEmpty) ...[
-          Text(AppLocalizations.of(context)!.activityDetailRequiredWithColon, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600, color: Colors.grey[700])),
-          SizedBox(height: 6.h),
-          ..._activity!.equipmentRequired!.map((item) => Padding(
-            padding: Responsive.only(bottom: 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.backpack, color: Colors.orange, size: 16),
-                SizedBox(width: 8.w),
-                Expanded(child: Text(item, style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]))),
-              ],
+        if (_activity!.equipmentRequired != null &&
+            _activity!.equipmentRequired!.isNotEmpty) ...[
+          Text(
+            AppLocalizations.of(context)!.activityDetailRequiredWithColon,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
+              color: Colors.grey[700],
             ),
-          )),
+          ),
+          SizedBox(height: 6.h),
+          ..._activity!.equipmentRequired!.map(
+            (item) => Padding(
+              padding: Responsive.only(bottom: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.backpack, color: Colors.orange, size: 16),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ],
     );
@@ -830,37 +893,84 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
           ),
         ),
         SizedBox(height: 8.h),
-        if (_activity!.physicalRequirements != null && _activity!.physicalRequirements!.isNotEmpty) ...[
-          Text(AppLocalizations.of(context)!.activityDetailPhysicalConditionWithColon, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600, color: Colors.grey[700])),
-          SizedBox(height: 6.h),
-          ..._activity!.physicalRequirements!.map((item) => Padding(
-            padding: Responsive.only(bottom: 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.fitness_center, size: 16, color: Color(0xFF3860F8)),
-                SizedBox(width: 8.w),
-                Expanded(child: Text(item, style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]))),
-              ],
+        if (_activity!.physicalRequirements != null &&
+            _activity!.physicalRequirements!.isNotEmpty) ...[
+          Text(
+            AppLocalizations.of(
+              context,
+            )!.activityDetailPhysicalConditionWithColon,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
+              color: Colors.grey[700],
             ),
-          )),
-          if (_activity!.certificationsRequired != null && _activity!.certificationsRequired!.isNotEmpty)
+          ),
+          SizedBox(height: 6.h),
+          ..._activity!.physicalRequirements!.map(
+            (item) => Padding(
+              padding: Responsive.only(bottom: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.fitness_center,
+                    size: 16,
+                    color: Color(0xFF3860F8),
+                  ),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (_activity!.certificationsRequired != null &&
+              _activity!.certificationsRequired!.isNotEmpty)
             SizedBox(height: 10.h),
         ],
-        if (_activity!.certificationsRequired != null && _activity!.certificationsRequired!.isNotEmpty) ...[
-          Text(AppLocalizations.of(context)!.activityDetailCertificationsWithColon, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w600, color: Colors.grey[700])),
-          SizedBox(height: 6.h),
-          ..._activity!.certificationsRequired!.map((item) => Padding(
-            padding: Responsive.only(bottom: 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.verified_user, size: 16, color: Colors.orange),
-                SizedBox(width: 8.w),
-                Expanded(child: Text(item, style: TextStyle(fontSize: 14.sp, color: Colors.grey[700]))),
-              ],
+        if (_activity!.certificationsRequired != null &&
+            _activity!.certificationsRequired!.isNotEmpty) ...[
+          Text(
+            AppLocalizations.of(context)!.activityDetailCertificationsWithColon,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
+              color: Colors.grey[700],
             ),
-          )),
+          ),
+          SizedBox(height: 6.h),
+          ..._activity!.certificationsRequired!.map(
+            (item) => Padding(
+              padding: Responsive.only(bottom: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.verified_user,
+                    size: 16,
+                    color: Colors.orange,
+                  ),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ],
     );
@@ -902,10 +1012,7 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                 decoration: BoxDecoration(
                   color: Colors.grey[100],
                   borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: Colors.grey[300]!,
-                    width: 1.w,
-                  ),
+                  border: Border.all(color: Colors.grey[300]!, width: 1.w),
                 ),
                 child: operator.logoUrl.isNotEmpty
                     ? ClipRRect(
@@ -966,7 +1073,9 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
                         borderRadius: BorderRadius.circular(6.r),
                       ),
                       child: Text(
-                        AppLocalizations.of(context)!.activityDetailCertifiedOperator,
+                        AppLocalizations.of(
+                          context,
+                        )!.activityDetailCertifiedOperator,
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w600,
@@ -983,12 +1092,6 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
       ),
     );
   }
-
-
-
-
-
-
 
   Widget _buildRegistrationButton() {
     return Container(
@@ -1065,7 +1168,9 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
         onRegistrationSuccess: () {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(AppLocalizations.of(context)!.activityDetailRegistrationSuccess),
+              content: Text(
+                AppLocalizations.of(context)!.activityDetailRegistrationSuccess,
+              ),
               backgroundColor: Color(0xFF009639),
             ),
           );

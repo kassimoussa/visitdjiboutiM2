@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vd_gem/presentation/widgets/app_logo.dart';
 import '../../../core/services/anonymous_auth_service.dart';
 import '../../../core/services/favorites_service.dart';
 import '../../../generated/l10n/app_localizations.dart';
@@ -42,37 +43,7 @@ class _LoginPageState extends State<LoginPage> {
                 SizedBox(height: ResponsiveConstants.largeSpace),
 
                 // Logo
-                Center(
-                  child: Container(
-                    width: 120.w,
-                    height: 120.h,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20.r),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.1),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    padding: Responsive.all(16),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12.r),
-                      child: Image.asset(
-                        'assets/images/logo_visitdjibouti.png',
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) =>
-                            const Icon(
-                              Icons.travel_explore,
-                              color: Color(0xFF3860F8),
-                              size: 60,
-                            ),
-                      ),
-                    ),
-                  ),
-                ),
+                Center(child: AppLogo(width: 180.w)),
 
                 SizedBox(height: ResponsiveConstants.extraLargeSpace),
 
@@ -268,7 +239,9 @@ class _LoginPageState extends State<LoginPage> {
         _showSuccessDialog();
       } else {
         if (!mounted) return;
-        _showErrorDialog(response.message ?? AppLocalizations.of(context)!.authLoginError);
+        _showErrorDialog(
+          response.message ?? AppLocalizations.of(context)!.authLoginError,
+        );
       }
     } catch (e) {
       if (!mounted) return;

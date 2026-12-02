@@ -273,6 +273,9 @@ class CacheService {
   ///
   /// [parse] transforme le corps en résultat ; la réponse n'est mise en cache
   /// qu'une fois [parse] réussi. Relance l'erreur s'il n'y a rien à afficher.
+  ///
+  /// [cacheOnly] : dernière réponse en cache, même périmée, sans réseau ;
+  /// lance [StateError] s'il n'y en a pas.
   Future<T> fetchCached<T>({
     required String key,
     required Future<Map<String, dynamic>> Function() fetch,
@@ -280,6 +283,7 @@ class CacheService {
     bool useCache = true,
     Duration ttl = _defaultCacheDuration,
     Duration staleTimeout = staleFallbackTimeout,
+    bool cacheOnly = false,
   }) async {
     final stale = await getStaleData<Map<String, dynamic>>(key);
 
@@ -290,6 +294,12 @@ class CacheService {
       } catch (_) {
         return null;
       }
+    }
+
+    if (cacheOnly) {
+      final cached = fromCache();
+      if (cached != null) return cached;
+      throw StateError('Aucune donnée en cache : $key');
     }
 
     if (_connectivityService.isOffline) {

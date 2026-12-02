@@ -1014,7 +1014,7 @@
   "regionNoPlacesYet": "There are no points of interest listed in the {region} region yet.",
   "splashInitializing": "Initialising...",
   "splashInitializingUser": "Setting up your profile...",
-  "splashPreloadingImages": "Preloading images...",
+  "splashLoadingContent": "Loading content...",
   "splashReady": "Ready!",
   "splashTagline": "Discover the wonders of Djibouti",
   "toursNoneFoundFor": "No tours found for \"{query}\"",

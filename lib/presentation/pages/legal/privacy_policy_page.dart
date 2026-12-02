@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vd_gem/presentation/widgets/app_logo.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../generated/l10n/app_localizations.dart';
 
@@ -22,34 +23,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             Center(
               child: Column(
                 children: [
-                  Container(
-                    width: 80.w,
-                    height: 80.h,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(16.r),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.1),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    padding: Responsive.all(12),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8.r),
-                      child: Image.asset(
-                        'assets/images/logo_visitdjibouti.png',
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) => const Icon(
-                          Icons.privacy_tip,
-                          color: Color(0xFF3860F8),
-                          size: 40,
-                        ),
-                      ),
-                    ),
-                  ),
+                  AppLogo(width: 140.w),
                   SizedBox(height: 16.h),
                   Text(
                     AppLocalizations.of(context)!.authPrivacyPolicy,
@@ -62,10 +36,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                   SizedBox(height: 8.h),
                   Text(
                     AppLocalizations.of(context)!.privacyLastUpdated,
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 14.sp, color: Colors.grey[600]),
                   ),
                 ],
               ),

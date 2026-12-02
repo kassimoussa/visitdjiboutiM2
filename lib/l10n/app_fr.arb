@@ -1078,7 +1078,7 @@
   },
   "splashInitializing": "Initialisation...",
   "splashInitializingUser": "Initialisation de l'utilisateur...",
-  "splashPreloadingImages": "Préchargement des images...",
+  "splashLoadingContent": "Chargement du contenu...",
   "splashReady": "Prêt !",
   "splashTagline": "Découvrez les merveilles de Djibouti",
   "toursNoneFoundFor": "Aucun tour trouvé pour \"{query}\"",

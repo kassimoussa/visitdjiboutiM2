@@ -84,6 +84,7 @@ class PoiService {
     int perPage = 50,
     int page = 1,
     bool useCache = true,
+    bool cacheOnly = false,
   }) async {
     // Seules les requêtes « simples » (sans recherche ni catégorie, page 1) sont mises en cache.
     final cacheable = search == null && categoryId == null && page == 1;
@@ -105,6 +106,19 @@ class PoiService {
         message: 'Données depuis le cache (connexion indisponible)',
         data: data,
       );
+    }
+
+    if (cacheOnly) {
+      // Dernière version connue, même périmée, sans réseau
+      final data = cacheable
+          ? _poiListFromCache(
+              await _cacheService.getStaleData<List<dynamic>>(cacheKey),
+              region,
+            )
+          : null;
+      return data != null
+          ? ApiResponse<PoiListData>(success: true, data: data)
+          : ApiResponse<PoiListData>(success: false, message: 'Pas de cache');
     }
 
     try {

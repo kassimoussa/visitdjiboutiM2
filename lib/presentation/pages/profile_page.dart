@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vd_gem/presentation/widgets/app_logo.dart';
 import 'package:vd_gem/presentation/pages/auth/signup_page.dart';
 import 'package:vd_gem/presentation/pages/auth/login_page.dart';
 import 'package:vd_gem/core/services/anonymous_auth_service.dart';
@@ -19,16 +20,16 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   final AnonymousAuthService _authService = AnonymousAuthService();
   final LocalizationService _localizationService = LocalizationService();
-  
+
   bool _isLoading = false;
   User? _user;
-  
+
   @override
   void initState() {
     super.initState();
     _loadUserData();
   }
-  
+
   // Supprimer didChangeDependencies qui cause des appels multiples
 
   Future<void> _loadUserData() async {
@@ -57,8 +58,8 @@ class _ProfilePageState extends State<ProfilePage> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _authService.isLoggedIn
-              ? _buildLoggedInProfile()
-              : _buildAnonymousProfile(),
+          ? _buildLoggedInProfile()
+          : _buildAnonymousProfile(),
     );
   }
 
@@ -68,7 +69,9 @@ class _ProfilePageState extends State<ProfilePage> {
         _buildProfileHeader(),
         SliverToBoxAdapter(
           child: Padding(
-            padding: EdgeInsets.only(bottom: ResponsiveConstants.extraLargeSpace),
+            padding: EdgeInsets.only(
+              bottom: ResponsiveConstants.extraLargeSpace,
+            ),
             child: Column(
               children: [
                 SizedBox(height: ResponsiveConstants.largeSpace),
@@ -116,10 +119,7 @@ class _ProfilePageState extends State<ProfilePage> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF3860F8),
-                Color(0xFF1D2233),
-              ],
+              colors: [Color(0xFF3860F8), Color(0xFF1D2233)],
             ),
           ),
           child: SafeArea(
@@ -128,34 +128,7 @@ class _ProfilePageState extends State<ProfilePage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SizedBox(height: 30.h),
-                Container(
-                  width: 90.w,
-                  height: 90.h,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  padding: Responsive.all(10),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12.r),
-                    child: Image.asset(
-                      'assets/images/logo_visitdjibouti.png',
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) => const Icon(
-                        Icons.travel_explore,
-                        color: Color(0xFF3860F8),
-                        size: 45,
-                      ),
-                    ),
-                  ),
-                ),
+                AppLogoCard(width: 120.w),
                 SizedBox(height: ResponsiveConstants.smallSpace),
                 Text(
                   _user?.name ?? AppLocalizations.of(context)!.profileUser,
@@ -167,7 +140,9 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 SizedBox(height: 2.h),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: ResponsiveConstants.mediumSpace),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: ResponsiveConstants.mediumSpace,
+                  ),
                   child: Text(
                     _user?.email ?? '',
                     style: TextStyle(
@@ -199,10 +174,7 @@ class _ProfilePageState extends State<ProfilePage> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF3860F8),
-                Color(0xFF1D2233),
-              ],
+              colors: [Color(0xFF3860F8), Color(0xFF1D2233)],
             ),
           ),
           child: SafeArea(
@@ -211,34 +183,7 @@ class _ProfilePageState extends State<ProfilePage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SizedBox(height: 30.h),
-                Container(
-                  width: 90.w,
-                  height: 90.h,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  padding: Responsive.all(10),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12.r),
-                    child: Image.asset(
-                      'assets/images/logo_visitdjibouti.png',
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) => const Icon(
-                        Icons.travel_explore,
-                        color: Color(0xFF3860F8),
-                        size: 45,
-                      ),
-                    ),
-                  ),
-                ),
+                AppLogoCard(width: 120.w),
                 SizedBox(height: ResponsiveConstants.smallSpace),
                 Text(
                   AppLocalizations.of(context)!.authWelcomeToApp,
@@ -250,7 +195,9 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 SizedBox(height: 2.h),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: ResponsiveConstants.mediumSpace),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: ResponsiveConstants.mediumSpace,
+                  ),
                   child: Text(
                     AppLocalizations.of(context)!.profileDiscoverDjibouti,
                     style: TextStyle(
@@ -305,9 +252,7 @@ class _ProfilePageState extends State<ProfilePage> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const SignUpPage(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const SignUpPage()),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -321,7 +266,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               child: Text(
                 AppLocalizations.of(context)!.authCreateAccount,
-                style:  TextStyle(
+                style: TextStyle(
                   fontSize: ResponsiveConstants.body1,
                   fontWeight: FontWeight.w600,
                 ),
@@ -335,9 +280,7 @@ class _ProfilePageState extends State<ProfilePage> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const LoginPage(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
                 );
               },
               style: OutlinedButton.styleFrom(
@@ -349,7 +292,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               child: Text(
                 AppLocalizations.of(context)!.authLogin,
-                style:  TextStyle(
+                style: TextStyle(
                   color: Color(0xFF3860F8),
                   fontSize: ResponsiveConstants.body1,
                   fontWeight: FontWeight.w600,
@@ -383,8 +326,12 @@ class _ProfilePageState extends State<ProfilePage> {
           _buildSectionItem(
             icon: Icons.notifications,
             title: AppLocalizations.of(context)!.profileNotifications,
-            subtitle: AppLocalizations.of(context)!.profileNotificationsSubtitle,
-            onTap: () => _showComingSoonDialog(AppLocalizations.of(context)!.profileNotifications),
+            subtitle: AppLocalizations.of(
+              context,
+            )!.profileNotificationsSubtitle,
+            onTap: () => _showComingSoonDialog(
+              AppLocalizations.of(context)!.profileNotifications,
+            ),
           ),
           _buildSectionItem(
             icon: Icons.language,
@@ -462,9 +409,7 @@ class _ProfilePageState extends State<ProfilePage> {
           color: isDestructive ? Colors.red : Colors.grey,
         ),
         onTap: onTap,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.r),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
       ),
     );
   }
@@ -474,9 +419,7 @@ class _ProfilePageState extends State<ProfilePage> {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(AppLocalizations.of(context)!.profileLogoutTitle),
-        content: Text(
-          AppLocalizations.of(context)!.profileLogoutConfirm,
-        ),
+        content: Text(AppLocalizations.of(context)!.profileLogoutConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -493,9 +436,9 @@ class _ProfilePageState extends State<ProfilePage> {
 
     if (confirmed == true) {
       setState(() => _isLoading = true);
-      
+
       final success = await _authService.logout();
-      
+
       if (success) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -506,7 +449,7 @@ class _ProfilePageState extends State<ProfilePage> {
           );
         }
       }
-      
+
       setState(() => _isLoading = false);
     }
   }
@@ -514,9 +457,7 @@ class _ProfilePageState extends State<ProfilePage> {
   void _navigateToPersonalInfo() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const PersonalInfoPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const PersonalInfoPage()),
     ).then((_) {
       // Recharger les données utilisateur au retour
       _loadUserData();
@@ -526,9 +467,7 @@ class _ProfilePageState extends State<ProfilePage> {
   void _navigateToSecurity() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const SecurityPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const SecurityPage()),
     );
   }
 
@@ -561,11 +500,15 @@ class _ProfilePageState extends State<ProfilePage> {
 
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(AppLocalizations.of(context)!.profileLanguageChanged(name)),
+              content: Text(
+                AppLocalizations.of(context)!.profileLanguageChanged(name),
+              ),
               backgroundColor: const Color(0xFF009639),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(ResponsiveConstants.smallRadius),
+                borderRadius: BorderRadius.circular(
+                  ResponsiveConstants.smallRadius,
+                ),
               ),
             ),
           );
@@ -578,7 +521,10 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
         child: Row(
           children: [
-            Text(flag, style: TextStyle(fontSize: ResponsiveConstants.mediumIcon)),
+            Text(
+              flag,
+              style: TextStyle(fontSize: ResponsiveConstants.mediumIcon),
+            ),
             SizedBox(width: ResponsiveConstants.mediumSpace),
             Expanded(
               child: Text(
@@ -589,8 +535,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
               ),
             ),
-            if (isSelected)
-              const Icon(Icons.check, color: Color(0xFF3860F8)),
+            if (isSelected) const Icon(Icons.check, color: Color(0xFF3860F8)),
           ],
         ),
       ),

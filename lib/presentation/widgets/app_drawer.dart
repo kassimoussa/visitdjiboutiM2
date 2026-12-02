@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vd_gem/presentation/widgets/app_logo.dart';
 // import 'package:vd_gem/presentation/pages/settings_page.dart'; // Hidden temporarily
 import 'package:vd_gem/presentation/pages/about_page.dart';
 import 'package:vd_gem/presentation/pages/profile_page.dart';
@@ -135,48 +136,16 @@ class _AppDrawerState extends State<AppDrawer> {
           Row(
             children: [
               // Logo de l'application
-              Container(
-                width: 48.w,
-                height: 48.h,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                padding: Responsive.all(4),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8.r),
-                  child: Image.asset(
-                    'assets/images/logo_visitdjibouti.png',
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.travel_explore,
-                      color: Color(0xFF3860F8),
-                      size: 24,
-                    ),
-                  ),
-                ),
-              ),
+              // Le logo porte le nom de l'app : seule la description suit.
+              AppLogoCard(width: 84.w),
               SizedBox(width: ResponsiveConstants.mediumSpace),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      AppLocalizations.of(context)!.appTitle,
-                      style: TextStyle(
-                        fontSize: ResponsiveConstants.subtitle1,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Text(
-                      AppLocalizations.of(context)!.appDescription,
-                      style: TextStyle(
-                        fontSize: ResponsiveConstants.body2,
-                        color: Colors.white70,
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  AppLocalizations.of(context)!.appDescription,
+                  style: TextStyle(
+                    fontSize: ResponsiveConstants.body2,
+                    color: Colors.white70,
+                  ),
                 ),
               ),
             ],

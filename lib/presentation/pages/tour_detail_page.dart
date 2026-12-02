@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import '../widgets/progressive_image.dart';
 import '../../../core/utils/responsive.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/models/tour.dart';
@@ -80,7 +81,9 @@ class _TourDetailPageState extends State<TourDetailPage> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _errorMessage = AppLocalizations.of(context)!.tourErrorLoading(RetryHelper.getErrorMessage(e));
+        _errorMessage = AppLocalizations.of(
+          context,
+        )!.tourErrorLoading(RetryHelper.getErrorMessage(e));
         _isLoading = false;
       });
     }
@@ -107,7 +110,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
         for (var reservation in reservations) {
           if (reservation.tourId == widget.tour.id &&
               (reservation.status == ReservationStatus.confirmed ||
-               reservation.status == ReservationStatus.pending)) {
+                  reservation.status == ReservationStatus.pending)) {
             if (mounted) {
               setState(() {
                 _hasActiveReservation = true;
@@ -176,7 +179,8 @@ class _TourDetailPageState extends State<TourDetailPage> {
     // Affichage immédiat avec les données de la liste (widget.tour) ; l'écran
     // d'erreur n'apparaît que si rien d'autre n'est disponible. La réservation
     // attend la fiche complète.
-    final showError = _errorMessage != null && _detailedTour == null && !_isLoading;
+    final showError =
+        _errorMessage != null && _detailedTour == null && !_isLoading;
     return Scaffold(
       body: showError
           ? _buildErrorState()
@@ -221,7 +225,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
             Text(
               _errorMessage!,
               textAlign: TextAlign.center,
-              style:  TextStyle(fontSize: 16.sp),
+              style: TextStyle(fontSize: 16.sp),
             ),
             SizedBox(height: 16.h),
             ElevatedButton(
@@ -248,7 +252,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
                   Transform.translate(
                     offset: const Offset(0, -30),
                     child: Container(
-                      decoration:  BoxDecoration(
+                      decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(30.r),
@@ -280,7 +284,8 @@ class _TourDetailPageState extends State<TourDetailPage> {
                             _buildWhatToBringSection(tour.whatToBring!),
                             SizedBox(height: 24.h),
                           ],
-                          if (tour.ageRestrictions?.hasRestrictions ?? false) ...[
+                          if (tour.ageRestrictions?.hasRestrictions ??
+                              false) ...[
                             _buildAgeRestrictions(tour.ageRestrictions!),
                             SizedBox(height: 24.h),
                           ],
@@ -356,7 +361,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
                           padding: Responsive.symmetric(horizontal: 16),
                           child: Text(
                             tour.displayTitle,
-                            style:  TextStyle(
+                            style: TextStyle(
                               fontSize: 18.sp,
                               fontWeight: FontWeight.bold,
                               color: Colors.black87,
@@ -394,7 +399,9 @@ class _TourDetailPageState extends State<TourDetailPage> {
                         child: IconButton(
                           onPressed: _toggleFavorite,
                           icon: Icon(
-                            _isFavorite ? Icons.favorite : Icons.favorite_border,
+                            _isFavorite
+                                ? Icons.favorite
+                                : Icons.favorite_border,
                             color: _isFavorite ? Colors.red : Colors.black87,
                           ),
                         ),
@@ -419,10 +426,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
               ),
               child: IconButton(
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(
-                  Icons.arrow_back,
-                  color: Colors.white,
-                ),
+                icon: const Icon(Icons.arrow_back, color: Colors.white),
               ),
             ),
           ),
@@ -467,17 +471,17 @@ class _TourDetailPageState extends State<TourDetailPage> {
   Widget _buildImageGallery(Tour tour) {
     final imageUrls = _getImageUrls(tour);
     final hasImages = imageUrls.isNotEmpty;
+    final previews = ProgressiveImage.previewsOf([
+      tour.featuredImage,
+      ...?tour.media,
+    ]);
 
     if (!hasImages) {
       return Container(
         height: 350.h,
         color: const Color(0xFFE8D5A3),
         child: const Center(
-          child: Icon(
-            Icons.tour,
-            size: 80,
-            color: Color(0xFF3860F8),
-          ),
+          child: Icon(Icons.tour, size: 80, color: Color(0xFF3860F8)),
         ),
       );
     }
@@ -500,6 +504,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
         child: Stack(
           children: [
             PageView.builder(
+              allowImplicitScrolling: true,
               controller: _imagePageController,
               physics: const BouncingScrollPhysics(),
               onPageChanged: (index) {
@@ -509,31 +514,10 @@ class _TourDetailPageState extends State<TourDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return CachedNetworkImage(
-                  imageUrl: imageUrls[index],
-                  fit: BoxFit.cover,
-                  errorWidget: (context, url, error) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: Icon(
-                          Icons.tour,
-                          size: 80,
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
-                  placeholder: (context, url) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
+                return ProgressiveImage(
+                  url: imageUrls[index],
+                  previewUrl: previews[imageUrls[index]],
+                  fallbackIcon: Icons.tour,
                 );
               },
             ),
@@ -557,8 +541,15 @@ class _TourDetailPageState extends State<TourDetailPage> {
                       margin: Responsive.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: isActive ? Colors.white : Colors.white.withValues(alpha: 0.6),
-                        border: isActive ? Border.all(color: const Color(0xFF3860F8), width: 2.w) : null,
+                        color: isActive
+                            ? Colors.white
+                            : Colors.white.withValues(alpha: 0.6),
+                        border: isActive
+                            ? Border.all(
+                                color: const Color(0xFF3860F8),
+                                width: 2.w,
+                              )
+                            : null,
                       ),
                     ),
                   );
@@ -576,7 +567,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
       padding: Responsive.all(24),
       child: Text(
         tour.displayTitle,
-        style:  TextStyle(
+        style: TextStyle(
           fontSize: 28.sp,
           fontWeight: FontWeight.bold,
           height: 1.2,
@@ -591,9 +582,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
       decoration: BoxDecoration(
         color: Colors.grey[50],
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: Colors.grey[200]!,
-        ),
+        border: Border.all(color: Colors.grey[200]!),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -615,10 +604,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
               SizedBox(width: 12.w),
               Text(
                 AppLocalizations.of(context)!.tourDescription,
-                style:  TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -670,10 +656,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
               SizedBox(width: 12.w),
               Text(
                 AppLocalizations.of(context)!.tourPracticalInfo,
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -694,7 +677,9 @@ class _TourDetailPageState extends State<TourDetailPage> {
           _buildInfoRowItem(
             Icons.event_seat,
             AppLocalizations.of(context)!.tourAvailableSpots,
-            AppLocalizations.of(context)!.tourSpots(tour.availableSpots.toString()),
+            AppLocalizations.of(
+              context,
+            )!.tourSpots(tour.availableSpots.toString()),
           ),
         ],
       ),
@@ -707,11 +692,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            size: 18,
-            color: Colors.grey[600],
-          ),
+          Icon(icon, size: 18, color: Colors.grey[600]),
           SizedBox(width: 12.w),
           Expanded(
             child: Column(
@@ -719,7 +700,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
               children: [
                 Text(
                   label,
-                  style:  TextStyle(
+                  style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
                     color: Colors.black87,
@@ -768,43 +749,38 @@ class _TourDetailPageState extends State<TourDetailPage> {
                   color: Colors.amber.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8.r),
                 ),
-                child: const Icon(
-                  Icons.star,
-                  color: Colors.amber,
-                  size: 20,
-                ),
+                child: const Icon(Icons.star, color: Colors.amber, size: 20),
               ),
               SizedBox(width: 12.w),
               Text(
                 AppLocalizations.of(context)!.tourHighlights,
-                style:  TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
               ),
             ],
           ),
           SizedBox(height: 16.h),
-          ...highlights.map((item) => Padding(
-            padding: Responsive.only(bottom: 8),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.check_circle, color: Colors.amber, size: 20),
-                SizedBox(width: 8.w),
-                Expanded(
-                  child: Text(
-                    item,
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      color: Colors.grey[700],
-                      height: 1.4,
+          ...highlights.map(
+            (item) => Padding(
+              padding: Responsive.only(bottom: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.check_circle, color: Colors.amber, size: 20),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        color: Colors.grey[700],
+                        height: 1.4,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          )),
+          ),
         ],
       ),
     );
@@ -845,34 +821,33 @@ class _TourDetailPageState extends State<TourDetailPage> {
               SizedBox(width: 12.w),
               Text(
                 AppLocalizations.of(context)!.tourWhatToBring,
-                style:  TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
               ),
             ],
           ),
           SizedBox(height: 16.h),
-          ...items.map((item) => Padding(
-            padding: Responsive.only(bottom: 8),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.circle, color: const Color(0xFF3860F8), size: 8),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: Text(
-                    item,
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      color: Colors.grey[700],
-                      height: 1.4,
+          ...items.map(
+            (item) => Padding(
+              padding: Responsive.only(bottom: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.circle, color: const Color(0xFF3860F8), size: 8),
+                  SizedBox(width: 12.w),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        fontSize: 16.sp,
+                        color: Colors.grey[700],
+                        height: 1.4,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          )),
+          ),
         ],
       ),
     );
@@ -913,10 +888,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
               SizedBox(width: 12.w),
               Text(
                 AppLocalizations.of(context)!.tourAgeRestrictions,
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -941,9 +913,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
       decoration: BoxDecoration(
         color: const Color(0xFFFFF3CD),
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: Colors.orange[200]!,
-        ),
+        border: Border.all(color: Colors.orange[200]!),
       ),
       child: Row(
         children: [
@@ -953,11 +923,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
               color: Colors.orange.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8.r),
             ),
-            child: Icon(
-              Icons.wb_sunny,
-              color: Colors.orange[700],
-              size: 20,
-            ),
+            child: Icon(Icons.wb_sunny, color: Colors.orange[700], size: 20),
           ),
           SizedBox(width: 12.w),
           Expanded(
@@ -1012,10 +978,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
               SizedBox(width: 12.w),
               Text(
                 AppLocalizations.of(context)!.tourMeetingPoint,
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
               ),
             ],
           ),
@@ -1033,10 +996,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
             SizedBox(height: 8.h),
             Text(
               meetingPoint.address!,
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: Colors.grey[600],
-              ),
+              style: TextStyle(fontSize: 14.sp, color: Colors.grey[600]),
             ),
           ],
           if (meetingPoint.hasCoordinates) ...[
@@ -1044,7 +1004,10 @@ class _TourDetailPageState extends State<TourDetailPage> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () => _openInMaps(meetingPoint.latitude!, meetingPoint.longitude!),
+                onPressed: () => _openInMaps(
+                  meetingPoint.latitude!,
+                  meetingPoint.longitude!,
+                ),
                 icon: const Icon(Icons.directions),
                 label: Text(AppLocalizations.of(context)!.tourViewOnMap),
                 style: ElevatedButton.styleFrom(
@@ -1099,10 +1062,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
                 decoration: BoxDecoration(
                   color: Colors.grey[100],
                   borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(
-                    color: Colors.grey[300]!,
-                    width: 1.w,
-                  ),
+                  border: Border.all(color: Colors.grey[300]!, width: 1.w),
                 ),
                 child: operator.logoUrl.isNotEmpty
                     ? ClipRRect(
@@ -1146,7 +1106,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
                   children: [
                     Text(
                       operator.name,
-                      style:  TextStyle(
+                      style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.bold,
                         color: Colors.black87,
@@ -1170,7 +1130,8 @@ class _TourDetailPageState extends State<TourDetailPage> {
                           color: Color(0xFF009639),
                         ),
                       ),
-                 ) ],
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -1179,8 +1140,6 @@ class _TourDetailPageState extends State<TourDetailPage> {
       ),
     );
   }
-
-
 
   Widget _buildBookingSection(Tour tour) {
     return Container(
@@ -1209,7 +1168,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
                   ),
                   Text(
                     tour.displayPrice,
-                    style:  TextStyle(
+                    style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF3860F8),
@@ -1224,13 +1183,15 @@ class _TourDetailPageState extends State<TourDetailPage> {
               child: ElevatedButton(
                 onPressed: _hasActiveReservation
                     ? null
-                    : (tour.isBookable ? () => _showDirectBookingDialog(tour) : null),
+                    : (tour.isBookable
+                          ? () => _showDirectBookingDialog(tour)
+                          : null),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _hasActiveReservation
                       ? (_userReservation?.status == ReservationStatus.confirmed
-                          ? const Color(0xFF009639)  // Vert pour confirmé
-                          : Colors.orange)            // Orange pour en attente
-                      : const Color(0xFF3860F8),      // Bleu pour s'inscrire
+                            ? const Color(0xFF009639) // Vert pour confirmé
+                            : Colors.orange) // Orange pour en attente
+                      : const Color(0xFF3860F8), // Bleu pour s'inscrire
                   foregroundColor: Colors.white,
                   padding: Responsive.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
@@ -1238,8 +1199,8 @@ class _TourDetailPageState extends State<TourDetailPage> {
                   ),
                   disabledBackgroundColor: _hasActiveReservation
                       ? (_userReservation?.status == ReservationStatus.confirmed
-                          ? const Color(0xFF009639)
-                          : Colors.orange)
+                            ? const Color(0xFF009639)
+                            : Colors.orange)
                       : Colors.grey,
                   disabledForegroundColor: Colors.white,
                 ),
@@ -1257,10 +1218,19 @@ class _TourDetailPageState extends State<TourDetailPage> {
                     ],
                     Text(
                       _hasActiveReservation
-                          ? (_userReservation?.status == ReservationStatus.confirmed
-                              ? AppLocalizations.of(context)!.tourRegistrationConfirmed
-                              : AppLocalizations.of(context)!.tourPendingConfirmation)
-                          : (tour.isBookable ? AppLocalizations.of(context)!.tourRegisterNow : AppLocalizations.of(context)!.tourSpotsSoldOut),
+                          ? (_userReservation?.status ==
+                                    ReservationStatus.confirmed
+                                ? AppLocalizations.of(
+                                    context,
+                                  )!.tourRegistrationConfirmed
+                                : AppLocalizations.of(
+                                    context,
+                                  )!.tourPendingConfirmation)
+                          : (tour.isBookable
+                                ? AppLocalizations.of(context)!.tourRegisterNow
+                                : AppLocalizations.of(
+                                    context,
+                                  )!.tourSpotsSoldOut),
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],

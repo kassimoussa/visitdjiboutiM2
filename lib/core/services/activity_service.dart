@@ -170,6 +170,7 @@ class ActivityService {
   Future<List<SimpleActivity>> getFeaturedActivities({
     int limit = 5,
     bool useCache = true,
+    bool cacheOnly = false,
   }) async {
     try {
       final cacheKey = CacheKeys.forQuery(
@@ -196,6 +197,7 @@ class ActivityService {
             .map((item) => SimpleActivity.fromJson(item as Map<String, dynamic>))
             .toList(),
         useCache: useCache,
+        cacheOnly: cacheOnly,
         ttl: const Duration(minutes: 30),
       );
     } catch (e) {

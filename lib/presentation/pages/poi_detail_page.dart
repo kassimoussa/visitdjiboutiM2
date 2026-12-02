@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 // Google Maps import - utilisé seulement sur Android
 import 'package:maplibre_gl/maplibre_gl.dart' show LatLng;
+import '../widgets/progressive_image.dart';
 import '../widgets/map_location_preview.dart';
 import '../../core/services/directions_service.dart';
 import '../../core/models/poi.dart';
@@ -387,8 +388,12 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
                                 SnackBar(
                                   content: Text(
                                     _isFavorite
-                                        ? AppLocalizations.of(context)!.favoritesAddedToFavorites
-                                        : AppLocalizations.of(context)!.favoritesRemovedFromFavorites,
+                                        ? AppLocalizations.of(
+                                            context,
+                                          )!.favoritesAddedToFavorites
+                                        : AppLocalizations.of(
+                                            context,
+                                          )!.favoritesRemovedFromFavorites,
                                   ),
                                   duration: const Duration(seconds: 2),
                                 ),
@@ -470,6 +475,10 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
   Widget _buildImageGallery(Poi poi) {
     final imageUrls = _getImageUrls(poi);
     final hasImages = imageUrls.isNotEmpty;
+    final previews = ProgressiveImage.previewsOf([
+      poi.featuredImage,
+      ...?poi.media,
+    ]);
 
     if (!hasImages) {
       return Container(
@@ -497,6 +506,7 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
         child: Stack(
           children: [
             PageView.builder(
+              allowImplicitScrolling: true,
               controller: _imagePageController,
               physics: const BouncingScrollPhysics(),
               onPageChanged: (index) {
@@ -506,31 +516,10 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return CachedNetworkImage(
-                  imageUrl: imageUrls[index],
-                  fit: BoxFit.cover,
-                  errorWidget: (context, url, error) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: Icon(
-                          Icons.place,
-                          size: 80,
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
-                  placeholder: (context, url) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
+                return ProgressiveImage(
+                  url: imageUrls[index],
+                  previewUrl: previews[imageUrls[index]],
+                  fallbackIcon: Icons.place,
                 );
               },
             ),
@@ -943,7 +932,8 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
       icon: Icons.contact_phone,
       title: AppLocalizations.of(context)!.commonContact,
       child: _buildFormattedContact(
-        poi.primaryContact?.phone ?? AppLocalizations.of(context)!.poiNoContactAvailable,
+        poi.primaryContact?.phone ??
+            AppLocalizations.of(context)!.poiNoContactAvailable,
       ),
     );
   }
@@ -1125,7 +1115,9 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppLocalizations.of(context)!.poiCallError(RetryHelper.getErrorMessage(e)),
+              AppLocalizations.of(
+                context,
+              )!.poiCallError(RetryHelper.getErrorMessage(e)),
             ),
             backgroundColor: Colors.red,
           ),
@@ -1154,7 +1146,9 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppLocalizations.of(context)!.poiEmailError(RetryHelper.getErrorMessage(e)),
+              AppLocalizations.of(
+                context,
+              )!.poiEmailError(RetryHelper.getErrorMessage(e)),
             ),
             backgroundColor: Colors.red,
           ),

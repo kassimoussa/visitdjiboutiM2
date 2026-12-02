@@ -58,6 +58,7 @@ class EventService {
     int perPage = 15,
     int page = 1,
     bool useCache = true,
+    bool cacheOnly = false,
   }) async {
     // Seules les requêtes sans recherche ni catégorie, page 1, sont mises en cache.
     final cacheable = search == null && categoryId == null && page == 1;
@@ -88,6 +89,18 @@ class EventService {
         message: 'Données depuis le cache (connexion indisponible)',
         data: data,
       );
+    }
+
+    if (cacheOnly) {
+      // Dernière version connue, même périmée, sans réseau
+      final data = cacheable
+          ? _eventListFromCache(
+              await _cacheService.getStaleData<List<dynamic>>(cacheKey),
+            )
+          : null;
+      return data != null
+          ? ApiResponse<EventListData>(success: true, data: data)
+          : ApiResponse<EventListData>(success: false, message: 'Pas de cache');
     }
 
     try {

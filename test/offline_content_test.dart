@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vd_gem/core/api/api_client.dart';
 import 'package:vd_gem/core/services/activity_service.dart';
 import 'package:vd_gem/core/services/connectivity_service.dart';
+import 'package:vd_gem/core/services/home_content_service.dart';
 import 'package:vd_gem/core/services/localization_service.dart';
 import 'package:vd_gem/core/services/poi_service.dart';
 import 'package:vd_gem/core/services/region_service.dart';
@@ -426,6 +427,43 @@ void main() {
       ConnectivityService().debugSetOnline(true);
       await Future<void>.delayed(const Duration(milliseconds: 2800));
       expect(network.calls, afterFirst, reason: 'limité à une fois toutes les 10 minutes');
+    });
+  });
+
+  group('Accueil : cache affiché sans attendre le réseau (cacheOnly)', () {
+    test('rien en cache : aucune requête, rien à afficher', () async {
+      final pois = await HomeContentService.pois(cacheOnly: true);
+      expect(pois.isSuccess, isFalse);
+      expect(await HomeContentService.featuredActivities(cacheOnly: true), isEmpty);
+      await expectLater(
+        HomeContentService.featuredTours(cacheOnly: true),
+        throwsA(isA<StateError>()),
+      );
+      expect(network.calls, 0);
+    });
+
+    test('cache périmé : renvoyé tel quel, sans requête réseau', () async {
+      // Mêmes requêtes que le préchargement du splash (hors images)
+      final n = (await HomeContentService.pois()).data!.pois.length;
+      await HomeContentService.featuredTours();
+      await HomeContentService.featuredActivities();
+      // Comme le lendemain : toutes les entrées ont dépassé leur durée.
+      await _ageCache(const Duration(hours: 5));
+      network.calls = 0;
+
+      final pois = await HomeContentService.pois(cacheOnly: true);
+      final tours = await HomeContentService.featuredTours(cacheOnly: true);
+      final activities =
+          await HomeContentService.featuredActivities(cacheOnly: true);
+
+      expect(network.calls, 0, reason: 'aucun appel réseau en mode cacheOnly');
+      expect(pois.data!.pois, hasLength(n));
+      expect(tours.data.tours, isNotEmpty);
+      expect(activities, isNotEmpty);
+
+      // Le chargement normal, lui, va bien chercher la version à jour.
+      await HomeContentService.pois();
+      expect(network.calls, greaterThan(0));
     });
   });
 }

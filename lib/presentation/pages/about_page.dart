@@ -3,6 +3,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../../core/utils/responsive.dart';
+import '../widgets/app_logo.dart';
 
 class AboutPage extends StatefulWidget {
   const AboutPage({super.key});
@@ -87,48 +88,10 @@ class _AboutPageState extends State<AboutPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Logo
-              // Logo
-              Container(
-                width: 120.w,
-                height: 120.h,
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(60.r),
-                ),
-                child: Image.asset(
-                  'assets/images/logo_visitdjibouti.png',
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: 120.w,
-                      height: 120.h,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF3860F8).withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(60.r),
-                      ),
-                      child: Center(
-                        child: Text('🇩🇯', style: TextStyle(fontSize: 60.sp)),
-                      ),
-                    );
-                  },
-                ),
-              ),
+              // Logo (il porte le nom de l'app : pas de titre en plus)
+              AppLogo(width: 200.w),
 
               SizedBox(height: ResponsiveConstants.largeSpace),
-
-              // App Name
-              Text(
-                AppLocalizations.of(context)!.appTitle,
-                style: TextStyle(
-                  fontSize: ResponsiveConstants.headline5,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF3860F8),
-                ),
-                textAlign: TextAlign.center,
-              ),
-
-              SizedBox(height: ResponsiveConstants.smallSpace),
 
               // Version
               // 7 touchers sur la version : test Crashlytics (outil interne)

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:maplibre_gl/maplibre_gl.dart' show LatLng;
+import '../widgets/progressive_image.dart';
 import '../widgets/map_location_preview.dart';
 import '../../core/models/event.dart';
 import '../../core/models/event_registration.dart';
@@ -19,10 +19,7 @@ import '../../core/utils/responsive.dart';
 class EventDetailPage extends StatefulWidget {
   final Event event;
 
-  const EventDetailPage({
-    super.key,
-    required this.event,
-  });
+  const EventDetailPage({super.key, required this.event});
 
   @override
   State<EventDetailPage> createState() => _EventDetailPageState();
@@ -44,7 +41,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
   int _currentImageIndex = 0;
   bool _hasActiveReservation = false;
   Reservation? _userReservation;
-  
+
   @override
   void initState() {
     super.initState();
@@ -53,7 +50,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
     _checkUserReservation();
     _scrollController.addListener(_onScroll);
   }
-  
+
   void _onScroll() {
     const imageGalleryHeight = 350.0;
     final shouldShowTitle = _scrollController.offset > imageGalleryHeight;
@@ -82,7 +79,9 @@ class _EventDetailPageState extends State<EventDetailPage> {
     });
 
     try {
-      final ApiResponse<Event> response = await _eventService.getEventById(widget.event.id);
+      final ApiResponse<Event> response = await _eventService.getEventById(
+        widget.event.id,
+      );
       if (!mounted) return;
 
       if (response.isSuccess && response.hasData) {
@@ -117,9 +116,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
   Future<void> _checkUserReservation() async {
     try {
       // Récupérer toutes les réservations actives de l'utilisateur pour les événements
-      final response = await _reservationService.getReservations(
-        type: 'event',
-      );
+      final response = await _reservationService.getReservations(type: 'event');
 
       if (response.success && response.data != null) {
         // Vérifier si une réservation existe pour cet événement spécifique
@@ -128,7 +125,8 @@ class _EventDetailPageState extends State<EventDetailPage> {
         // Chercher une réservation pour cet événement avec un statut actif
         for (var reservation in reservations) {
           if (reservation.reservableId == widget.event.id &&
-              (reservation.status == 'confirmed' || reservation.status == 'pending')) {
+              (reservation.status == 'confirmed' ||
+                  reservation.status == 'pending')) {
             if (mounted) {
               setState(() {
                 _hasActiveReservation = true;
@@ -169,7 +167,9 @@ class _EventDetailPageState extends State<EventDetailPage> {
 
   Future<void> _toggleFavorite() async {
     try {
-      final success = await _favoritesService.toggleEventFavorite(widget.event.id);
+      final success = await _favoritesService.toggleEventFavorite(
+        widget.event.id,
+      );
       if (success && mounted) {
         setState(() {
           _isFavorite = !_isFavorite;
@@ -177,9 +177,9 @@ class _EventDetailPageState extends State<EventDetailPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              _isFavorite 
-                ? AppLocalizations.of(context)!.favoritesAddedToFavorites
-                : AppLocalizations.of(context)!.favoritesRemovedFromFavorites,
+              _isFavorite
+                  ? AppLocalizations.of(context)!.favoritesAddedToFavorites
+                  : AppLocalizations.of(context)!.favoritesRemovedFromFavorites,
             ),
             duration: const Duration(seconds: 2),
           ),
@@ -240,9 +240,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
         body: Stack(
           children: [
             const Center(
-              child: CircularProgressIndicator(
-                color: Color(0xFF3860F8),
-              ),
+              child: CircularProgressIndicator(color: Color(0xFF3860F8)),
             ),
             Positioned(
               top: MediaQuery.of(context).padding.top + 10,
@@ -254,10 +252,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                 ),
                 child: IconButton(
                   onPressed: () => Navigator.pop(context),
-                  icon: const Icon(
-                    Icons.arrow_back,
-                    color: Colors.white,
-                  ),
+                  icon: const Icon(Icons.arrow_back, color: Colors.white),
                 ),
               ),
             ),
@@ -306,7 +301,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
               ),
             ],
           ),
-          
+
           AnimatedPositioned(
             duration: const Duration(milliseconds: 200),
             top: 0,
@@ -387,7 +382,9 @@ class _EventDetailPageState extends State<EventDetailPage> {
                           child: IconButton(
                             onPressed: _toggleFavorite,
                             icon: Icon(
-                              _isFavorite ? Icons.favorite : Icons.favorite_border,
+                              _isFavorite
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
                               color: _isFavorite ? Colors.red : Colors.black87,
                             ),
                           ),
@@ -399,7 +396,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
               ),
             ),
           ),
-          
+
           if (!_showTitle) ...[
             Positioned(
               top: MediaQuery.of(context).padding.top + 10,
@@ -411,10 +408,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                 ),
                 child: IconButton(
                   onPressed: () => Navigator.pop(context),
-                  icon: const Icon(
-                    Icons.arrow_back,
-                    color: Colors.white,
-                  ),
+                  icon: const Icon(Icons.arrow_back, color: Colors.white),
                 ),
               ),
             ),
@@ -444,17 +438,17 @@ class _EventDetailPageState extends State<EventDetailPage> {
   Widget _buildImageGallery(Event event) {
     final imageUrls = _getImageUrls(event);
     final hasImages = imageUrls.isNotEmpty;
+    final previews = ProgressiveImage.previewsOf([
+      event.featuredImage,
+      ...?event.media,
+    ]);
 
     if (!hasImages) {
       return Container(
         height: 350.h,
         color: const Color(0xFFE8D5A3),
         child: const Center(
-          child: Icon(
-            Icons.event,
-            size: 80,
-            color: Color(0xFF3860F8),
-          ),
+          child: Icon(Icons.event, size: 80, color: Color(0xFF3860F8)),
         ),
       );
     }
@@ -464,10 +458,8 @@ class _EventDetailPageState extends State<EventDetailPage> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => EventGalleryPage(
-              eventName: event.title,
-              imageUrls: imageUrls,
-            ),
+            builder: (context) =>
+                EventGalleryPage(eventName: event.title, imageUrls: imageUrls),
           ),
         );
       },
@@ -477,6 +469,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
         child: Stack(
           children: [
             PageView.builder(
+              allowImplicitScrolling: true,
               controller: _imagePageController,
               physics: const BouncingScrollPhysics(),
               onPageChanged: (index) {
@@ -486,31 +479,10 @@ class _EventDetailPageState extends State<EventDetailPage> {
               },
               itemCount: imageUrls.length,
               itemBuilder: (context, index) {
-                return CachedNetworkImage(
-                  imageUrl: imageUrls[index],
-                  fit: BoxFit.cover,
-                  errorWidget: (context, url, error) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: Icon(
-                          Icons.event,
-                          size: 80,
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
-                  placeholder: (context, url) {
-                    return Container(
-                      color: const Color(0xFFE8D5A3),
-                      child: const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF3860F8),
-                        ),
-                      ),
-                    );
-                  },
+                return ProgressiveImage(
+                  url: imageUrls[index],
+                  previewUrl: previews[imageUrls[index]],
+                  fallbackIcon: Icons.event,
                 );
               },
             ),
@@ -535,8 +507,15 @@ class _EventDetailPageState extends State<EventDetailPage> {
                       margin: Responsive.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: isActive ? Colors.white : Colors.white.withValues(alpha: 0.6),
-                        border: isActive ? Border.all(color: const Color(0xFF3860F8), width: 2.w) : null,
+                        color: isActive
+                            ? Colors.white
+                            : Colors.white.withValues(alpha: 0.6),
+                        border: isActive
+                            ? Border.all(
+                                color: const Color(0xFF3860F8),
+                                width: 2.w,
+                              )
+                            : null,
                       ),
                     ),
                   );
@@ -563,16 +542,12 @@ class _EventDetailPageState extends State<EventDetailPage> {
               color: Color(0xFF1A1A1A),
             ),
           ),
-          
+
           SizedBox(height: ResponsiveConstants.smallSpace),
-          
+
           Row(
             children: [
-              Icon(
-                Icons.event,
-                size: 16,
-                color: Colors.grey[600],
-              ),
+              Icon(Icons.event, size: 16, color: Colors.grey[600]),
               SizedBox(width: ResponsiveConstants.smallSpace),
               Expanded(
                 child: Text(
@@ -601,16 +576,12 @@ class _EventDetailPageState extends State<EventDetailPage> {
               ),
             ],
           ),
-          
+
           SizedBox(height: ResponsiveConstants.smallSpace),
-          
+
           Row(
             children: [
-              Icon(
-                Icons.location_on,
-                size: 16,
-                color: Colors.grey[600],
-              ),
+              Icon(Icons.location_on, size: 16, color: Colors.grey[600]),
               SizedBox(width: ResponsiveConstants.smallSpace),
               Expanded(
                 child: Text(
@@ -624,21 +595,19 @@ class _EventDetailPageState extends State<EventDetailPage> {
               ),
             ],
           ),
-          
+
           SizedBox(height: ResponsiveConstants.smallSpace),
-          
+
           Row(
             children: [
-              Icon(
-                Icons.local_offer,
-                size: 16,
-                color: Colors.grey[600],
-              ),
+              Icon(Icons.local_offer, size: 16, color: Colors.grey[600]),
               SizedBox(width: ResponsiveConstants.smallSpace),
               Text(
                 event.getPriceText(context),
                 style: TextStyle(
-                  color: event.isActuallyFree ? Colors.green : const Color(0xFF3860F8),
+                  color: event.isActuallyFree
+                      ? Colors.green
+                      : const Color(0xFF3860F8),
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w600,
                 ),
@@ -653,8 +622,10 @@ class _EventDetailPageState extends State<EventDetailPage> {
   String _formatEventDate(Event event) {
     try {
       final DateTime startDate = DateTime.parse(event.startDate);
-      final DateTime? endDate = event.endDate != null ? DateTime.parse(event.endDate!) : null;
-      
+      final DateTime? endDate = event.endDate != null
+          ? DateTime.parse(event.endDate!)
+          : null;
+
       if (endDate != null && !_isSameDay(startDate, endDate)) {
         return '${_formatDate(startDate)} - ${_formatDate(endDate)}';
       } else {
@@ -671,8 +642,8 @@ class _EventDetailPageState extends State<EventDetailPage> {
 
   bool _isSameDay(DateTime date1, DateTime date2) {
     return date1.year == date2.year &&
-           date1.month == date2.month &&
-           date1.day == date2.day;
+        date1.month == date2.month &&
+        date1.day == date2.day;
   }
 
   Color _getStatusColor(String status) {
@@ -719,7 +690,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
         ),
       );
     }
-    
+
     if (event.isSoldOut) {
       return Container(
         width: double.infinity,
@@ -757,16 +728,16 @@ class _EventDetailPageState extends State<EventDetailPage> {
           ),
           child: Row(
             children: [
-              const Icon(
-                Icons.people,
-                size: 20,
-                color: Color(0xFF3860F8),
-              ),
+              const Icon(Icons.people, size: 20, color: Color(0xFF3860F8)),
               SizedBox(width: ResponsiveConstants.smallSpace),
               Text(
                 // Si maxParticipants est null ou 0 (illimité), afficher le nombre avec label
                 (event.maxParticipants == null || event.maxParticipants == 0)
-                    ? AppLocalizations.of(context)!.eventDetailParticipantsWithCount(event.currentParticipants)
+                    ? AppLocalizations.of(
+                        context,
+                      )!.eventDetailParticipantsWithCount(
+                        event.currentParticipants,
+                      )
                     : '${event.currentParticipants}/${event.maxParticipants} ${AppLocalizations.of(context)!.eventDetailParticipantsLabel}',
                 style: const TextStyle(
                   color: Color(0xFF3860F8),
@@ -782,7 +753,9 @@ class _EventDetailPageState extends State<EventDetailPage> {
                 Text(
                   '${event.availableSpots} ${AppLocalizations.of(context)!.eventDetailSpotsRemaining}',
                   style: TextStyle(
-                    color: event.availableSpots! < 10 ? Colors.orange : Colors.green,
+                    color: event.availableSpots! < 10
+                        ? Colors.orange
+                        : Colors.green,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -796,13 +769,15 @@ class _EventDetailPageState extends State<EventDetailPage> {
           child: ElevatedButton(
             onPressed: _hasActiveReservation
                 ? null
-                : (event.canRegister ? () => _showReservationForm(event) : null),
+                : (event.canRegister
+                      ? () => _showReservationForm(event)
+                      : null),
             style: ElevatedButton.styleFrom(
               backgroundColor: _hasActiveReservation
                   ? (_userReservation?.status == 'confirmed'
-                      ? const Color(0xFF009639)  // Vert pour confirmé
-                      : Colors.orange)            // Orange pour en attente
-                  : const Color(0xFF3860F8),      // Bleu pour s'inscrire
+                        ? const Color(0xFF009639) // Vert pour confirmé
+                        : Colors.orange) // Orange pour en attente
+                  : const Color(0xFF3860F8), // Bleu pour s'inscrire
               foregroundColor: Colors.white,
               padding: Responsive.symmetric(vertical: 16),
               shape: RoundedRectangleBorder(
@@ -811,8 +786,8 @@ class _EventDetailPageState extends State<EventDetailPage> {
               elevation: 0,
               disabledBackgroundColor: _hasActiveReservation
                   ? (_userReservation?.status == 'confirmed'
-                      ? const Color(0xFF009639)
-                      : Colors.orange)
+                        ? const Color(0xFF009639)
+                        : Colors.orange)
                   : Colors.grey,
               disabledForegroundColor: Colors.white,
             ),
@@ -831,11 +806,19 @@ class _EventDetailPageState extends State<EventDetailPage> {
                 Text(
                   _hasActiveReservation
                       ? (_userReservation?.status == 'confirmed'
-                          ? AppLocalizations.of(context)!.eventDetailRegistrationConfirmed
-                          : AppLocalizations.of(context)!.tourPendingConfirmation)
+                            ? AppLocalizations.of(
+                                context,
+                              )!.eventDetailRegistrationConfirmed
+                            : AppLocalizations.of(
+                                context,
+                              )!.tourPendingConfirmation)
                       : (event.canRegister
-                          ? AppLocalizations.of(context)!.eventDetailReserveEvent
-                          : AppLocalizations.of(context)!.eventDetailReservationsClosed),
+                            ? AppLocalizations.of(
+                                context,
+                              )!.eventDetailReserveEvent
+                            : AppLocalizations.of(
+                                context,
+                              )!.eventDetailReservationsClosed),
                   style: TextStyle(
                     fontSize: ResponsiveConstants.body1,
                     fontWeight: FontWeight.w600,
@@ -876,7 +859,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
               ],
             ),
           ),
-        
+
         Padding(
           padding: Responsive.all(16),
           child: Wrap(
@@ -889,16 +872,14 @@ class _EventDetailPageState extends State<EventDetailPage> {
             ],
           ),
         ),
-        
+
         Container(
           margin: Responsive.symmetric(horizontal: 24),
           padding: Responsive.all(20),
           decoration: BoxDecoration(
             color: Colors.grey[50],
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: Colors.grey[200]!,
-            ),
+            border: Border.all(color: Colors.grey[200]!),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -929,7 +910,9 @@ class _EventDetailPageState extends State<EventDetailPage> {
               ),
               SizedBox(height: ResponsiveConstants.mediumSpace),
               Text(
-                (event.description?.isNotEmpty ?? false) ? event.description! : event.shortDescription,
+                (event.description?.isNotEmpty ?? false)
+                    ? event.description!
+                    : event.shortDescription,
                 style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.grey[700],
@@ -939,15 +922,16 @@ class _EventDetailPageState extends State<EventDetailPage> {
             ],
           ),
         ),
-        
+
         SizedBox(height: 24.h),
-        
+
         _buildInfoSection(event),
-        
+
         SizedBox(height: 24.h),
-        
-        if (event.latitude != null && event.longitude != null) _buildLocationSection(event),
-        
+
+        if (event.latitude != null && event.longitude != null)
+          _buildLocationSection(event),
+
         SizedBox(height: 100.h), // Espace pour la bottom bar
       ],
     );
@@ -964,7 +948,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
     } else {
       color = const Color(0xFF3860F8);
     }
-    
+
     return Container(
       padding: Responsive.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
@@ -990,10 +974,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
       ),
       child: Text(
         AppLocalizations.of(context)!.eventDetailPopular,
-        style: TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-        ),
+        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -1007,10 +988,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
       ),
       child: Text(
         AppLocalizations.of(context)!.eventDetailFree,
-        style: TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-        ),
+        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -1061,19 +1039,35 @@ class _EventDetailPageState extends State<EventDetailPage> {
           ),
           SizedBox(height: ResponsiveConstants.mediumSpace),
 
-          _buildInfoRow(Icons.calendar_today, AppLocalizations.of(context)!.commonDate, event.calculatedFormattedDateRange),
+          _buildInfoRow(
+            Icons.calendar_today,
+            AppLocalizations.of(context)!.commonDate,
+            event.calculatedFormattedDateRange,
+          ),
           SizedBox(height: ResponsiveConstants.smallSpace),
 
-          _buildInfoRow(Icons.location_on, AppLocalizations.of(context)!.eventDetailVenue, event.displayLocation),
+          _buildInfoRow(
+            Icons.location_on,
+            AppLocalizations.of(context)!.eventDetailVenue,
+            event.displayLocation,
+          ),
 
           if (!event.isActuallyFree) ...[
             SizedBox(height: ResponsiveConstants.smallSpace),
-            _buildInfoRow(Icons.attach_money, AppLocalizations.of(context)!.eventDetailPrice, event.getPriceText(context)),
+            _buildInfoRow(
+              Icons.attach_money,
+              AppLocalizations.of(context)!.eventDetailPrice,
+              event.getPriceText(context),
+            ),
           ],
 
           if (event.categories.isNotEmpty) ...[
             SizedBox(height: ResponsiveConstants.smallSpace),
-            _buildInfoRow(Icons.category, AppLocalizations.of(context)!.commonCategory, event.primaryCategory),
+            _buildInfoRow(
+              Icons.category,
+              AppLocalizations.of(context)!.commonCategory,
+              event.primaryCategory,
+            ),
           ],
         ],
       ),
@@ -1086,11 +1080,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            size: 18,
-            color: Colors.grey[600],
-          ),
+          Icon(icon, size: 18, color: Colors.grey[600]),
           SizedBox(width: 12.w),
           Expanded(
             child: Column(
@@ -1185,11 +1175,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.location_on,
-                size: 18,
-                color: Colors.grey[600],
-              ),
+              Icon(Icons.location_on, size: 18, color: Colors.grey[600]),
               SizedBox(width: 12.w),
               Expanded(
                 child: Column(
@@ -1222,11 +1208,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.my_location,
-                  size: 18,
-                  color: Colors.grey[600],
-                ),
+                Icon(Icons.my_location, size: 18, color: Colors.grey[600]),
                 SizedBox(width: 12.w),
                 Expanded(
                   child: Column(
@@ -1259,7 +1241,6 @@ class _EventDetailPageState extends State<EventDetailPage> {
       ),
     );
   }
-
 }
 
 class _RegistrationBottomSheet extends StatefulWidget {
@@ -1272,7 +1253,8 @@ class _RegistrationBottomSheet extends StatefulWidget {
   });
 
   @override
-  State<_RegistrationBottomSheet> createState() => _RegistrationBottomSheetState();
+  State<_RegistrationBottomSheet> createState() =>
+      _RegistrationBottomSheetState();
 }
 
 class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
@@ -1280,7 +1262,9 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
   final EventService _eventService = EventService();
   final AnonymousAuthService _authService = AnonymousAuthService();
 
-  final TextEditingController _participantsController = TextEditingController(text: '1');
+  final TextEditingController _participantsController = TextEditingController(
+    text: '1',
+  );
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
@@ -1290,7 +1274,7 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
 
   // Afficher les champs invité seulement si l'utilisateur n'est PAS connecté (donc anonyme)
   bool get _requiresGuestInfo => !_authService.isLoggedIn;
-  
+
   @override
   Widget build(BuildContext context) {
     // Store translations locally for use in validators
@@ -1299,7 +1283,7 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
     final invalidNumberText = localizations.eventDetailInvalidNumber;
     final maxParticipantsText = localizations.eventDetailMaxParticipants;
     final invalidEmailText = localizations.eventDetailInvalidEmail;
-    
+
     return DraggableScrollableSheet(
       initialChildSize: 0.8,
       minChildSize: 0.5,
@@ -1322,7 +1306,7 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                   borderRadius: BorderRadius.circular(2.r),
                 ),
               ),
-              
+
               Padding(
                 padding: Responsive.symmetric(horizontal: 20),
                 child: Row(
@@ -1343,7 +1327,7 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                   ],
                 ),
               ),
-              
+
               Expanded(
                 child: Form(
                   key: _formKey,
@@ -1362,10 +1346,12 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                         validator: (value) {
                           if (value?.isEmpty ?? true) return fieldRequiredText;
                           final count = int.tryParse(value!);
-                          if (count == null || count < 1) return invalidNumberText;
+                          if (count == null || count < 1)
+                            return invalidNumberText;
                           // Valider contre availableSpots (places restantes) seulement si défini
                           // Si null, cela signifie qu'il n'y a pas de limite
-                          if (widget.event.availableSpots != null && widget.event.availableSpots! > 0) {
+                          if (widget.event.availableSpots != null &&
+                              widget.event.availableSpots! > 0) {
                             if (count > widget.event.availableSpots!) {
                               return '$maxParticipantsText ${widget.event.availableSpots}';
                             }
@@ -1373,9 +1359,9 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                           return null;
                         },
                       ),
-                      
+
                       SizedBox(height: ResponsiveConstants.mediumSpace),
-                      
+
                       if (_requiresGuestInfo) ...[
                         Text(
                           localizations.eventDetailContactInfo,
@@ -1385,7 +1371,7 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                           ),
                         ),
                         SizedBox(height: ResponsiveConstants.smallSpace),
-                        
+
                         TextFormField(
                           controller: _nameController,
                           decoration: InputDecoration(
@@ -1394,13 +1380,14 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                             prefixIcon: const Icon(Icons.person),
                           ),
                           validator: (value) {
-                            if (value?.isEmpty ?? true) return fieldRequiredText;
+                            if (value?.isEmpty ?? true)
+                              return fieldRequiredText;
                             return null;
                           },
                         ),
-                        
+
                         SizedBox(height: ResponsiveConstants.mediumSpace),
-                        
+
                         TextFormField(
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
@@ -1410,16 +1397,19 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                             prefixIcon: const Icon(Icons.email),
                           ),
                           validator: (value) {
-                            if (value?.isEmpty ?? true) return fieldRequiredText;
-                            if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value!)) {
+                            if (value?.isEmpty ?? true)
+                              return fieldRequiredText;
+                            if (!RegExp(
+                              r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                            ).hasMatch(value!)) {
                               return invalidEmailText;
                             }
                             return null;
                           },
                         ),
-                        
+
                         SizedBox(height: ResponsiveConstants.mediumSpace),
-                        
+
                         TextFormField(
                           controller: _phoneController,
                           keyboardType: TextInputType.phone,
@@ -1429,35 +1419,42 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                             prefixIcon: const Icon(Icons.phone),
                           ),
                           validator: (value) {
-                            if (value?.isEmpty ?? true) return fieldRequiredText;
+                            if (value?.isEmpty ?? true)
+                              return fieldRequiredText;
                             return null;
                           },
                         ),
-                        
+
                         SizedBox(height: ResponsiveConstants.mediumSpace),
                       ],
-                      
+
                       TextFormField(
                         controller: _requirementsController,
                         maxLines: 3,
                         decoration: InputDecoration(
-                          labelText: localizations.eventDetailSpecialRequirementsLabel,
+                          labelText:
+                              localizations.eventDetailSpecialRequirementsLabel,
                           border: const OutlineInputBorder(),
                           prefixIcon: const Icon(Icons.note),
-                          hintText: localizations.eventDetailSpecialRequirementsHint,
+                          hintText:
+                              localizations.eventDetailSpecialRequirementsHint,
                         ),
                       ),
-                      
+
                       SizedBox(height: 24.h),
 
                       if (!widget.event.isActuallyFree)
                         Container(
                           padding: Responsive.all(16),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF3860F8).withValues(alpha: 0.1),
+                            color: const Color(
+                              0xFF3860F8,
+                            ).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8.r),
                             border: Border.all(
-                              color: const Color(0xFF3860F8).withValues(alpha: 0.3),
+                              color: const Color(
+                                0xFF3860F8,
+                              ).withValues(alpha: 0.3),
                             ),
                           ),
                           child: Row(
@@ -1481,9 +1478,9 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                             ],
                           ),
                         ),
-                      
+
                       SizedBox(height: 24.h),
-                      
+
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
@@ -1502,7 +1499,9 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
                                   width: 20.w,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colors.white,
+                                    ),
                                   ),
                                 )
                               : Text(
@@ -1527,37 +1526,40 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
 
   Future<void> _submitRegistration() async {
     if (!_formKey.currentState!.validate()) return;
-    
+
     setState(() => _isLoading = true);
-    
+
     try {
       final participantsCount = int.parse(_participantsController.text);
-      
+
       final EventRegistrationRequest request = _requiresGuestInfo
           ? EventRegistrationRequest.forGuest(
               participantsCount: participantsCount,
               userName: _nameController.text.trim(),
               userEmail: _emailController.text.trim(),
               userPhone: _phoneController.text.trim(),
-              specialRequirements: _requirementsController.text.trim().isEmpty 
-                  ? null 
+              specialRequirements: _requirementsController.text.trim().isEmpty
+                  ? null
                   : _requirementsController.text.trim(),
             )
           : EventRegistrationRequest.forAuthenticatedUser(
               participantsCount: participantsCount,
-              specialRequirements: _requirementsController.text.trim().isEmpty 
-                  ? null 
+              specialRequirements: _requirementsController.text.trim().isEmpty
+                  ? null
                   : _requirementsController.text.trim(),
             );
-      
-      final ApiResponse<EventRegistrationResponse> response = 
+
+      final ApiResponse<EventRegistrationResponse> response =
           await _eventService.registerForEvent(widget.event.id, request);
       if (!mounted) return;
 
       if (response.isSuccess && response.hasData) {
         widget.onRegistrationSuccess(response.data!);
       } else {
-        _showErrorDialog(response.message ?? AppLocalizations.of(context)!.eventDetailRegistrationError);
+        _showErrorDialog(
+          response.message ??
+              AppLocalizations.of(context)!.eventDetailRegistrationError,
+        );
       }
     } catch (e) {
       if (!mounted) return;
@@ -1568,7 +1570,7 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
       }
     }
   }
-  
+
   void _showErrorDialog(String message) {
     showDialog(
       context: context,
@@ -1584,7 +1586,7 @@ class _RegistrationBottomSheetState extends State<_RegistrationBottomSheet> {
       ),
     );
   }
-  
+
   @override
   void dispose() {
     _participantsController.dispose();

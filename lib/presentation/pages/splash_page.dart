@@ -1,9 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import '../../core/services/anonymous_auth_service.dart';
 import '../../core/services/app_startup.dart';
-import '../../core/services/image_preloader_service.dart';
+import '../../core/services/home_content_service.dart';
 import 'main_navigation_page.dart';
 import 'auth/auth_decision_page.dart';
 import '../../../core/utils/responsive.dart';
@@ -11,6 +12,7 @@ import '../../../core/utils/responsive.dart';
 import 'package:vd_gem/core/utils/app_logger.dart';
 import '../../core/utils/l10n_helper.dart';
 import '../../generated/l10n/app_localizations.dart';
+
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -18,17 +20,29 @@ class SplashPage extends StatefulWidget {
   State<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
-  late AnimationController _logoController;
+class _SplashPageState extends State<SplashPage>
+    with SingleTickerProviderStateMixin {
+  /// Logo texte animé (les lettres apparaissent une à une, ~1 s, sans boucle),
+  /// 260 dp de large, centré sur tout l'écran. Le splash natif est un écran
+  /// blanc sans logo (pubspec.yaml) : sinon le logo s'afficherait, disparaîtrait
+  /// puis s'écrirait. L'image fixe ne sert que si l'animation ne charge pas.
+  static const _logoAnimation = 'assets/animations/splash_logo.json';
+  static const _logoAsset = 'assets/images/logo_texte.png';
+  static const _logoWidth = 260.0;
+  static const _bandsAnimation = 'assets/animations/splash_bandes.json';
+
   late AnimationController _fadeController;
-  late Animation<double> _logoAnimation;
   late Animation<double> _fadeAnimation;
 
   final AnonymousAuthService _authService = AnonymousAuthService();
-  final ImagePreloaderService _imagePreloader = ImagePreloaderService();
+
+  /// Durée minimale et maximale d'attente du préchargement.
+  static const _minSplash = Duration(milliseconds: 1000);
+  static const _maxSplash = Duration(milliseconds: 2000);
   bool _isInitialized = false;
   // Texte d'étape, traduit à l'affichage (langue courante).
-  String Function(AppLocalizations) _currentStatus = (l) => l.splashInitializing;
+  String Function(AppLocalizations) _currentStatus = (l) =>
+      l.splashInitializing;
 
   @override
   void initState() {
@@ -38,32 +52,15 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   }
 
   void _setupAnimations() {
-    _logoController = AnimationController(
-      duration: const Duration(milliseconds: 1500),
-      vsync: this,
-    );
-
     _fadeController = AnimationController(
-      duration: const Duration(milliseconds: 800),
+      duration: const Duration(milliseconds: 500),
       vsync: this,
     );
-
-    _logoAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _logoController, curve: Curves.elasticOut),
+    _fadeAnimation = CurvedAnimation(
+      parent: _fadeController,
+      curve: Curves.easeIn,
     );
-
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeIn));
-
-    _logoController.forward();
-
-    Future.delayed(const Duration(milliseconds: 800), () {
-      if (mounted) {
-        _fadeController.forward();
-      }
-    });
+    _fadeController.forward();
   }
 
   Future<void> _initializeApp() async {
@@ -87,8 +84,9 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
 
       // Favoris : synchronisés pendant le délai d'affichage ci-dessous, donc sans
       // attente supplémentaire dans le cas normal (plafonnée à 3 s sinon).
-      final favoritesSync =
-          initSuccess ? AppStartup.syncFavorites() : Future<void>.value();
+      final favoritesSync = initSuccess
+          ? AppStartup.syncFavorites()
+          : Future<void>.value();
 
       if (initSuccess) {
         logDebug('Utilisateur anonyme initialisé avec succès');
@@ -99,30 +97,22 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
         );
       }
 
-      // Phase 2: Préchargement des images
+      // Phase 2: préchargement du contenu de l'accueil (mêmes requêtes que
+      // HomePage, donc mêmes entrées de cache) et des miniatures des
+      // premières cartes. Avant le 02/12/2026, le splash attendait 2 s fixes
+      // en chargeant 50 lieux et 20 événements qu'aucun écran n'affichait.
       if (!mounted) return;
       setState(() {
-        _currentStatus = (l) => l.splashPreloadingImages;
+        _currentStatus = (l) => l.splashLoadingContent;
       });
 
-      // Démarrer le préchargement des images en arrière-plan
-      _imagePreloader
-          .startPreloading(context)
-          .then((value) {
-            final stats = _imagePreloader.getPreloadingStats();
-            logDebug(
-              '[SPLASH] Images préchargées: ${stats['preloaded']}/${stats['total']}',
-            );
-          })
-          .catchError((e) {
-            logDebug('[SPLASH] Erreur lors du préchargement: $e');
-          });
-
-      // Délai minimum pour l'affichage des phases (la synchro des favoris s'y
-      // déroule en parallèle)
+      // Le splash part dès que le préchargement et les favoris sont prêts :
+      // au plus tôt après [_minSplash] (animation du logo), au plus tard
+      // après [_maxSplash]. Ce qui n'est pas fini continue en arrière-plan.
+      final ready = Future.wait([HomeContentService.warmUp(), favoritesSync]);
       await Future.wait([
-        Future.delayed(const Duration(milliseconds: 2000)),
-        favoritesSync,
+        Future.delayed(_minSplash),
+        ready.timeout(_maxSplash, onTimeout: () => const []),
       ]);
       if (!mounted) return;
 
@@ -132,7 +122,7 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
       });
 
       // Naviguer vers la page principale
-      await Future.delayed(const Duration(milliseconds: 500));
+      await Future.delayed(const Duration(milliseconds: 300));
 
       if (mounted) {
         final isLoggedIn = _authService.isLoggedIn;
@@ -174,254 +164,147 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = currentL10n(context);
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Colors.white, Colors.grey.shade50],
+      body: Stack(
+        children: [
+          // Logo centré sur tout l'écran (pas dans la SafeArea).
+          Center(
+            child: Semantics(
+              label: l10n.appTitle,
+              image: true,
+              child: Lottie.asset(
+                _logoAnimation,
+                width: _logoWidth,
+                repeat: false,
+                errorBuilder: (context, error, stackTrace) => Image.asset(
+                  _logoAsset,
+                  width: _logoWidth,
+                  errorBuilder: (context, error, stackTrace) => Text(
+                    l10n.appTitle,
+                    style: const TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF1D2233),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              // Adapter le layout selon la hauteur disponible
-              final isSmallScreen = constraints.maxHeight < 600;
 
-              return Column(
+          // Slogan et chargement, sous le logo.
+          Align(
+            alignment: const Alignment(0, 0.45),
+            child: FadeTransition(
+              opacity: _fadeAnimation,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Espace flexible en haut
-                  Flexible(
-                    flex: isSmallScreen ? 1 : 2,
-                    child: const SizedBox(),
-                  ),
-
-                  // Logo et titre
-                  Flexible(
-                    flex: isSmallScreen ? 2 : 3,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // Logo animé
-                        AnimatedBuilder(
-                          animation: _logoAnimation,
-                          builder: (context, child) {
-                            final logoSize = isSmallScreen ? 100.0 : 140.0;
-                            final logoPadding = isSmallScreen ? 16.0 : 24.0;
-                            final iconSize = isSmallScreen ? 50.0 : 70.0;
-
-                            return Transform.scale(
-                              scale: _logoAnimation.value,
-                              child: Container(
-                                width: logoSize,
-                                height: logoSize,
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(
-                                    isSmallScreen ? 20 : 28,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: const Color(
-                                        0xFF3860F8,
-                                      ).withValues(alpha: 0.15),
-                                      blurRadius: 30,
-                                      offset: const Offset(0, 10),
-                                      spreadRadius: 0,
-                                    ),
-                                  ],
-                                ),
-                                padding: EdgeInsets.all(logoPadding),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(16.r),
-                                  child: Image.asset(
-                                    'assets/images/logo_visitdjibouti.png',
-                                    fit: BoxFit.contain,
-                                    errorBuilder:
-                                        (context, error, stackTrace) => Icon(
-                                          Icons.travel_explore,
-                                          color: const Color(0xFF3860F8),
-                                          size: iconSize,
-                                        ),
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-
-                        SizedBox(height: isSmallScreen ? 16 : 32),
-
-                        // Titre animé
-                        FadeTransition(
-                          opacity: _fadeAnimation,
-                          child: Column(
-                            children: [
-                              Text(
-                                currentL10n(context).appTitle,
-                                style: TextStyle(
-                                  fontSize: isSmallScreen ? 26 : 32,
-                                  fontWeight: FontWeight.bold,
-                                  color: const Color(0xFF1D2233),
-                                  letterSpacing: -0.5,
-                                ),
-                              ),
-                              SizedBox(height: isSmallScreen ? 8 : 12),
-                              Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: isSmallScreen ? 24 : 48,
-                                ),
-                                child: Text(
-                                  currentL10n(context).splashTagline,
-                                  style: TextStyle(
-                                    fontSize: isSmallScreen ? 14 : 16,
-                                    color: const Color(0xFF6B7280),
-                                    fontWeight: FontWeight.w400,
-                                    height: 1.5,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // Indicateur de chargement et status
-                  Flexible(
-                    flex: isSmallScreen ? 1 : 2,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (!_isInitialized) ...[
-                          SizedBox(
-                            width: 32.w,
-                            height: 32.h,
-                            child: CircularProgressIndicator(
-                              valueColor: const AlwaysStoppedAnimation<Color>(
-                                Color(0xFF3860F8),
-                              ),
-                              strokeWidth: 3,
-                            ),
-                          ),
-                          SizedBox(height: 20.h),
-                          FadeTransition(
-                            opacity: _fadeAnimation,
-                            child: Text(
-                              _currentStatus(currentL10n(context)),
-                              style: TextStyle(
-                                color: Color(0xFF6B7280),
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ] else ...[
-                          Container(
-                            width: 48.w,
-                            height: 48.h,
-                            decoration: BoxDecoration(
-                              color: const Color(
-                                0xFF009639,
-                              ).withValues(alpha: 0.1),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.check_circle,
-                              color: Color(0xFF009639),
-                              size: 28,
-                            ),
-                          ),
-                          SizedBox(height: 12.h),
-                          Text(
-                            currentL10n(context).splashReady,
-                            style: TextStyle(
-                              color: Color(0xFF009639),
-                              fontSize: 15.sp,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-
-                  // Footer
                   Padding(
-                    padding: EdgeInsets.only(bottom: isSmallScreen ? 20 : 40),
-                    child: FadeTransition(
-                      opacity: _fadeAnimation,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // Drapeaux ou éléments visuels Djibouti
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 32.w,
-                                height: 22.h,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4.r),
-                                  border: Border.all(
-                                    color: Colors.grey.shade200,
-                                    width: 1.w,
-                                  ),
-                                  gradient: const LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: [
-                                      Color(0xFF0072CE), // Bleu drapeau
-                                      Color(0xFF009639), // Vert drapeau
-                                    ],
-                                  ),
-                                ),
+                    padding: const EdgeInsets.symmetric(horizontal: 40),
+                    child: Text(
+                      l10n.splashTagline,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        color: Color(0xFF6B7280),
+                        height: 1.5,
+                      ),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  if (!_isInitialized) ...[
+                    // Les 4 bandes du logo qui se remplissent en boucle.
+                    Lottie.asset(
+                      _bandsAnimation,
+                      width: 170,
+                      repeat: true,
+                      errorBuilder: (context, error, stackTrace) =>
+                          const SizedBox(
+                            width: 28,
+                            height: 28,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 3,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                Color(0xFF0072CE),
                               ),
-                              SizedBox(width: 12.w),
-                              Text(
-                                currentL10n(context).countryHeroTitle,
-                                style: TextStyle(
-                                  color: Color(0xFF6B7280),
-                                  fontSize: 13.sp,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 12.h),
-                          Text(
-                            'Version 1.0.0',
-                            style: TextStyle(
-                              color: Colors.grey.shade400,
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w400,
                             ),
                           ),
-                        ],
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      _currentStatus(l10n),
+                      style: TextStyle(
+                        color: const Color(0xFF6B7280),
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
-                  ),
+                  ] else ...[
+                    const Icon(
+                      Icons.check_circle,
+                      color: Color(0xFF009639),
+                      size: 28,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      l10n.splashReady,
+                      style: TextStyle(
+                        color: const Color(0xFF009639),
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ],
-              );
-            },
+              ),
+            ),
           ),
-        ),
+
+          // Pied de page
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 24),
+                child: FadeTransition(
+                  opacity: _fadeAnimation,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        l10n.countryHeroTitle,
+                        style: TextStyle(
+                          color: const Color(0xFF6B7280),
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Version 1.0.0',
+                        style: TextStyle(
+                          color: Colors.grey.shade400,
+                          fontSize: 11.sp,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 
   @override
   void dispose() {
-    _logoController.dispose();
     _fadeController.dispose();
     super.dispose();
   }

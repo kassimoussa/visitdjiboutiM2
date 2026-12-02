@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vd_gem/presentation/widgets/app_logo.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/services/anonymous_auth_service.dart';
 import '../../../generated/l10n/app_localizations.dart';
@@ -24,31 +25,7 @@ class AuthDecisionPage extends StatelessWidget {
                 SizedBox(height: 40.h),
 
                 // Logo
-                Container(
-                  width: 120.w,
-                  height: 120.h,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(24.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF3860F8).withValues(alpha: 0.15),
-                        blurRadius: 30,
-                        offset: const Offset(0, 10),
-                      ),
-                    ],
-                  ),
-                  padding: Responsive.all(20),
-                  child: Image.asset(
-                    'assets/images/logo_visitdjibouti.png',
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => Icon(
-                      Icons.travel_explore,
-                      color: const Color(0xFF3860F8),
-                      size: 60.w,
-                    ),
-                  ),
-                ),
+                AppLogo(width: 220.w),
 
                 SizedBox(height: 40.h),
 

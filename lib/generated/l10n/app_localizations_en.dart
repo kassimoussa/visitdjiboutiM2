@@ -2549,7 +2549,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashInitializingUser => 'Setting up your profile...';
 
   @override
-  String get splashPreloadingImages => 'Preloading images...';
+  String get splashLoadingContent => 'Loading content...';
 
   @override
   String get splashReady => 'Ready!';
