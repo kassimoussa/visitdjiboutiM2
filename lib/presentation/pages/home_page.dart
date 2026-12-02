@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/services/home_content_service.dart';
 import '../../core/services/connectivity_service.dart';
 import '../../core/services/localization_service.dart';
+import '../../core/models/country_presentation.dart';
 import '../../core/models/poi.dart';
 import '../../core/models/tour.dart';
 import '../../core/models/simple_activity.dart';
@@ -25,6 +26,7 @@ import 'essentials_page.dart';
 import 'embassies_page.dart';
 import 'country_presentation_page.dart';
 import 'practical_info_page.dart';
+import '../../core/utils/app_logger.dart';
 import '../../core/utils/retry_helper.dart';
 import '../widgets/error_state_widget.dart';
 import '../widgets/country_presentation_card.dart';
@@ -54,6 +56,9 @@ class _HomePageState extends State<HomePage> {
   PageController? _toursPageController;
   Timer? _timer;
   StreamSubscription<bool>? _connectivitySubscription;
+
+  /// Contenu de la carte « Présentation du pays » (absent tant qu'il n'est pas chargé).
+  CountryPresentation? _countryPresentation;
   int _currentPage = 0;
 
   @override
@@ -111,11 +116,36 @@ class _HomePageState extends State<HomePage> {
   /// jour la remplace dès qu'elle arrive. Avant le 02/12/2026, un cache périmé
   /// (plus de 30 min à 2 h) laissait les squelettes affichés jusqu'à la réponse.
   Future<void> _loadAll({bool forceRefresh = false}) => Future.wait([
+    _loadCountryPresentation(forceRefresh: forceRefresh),
     _loadFeaturedPois(forceRefresh: forceRefresh),
     _loadUpcomingEvents(forceRefresh: forceRefresh),
     _loadFeaturedTours(forceRefresh: forceRefresh),
     _loadFeaturedActivities(forceRefresh: forceRefresh),
   ]);
+
+  /// Carte « Présentation du pays » : dernière version en cache d'abord (même
+  /// périmée), puis version à jour. Une erreur n'affiche rien : la carte est
+  /// simplement absente tant qu'aucune version n'est disponible.
+  Future<void> _loadCountryPresentation({bool forceRefresh = false}) async {
+    if (!forceRefresh) {
+      try {
+        final cached = await HomeContentService.countryPresentation(
+          cacheOnly: true,
+        );
+        if (mounted) setState(() => _countryPresentation = cached);
+      } catch (_) {
+        // Pas de cache : on attend le réseau
+      }
+    }
+    try {
+      final fresh = await HomeContentService.countryPresentation(
+        useCache: !forceRefresh,
+      );
+      if (mounted) setState(() => _countryPresentation = fresh);
+    } catch (e) {
+      logDebug('[HOME] Présentation du pays indisponible: $e');
+    }
+  }
 
   /// Chargement « cache d'abord, puis réseau » d'une section.
   ///
@@ -328,16 +358,21 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CountryPresentationCard(
-              onSeeAll: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const CountryPresentationPage(),
+            if (_countryPresentation?.card.isDisplayable ?? false) ...[
+              CountryPresentationCard(
+                card: _countryPresentation!.card,
+                onSeeAll: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => CountryPresentationPage(
+                      presentation: _countryPresentation,
+                    ),
+                  ),
                 ),
               ),
-            ),
 
-            SizedBox(height: ResponsiveConstants.largeSpace),
+              SizedBox(height: ResponsiveConstants.largeSpace),
+            ],
 
             _buildSectionHeader(
               title: AppLocalizations.of(context)!.homeDiscoverByRegion,
@@ -852,22 +887,22 @@ class _HomePageState extends State<HomePage> {
         ),
         SizedBox(height: ResponsiveConstants.smallSpace),
         _buildEssentialLink(
-          icon: Icons.info_outline,
-          title: AppLocalizations.of(context)!.homeEssentialInfo,
-          subtitle: AppLocalizations.of(context)!.homeEssentialInfoSubtitle,
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const EssentialsPage()),
-          ),
-        ),
-        SizedBox(height: ResponsiveConstants.smallSpace),
-        _buildEssentialLink(
           icon: Icons.account_balance,
           title: AppLocalizations.of(context)!.homeEmbassies,
           subtitle: AppLocalizations.of(context)!.homeEmbassiesSubtitle,
           onTap: () => Navigator.push(
             context,
             MaterialPageRoute(builder: (_) => const EmbassiesPage()),
+          ),
+        ),
+        SizedBox(height: ResponsiveConstants.smallSpace),
+        _buildEssentialLink(
+          icon: Icons.info_outline,
+          title: AppLocalizations.of(context)!.homeEssentialInfo,
+          subtitle: AppLocalizations.of(context)!.homeEssentialInfoSubtitle,
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const EssentialsPage()),
           ),
         ),
       ],

@@ -3,17 +3,20 @@ import 'dart:async';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 
 import '../models/api_response.dart';
+import '../models/country_presentation.dart';
 import '../models/event_list_response.dart';
 import '../models/poi_list_response.dart';
 import '../models/simple_activity.dart';
 import '../models/tour.dart';
 import '../utils/app_logger.dart';
 import 'activity_service.dart';
+import 'country_presentation_service.dart';
 import 'event_service.dart';
 import 'poi_service.dart';
 import 'tour_service.dart';
 
-/// Les 4 requêtes de l'écran d'accueil, définies à un seul endroit.
+/// Les 5 requêtes de l'écran d'accueil (carte de présentation du pays, lieux,
+/// événements, circuits, activités), définies à un seul endroit.
 ///
 /// Le splash ([warmUp]) et `HomePage` passent tous les deux par ici : chaque
 /// requête a sa propre entrée de cache (clé = paramètres + langue), donc un
@@ -30,6 +33,16 @@ class HomeContentService {
 
   /// Miniatures préchargées pendant le splash (premières cartes visibles).
   static const int warmUpImages = 12;
+
+  /// Carte « Présentation du pays » (la page dédiée réutilise le même contenu).
+  static Future<CountryPresentation> countryPresentation({
+    bool useCache = true,
+    bool cacheOnly = false,
+  }) =>
+      CountryPresentationService().getCountryPresentation(
+        useCache: useCache,
+        cacheOnly: cacheOnly,
+      );
 
   static Future<ApiResponse<PoiListData>> pois({
     bool useCache = true,
@@ -74,7 +87,7 @@ class HomeContentService {
         cacheOnly: cacheOnly,
       );
 
-  /// Préchargement pendant le splash : met à jour le cache des 4 sections
+  /// Préchargement pendant le splash : met à jour le cache des 5 sections
   /// (réseau seulement si le cache est périmé) puis télécharge les miniatures
   /// des premières cartes dans le cache d'images.
   ///
@@ -83,6 +96,9 @@ class HomeContentService {
   /// réutilise le résultat (cache).
   static Future<void> warmUp() async {
     final images = <String>[];
+    // Photo de la carte de présentation : toujours préchargée, même au-delà de
+    // [warmUpImages] (c'est la première chose visible sur l'accueil).
+    final priorityImages = <String>[];
 
     Future<void> safe(Future<void> Function() step) async {
       try {
@@ -93,6 +109,11 @@ class HomeContentService {
     }
 
     await Future.wait([
+      safe(() async {
+        final presentation = await countryPresentation();
+        final photo = presentation.card.photo;
+        if (photo != null) priorityImages.add(photo.detailUrl);
+      }),
       safe(() async {
         final r = await pois();
         if (r.isSuccess && r.hasData) {
@@ -115,7 +136,10 @@ class HomeContentService {
       }),
     ]);
 
-    final urls = images.where((u) => u.isNotEmpty).toSet().take(warmUpImages);
+    final urls = <String>{
+      ...priorityImages,
+      ...images.where((u) => u.isNotEmpty).take(warmUpImages),
+    };
     // Miniatures (~17 Ko) : 4 à la fois. getSingleFile ne retélécharge pas
     // une image déjà en cache.
     final queue = urls.toList();

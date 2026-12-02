@@ -41,6 +41,7 @@ class ApiConstants {
 
   // Practical info endpoint (écran « Infos pratiques »)
   static const String practicalInfo = '/practical-info';
+  static const String countryPresentation = '/country-presentation';
 
   // Embassies endpoints
   static const String embassies = '/embassies';

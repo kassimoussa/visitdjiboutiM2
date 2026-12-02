@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vd_gem/core/api/api_client.dart';
 import 'package:vd_gem/core/services/activity_service.dart';
 import 'package:vd_gem/core/services/connectivity_service.dart';
+import 'package:vd_gem/core/services/country_presentation_service.dart';
 import 'package:vd_gem/core/services/home_content_service.dart';
 import 'package:vd_gem/core/services/localization_service.dart';
 import 'package:vd_gem/core/services/poi_service.dart';
@@ -59,6 +60,7 @@ class _FakeNetwork implements HttpClientAdapter {
       '/activities' => _fixture('api_activities'),
       '/regions' => _fixture('api_regions'),
       '/tour-operators' => _fixture('api_tour_operators'),
+      '/country-presentation' => _fixture('country_presentation_fr'),
       _ when path.endsWith('/reviews') => _fixture('api_reviews'),
       // Fiches détaillées : on réutilise le premier élément de chaque fixture
       _ when path.startsWith('/pois/') => {
@@ -276,6 +278,13 @@ void main() {
       expect((await TourService().getTours(perPage: 20)).data.tours, isNotEmpty, reason: 'page Circuits');
       expect(await ActivityService().getFeaturedActivities(limit: 5), isNotEmpty, reason: 'activités accueil');
       expect((await ActivityService().getActivities(perPage: 50)).data, isNotEmpty, reason: 'page Activités');
+      final presentation = await CountryPresentationService().getCountryPresentation();
+      expect(presentation.sections, isNotEmpty, reason: 'présentation du pays');
+    });
+
+    test('la présentation du pays est téléchargée sans erreur', () async {
+      final result = await SyncService().downloadForOffline(regions: ['Djibouti'], withImages: false);
+      expect(result.errors.where((e) => e.startsWith('country_presentation')), isEmpty);
     });
 
     test('sans réseau, le téléchargement est refusé proprement', () async {

@@ -1,91 +1,173 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../core/constants/country_photos.dart';
+import '../../core/models/country_presentation.dart';
+import '../../core/services/country_presentation_service.dart';
+import '../../core/services/localization_service.dart';
 import '../../core/utils/responsive.dart';
 import '../../generated/l10n/app_localizations.dart';
 import '../widgets/cached_image_widget.dart';
+import '../widgets/error_state_widget.dart';
 
 /// Écran dédié à la présentation de la République de Djibouti.
-class CountryPresentationPage extends StatelessWidget {
-  const CountryPresentationPage({super.key});
+///
+/// Le contenu (textes traduits, chiffres clés, sections, photos et crédits)
+/// vient de l'API (`GET /country-presentation`) et est administrable côté
+/// back-end. Seul le titre de la barre d'application reste dans les traductions
+/// de l'app.
+class CountryPresentationPage extends StatefulWidget {
+  const CountryPresentationPage({super.key, this.presentation, this.loader});
 
+  /// Contenu déjà chargé par l'accueil : la page s'ouvre sans attente. Sinon
+  /// (ou après un changement de langue) il est chargé ici.
+  final CountryPresentation? presentation;
+
+  /// Source du contenu ; [refresh] force le réseau (actualisation par glissement).
+  /// Par défaut : [CountryPresentationService] (API + cache). Injectable pour
+  /// les tests.
+  final Future<CountryPresentation> Function({bool refresh})? loader;
+
+  @override
+  State<CountryPresentationPage> createState() =>
+      _CountryPresentationPageState();
+}
+
+class _CountryPresentationPageState extends State<CountryPresentationPage> {
   static const Color _primary = Color(0xFF3860F8);
+
+  /// Icône associée à chaque clé fournie par l'API ; une clé inconnue (ajoutée
+  /// plus tard côté back-end) prend l'icône `info`.
+  static const Map<String, IconData> _icons = {
+    // Chiffres clés
+    'area': Icons.square_foot,
+    'coast': Icons.waves,
+    'borders': Icons.flag_outlined,
+    'regions': Icons.map_outlined,
+    'highest': Icons.terrain,
+    'lowest': Icons.south,
+    // Sections
+    'geography': Icons.public,
+    'admin': Icons.location_city,
+    'relief': Icons.terrain,
+    'water': Icons.water,
+    'climate': Icons.wb_sunny_outlined,
+    'info': Icons.info_outline,
+  };
+
+  static IconData _iconFor(String key) => _icons[key] ?? Icons.info_outline;
+
+  final LocalizationService _localizationService = LocalizationService();
+
+  CountryPresentation? _data;
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _data = widget.presentation;
+    _localizationService.addListener(_onLanguageChanged);
+    if (_data == null) _load();
+  }
+
+  @override
+  void dispose() {
+    _localizationService.removeListener(_onLanguageChanged);
+    super.dispose();
+  }
+
+  void _onLanguageChanged() {
+    // Laisse le temps au client API de mettre à jour son en-tête Accept-Language.
+    Future.delayed(const Duration(milliseconds: 300), () {
+      if (mounted) _load(silent: true);
+    });
+  }
+
+  /// Charge le contenu. Avec [silent], l'écran garde son contenu actuel pendant
+  /// le chargement (actualisation par glissement, changement de langue).
+  Future<void> _load({bool silent = false}) async {
+    if (!silent) setState(() => _isLoading = true);
+
+    try {
+      final loader = widget.loader ??
+          ({bool refresh = false}) => CountryPresentationService()
+              .getCountryPresentation(useCache: !refresh);
+      final data = await loader(refresh: silent);
+      if (!mounted) return;
+      setState(() {
+        _data = data;
+        _isLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      if (silent && _data != null) {
+        // Actualisation échouée : on garde le contenu affiché.
+        ErrorSnackBar.show(
+          context,
+          message: AppLocalizations.of(context)!.errorLoadingMessage,
+          onRetry: () => _load(silent: true),
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     Responsive.init(context);
     final l10n = AppLocalizations.of(context)!;
+    final data = _data;
 
-    final facts = <_Fact>[
-      _Fact(Icons.square_foot, l10n.countryFactAreaLabel, l10n.countryFactAreaValue),
-      _Fact(Icons.waves, l10n.countryFactCoastLabel, l10n.countryFactCoastValue),
-      _Fact(Icons.flag_outlined, l10n.countryFactBordersLabel, l10n.countryFactBordersValue),
-      _Fact(Icons.map_outlined, l10n.countryFactRegionsLabel, l10n.countryFactRegionsValue),
-      _Fact(Icons.terrain, l10n.countryFactHighestLabel, l10n.countryFactHighestValue),
-      _Fact(Icons.south, l10n.countryFactLowestLabel, l10n.countryFactLowestValue),
-    ];
-
-    final sections = <_Section>[
-      _Section(
-        icon: Icons.public,
-        title: l10n.countrySectionGeographyTitle,
-        body: l10n.countrySectionGeographyBody,
-      ),
-      _Section(
-        icon: Icons.location_city,
-        title: l10n.countrySectionAdminTitle,
-        body: l10n.countrySectionAdminBody,
-      ),
-      _Section(
-        icon: Icons.terrain,
-        title: l10n.countrySectionReliefTitle,
-        body: l10n.countrySectionReliefBody,
-        photos: const [CountryPhotos.relief],
-      ),
-      _Section(
-        icon: Icons.water,
-        title: l10n.countrySectionWaterTitle,
-        body: l10n.countrySectionWaterBody,
-        photos: const [CountryPhotos.lakeAssal, CountryPhotos.lakeAbbe],
-      ),
-      _Section(
-        icon: Icons.wb_sunny_outlined,
-        title: l10n.countrySectionClimateTitle,
-        body: l10n.countrySectionClimateBody,
-        photos: const [CountryPhotos.desert],
-      ),
-      _Section(
-        icon: Icons.waves,
-        title: l10n.countrySectionCoastTitle,
-        body: l10n.countrySectionCoastBody,
-        photos: const [CountryPhotos.maskali, CountryPhotos.moucha],
-      ),
-    ];
+    if (data == null) {
+      return Scaffold(
+        backgroundColor: Colors.grey[50],
+        appBar: AppBar(
+          title: Text(l10n.countryPageTitle),
+          backgroundColor: _primary,
+          foregroundColor: Colors.white,
+          centerTitle: true,
+          elevation: 0,
+        ),
+        body: _isLoading
+            ? const Center(child: CircularProgressIndicator(color: _primary))
+            : ErrorStateWidget.loading(onRetry: _load),
+      );
+    }
 
     return Scaffold(
       backgroundColor: Colors.grey[50],
-      body: CustomScrollView(
-        slivers: [
-          _buildSliverAppBar(context, l10n),
-          SliverPadding(
-            padding: EdgeInsets.all(ResponsiveConstants.mediumSpace),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                _buildSectionTitle(l10n.countryFactsTitle),
-                SizedBox(height: ResponsiveConstants.smallSpace),
-                _buildFactsGrid(facts),
-                SizedBox(height: ResponsiveConstants.largeSpace),
-                for (final section in sections) ...[
-                  _buildSectionCard(section),
-                  SizedBox(height: ResponsiveConstants.mediumSpace),
-                ],
-                SizedBox(height: ResponsiveConstants.smallSpace),
-                _buildCredits(l10n),
-                SizedBox(height: ResponsiveConstants.largeSpace),
-              ]),
+      body: RefreshIndicator(
+        color: _primary,
+        edgeOffset: 120.h,
+        onRefresh: () => _load(silent: true),
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            _buildSliverAppBar(context, l10n, data.hero),
+            SliverPadding(
+              padding: EdgeInsets.all(ResponsiveConstants.mediumSpace),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate([
+                  if (data.facts.isNotEmpty) ...[
+                    if (data.factsTitle.isNotEmpty) ...[
+                      _buildSectionTitle(data.factsTitle),
+                      SizedBox(height: ResponsiveConstants.smallSpace),
+                    ],
+                    _buildFactsGrid(data.facts),
+                    SizedBox(height: ResponsiveConstants.largeSpace),
+                  ],
+                  for (final section in data.sections) ...[
+                    _buildSectionCard(section),
+                    SizedBox(height: ResponsiveConstants.mediumSpace),
+                  ],
+                  if (data.credits.items.isNotEmpty) ...[
+                    SizedBox(height: ResponsiveConstants.smallSpace),
+                    _buildCredits(data.credits),
+                  ],
+                  SizedBox(height: ResponsiveConstants.largeSpace),
+                ]),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -94,7 +176,11 @@ class CountryPresentationPage extends StatelessWidget {
   // En-tête
   // ---------------------------------------------------------------------------
 
-  Widget _buildSliverAppBar(BuildContext context, AppLocalizations l10n) {
+  Widget _buildSliverAppBar(
+    BuildContext context,
+    AppLocalizations l10n,
+    CountryHero hero,
+  ) {
     return SliverAppBar(
       pinned: true,
       expandedHeight: 280.h,
@@ -107,19 +193,14 @@ class CountryPresentationPage extends StatelessWidget {
         background: Stack(
           fit: StackFit.expand,
           children: [
-            CachedImageWidget(
-              imageUrl: CountryPhotos.hero.url,
-              width: double.infinity,
-              errorWidget: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Color(0xFF3860F8), Color(0xFF0072CE)],
-                  ),
-                ),
-              ),
-            ),
+            if (hero.photo != null)
+              CachedImageWidget(
+                imageUrl: hero.photo!.detailUrl,
+                width: double.infinity,
+                errorWidget: _heroFallback(),
+              )
+            else
+              _heroFallback(),
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -143,25 +224,39 @@ class CountryPresentationPage extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    l10n.countryHeroTitle,
+                    hero.title,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: ResponsiveConstants.headline5,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: ResponsiveConstants.tinySpace),
-                  Text(
-                    l10n.countryHeroSubtitle,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.92),
-                      fontSize: ResponsiveConstants.body1,
+                  if (hero.subtitle.isNotEmpty) ...[
+                    SizedBox(height: ResponsiveConstants.tinySpace),
+                    Text(
+                      hero.subtitle,
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: 0.92),
+                        fontSize: ResponsiveConstants.body1,
+                      ),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _heroFallback() {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF3860F8), Color(0xFF0072CE)],
         ),
       ),
     );
@@ -181,7 +276,7 @@ class CountryPresentationPage extends StatelessWidget {
     );
   }
 
-  Widget _buildFactsGrid(List<_Fact> facts) {
+  Widget _buildFactsGrid(List<CountryFact> facts) {
     final gap = ResponsiveConstants.smallSpace + 4;
     final rows = <Widget>[];
     for (var i = 0; i < facts.length; i += 2) {
@@ -205,7 +300,7 @@ class CountryPresentationPage extends StatelessWidget {
     return Column(children: rows);
   }
 
-  Widget _buildFactTile(_Fact fact) {
+  Widget _buildFactTile(CountryFact fact) {
     return Card(
       elevation: 2,
       margin: EdgeInsets.zero,
@@ -217,7 +312,11 @@ class CountryPresentationPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(fact.icon, color: _primary, size: ResponsiveConstants.mediumIcon),
+            Icon(
+              _iconFor(fact.icon),
+              color: _primary,
+              size: ResponsiveConstants.mediumIcon,
+            ),
             SizedBox(height: ResponsiveConstants.smallSpace),
             Text(
               fact.value,
@@ -246,7 +345,7 @@ class CountryPresentationPage extends StatelessWidget {
   // Sections de texte
   // ---------------------------------------------------------------------------
 
-  Widget _buildSectionCard(_Section section) {
+  Widget _buildSectionCard(CountrySection section) {
     return Card(
       elevation: 2,
       margin: EdgeInsets.zero,
@@ -274,7 +373,7 @@ class CountryPresentationPage extends StatelessWidget {
                         ),
                       ),
                       child: Icon(
-                        section.icon,
+                        _iconFor(section.icon),
                         color: _primary,
                         size: ResponsiveConstants.mediumIcon,
                       ),
@@ -329,7 +428,7 @@ class CountryPresentationPage extends StatelessWidget {
 
   Widget _buildPhoto(CountryPhoto photo) {
     return CachedImageWidget(
-      imageUrl: photo.url,
+      imageUrl: photo.detailUrl,
       width: double.infinity,
       height: double.infinity,
       errorWidget: Container(
@@ -346,38 +445,42 @@ class CountryPresentationPage extends StatelessWidget {
   // Crédits photos (licences CC BY / CC BY-SA)
   // ---------------------------------------------------------------------------
 
-  Widget _buildCredits(AppLocalizations l10n) {
+  Widget _buildCredits(CountryCredits credits) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.countryPhotoCreditsTitle,
-          style: TextStyle(
-            fontSize: ResponsiveConstants.body2,
-            fontWeight: FontWeight.bold,
-            color: Colors.grey[700],
-          ),
-        ),
-        Text(
-          l10n.countryPhotoCreditsSource,
-          style: TextStyle(
-            fontSize: ResponsiveConstants.caption,
-            color: Colors.grey[600],
-          ),
-        ),
-        SizedBox(height: ResponsiveConstants.smallSpace),
-        for (final photo in CountryPhotos.all)
-          InkWell(
-            onTap: () => launchUrl(
-              Uri.parse(photo.sourceUrl),
-              mode: LaunchMode.externalApplication,
+        if (credits.title.isNotEmpty)
+          Text(
+            credits.title,
+            style: TextStyle(
+              fontSize: ResponsiveConstants.body2,
+              fontWeight: FontWeight.bold,
+              color: Colors.grey[700],
             ),
+          ),
+        if (credits.source.isNotEmpty)
+          Text(
+            credits.source,
+            style: TextStyle(
+              fontSize: ResponsiveConstants.caption,
+              color: Colors.grey[600],
+            ),
+          ),
+        SizedBox(height: ResponsiveConstants.smallSpace),
+        for (final photo in credits.items)
+          InkWell(
+            onTap: photo.sourceUrl.isEmpty
+                ? null
+                : () => launchUrl(
+                    Uri.parse(photo.sourceUrl),
+                    mode: LaunchMode.externalApplication,
+                  ),
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: ResponsiveConstants.tinySpace),
               child: Row(
                 children: [
                   CachedImageWidget(
-                    imageUrl: photo.url,
+                    imageUrl: photo.imageUrl,
                     width: 40.w,
                     height: 40.w,
                     borderRadius: BorderRadius.circular(ResponsiveConstants.smallRadius / 2),
@@ -392,7 +495,8 @@ class CountryPresentationPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Icon(Icons.open_in_new, size: 14, color: Colors.grey[500]),
+                  if (photo.sourceUrl.isNotEmpty)
+                    Icon(Icons.open_in_new, size: 14, color: Colors.grey[500]),
                 ],
               ),
             ),
@@ -400,24 +504,4 @@ class CountryPresentationPage extends StatelessWidget {
       ],
     );
   }
-}
-
-class _Fact {
-  final IconData icon;
-  final String label;
-  final String value;
-  const _Fact(this.icon, this.label, this.value);
-}
-
-class _Section {
-  final IconData icon;
-  final String title;
-  final String body;
-  final List<CountryPhoto> photos;
-  const _Section({
-    required this.icon,
-    required this.title,
-    required this.body,
-    this.photos = const [],
-  });
 }

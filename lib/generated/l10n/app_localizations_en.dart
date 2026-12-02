@@ -357,7 +357,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get essentialsNoLinksAvailable => 'No links available';
 
   @override
-  String get essentialsTitle => 'Essential information';
+  String get essentialsTitle => 'Who we are';
 
   @override
   String get essentialsUnavailableInfo => 'Information not available';
@@ -533,10 +533,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeEmbassiesSubtitle => 'Embassy contacts';
 
   @override
-  String get homeEssentialInfo => 'Essential info';
+  String get homeEssentialInfo => 'Who we are';
 
   @override
-  String get homeEssentialInfoSubtitle => 'Useful information';
+  String get homeEssentialInfoSubtitle =>
+      'Tourism agency, contacts and official links';
 
   @override
   String get homeEssentials => 'Essentials';
@@ -2112,110 +2113,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentDirections => 'Directions';
 
   @override
-  String get homeCountryCardTitle => 'Discover Djibouti';
-
-  @override
-  String get homeCountryCardSubtitle => 'Country overview';
-
-  @override
-  String get homeCountryCardTeaser =>
-      'Salt lakes, volcanic islands and some of the world’s finest dive sites, between the Red Sea and the Indian Ocean.';
-
-  @override
   String get countryPageTitle => 'Country overview';
 
   @override
-  String get countryHeroTitle => 'Republic of Djibouti';
-
-  @override
-  String get countryHeroSubtitle => 'Independent since 27 June 1977';
-
-  @override
-  String get countryFactsTitle => 'Djibouti in numbers';
-
-  @override
-  String get countryFactAreaLabel => 'Area';
-
-  @override
-  String get countryFactAreaValue => '23,200 km²';
-
-  @override
-  String get countryFactCoastLabel => 'Coastline';
-
-  @override
-  String get countryFactCoastValue => '372 km';
-
-  @override
-  String get countryFactBordersLabel => 'Land borders';
-
-  @override
-  String get countryFactBordersValue => '520 km';
-
-  @override
-  String get countryFactRegionsLabel => 'Regions';
-
-  @override
-  String get countryFactRegionsValue => '5';
-
-  @override
-  String get countryFactHighestLabel => 'Highest point (Mount Moussa Ali)';
-
-  @override
-  String get countryFactHighestValue => '2,020 m';
-
-  @override
-  String get countryFactLowestLabel => 'Lowest point (Lake Assal)';
-
-  @override
-  String get countryFactLowestValue => '−153 m';
-
-  @override
-  String get countrySectionGeographyTitle => 'Geography and strategic location';
-
-  @override
-  String get countrySectionGeographyBody =>
-      'Independent since 27 June 1977, the Republic of Djibouti covers an area of 23,200 km² and has 520 km of land borders shared with Eritrea, Ethiopia and Somalia, as well as 372 km of coastline along the Bab-el-Mandeb Strait, the Gulf of Tadjourah and the Gulf of Aden, between latitudes 11°00′ and 12°41′ North and longitudes 41°45′ and 43°15′ East.\n\nLocated in the Horn of Africa, at the junction of the Red Sea and the Indian Ocean, the Republic of Djibouti enjoys a strategic geographic position on one of the world’s main shipping routes. It is the natural outlet for the landlocked countries of the region.';
-
-  @override
-  String get countrySectionAdminTitle => 'Administrative organisation';
-
-  @override
-  String get countrySectionAdminBody =>
-      'The country is divided into five regions (Ali Sabieh, Arta, Dikhil, Obock, Tadjourah). The city of Djibouti, which concentrates almost all of the country’s economic and commercial activity, has a special status. It is divided into three communes (Ras Dika, Boulaos and Balbala) and alone is home to just over 65% of the country’s total population.';
-
-  @override
-  String get countrySectionReliefTitle => 'Relief';
-
-  @override
-  String get countrySectionReliefBody =>
-      'The territory is organised around the indentation of the Gulf of Tadjourah, 45 kilometres wide. The terrain is very rugged and the altitude ranges from 2,020 metres at Mount Moussa Ali to –153 metres in the basin of Lake Assal.';
-
-  @override
-  String get countrySectionWaterTitle => 'Lakes and islands';
-
-  @override
-  String get countrySectionWaterBody =>
-      'The watercourses are entirely wadis draining towards the sea or the plains in the west. The only permanent bodies of water are Lake Abbé and Lake Assal, the latter being a true brine with 370 g of salt per litre of water. The island environment is represented by the coral islands of Moucha and Maskali off Djibouti City and the volcanic archipelago of the Seven Brothers in the Bab-el-Mandeb Strait.';
-
-  @override
-  String get countrySectionClimateTitle => 'Climate';
-
-  @override
-  String get countrySectionClimateBody =>
-      'The climate is tropical arid with two distinct seasons. From October to April is the cool season, with humid easterly winds and temperatures comparable to a Mediterranean summer. From June to August is the hot season, with high temperatures and dry, scorching westerly winds. May and September are transition months during which the winds reverse, causing dead calms that increase humidity.\n\nRainfall is very irregular, and annual precipitation varies enormously from one year to the next.';
-
-  @override
-  String get countrySectionCoastTitle => 'Coastline and biodiversity';
-
-  @override
-  String get countrySectionCoastBody =>
-      'The Djiboutian coastline is unspoiled and fish stocks are relatively well preserved. Diving and marine-life specialists, since Commander Cousteau, regard some sites as true botanical gardens. The Seven Brothers are probably one of the most beautiful diving sites in the world. This archipelago of arid volcanic islands is also a migration corridor for many birds coming from the boreal regions of Europe and Asia. The other archipelago, the Moucha and Maskali islands, has several mangrove forests and fine-sand beaches.';
-
-  @override
-  String get countryPhotoCreditsTitle => 'Photo credits';
-
-  @override
-  String get countryPhotoCreditsSource => 'Photos: Wikimedia Commons';
+  String get splashCountryName => 'Republic of Djibouti';
 
   @override
   String get homePracticalInfo => 'Practical info';

@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "description": "Contenu initial de l'écran « Présentation du pays » (app Visit Djibouti) : carte de l'accueil + page dédiée. Textes en fr/en/ar, repris des fichiers ARB de l'app. Les photos viennent de Wikimedia Commons (CC BY / CC BY-SA / domaine public) : l'auteur et la licence doivent rester affichés.",
+  "photos": [
+    {
+      "slug": "hero",
+      "import_from": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Observatoire%2C_Djibouti.jpg/960px-Observatoire%2C_Djibouti.jpg",
+      "author": "Clovis conchou",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Observatoire,_Djibouti.jpg",
+      "sort_order": 1
+    },
+    {
+      "slug": "relief",
+      "import_from": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Goda_Mountains_-_National_Park_of_For%C3%AAt_du_Day_%28cropped%29.jpg/960px-Goda_Mountains_-_National_Park_of_For%C3%AAt_du_Day_%28cropped%29.jpg",
+      "author": "Singlab",
+      "license": "CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Goda_Mountains_-_National_Park_of_For%C3%AAt_du_Day_(cropped).jpg",
+      "sort_order": 2
+    },
+    {
+      "slug": "lake-assal",
+      "import_from": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Lake_Assal_1-Djibouti.jpg/960px-Lake_Assal_1-Djibouti.jpg",
+      "author": "Fishercd",
+      "license": "Domaine public",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Assal_1-Djibouti.jpg",
+      "sort_order": 3
+    },
+    {
+      "slug": "lake-abbe",
+      "import_from": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Lac_Abbe-01.JPG/960px-Lac_Abbe-01.JPG",
+      "author": "Rolf Cosar",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lac_Abbe-01.JPG",
+      "sort_order": 4
+    },
+    {
+      "slug": "desert",
+      "import_from": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/D%C3%A9sert%2C_Djibouti.jpg/960px-D%C3%A9sert%2C_Djibouti.jpg",
+      "author": "Clovis conchou",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:D%C3%A9sert,_Djibouti.jpg",
+      "sort_order": 5
+    },
+    {
+      "slug": "maskali",
+      "import_from": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/%C3%8Ele_maskali%2C_Djibouti.jpg/960px-%C3%8Ele_maskali%2C_Djibouti.jpg",
+      "author": "Clovis conchou",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C3%8Ele_maskali,_Djibouti.jpg",
+      "sort_order": 6
+    },
+    {
+      "slug": "moucha",
+      "import_from": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Superbe_plage_de_l%27%C3%AEle_Moucha%2C_baign%C3%A9e_par_une_mer_%C3%A9meraude%2C_%C3%A0_Djibouti.jpg/960px-Superbe_plage_de_l%27%C3%AEle_Moucha%2C_baign%C3%A9e_par_une_mer_%C3%A9meraude%2C_%C3%A0_Djibouti.jpg",
+      "author": "Anai171",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Superbe_plage_de_l%27%C3%AEle_Moucha,_baign%C3%A9e_par_une_mer_%C3%A9meraude,_%C3%A0_Djibouti.jpg",
+      "sort_order": 7
+    }
+  ],
+  "card": {
+    "title": {
+      "fr": "Découvrir Djibouti",
+      "en": "Discover Djibouti",
+      "ar": "اكتشف جيبوتي"
+    },
+    "subtitle": {
+      "fr": "Présentation du pays",
+      "en": "Country overview",
+      "ar": "تقديم البلد"
+    },
+    "teaser": {
+      "fr": "Lacs salés, îles volcaniques, sites de plongée parmi les plus beaux du monde, entre mer Rouge et océan Indien.",
+      "en": "Salt lakes, volcanic islands and some of the world’s finest dive sites, between the Red Sea and the Indian Ocean.",
+      "ar": "بحيرات مالحة وجزر بركانية ومن أجمل مواقع الغوص في العالم، بين البحر الأحمر والمحيط الهندي."
+    },
+    "photo": "hero"
+  },
+  "hero": {
+    "title": {
+      "fr": "République de Djibouti",
+      "en": "Republic of Djibouti",
+      "ar": "جمهورية جيبوتي"
+    },
+    "subtitle": {
+      "fr": "Indépendante depuis le 27 juin 1977",
+      "en": "Independent since 27 June 1977",
+      "ar": "مستقلة منذ 27 يونيو 1977"
+    },
+    "photo": "hero"
+  },
+  "facts_title": {
+    "fr": "Djibouti en chiffres",
+    "en": "Djibouti in numbers",
+    "ar": "جيبوتي بالأرقام"
+  },
+  "facts": [
+    {
+      "slug": "area",
+      "icon": "area",
+      "label": {
+        "fr": "Superficie",
+        "en": "Area",
+        "ar": "المساحة"
+      },
+      "value": {
+        "fr": "23 200 km²",
+        "en": "23,200 km²",
+        "ar": "23,200 كم²"
+      },
+      "sort_order": 1
+    },
+    {
+      "slug": "coast",
+      "icon": "coast",
+      "label": {
+        "fr": "Côtes",
+        "en": "Coastline",
+        "ar": "الساحل"
+      },
+      "value": {
+        "fr": "372 km",
+        "en": "372 km",
+        "ar": "372 كم"
+      },
+      "sort_order": 2
+    },
+    {
+      "slug": "borders",
+      "icon": "borders",
+      "label": {
+        "fr": "Frontières terrestres",
+        "en": "Land borders",
+        "ar": "الحدود البرية"
+      },
+      "value": {
+        "fr": "520 km",
+        "en": "520 km",
+        "ar": "520 كم"
+      },
+      "sort_order": 3
+    },
+    {
+      "slug": "regions",
+      "icon": "regions",
+      "label": {
+        "fr": "Régions",
+        "en": "Regions",
+        "ar": "المناطق"
+      },
+      "value": {
+        "fr": "5",
+        "en": "5",
+        "ar": "5"
+      },
+      "sort_order": 4
+    },
+    {
+      "slug": "highest",
+      "icon": "highest",
+      "label": {
+        "fr": "Point culminant (mont Moussa Ali)",
+        "en": "Highest point (Mount Moussa Ali)",
+        "ar": "أعلى نقطة (جبل موسى علي)"
+      },
+      "value": {
+        "fr": "2 020 m",
+        "en": "2,020 m",
+        "ar": "2,020 م"
+      },
+      "sort_order": 5
+    },
+    {
+      "slug": "lowest",
+      "icon": "lowest",
+      "label": {
+        "fr": "Point le plus bas (lac Assal)",
+        "en": "Lowest point (Lake Assal)",
+        "ar": "أخفض نقطة (بحيرة عسل)"
+      },
+      "value": {
+        "fr": "−153 m",
+        "en": "−153 m",
+        "ar": "‎−153 م"
+      },
+      "sort_order": 6
+    }
+  ],
+  "sections": [
+    {
+      "slug": "geography",
+      "icon": "geography",
+      "title": {
+        "fr": "Géographie et position stratégique",
+        "en": "Geography and strategic location",
+        "ar": "الجغرافيا والموقع الاستراتيجي"
+      },
+      "body": {
+        "fr": "Indépendante depuis le 27 juin 1977, la République de Djibouti couvre une superficie de 23 200 km² et possède 520 km de frontières terrestres partagées avec l’Érythrée, l’Éthiopie et la Somalie ainsi que 372 km de côtes le long du détroit de Bab El Mandeb, du golfe de Tadjourah et du golfe d’Aden, entre les 11°00′ et 12°41′ parallèles de latitude Nord et le 41°45′ et 43°15′ de longitude Est.\n\nSituée dans la Corne de l’Afrique, à la jonction de la mer Rouge et de l’océan Indien, la République de Djibouti bénéficie d’une position géographique stratégique sur l’une des principales routes maritimes du monde. Elle constitue le débouché naturel des pays enclavés de la région.",
+        "en": "Independent since 27 June 1977, the Republic of Djibouti covers an area of 23,200 km² and has 520 km of land borders shared with Eritrea, Ethiopia and Somalia, as well as 372 km of coastline along the Bab-el-Mandeb Strait, the Gulf of Tadjourah and the Gulf of Aden, between latitudes 11°00′ and 12°41′ North and longitudes 41°45′ and 43°15′ East.\n\nLocated in the Horn of Africa, at the junction of the Red Sea and the Indian Ocean, the Republic of Djibouti enjoys a strategic geographic position on one of the world’s main shipping routes. It is the natural outlet for the landlocked countries of the region.",
+        "ar": "نالت جمهورية جيبوتي استقلالها في 27 يونيو 1977، وتبلغ مساحتها 23,200 كيلومتر مربع، ولها حدود برية طولها 520 كيلومتراً مع إريتريا وإثيوبيا والصومال، وساحل طوله 372 كيلومتراً على امتداد مضيق باب المندب وخليج تاجورة وخليج عدن، بين خطي عرض 11°00′ و12°41′ شمالاً وخطي طول 41°45′ و43°15′ شرقاً.\n\nتقع جمهورية جيبوتي في القرن الأفريقي، عند ملتقى البحر الأحمر والمحيط الهندي، وتتمتع بموقع جغرافي استراتيجي على أحد أهم طرق الملاحة البحرية في العالم، وهي المنفذ الطبيعي لدول المنطقة غير الساحلية."
+      },
+      "photos": [],
+      "sort_order": 1
+    },
+    {
+      "slug": "administrative-organization",
+      "icon": "admin",
+      "title": {
+        "fr": "Organisation administrative",
+        "en": "Administrative organisation",
+        "ar": "التنظيم الإداري"
+      },
+      "body": {
+        "fr": "Le pays est divisé en cinq régions (Ali Sabieh, Arta, Dikhil, Obock, Tadjourah). La ville de Djibouti, qui concentre la presque totalité de la vie économique et commerciale, bénéficie d’un statut particulier. Elle est découpée en trois communes (Ras Dika, Boulaos et Balbala) et accueille à elle seule un peu plus de 65% de la population totale du pays.",
+        "en": "The country is divided into five regions (Ali Sabieh, Arta, Dikhil, Obock, Tadjourah). The city of Djibouti, which concentrates almost all of the country’s economic and commercial activity, has a special status. It is divided into three communes (Ras Dika, Boulaos and Balbala) and alone is home to just over 65% of the country’s total population.",
+        "ar": "تنقسم البلاد إلى خمس مناطق (علي صبيح، عرتا، دخيل، أوبوك، تاجورة). أما مدينة جيبوتي، التي تتركز فيها شبه كامل الحياة الاقتصادية والتجارية، فتتمتع بوضع خاص، وهي مقسمة إلى ثلاث بلديات (رأس ديكا وبولاوس وبلبلا) وتضم وحدها أكثر قليلاً من 65% من مجموع سكان البلاد."
+      },
+      "photos": [],
+      "sort_order": 2
+    },
+    {
+      "slug": "relief",
+      "icon": "relief",
+      "title": {
+        "fr": "Relief",
+        "en": "Relief",
+        "ar": "التضاريس"
+      },
+      "body": {
+        "fr": "Le territoire s’organise autour de l’échancrure du golfe de Tadjourah, large de 45 kilomètres. Le relief est fort accidenté et l’altitude varie de 2020 mètres au mont Moussa Ali à –153 mètres dans la cuvette du lac Assal.",
+        "en": "The territory is organised around the indentation of the Gulf of Tadjourah, 45 kilometres wide. The terrain is very rugged and the altitude ranges from 2,020 metres at Mount Moussa Ali to –153 metres in the basin of Lake Assal.",
+        "ar": "تتمحور أراضي البلاد حول تجويف خليج تاجورة الذي يبلغ عرضه 45 كيلومتراً. والتضاريس وعرة جداً، ويتراوح الارتفاع بين 2,020 متراً عند جبل موسى علي وانخفاض يبلغ 153 متراً تحت مستوى سطح البحر في منخفض بحيرة عسل."
+      },
+      "photos": [
+        "relief"
+      ],
+      "sort_order": 3
+    },
+    {
+      "slug": "lakes-and-islands",
+      "icon": "water",
+      "title": {
+        "fr": "Lacs et îles",
+        "en": "Lakes and islands",
+        "ar": "البحيرات والجزر"
+      },
+      "body": {
+        "fr": "Les cours d’eau sont intégralement constitués d’oueds drainés vers la mer ou vers les plaines de l’ouest. Les seuls milieux aquatiques permanents sont les lacs Abbé et Assal, ce dernier étant une véritable saumure avec 370 g de sel par litre d’eau. Le milieu insulaire est représenté par les îles madréporiques de Moucha et Maskali au large de Djibouti-ville et l’archipel volcanique des Sept-Frères dans le détroit de Bab-El-Mandeb.",
+        "en": "The watercourses are entirely wadis draining towards the sea or the plains in the west. The only permanent bodies of water are Lake Abbé and Lake Assal, the latter being a true brine with 370 g of salt per litre of water. The island environment is represented by the coral islands of Moucha and Maskali off Djibouti City and the volcanic archipelago of the Seven Brothers in the Bab-el-Mandeb Strait.",
+        "ar": "المجاري المائية عبارة بالكامل عن أودية موسمية تصرّف مياهها نحو البحر أو نحو السهول الغربية. والبيئتان المائيتان الدائمتان الوحيدتان هما بحيرتا آبي وعسل، وهذه الأخيرة محلول ملحي حقيقي يحتوي على 370 غراماً من الملح في كل لتر من الماء. أما البيئة الجزرية فتتمثل في الجزر المرجانية موشا ومسكالي قبالة مدينة جيبوتي، وأرخبيل الإخوة السبعة البركاني في مضيق باب المندب."
+      },
+      "photos": [
+        "lake-assal",
+        "lake-abbe"
+      ],
+      "sort_order": 4
+    },
+    {
+      "slug": "climate",
+      "icon": "climate",
+      "title": {
+        "fr": "Climat",
+        "en": "Climate",
+        "ar": "المناخ"
+      },
+      "body": {
+        "fr": "Le climat est de type tropical aride avec deux saisons bien distinctes. D’octobre à avril, c’est la saison fraîche avec des vents d’est humides et des températures comparables à celles d’un été méditerranéen. De juin à août, c’est la saison chaude avec des températures élevées et des vents d’ouest secs et brûlants. Les mois de mai et septembre sont des mois de transition pendant lesquels s’opèrent les renversements des vents qui provoquent des calmes plats augmentant ainsi l’humidité.\n\nLe régime des pluies est très irrégulier et les hauteurs annuelles de précipitations varient énormément d’une année à l’autre.",
+        "en": "The climate is tropical arid with two distinct seasons. From October to April is the cool season, with humid easterly winds and temperatures comparable to a Mediterranean summer. From June to August is the hot season, with high temperatures and dry, scorching westerly winds. May and September are transition months during which the winds reverse, causing dead calms that increase humidity.\n\nRainfall is very irregular, and annual precipitation varies enormously from one year to the next.",
+        "ar": "المناخ مداري جاف يتميز بفصلين متمايزين. من أكتوبر إلى أبريل يسود الفصل البارد، برياح شرقية رطبة ودرجات حرارة تشبه صيف البحر الأبيض المتوسط. ومن يونيو إلى أغسطس يسود الفصل الحار، بدرجات حرارة مرتفعة ورياح غربية جافة ولافحة. أما شهرا مايو وسبتمبر فهما شهران انتقاليان تنقلب فيهما اتجاهات الرياح، مما يتسبب في فترات سكون تام ترفع نسبة الرطوبة.\n\nويتسم نظام الأمطار بعدم الانتظام الشديد، إذ تتفاوت كميات الهطول السنوية تفاوتاً كبيراً من سنة إلى أخرى."
+      },
+      "photos": [
+        "desert"
+      ],
+      "sort_order": 5
+    },
+    {
+      "slug": "coast-and-biodiversity",
+      "icon": "coast",
+      "title": {
+        "fr": "Littoral et biodiversité",
+        "en": "Coastline and biodiversity",
+        "ar": "الساحل والتنوع البيولوجي"
+      },
+      "body": {
+        "fr": "Le littoral djiboutien est intact et les réserves halieutiques sont relativement bien conservées. Les spécialistes de la plongée sous-marine et de la vie sous les mers, depuis le Commandant Cousteau, considèrent certains sites comme de véritables jardins botaniques. Les Sept Frères sont probablement l’un des plus beaux sites de plongée sous-marine du monde. Par ailleurs, cet archipel constitué d’îles volcaniques arides représente un couloir de migration pour de nombreux oiseaux en provenance des régions boréales européennes et asiatiques. L’autre archipel, celui des îles Moucha et Maskali, possède plusieurs forêts de mangrove et des plages de sables fins.",
+        "en": "The Djiboutian coastline is unspoiled and fish stocks are relatively well preserved. Diving and marine-life specialists, since Commander Cousteau, regard some sites as true botanical gardens. The Seven Brothers are probably one of the most beautiful diving sites in the world. This archipelago of arid volcanic islands is also a migration corridor for many birds coming from the boreal regions of Europe and Asia. The other archipelago, the Moucha and Maskali islands, has several mangrove forests and fine-sand beaches.",
+        "ar": "ساحل جيبوتي بكر، ومخزونات الثروة السمكية فيه محفوظة نسبياً بشكل جيد. ويعتبر المتخصصون في الغوص وفي الحياة البحرية، منذ القائد كوستو، أن بعض المواقع حدائق نباتية حقيقية تحت الماء. ويُعدّ أرخبيل الإخوة السبعة على الأرجح من أجمل مواقع الغوص في العالم. كما يشكل هذا الأرخبيل، المكوّن من جزر بركانية قاحلة، ممراً لهجرة العديد من الطيور القادمة من المناطق الشمالية في أوروبا وآسيا. أما الأرخبيل الآخر، جزر موشا ومسكالي، فيضم عدة غابات من أشجار المانغروف وشواطئ ذات رمال ناعمة."
+      },
+      "photos": [
+        "maskali",
+        "moucha"
+      ],
+      "sort_order": 6
+    }
+  ],
+  "credits": {
+    "title": {
+      "fr": "Crédits photos",
+      "en": "Photo credits",
+      "ar": "حقوق الصور"
+    },
+    "source": {
+      "fr": "Photos : Wikimedia Commons",
+      "en": "Photos: Wikimedia Commons",
+      "ar": "الصور: ويكيميديا كومنز"
+    }
+  }
+}

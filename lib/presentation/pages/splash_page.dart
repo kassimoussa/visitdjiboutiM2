@@ -277,7 +277,7 @@ class _SplashPageState extends State<SplashPage>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        l10n.countryHeroTitle,
+                        l10n.splashCountryName,
                         style: TextStyle(
                           color: const Color(0xFF6B7280),
                           fontSize: 13.sp,

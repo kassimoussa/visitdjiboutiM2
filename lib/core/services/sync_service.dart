@@ -5,7 +5,9 @@ import 'cache_service.dart';
 import 'poi_service.dart';
 import 'event_service.dart';
 import 'tour_service.dart';
+import '../models/country_presentation.dart';
 import 'activity_service.dart';
+import 'country_presentation_service.dart';
 
 class SyncService {
   static final SyncService _instance = SyncService._internal();
@@ -131,7 +133,14 @@ class SyncService {
     try {
       final content = await _refreshContent(syncResult, regions: regions);
       if (withDetails) await _downloadDetails(content.ids, syncResult);
-      if (withImages) await _downloadImages(content.imageUrls, syncResult);
+      // Photos de la présentation du pays d'abord : elles passent avant la limite
+      // de [_maxImages].
+      if (withImages) {
+        await _downloadImages(
+          {...content.priorityImageUrls, ...content.imageUrls},
+          syncResult,
+        );
+      }
 
       _syncController.add(SyncStatus.completed);
       return syncResult;
@@ -150,12 +159,14 @@ class SyncService {
   /// pages région, Événements, Circuits, Activités). S'ils changent dans un
   /// écran, les mettre à jour ici, sinon le contenu téléchargé ne lui servira pas.
   ///
-  /// Retourne les URL des images principales et les identifiants rencontrés.
-  Future<({Set<String> imageUrls, Map<String, Set<Object?>> ids})> _refreshContent(
+  /// Retourne les URL des images principales, celles à télécharger en priorité
+  /// (présentation du pays) et les identifiants rencontrés.
+  Future<({Set<String> imageUrls, Set<String> priorityImageUrls, Map<String, Set<Object?>> ids})> _refreshContent(
     SyncResult result, {
     List<String>? regions,
   }) async {
     final imageUrls = <String>{};
+    final priorityImageUrls = <String>{};
     final ids = <String, Set<Object?>>{
       'pois': {},
       'events': {},
@@ -179,6 +190,16 @@ class SyncService {
     }
 
     await Future.wait([
+      // Présentation du pays : carte de l'accueil + page dédiée, avec leurs photos
+      () async {
+        try {
+          final presentation = await CountryPresentationService()
+              .getCountryPresentation(useCache: false);
+          priorityImageUrls.addAll(_countryImageUrls(presentation));
+        } catch (e) {
+          result.errors.add('country_presentation: $e');
+        }
+      }(),
       // Lieux : accueil, Découvrir, carte, pages région
       run('pois', () async => _poiList(await _poiService.getPois(perPage: 15, useCache: false))),
       run('pois', () async => _poiList(await _poiService.getPois(perPage: 100, useCache: false))),
@@ -206,7 +227,24 @@ class SyncService {
     ]);
 
     ids.forEach((type, set) => result.syncedItems[type] = set.length);
-    return (imageUrls: imageUrls, ids: ids);
+    return (
+      imageUrls: imageUrls,
+      priorityImageUrls: priorityImageUrls,
+      ids: ids,
+    );
+  }
+
+  /// Photos affichées par la carte et la page « Présentation du pays » : grand
+  /// format (carte, en-tête, sections) et vignettes des crédits.
+  Set<String> _countryImageUrls(CountryPresentation presentation) {
+    final urls = <String>{
+      if (presentation.card.photo != null) presentation.card.photo!.detailUrl,
+      if (presentation.hero.photo != null) presentation.hero.photo!.detailUrl,
+      for (final section in presentation.sections)
+        for (final photo in section.photos) photo.detailUrl,
+      for (final photo in presentation.credits.items) photo.imageUrl,
+    };
+    return urls..removeWhere((url) => url.isEmpty);
   }
 
   /// Éléments d'une réponse de liste de lieux ; une réponse « échec » est

@@ -787,7 +787,7 @@ abstract class AppLocalizations {
   /// No description provided for @essentialsTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Informations essentielles'**
+  /// **'Qui sommes-nous ?'**
   String get essentialsTitle;
 
   /// No description provided for @essentialsUnavailableInfo.
@@ -1129,13 +1129,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeEssentialInfo.
   ///
   /// In fr, this message translates to:
-  /// **'Infos essentielles'**
+  /// **'Qui sommes-nous ?'**
   String get homeEssentialInfo;
 
   /// No description provided for @homeEssentialInfoSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Informations utiles'**
+  /// **'Agence du tourisme, contacts et liens officiels'**
   String get homeEssentialInfoSubtitle;
 
   /// No description provided for @homeEssentials.
@@ -4060,203 +4060,17 @@ abstract class AppLocalizations {
   /// **'Itinéraire'**
   String get contentDirections;
 
-  /// No description provided for @homeCountryCardTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Découvrir Djibouti'**
-  String get homeCountryCardTitle;
-
-  /// No description provided for @homeCountryCardSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Présentation du pays'**
-  String get homeCountryCardSubtitle;
-
-  /// No description provided for @homeCountryCardTeaser.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lacs salés, îles volcaniques, sites de plongée parmi les plus beaux du monde, entre mer Rouge et océan Indien.'**
-  String get homeCountryCardTeaser;
-
   /// No description provided for @countryPageTitle.
   ///
   /// In fr, this message translates to:
   /// **'Présentation du pays'**
   String get countryPageTitle;
 
-  /// No description provided for @countryHeroTitle.
+  /// No description provided for @splashCountryName.
   ///
   /// In fr, this message translates to:
   /// **'République de Djibouti'**
-  String get countryHeroTitle;
-
-  /// No description provided for @countryHeroSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Indépendante depuis le 27 juin 1977'**
-  String get countryHeroSubtitle;
-
-  /// No description provided for @countryFactsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Djibouti en chiffres'**
-  String get countryFactsTitle;
-
-  /// No description provided for @countryFactAreaLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Superficie'**
-  String get countryFactAreaLabel;
-
-  /// No description provided for @countryFactAreaValue.
-  ///
-  /// In fr, this message translates to:
-  /// **'23 200 km²'**
-  String get countryFactAreaValue;
-
-  /// No description provided for @countryFactCoastLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Côtes'**
-  String get countryFactCoastLabel;
-
-  /// No description provided for @countryFactCoastValue.
-  ///
-  /// In fr, this message translates to:
-  /// **'372 km'**
-  String get countryFactCoastValue;
-
-  /// No description provided for @countryFactBordersLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Frontières terrestres'**
-  String get countryFactBordersLabel;
-
-  /// No description provided for @countryFactBordersValue.
-  ///
-  /// In fr, this message translates to:
-  /// **'520 km'**
-  String get countryFactBordersValue;
-
-  /// No description provided for @countryFactRegionsLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Régions'**
-  String get countryFactRegionsLabel;
-
-  /// No description provided for @countryFactRegionsValue.
-  ///
-  /// In fr, this message translates to:
-  /// **'5'**
-  String get countryFactRegionsValue;
-
-  /// No description provided for @countryFactHighestLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Point culminant (mont Moussa Ali)'**
-  String get countryFactHighestLabel;
-
-  /// No description provided for @countryFactHighestValue.
-  ///
-  /// In fr, this message translates to:
-  /// **'2 020 m'**
-  String get countryFactHighestValue;
-
-  /// No description provided for @countryFactLowestLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Point le plus bas (lac Assal)'**
-  String get countryFactLowestLabel;
-
-  /// No description provided for @countryFactLowestValue.
-  ///
-  /// In fr, this message translates to:
-  /// **'−153 m'**
-  String get countryFactLowestValue;
-
-  /// No description provided for @countrySectionGeographyTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Géographie et position stratégique'**
-  String get countrySectionGeographyTitle;
-
-  /// No description provided for @countrySectionGeographyBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Indépendante depuis le 27 juin 1977, la République de Djibouti couvre une superficie de 23 200 km² et possède 520 km de frontières terrestres partagées avec l’Érythrée, l’Éthiopie et la Somalie ainsi que 372 km de côtes le long du détroit de Bab El Mandeb, du golfe de Tadjourah et du golfe d’Aden, entre les 11°00′ et 12°41′ parallèles de latitude Nord et le 41°45′ et 43°15′ de longitude Est.\n\nSituée dans la Corne de l’Afrique, à la jonction de la mer Rouge et de l’océan Indien, la République de Djibouti bénéficie d’une position géographique stratégique sur l’une des principales routes maritimes du monde. Elle constitue le débouché naturel des pays enclavés de la région.'**
-  String get countrySectionGeographyBody;
-
-  /// No description provided for @countrySectionAdminTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Organisation administrative'**
-  String get countrySectionAdminTitle;
-
-  /// No description provided for @countrySectionAdminBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le pays est divisé en cinq régions (Ali Sabieh, Arta, Dikhil, Obock, Tadjourah). La ville de Djibouti, qui concentre la presque totalité de la vie économique et commerciale, bénéficie d’un statut particulier. Elle est découpée en trois communes (Ras Dika, Boulaos et Balbala) et accueille à elle seule un peu plus de 65% de la population totale du pays.'**
-  String get countrySectionAdminBody;
-
-  /// No description provided for @countrySectionReliefTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Relief'**
-  String get countrySectionReliefTitle;
-
-  /// No description provided for @countrySectionReliefBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le territoire s’organise autour de l’échancrure du golfe de Tadjourah, large de 45 kilomètres. Le relief est fort accidenté et l’altitude varie de 2020 mètres au mont Moussa Ali à –153 mètres dans la cuvette du lac Assal.'**
-  String get countrySectionReliefBody;
-
-  /// No description provided for @countrySectionWaterTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lacs et îles'**
-  String get countrySectionWaterTitle;
-
-  /// No description provided for @countrySectionWaterBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les cours d’eau sont intégralement constitués d’oueds drainés vers la mer ou vers les plaines de l’ouest. Les seuls milieux aquatiques permanents sont les lacs Abbé et Assal, ce dernier étant une véritable saumure avec 370 g de sel par litre d’eau. Le milieu insulaire est représenté par les îles madréporiques de Moucha et Maskali au large de Djibouti-ville et l’archipel volcanique des Sept-Frères dans le détroit de Bab-El-Mandeb.'**
-  String get countrySectionWaterBody;
-
-  /// No description provided for @countrySectionClimateTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Climat'**
-  String get countrySectionClimateTitle;
-
-  /// No description provided for @countrySectionClimateBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le climat est de type tropical aride avec deux saisons bien distinctes. D’octobre à avril, c’est la saison fraîche avec des vents d’est humides et des températures comparables à celles d’un été méditerranéen. De juin à août, c’est la saison chaude avec des températures élevées et des vents d’ouest secs et brûlants. Les mois de mai et septembre sont des mois de transition pendant lesquels s’opèrent les renversements des vents qui provoquent des calmes plats augmentant ainsi l’humidité.\n\nLe régime des pluies est très irrégulier et les hauteurs annuelles de précipitations varient énormément d’une année à l’autre.'**
-  String get countrySectionClimateBody;
-
-  /// No description provided for @countrySectionCoastTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Littoral et biodiversité'**
-  String get countrySectionCoastTitle;
-
-  /// No description provided for @countrySectionCoastBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le littoral djiboutien est intact et les réserves halieutiques sont relativement bien conservées. Les spécialistes de la plongée sous-marine et de la vie sous les mers, depuis le Commandant Cousteau, considèrent certains sites comme de véritables jardins botaniques. Les Sept Frères sont probablement l’un des plus beaux sites de plongée sous-marine du monde. Par ailleurs, cet archipel constitué d’îles volcaniques arides représente un couloir de migration pour de nombreux oiseaux en provenance des régions boréales européennes et asiatiques. L’autre archipel, celui des îles Moucha et Maskali, possède plusieurs forêts de mangrove et des plages de sables fins.'**
-  String get countrySectionCoastBody;
-
-  /// No description provided for @countryPhotoCreditsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Crédits photos'**
-  String get countryPhotoCreditsTitle;
-
-  /// No description provided for @countryPhotoCreditsSource.
-  ///
-  /// In fr, this message translates to:
-  /// **'Photos : Wikimedia Commons'**
-  String get countryPhotoCreditsSource;
+  String get splashCountryName;
 
   /// No description provided for @homePracticalInfo.
   ///
