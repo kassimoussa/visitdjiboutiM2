@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+
 import '../../core/services/anonymous_auth_service.dart';
 import '../../core/services/app_startup.dart';
 import '../../core/services/home_content_service.dart';
@@ -10,6 +11,7 @@ import 'auth/auth_decision_page.dart';
 import '../../../core/utils/responsive.dart';
 
 import 'package:vd_gem/core/utils/app_logger.dart';
+
 import '../../core/utils/l10n_helper.dart';
 import '../../generated/l10n/app_localizations.dart';
 
@@ -20,26 +22,52 @@ class SplashPage extends StatefulWidget {
   State<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage>
-    with SingleTickerProviderStateMixin {
-  /// Logo texte animé (les lettres apparaissent une à une, ~1 s, sans boucle),
+class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
+  /// Logo texte animé (les lettres apparaissent une à une, 1,2 s à vitesse
+  /// d'origine, sans boucle),
   /// 260 dp de large, centré sur tout l'écran. Le splash natif est un écran
   /// blanc sans logo (pubspec.yaml) : sinon le logo s'afficherait, disparaîtrait
   /// puis s'écrirait. L'image fixe ne sert que si l'animation ne charge pas.
   static const _logoAnimation = 'assets/animations/splash_logo.json';
   static const _logoAsset = 'assets/images/logo_texte.png';
   static const _logoWidth = 260.0;
+
+  /// Ralentissement de l'animation du logo (1.0 = vitesse d'origine du fichier,
+  /// soit 1,2 s ; 2.0 = deux fois plus lente, soit 2,4 s).
+  static const _logoSlowdown = 2.0;
   static const _bandsAnimation = 'assets/animations/splash_bandes.json';
+
+  /// Le splash se déroule en deux temps :
+  ///  1. le logo seul, pendant son animation (1,2 s × [_logoSlowdown]) ;
+  ///  2. le slogan, les bandes de chargement et le texte d'étape, pendant au
+  ///     moins [_minLoadingPhase] (une boucle complète des bandes).
+  /// Le travail réseau (utilisateur, favoris, préchargement) démarre dès le
+  /// début, en parallèle de la phase 1 : il est en général fini quand la
+  /// phase 2 commence, qui ne dure alors que son minimum.
+  static const _minLoadingPhase = Duration(milliseconds: 2000);
+
+  /// Si l'animation du logo ne démarre pas (fichier illisible : l'image fixe la
+  /// remplace), la phase de chargement commence quand même après ce délai.
+  static const _logoStartTimeout = Duration(milliseconds: 2500);
 
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
+  late final AnimationController _logoController = AnimationController(
+    vsync: this,
+  );
 
   final AnonymousAuthService _authService = AnonymousAuthService();
 
-  /// Durée minimale et maximale d'attente du préchargement.
-  static const _minSplash = Duration(milliseconds: 1000);
+  /// Durée maximale d'attente du préchargement du contenu de l'accueil.
   static const _maxSplash = Duration(milliseconds: 2000);
   bool _isInitialized = false;
+
+  /// Vrai quand le logo a fini son animation : le slogan, les bandes et le
+  /// texte de chargement apparaissent alors (phase 2).
+  bool _showLoading = false;
+  bool _logoStarted = false;
+  final Completer<void> _logoPhase = Completer<void>();
+  Timer? _logoStartTimer;
   // Texte d'étape, traduit à l'affichage (langue courante).
   String Function(AppLocalizations) _currentStatus = (l) =>
       l.splashInitializing;
@@ -48,7 +76,18 @@ class _SplashPageState extends State<SplashPage>
   void initState() {
     super.initState();
     _setupAnimations();
+    _logoStartTimer = Timer(_logoStartTimeout, () {
+      if (!_logoStarted) _endLogoPhase();
+    });
     _initializeApp();
+  }
+
+  /// Fin de la phase « logo » : lance la phase « chargement ».
+  void _endLogoPhase() {
+    if (_logoPhase.isCompleted) return;
+    _logoStartTimer?.cancel();
+    _logoPhase.complete();
+    if (mounted) setState(() => _showLoading = true);
   }
 
   void _setupAnimations() {
@@ -64,6 +103,12 @@ class _SplashPageState extends State<SplashPage>
   }
 
   Future<void> _initializeApp() async {
+    // La phase « chargement » dure au moins [_minLoadingPhase] à partir de la fin
+    // du logo (et non à partir de la fin du travail réseau).
+    final loadingPhase = _logoPhase.future.then(
+      (_) => Future<void>.delayed(_minLoadingPhase),
+    );
+
     try {
       // Phase 1: Initialisation de l'utilisateur anonyme
       setState(() {
@@ -111,7 +156,7 @@ class _SplashPageState extends State<SplashPage>
       // après [_maxSplash]. Ce qui n'est pas fini continue en arrière-plan.
       final ready = Future.wait([HomeContentService.warmUp(), favoritesSync]);
       await Future.wait([
-        Future.delayed(_minSplash),
+        loadingPhase,
         ready.timeout(_maxSplash, onTimeout: () => const []),
       ]);
       if (!mounted) return;
@@ -177,7 +222,15 @@ class _SplashPageState extends State<SplashPage>
               child: Lottie.asset(
                 _logoAnimation,
                 width: _logoWidth,
-                repeat: false,
+                controller: _logoController,
+                onLoaded: (composition) {
+                  _logoStarted = true;
+                  _logoController.duration =
+                      composition.duration * _logoSlowdown;
+                  // Le logo reste affiché à sa dernière image ; la phase de
+                  // chargement commence quand l'animation se termine.
+                  _logoController.forward().whenComplete(_endLogoPhase);
+                },
                 errorBuilder: (context, error, stackTrace) => Image.asset(
                   _logoAsset,
                   width: _logoWidth,
@@ -194,76 +247,81 @@ class _SplashPageState extends State<SplashPage>
             ),
           ),
 
-          // Slogan et chargement, sous le logo.
-          Align(
-            alignment: const Alignment(0, 0.45),
-            child: FadeTransition(
-              opacity: _fadeAnimation,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 40),
-                    child: Text(
-                      l10n.splashTagline,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        color: Color(0xFF6B7280),
-                        height: 1.5,
+          // Slogan et chargement, sous le logo : seulement après son animation.
+          if (_showLoading)
+            Align(
+              alignment: const Alignment(0, 0.45),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: const Duration(milliseconds: 400),
+                curve: Curves.easeIn,
+                builder: (context, opacity, child) =>
+                    Opacity(opacity: opacity, child: child),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 40),
+                      child: Text(
+                        l10n.splashTagline,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          color: Color(0xFF6B7280),
+                          height: 1.5,
+                        ),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                  const SizedBox(height: 28),
-                  if (!_isInitialized) ...[
-                    // Les 4 bandes du logo qui se remplissent en boucle.
-                    Lottie.asset(
-                      _bandsAnimation,
-                      width: 170,
-                      repeat: true,
-                      errorBuilder: (context, error, stackTrace) =>
-                          const SizedBox(
-                            width: 28,
-                            height: 28,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 3,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                Color(0xFF0072CE),
+                    const SizedBox(height: 28),
+                    if (!_isInitialized) ...[
+                      // Les 4 bandes du logo qui se remplissent en boucle.
+                      Lottie.asset(
+                        _bandsAnimation,
+                        width: 170,
+                        repeat: true,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const SizedBox(
+                              width: 28,
+                              height: 28,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 3,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  Color(0xFF0072CE),
+                                ),
                               ),
                             ),
-                          ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      _currentStatus(l10n),
-                      style: TextStyle(
-                        color: const Color(0xFF6B7280),
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w500,
                       ),
-                    ),
-                  ] else ...[
-                    const Icon(
-                      Icons.check_circle,
-                      color: Color(0xFF009639),
-                      size: 28,
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      l10n.splashReady,
-                      style: TextStyle(
-                        color: const Color(0xFF009639),
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
+                      const SizedBox(height: 16),
+                      Text(
+                        _currentStatus(l10n),
+                        style: TextStyle(
+                          color: const Color(0xFF6B7280),
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
+                    ] else ...[
+                      const Icon(
+                        Icons.check_circle,
+                        color: Color(0xFF009639),
+                        size: 28,
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        l10n.splashReady,
+                        style: TextStyle(
+                          color: const Color(0xFF009639),
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
-          ),
 
           // Pied de page
           Align(
@@ -305,7 +363,9 @@ class _SplashPageState extends State<SplashPage>
 
   @override
   void dispose() {
+    _logoStartTimer?.cancel();
     _fadeController.dispose();
+    _logoController.dispose();
     super.dispose();
   }
 }
