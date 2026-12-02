@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import '../models/tour_operator.dart';
 import '../models/api_response.dart';
 import '../api/api_client.dart';
+import '../utils/app_logger.dart';
 import '../utils/cache_keys.dart';
 import 'cache_service.dart';
 import 'localization_service.dart';
@@ -17,8 +18,9 @@ class TourOperatorService {
   Future<Map<String, dynamic>> _cachedGet(
     String keyPrefix,
     Map<String, Object?> keyParams,
-    String path,
-  ) {
+    String path, {
+    Map<String, dynamic>? queryParameters,
+  }) {
     return _cacheService.fetchCached<Map<String, dynamic>>(
       key: CacheKeys.forQuery(
         keyPrefix,
@@ -26,7 +28,10 @@ class TourOperatorService {
         languageCode: _localizationService.currentLanguageCode,
       ),
       fetch: () async {
-        final response = await _apiClient.dio.get(path);
+        final response = await _apiClient.dio.get(
+          path,
+          queryParameters: queryParameters,
+        );
         if (response.statusCode == 200) {
           return response.data as Map<String, dynamic>;
         }
@@ -37,19 +42,74 @@ class TourOperatorService {
     );
   }
 
-  /// Récupère tous les opérateurs touristiques
+  /// Taille de page demandée : le maximum accepté par l'API (au-delà, elle
+  /// répond par une erreur de validation sur `per_page`). Sans ce paramètre
+  /// l'API ne renvoie que 15 opérateurs par page.
+  static const int pageSize = 50;
+
+  /// Garde-fou : nombre maximum de pages lues (soit 1 000 opérateurs).
+  static const int _maxPages = 20;
+
+  Future<Map<String, dynamic>> _operatorsPage(int page) {
+    final query = {'page': page, 'per_page': pageSize};
+    return _cachedGet(
+      'operators_list',
+      query,
+      '/tour-operators',
+      queryParameters: query,
+    );
+  }
+
+  /// Page de la liste, ou `null` si elle ne peut pas être chargée.
+  Future<Map<String, dynamic>?> _tryOperatorsPage(int page) async {
+    try {
+      return await _operatorsPage(page);
+    } catch (e) {
+      logDebug('[OPERATORS] Page $page indisponible: $e');
+      return null;
+    }
+  }
+
+  /// Nombre total de pages annoncé par l'API (1 si absent).
+  int _lastPage(Map<String, dynamic> body) {
+    final pagination = body['pagination'];
+    final last = pagination is Map ? pagination['last_page'] : null;
+    final pages = last is int ? last : int.tryParse('$last') ?? 1;
+    return pages.clamp(1, _maxPages);
+  }
+
+  /// Récupère **tous** les opérateurs touristiques (toutes les pages de l'API).
+  ///
+  /// La première page est obligatoire : sans elle, c'est un échec. Les suivantes
+  /// sont lues en parallèle ; si l'une échoue (et n'a pas de version en cache),
+  /// les opérateurs des autres pages s'affichent quand même et la page manquante
+  /// est redemandée à la prochaine ouverture.
   Future<ApiResponse<List<TourOperator>>> getTourOperators() async {
     try {
-      final body = await _cachedGet('operators_list', const {}, '/tour-operators');
-      final List<dynamic> data = body['data'] ?? [];
-      final List<TourOperator> operators = [];
+      final first = await _operatorsPage(1);
+      final bodies = <Map<String, dynamic>>[first];
 
-      for (var json in data) {
-        try {
-          operators.add(TourOperator.fromJson(json as Map<String, dynamic>));
-        } catch (e) {
-          // Ignorer les opérateurs avec des données invalides
-          continue;
+      final lastPage = _lastPage(first);
+      if (lastPage > 1) {
+        final others = await Future.wait([
+          for (var page = 2; page <= lastPage; page++) _tryOperatorsPage(page),
+        ]);
+        bodies.addAll(others.whereType<Map<String, dynamic>>());
+      }
+
+      final List<TourOperator> operators = [];
+      final seenIds = <int>{};
+      for (final body in bodies) {
+        final List<dynamic> data = body['data'] ?? [];
+        for (var json in data) {
+          try {
+            final operator = TourOperator.fromJson(json as Map<String, dynamic>);
+            // Une page décalée entre deux requêtes peut répéter un opérateur
+            if (seenIds.add(operator.id)) operators.add(operator);
+          } catch (e) {
+            // Ignorer les opérateurs avec des données invalides
+            continue;
+          }
         }
       }
 
