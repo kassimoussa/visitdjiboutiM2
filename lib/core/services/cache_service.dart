@@ -15,8 +15,9 @@ class CacheService {
   /// Âge maximum d'une donnée conservée « en dernier recours ». Au-delà de la
   /// durée de validité, une entrée est **périmée** (à rafraîchir) mais reste
   /// utilisable hors ligne ou si le réseau échoue ; elle n'est supprimée qu'après
-  /// cet âge.
-  static const Duration _maxStaleAge = Duration(days: 7);
+  /// cet âge. 60 jours (7 avant le 02/12/2026) : un voyageur qui a tout
+  /// téléchargé garde son contenu pendant un long séjour sans connexion.
+  static const Duration maxStaleAge = Duration(days: 60);
 
   /// Attente maximale du réseau quand une donnée périmée peut être affichée à la
   /// place : au-delà, on affiche cette donnée plutôt que de faire patienter.
@@ -174,7 +175,7 @@ class CacheService {
 
         // Périmée : à rafraîchir, mais conservée comme donnée de secours
         // (voir getStaleData). Supprimée seulement si vraiment trop vieille.
-        if (now - timestamp > _maxStaleAge.inMilliseconds) {
+        if (now - timestamp > maxStaleAge.inMilliseconds) {
           await prefs.remove(key);
         }
         return null;
@@ -195,7 +196,7 @@ class CacheService {
   ///
   /// À utiliser quand le réseau échoue : mieux vaut afficher une donnée un peu
   /// ancienne que rien. Retourne `null` si aucune donnée ou si elle a plus de
-  /// 7 jours.
+  /// [maxStaleAge].
   Future<T?> getStaleData<T>(String key) async {
     final prefs = await SharedPreferences.getInstance();
     final cachedString = prefs.getString(key);
@@ -205,7 +206,7 @@ class CacheService {
       final cacheItem = jsonDecode(cachedString);
       final timestamp = cacheItem['timestamp'] as int;
       final age = DateTime.now().millisecondsSinceEpoch - timestamp;
-      if (age > _maxStaleAge.inMilliseconds) {
+      if (age > maxStaleAge.inMilliseconds) {
         await prefs.remove(key);
         return null;
       }
@@ -405,7 +406,7 @@ class CacheService {
 
   // Nettoyage du cache
   /// Supprime les entrées trop anciennes pour servir de donnée de secours
-  /// (plus de 7 jours). Les entrées simplement périmées sont conservées : elles
+  /// (plus de [maxStaleAge]). Les entrées simplement périmées sont conservées : elles
   /// permettent d'afficher du contenu hors ligne.
   Future<void> clearExpiredCache() async {
     final prefs = await SharedPreferences.getInstance();
@@ -418,7 +419,7 @@ class CacheService {
       try {
         final cacheItem = jsonDecode(cachedString);
         final timestamp = cacheItem['timestamp'] as int;
-        if (now - timestamp > _maxStaleAge.inMilliseconds) {
+        if (now - timestamp > maxStaleAge.inMilliseconds) {
           await prefs.remove(key);
         }
       } catch (_) {

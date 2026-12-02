@@ -97,8 +97,8 @@ void main() {
       expect(await CacheService().getCachedData<List<dynamic>>('pois_x'), [1]);
     });
 
-    test('une entrée de plus de 7 jours est supprimée', () async {
-      await _putEntry('pois_old', [9], age: const Duration(days: 8));
+    test('une entrée plus vieille que maxStaleAge est supprimée', () async {
+      await _putEntry('pois_old', [9], age: CacheService.maxStaleAge + const Duration(days: 1));
 
       expect(await CacheService().getStaleData<List<dynamic>>('pois_old'), isNull);
       expect((await SharedPreferences.getInstance()).containsKey('pois_old'), isFalse);
@@ -106,7 +106,8 @@ void main() {
 
     test('clearExpiredCache garde le périmé récent et supprime le trop vieux', () async {
       await _putEntry('pois_recent', [1], age: const Duration(hours: 5), ttl: const Duration(hours: 2));
-      await _putEntry('events_old', [2], age: const Duration(days: 9));
+      await _putEntry('events_old', [2], age: CacheService.maxStaleAge + const Duration(days: 2));
+      await _putEntry('activities_month', [4], age: const Duration(days: 30));
       await _putEntry('tours_list_ok', [3], age: const Duration(days: 2));
 
       await CacheService().clearExpiredCache();
@@ -114,6 +115,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.containsKey('pois_recent'), isTrue, reason: 'périmé mais récent : sert hors ligne');
       expect(prefs.containsKey('tours_list_ok'), isTrue);
+      expect(prefs.containsKey('activities_month'), isTrue, reason: 'un mois : encore utile hors ligne');
       expect(prefs.containsKey('events_old'), isFalse, reason: 'trop vieux');
     });
   });
