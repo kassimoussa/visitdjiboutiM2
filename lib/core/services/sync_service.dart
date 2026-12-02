@@ -65,8 +65,10 @@ class SyncService {
     'Arta',
   ];
 
-  /// Nombre maximum d'images pré-téléchargées par un téléchargement hors ligne.
-  static const int _maxImages = 80;
+  /// Nombre maximum d'images pré-téléchargées par un téléchargement hors ligne :
+  /// 80 éléments × 2 variantes (miniature ~17 Ko + version moyenne ~110 Ko),
+  /// soit ~10 Mo, contre ~24 Mo pour 80 originaux avant le 02/12/2026.
+  static const int _maxImages = 160;
 
   /// Nombre maximum de fiches détaillées pré-téléchargées.
   static const int _maxDetails = 80;
@@ -169,8 +171,7 @@ class SyncService {
       try {
         for (final item in await query()) {
           ids[type]!.add((item as dynamic).id);
-          final url = _imageUrl(item);
-          if (url != null) imageUrls.add(url);
+          imageUrls.addAll(_imageUrls(item));
         }
       } catch (e) {
         result.errors.add('$type: $e');
@@ -224,13 +225,39 @@ class SyncService {
     return response.data!.events as Iterable<Object?>;
   }
 
-  /// URL de l'image principale d'un lieu, événement, circuit ou activité.
-  String? _imageUrl(Object? item) {
+  /// Images principales d'un lieu, événement, circuit ou activité, dans les
+  /// versions que les écrans affichent : la miniature (listes) et la version
+  /// moyenne (fiche). Sans variante, l'original. Avant le 02/12/2026, seul
+  /// l'original était téléchargé, alors qu'aucun écran ne l'affiche plus.
+  List<String> _imageUrls(Object? item) {
     try {
       final image = (item as dynamic).featuredImage;
-      if (image is Map) return image['url'] as String?;
-      final url = (image as dynamic)?.url;
-      return url is String && url.isNotEmpty ? url : null;
+      if (image == null) return const [];
+      final String? url, thumb, medium;
+      if (image is Map) {
+        url = image['url'] as String?;
+        thumb = image['thumbnail_url'] as String?;
+        medium = image['medium_url'] as String?;
+      } else {
+        url = (image as dynamic).url as String?;
+        thumb = (image as dynamic).thumbnailUrl as String?;
+        medium = _tryMedium(image);
+      }
+      String? pick(String? s) => (s == null || s.isEmpty) ? url : s;
+      return {pick(thumb), pick(medium)}
+          .whereType<String>()
+          .where((u) => u.isNotEmpty)
+          .toList();
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// `mediumUrl` n'existe que sur [Media] : un autre type d'image ne doit pas
+  /// faire perdre sa miniature.
+  static String? _tryMedium(Object image) {
+    try {
+      return (image as dynamic).mediumUrl as String?;
     } catch (_) {
       return null;
     }

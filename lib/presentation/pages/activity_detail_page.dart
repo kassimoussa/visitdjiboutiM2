@@ -126,12 +126,12 @@ class _ActivityDetailPageState extends State<ActivityDetailPage> {
   List<String> _getImageUrls() {
     final List<String> urls = [];
     if (_activity?.featuredImage != null) {
-      urls.add(_activity!.featuredImage!.url);
+      urls.add(_activity!.featuredImage!.detailUrl);
     }
     if (_activity?.gallery != null) {
       for (final media in _activity!.gallery!) {
-        if (media.url != _activity!.featuredImage?.url) {
-          urls.add(media.url);
+        if (media.detailUrl != _activity!.featuredImage?.detailUrl) {
+          urls.add(media.detailUrl);
         }
       }
     }

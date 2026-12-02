@@ -220,12 +220,12 @@ class _EventDetailPageState extends State<EventDetailPage> {
   List<String> _getImageUrls(Event event) {
     final List<String> urls = [];
     if (event.featuredImage != null) {
-      urls.add(event.featuredImage!.imageUrl);
+      urls.add(event.featuredImage!.detailUrl);
     }
     if (event.media != null) {
       for (final media in event.media!) {
-        if (media.imageUrl != event.featuredImage?.imageUrl) {
-          urls.add(media.imageUrl);
+        if (media.detailUrl != event.featuredImage?.detailUrl) {
+          urls.add(media.detailUrl);
         }
       }
     }

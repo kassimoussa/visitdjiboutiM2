@@ -23,6 +23,10 @@ Models use `json_serializable` - run `dart run build_runner build` after model c
 - `dart run build_runner build` - Generate JSON serialization code
 - `dart run build_runner build --delete-conflicting-outputs` - Regenerate with conflicts
 - `flutter gen-l10n` - Generate localization files
+- On the Windows PC, `build_runner` has hung after deleting every `.g.dart` (with `--delete-conflicting-outputs`). If it hangs: stop it, `git checkout` the deleted `.g.dart` files, and for a one-field change edit the `.g.dart` by hand in the generator's format.
+
+### Images (backend variants since 2026-12-02)
+The API returns `url` (original, ~300 KB), `thumbnail_url` (~400 px WebP, ~17 KB) and `medium_url` (~1200 px WebP, ~110 KB). Lists and small thumbnails use `Media.imageUrl` (thumbnail); detail pages and galleries use `Media.detailUrl` (medium). Both fall back to `url`. The app never loads the original. The offline download fetches the thumbnail and the medium version.
 
 ### Testing
 - `flutter test test/widget_test.dart` - Run specific widget test

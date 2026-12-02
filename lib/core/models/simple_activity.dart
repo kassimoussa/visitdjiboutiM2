@@ -109,7 +109,10 @@ class SimpleActivity {
   // Getters
   String get displayPrice => formattedPrice ?? '$price $currency';
   String get displayDifficulty => difficultyLabel ?? difficulty;
-  String? get imageUrl => featuredImage?['url'] as String?;
+  /// Miniature (cartes de liste), sinon l'image originale.
+  String? get imageUrl =>
+      featuredImage?['thumbnail_url'] as String? ??
+      featuredImage?['url'] as String?;
   String? get thumbnailUrl => featuredImage?['thumbnail_url'] as String?;
   String? get operatorName => tourOperator?['name'] as String?;
   bool get hasAvailableSpots => availableSpots > 0;

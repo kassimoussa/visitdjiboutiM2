@@ -68,7 +68,9 @@ class SimpleTour {
   String get displayType => typeLabel ?? type ?? '';
   String get displayDifficulty => difficultyLabel ?? difficulty;
   bool get hasImages => featuredImage != null;
-  String get firstImageUrl => featuredImage?['url'] ?? '';
+  /// Miniature (cartes de liste), sinon l'image originale.
+  String get firstImageUrl =>
+      featuredImage?['thumbnail_url'] ?? featuredImage?['url'] ?? '';
   String get operatorName => tourOperator?['name'] ?? '';
   String get displayDate {
     if (nextAvailableDate != null) {

@@ -351,11 +351,11 @@ class TourReservationCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (reservation.tour?.featuredImage?.url != null)
+                  if (reservation.tour?.featuredImage != null)
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8.r),
                       child: CachedImageWidget(
-                        imageUrl: reservation.tour!.featuredImage!.url,
+                        imageUrl: reservation.tour!.featuredImage!.imageUrl,
                         width: 60.w,
                         height: 60.h,
                         fit: BoxFit.cover,
@@ -550,11 +550,11 @@ class ActivityRegistrationCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (registration.activity?.featuredImage?.url != null)
+                  if (registration.activity?.featuredImage != null)
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8.r),
                       child: CachedImageWidget(
-                        imageUrl: registration.activity!.featuredImage!.url,
+                        imageUrl: registration.activity!.featuredImage!.imageUrl,
                         width: 60.w,
                         height: 60.h,
                         fit: BoxFit.cover,

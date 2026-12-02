@@ -210,12 +210,12 @@ class _PoiDetailPageState extends State<PoiDetailPage> {
   List<String> _getImageUrls(Poi poi) {
     final List<String> urls = [];
     if (poi.featuredImage != null) {
-      urls.add(poi.featuredImage!.url);
+      urls.add(poi.featuredImage!.detailUrl);
     }
     if (poi.media != null) {
       for (final media in poi.media!) {
-        if (media.url != poi.featuredImage?.url) {
-          urls.add(media.url);
+        if (media.detailUrl != poi.featuredImage?.detailUrl) {
+          urls.add(media.detailUrl);
         }
       }
     }

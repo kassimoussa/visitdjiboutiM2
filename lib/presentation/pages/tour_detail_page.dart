@@ -299,7 +299,7 @@ class _TourDetailPageState extends State<TourDetailPage> {
                           /* if (tour.media?.isNotEmpty ?? false) ...[
                             Padding(
                               padding: Responsive.symmetric(horizontal: 24),
-                              child: _buildMediaGallery(tour.media!.map((m) => m.url).toList()),
+                              child: _buildMediaGallery(tour.media!.map((m) => m.detailUrl).toList()),
                             ),
                             SizedBox(height: 100.h),
                           ], */
@@ -452,12 +452,12 @@ class _TourDetailPageState extends State<TourDetailPage> {
   List<String> _getImageUrls(Tour tour) {
     final List<String> urls = [];
     if (tour.featuredImage != null) {
-      urls.add(tour.featuredImage!.url);
+      urls.add(tour.featuredImage!.detailUrl);
     }
     if (tour.media != null) {
       for (final media in tour.media!) {
-        if (media.url != tour.featuredImage?.url) {
-          urls.add(media.url);
+        if (media.detailUrl != tour.featuredImage?.detailUrl) {
+          urls.add(media.detailUrl);
         }
       }
     }

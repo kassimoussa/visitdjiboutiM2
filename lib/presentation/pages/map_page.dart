@@ -695,9 +695,9 @@ class _MapPageState extends State<MapPage> {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
-                  child: content.imageUrl.isNotEmpty
+                  child: content.thumbnailUrl.isNotEmpty
                       ? CachedNetworkImage(
-                          imageUrl: content.imageUrl,
+                          imageUrl: content.thumbnailUrl,
                           width: 60.w,
                           height: 60.h,
                           fit: BoxFit.cover,

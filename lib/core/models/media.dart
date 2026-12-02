@@ -12,6 +12,10 @@ class Media {
   final int? order;
   @JsonKey(name: 'thumbnail_url')
   final String? thumbnailUrl;
+
+  /// Version ~1 200 px (WebP) générée par le backend depuis le 02/12/2026.
+  @JsonKey(name: 'medium_url')
+  final String? mediumUrl;
   @JsonKey(name: 'alt_text')
   final String? altText;
   @JsonKey(name: 'mime_type')
@@ -27,6 +31,7 @@ class Media {
     this.description,
     this.order,
     this.thumbnailUrl,
+    this.mediumUrl,
     this.altText,
     this.mimeType,
     this.size,
@@ -38,5 +43,12 @@ class Media {
   Map<String, dynamic> toJson() => _$MediaToJson(this);
 
   String get displayAlt => altText ?? alt ?? title ?? 'Image';
-  String get imageUrl => thumbnailUrl ?? url;
+  /// Miniature (~400 px, ~17 Ko) pour les listes et les petites vignettes.
+  String get imageUrl => _nonEmpty(thumbnailUrl) ?? url;
+
+  /// Version moyenne (~1 200 px, ~110 Ko) pour les grandes photos des fiches
+  /// et la galerie. L'original ([url], ~300 Ko) n'est plus téléchargé.
+  String get detailUrl => _nonEmpty(mediumUrl) ?? url;
+
+  static String? _nonEmpty(String? s) => (s == null || s.isEmpty) ? null : s;
 }

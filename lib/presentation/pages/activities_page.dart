@@ -435,9 +435,7 @@ class _ActivitiesPageState extends State<ActivitiesPage> {
             featuredImage: activity.featuredImage != null
                 ? {
                     'url': activity.featuredImage!.url,
-                    'thumbnail_url':
-                        activity.featuredImage!.thumbnailUrl ??
-                        activity.featuredImage!.url,
+                    'thumbnail_url': activity.featuredImage!.imageUrl,
                   }
                 : null,
             tourOperator: activity.tourOperator != null

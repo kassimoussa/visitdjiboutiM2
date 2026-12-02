@@ -430,6 +430,8 @@ class Tour {
           ? Media(
               id: 0,
               url: simpleTour.featuredImage!['url'] ?? '',
+              thumbnailUrl: simpleTour.featuredImage!['thumbnail_url'] as String?,
+              mediumUrl: simpleTour.featuredImage!['medium_url'] as String?,
               type: 'image',
               altText: simpleTour.title,
             )
@@ -473,7 +475,11 @@ class Tour {
   String get displayDifficulty => difficultyLabel ?? difficulty.label;
   bool get hasLocation => meetingPoint?.hasCoordinates ?? false;
   bool get hasImages => (media?.isNotEmpty ?? false) || featuredImage != null;
-  String get firstImageUrl => featuredImage?.url ?? media?.first.url ?? '';
+  /// Miniature de la première image (cartes de liste).
+  String get firstImageUrl =>
+      featuredImage?.imageUrl ??
+      (media?.isNotEmpty == true ? media!.first.imageUrl : null) ??
+      '';
   bool get isBookable => isActive && availableSpots > 0;
   bool get hasAvailableSpots => availableSpots > 0;
   String? get displayDateRange => formattedDateRange;
